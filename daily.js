@@ -513,3 +513,47 @@
   }
   setInterval(gate, 700);
 })();
+
+/* MAHMOUD STUDY: نقاط ومهام يومية وشارات (محلي بالكامل، صفر Firestore) */
+(function () {
+  'use strict';
+  function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function ds(d) { var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (x < 10 ? '0' : '') + x; }
+  function load() { var g = jget('sz_g', null); if (!g || typeof g !== 'object') g = {}; g.pts = g.pts || 0; g.streak = g.streak || 0; g.last = g.last || ''; g.claimed = g.claimed || {}; return g; }
+  function save(g) { try { localStorage.setItem('sz_g', JSON.stringify(g)); } catch (e) { } }
+  function state() {
+    var t = ds(new Date()), p = jget('d7_plan', null), lessons = 0, total = 0;
+    if (p && p.days) p.days.forEach(function (d, di) { if (d.date === t) d.items.forEach(function (it) { total += it.n; if (p.done && p.done[di + '|' + it.name]) lessons += it.n; }); });
+    var foc = (jget('t5_sessions', {}) || {})[t] || 0;
+    return { t: t, M: [
+      { id: 'a', ic: '👋', tx: 'افتح المنصة النهارده', ok: true, pts: 10 },
+      { id: 'b', ic: '📚', tx: total ? 'خلّص دروس خطة النهارده (' + Math.min(lessons, total) + '/' + total + ')' : 'اعمل خطة الأيام وابدأ', ok: total > 0 && lessons >= total, pts: 30 },
+      { id: 'c', ic: '🍅', tx: 'جلسة تركيز مع المدرّس الذكي', ok: foc > 0, pts: 20 }
+    ] };
+  }
+  function tick() {
+    var g = load(), s = state(), y = new Date(); y.setDate(y.getDate() - 1);
+    if (g.last !== s.t) { g.streak = (g.last === ds(y)) ? g.streak + 1 : 1; g.last = s.t; }
+    var c = g.claimed[s.t] = g.claimed[s.t] || [];
+    s.M.forEach(function (m) { if (m.ok && c.indexOf(m.id) < 0) { c.push(m.id); g.pts += m.pts; } });
+    Object.keys(g.claimed).sort().slice(0, -14).forEach(function (k) { delete g.claimed[k]; });
+    save(g); return { g: g, s: s };
+  }
+  var BAD = [[3, '🔥', 'سلسلة 3 أيام'], [7, '🏅', 'أسبوع كامل'], [14, '👑', 'سلسلة 14 يوم']];
+  function render() {
+    var home = document.getElementById('home'); if (!home) return;
+    var hero = home.querySelector('.hero'); if (!hero) return;
+    var r = tick(), g = r.g, s = r.s, lvl = Math.floor(g.pts / 100) + 1, into = g.pts % 100, done = s.M.filter(function (m) { return m.ok; }).length;
+    var el = document.getElementById('szGami');
+    if (!el) { el = document.createElement('div'); el.id = 'szGami'; el.className = 'card szg'; hero.parentNode.insertBefore(el, hero.nextSibling); }
+    var b = BAD.map(function (x) { var on = g.streak >= x[0]; return '<span class="szb' + (on ? ' on' : '') + '" title="' + x[2] + '">' + x[1] + '<small>' + x[2] + '</small></span>'; }).join('')
+      + '<span class="szb' + (g.pts >= 100 ? ' on' : '') + '">⭐<small>100 نقطة</small></span><span class="szb' + (g.pts >= 500 ? ' on' : '') + '">💎<small>500 نقطة</small></span>';
+    var html = '<div class="szg-top"><div class="szg-c"><b>' + g.pts + '</b><span>نقطة</span></div><div class="szg-c"><b>' + g.streak + '🔥</b><span>أيام متتالية</span></div><div class="szg-c"><b>' + lvl + '</b><span>المستوى</span></div></div>'
+      + '<div class="szg-bar"><i style="width:' + into + '%"></i></div><div class="szg-sub">' + (100 - into) + ' نقطة للمستوى ' + (lvl + 1) + '</div>'
+      + '<h3 class="szg-h">مهام النهارده · ' + done + '/3</h3>'
+      + s.M.map(function (m) { return '<div class="szm' + (m.ok ? ' ok' : '') + '"><span>' + (m.ok ? '✅' : m.ic) + '</span><em>' + m.tx + '</em><b>+' + m.pts + '</b></div>'; }).join('')
+      + '<h3 class="szg-h">شاراتك</h3><div class="szbs">' + b + '</div>';
+    if (el.getAttribute('data-h') !== html) { el.setAttribute('data-h', html); el.innerHTML = html; }
+  }
+  setInterval(render, 2500); setTimeout(render, 600);
+})();
