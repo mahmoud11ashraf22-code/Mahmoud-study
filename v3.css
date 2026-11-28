@@ -29,3 +29,18 @@ body .auth-gate-card{border-radius:30px!important;border:1px solid rgba(255,255,
 .sz-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
 .sz-chips span{background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.4);color:#ffd68a;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
 .sz-big{display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:20px;background:#f4f3ff;color:#3a49ba;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 26px rgba(10,8,60,.4)}
+/* gamification */
+.szg{border-radius:24px!important;background:linear-gradient(160deg,rgba(91,75,255,.22),rgba(21,24,58,.9))!important;border:1px solid rgba(154,143,255,.35)!important}
+body.day-theme .szg{background:linear-gradient(160deg,#ecebff,#fff)!important}
+.szg-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.szg-c{text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 4px}
+.szg-c b{display:block;font-size:22px;font-weight:900;color:#ffd68a}.szg-c span{font-size:11px;opacity:.8}
+.szg-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);margin:12px 0 4px;overflow:hidden}
+.szg-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb020,#ffd68a);border-radius:99px;transition:width .6s}
+.szg-sub{font-size:11px;opacity:.75;text-align:center}
+.szg-h{margin:14px 0 8px!important;font-size:14px!important}
+.szm{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);margin-bottom:7px;font-size:13px}
+.szm em{flex:1;font-style:normal}.szm b{color:#ffd68a;font-size:12px}.szm.ok{background:rgba(46,230,166,.14)}.szm.ok em{text-decoration:line-through;opacity:.7}
+.szbs{display:flex;gap:8px;flex-wrap:wrap}
+.szb{display:flex;flex-direction:column;align-items:center;width:64px;padding:8px 2px;border-radius:16px;background:rgba(255,255,255,.06);font-size:22px;filter:grayscale(1);opacity:.45}
+.szb small{font-size:9px;margin-top:2px}.szb.on{filter:none;opacity:1;background:rgba(255,176,32,.18);border:1px solid rgba(255,176,32,.5)}
