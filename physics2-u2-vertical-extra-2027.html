@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الفيزياء (6): الحركة الدائرية الرأسية وكبلر والجاذبية - تدريب إضافي - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الفيزياء (6): الحركة الدائرية الرأسية وكبلر والجاذبية - تدريب إضافي</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الأول (الميكانيكا): الدرس 11 والدرس 12</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "قوة الشد في الخيط لجسم كتلته m يدور في دائرة رأسية تكون أكبر ما يمكن عند ____.", "opts": ["منتصف المسار", "أدنى نقطة", "أعلى نقطة", "تتساوى في كل النقاط"], "a": 1, "e": "عند أدنى نقطة T = m v² ÷ r + m g.", "n": 1}, {"type": "mcq", "q": "قوة الشد عند أعلى نقطة في الدائرة الرأسية تساوي ____.", "opts": ["m g", "m v² ÷ r", "m v² ÷ r + m g", "m v² ÷ r − m g"], "a": 3, "e": "عند أعلى نقطة يتجه الوزن والشد نحو المركز: T + m g = m v² ÷ r.", "n": 2}, {"type": "mcq", "q": "أقل سرعة عند أعلى نقطة ليظل الجسم في مساره الدائري (الخيط مشدود) هي ____.", "opts": ["√(2 g r)", "√(g r)", "g r", "صفر"], "a": 1, "e": "عندما T = 0 يكون m g = m v² ÷ r فتكون v = √(g r).", "n": 3}, {"type": "mcq", "q": "جسم كتلته 1 kg يدور في دائرة رأسية نصف قطرها 1 m، سرعته عند أدنى نقطة 5 m/s (g = 10)، فالشد عند أدنى نقطة ____.", "opts": ["10 N", "15 N", "25 N", "35 N"], "a": 3, "e": "T = m v² ÷ r + m g = 25 + 10 = 35 N.", "n": 4}, {"type": "mcq", "q": "أقل سرعة عند أعلى نقطة لجسم يدور في دائرة رأسية نصف قطرها 0.9 m (g = 10) تساوي ____.", "opts": ["0.9 m/s", "9 m/s", "3 m/s", "1.5 m/s"], "a": 2, "e": "v = √(g r) = √9 = 3 m/s.", "n": 5}, {"type": "mcq", "q": "عند أدنى نقطة تكون القوة العمودية للمقعد على شخص في عجلة دوارة رأسية ____.", "opts": ["تساوي صفرًا", "تساوي وزنه", "أصغر من وزنه", "أكبر من وزنه"], "a": 3, "e": "N − m g = m v² ÷ r فتكون N = m g + m v² ÷ r.", "n": 6}, {"type": "mcq", "q": "عند أعلى نقطة في العجلة الدوارة الرأسية تكون القوة العمودية على الشخص ____.", "opts": ["أقل من وزنه", "لا تتغير", "أكبر من وزنه", "تساوي وزنه دائمًا"], "a": 0, "e": "m g − N = m v² ÷ r فتكون N = m g − m v² ÷ r.", "n": 7}, {"type": "mcq", "q": "ينص قانون كبلر الأول على أن مدارات الكواكب حول الشمس ____.", "opts": ["مكافئة", "إهليلجية والشمس في إحدى البؤرتين", "دائرية والشمس في المركز", "مستقيمة"], "a": 1, "e": "المدار قطع ناقص تقع الشمس في إحدى بؤرتيه.", "n": 8}, {"type": "mcq", "q": "ينص قانون كبلر الثاني على أن الخط الواصل بين الكوكب والشمس ____.", "opts": ["يتحرك بسرعة ثابتة دائمًا", "يظل ثابت الطول", "يمسح زوايا متساوية في أزمنة مختلفة", "يمسح مساحات متساوية في أزمنة متساوية"], "a": 3, "e": "سرعة الكوكب أكبر عند الحضيض وأقل عند الأوج.", "n": 9}, {"type": "mcq", "q": "يكون الكوكب أسرع ما يمكن عندما يكون ____.", "opts": ["أقرب ما يمكن إلى الشمس", "أبعد ما يمكن عن الشمس", "لا يتغير سرعته", "في منتصف المسافة فقط"], "a": 0, "e": "تبعًا لقانون كبلر الثاني تزيد السرعة كلما اقترب من الشمس.", "n": 10}, {"type": "mcq", "q": "ينص قانون كبلر الثالث على أن مربع الزمن الدوري يتناسب مع ____.", "opts": ["مكعب متوسط نصف قطر المدار", "مربع نصف قطر المدار", "نصف قطر المدار", "مقلوب نصف القطر"], "a": 0, "e": "T² ∝ r³.", "n": 11}, {"type": "mcq", "q": "كوكب نصف قطر مداره 4 أمثال نصف قطر مدار الأرض، فزمنه الدوري بالسنوات ____.", "opts": ["8", "64", "4", "16"], "a": 0, "e": "T² = 4³ = 64 فتكون T = 8 سنوات.", "n": 12}, {"type": "mcq", "q": "كوكب زمنه الدوري 8 سنوات (حول الشمس)، فنصف قطر مداره بالنسبة لمدار الأرض ____.", "opts": ["2 مثل", "4 أمثال", "8 أمثال", "64 مثلًا"], "a": 1, "e": "r³ = T² = 64 فتكون r = 4.", "n": 13}, {"type": "mcq", "q": "قانون الجذب العام لنيوتن: القوة بين كتلتين تتناسب ____.", "opts": ["طرديًا مع حاصل ضرب الكتلتين وعكسيًا مع مربع المسافة", "عكسيًا مع حاصل ضرب الكتلتين", "طرديًا مع المسافة", "طرديًا مع مربع المسافة"], "a": 0, "e": "F = G m₁ m₂ ÷ r².", "n": 14}, {"type": "mcq", "q": "إذا تضاعفت المسافة بين جسمين فإن قوة الجذب بينهما ____.", "opts": ["لا تتغير", "تصبح ربع قيمتها", "تقل للنصف", "تتضاعف"], "a": 1, "e": "F تتناسب عكسيًا مع r² فتصبح F ÷ 4.", "n": 15}, {"type": "mcq", "q": "إذا تضاعفت كتلة كل من جسمين مع ثبات المسافة فإن قوة الجذب ____.", "opts": ["تصبح أربعة أمثالها", "تقل للنصف", "لا تتغير", "تتضاعف"], "a": 0, "e": "F ∝ m₁ m₂ فتتضاعف أربع مرات.", "n": 16}, {"type": "mcq", "q": "قوة الجذب بين جسمين كتلتاهما 10 kg و20 kg والمسافة بينهما 2 m (G = 6.67 × 10⁻¹¹) تساوي تقريبًا ____.", "opts": ["6.7 × 10⁻¹¹ N", "3.3 × 10⁻⁹ N", "1.3 × 10⁻⁸ N", "3.3 × 10⁻⁶ N"], "a": 1, "e": "F = 6.67 × 10⁻¹¹ × 200 ÷ 4 = 3.3 × 10⁻⁹ N.", "n": 17}, {"type": "mcq", "q": "وحدة قياس ثابت الجذب العام G هي ____.", "opts": ["N/kg", "N·kg²/m²", "N·m²/kg²", "kg·m/s²"], "a": 2, "e": "من F = G m₁ m₂ ÷ r² فتكون G = F r² ÷ (m₁ m₂).", "n": 18}, {"type": "mcq", "q": "عجلة الجاذبية على سطح كوكب كتلته M ونصف قطره R تساوي ____.", "opts": ["G M ÷ R²", "G M R", "G R² ÷ M", "G M ÷ R"], "a": 0, "e": "m g = G M m ÷ R² فتكون g = G M ÷ R².", "n": 19}, {"type": "mcq", "q": "إذا زاد نصف قطر كوكب إلى الضعف مع ثبات كتلته فإن عجلة الجاذبية على سطحه ____.", "opts": ["تتضاعف", "تقل للنصف", "لا تتغير", "تصبح الربع"], "a": 3, "e": "g ∝ 1 ÷ R².", "n": 20}, {"type": "mcq", "q": "كتلة جسم 10 kg على سطح الأرض، فإن كتلته على سطح القمر ____.", "opts": ["1.7 kg", "10 kg", "60 kg", "تساوي صفرًا"], "a": 1, "e": "الكتلة مقدار ثابت لا تتغير بتغير المكان.", "n": 21}, {"type": "mcq", "q": "وزن جسم كتلته 5 kg عند سطح الأرض (g = 9.8) يساوي ____.", "opts": ["9.8 N", "49 N", "0.51 N", "5 N"], "a": 1, "e": "W = m g = 5 × 9.8 = 49 N.", "n": 22}, {"type": "mcq", "q": "عند الابتعاد عن سطح الأرض فإن وزن الجسم ____.", "opts": ["لا يتغير", "يصبح مساويًا للكتلة", "يزداد", "يقل"], "a": 3, "e": "g تقل مع زيادة المسافة عن مركز الأرض فيقل الوزن.", "n": 23}, {"type": "mcq", "q": "سرعة قمر صناعي في مدار دائري نصف قطره r حول كوكب كتلته M تساوي ____.", "opts": ["G M ÷ r²", "√(G M r)", "√(G M ÷ r)", "G M ÷ r"], "a": 2, "e": "G M m ÷ r² = m v² ÷ r فتكون v = √(G M ÷ r).", "n": 24}, {"type": "mcq", "q": "أي القمرين الصناعيين أسرع إذا كانا حول نفس الكوكب؟", "opts": ["الأثقل", "لا فرق", "الأبعد عن الكوكب", "الأقرب إلى الكوكب"], "a": 3, "e": "v = √(G M ÷ r) فتزداد السرعة كلما قل نصف القطر.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
