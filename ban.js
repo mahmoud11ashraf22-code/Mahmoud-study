@@ -213,7 +213,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* read-saver + score guard + submission retry (free, no extra Firestore reads) */
+/* score guard + submission retry (no caching, no extra reads) */
 ;(function () {
   try {
     var fb = self.__cl;
@@ -237,61 +237,6 @@
       var path = this.path;
       if (path && path.indexOf('publicScores/') === 0 && SG[this.id] && Date.now() - SG[this.id] < 15000) return Promise.resolve();
       return oSet.apply(this, arguments);
-    };
-
-    /* 2) public lists: use a 15-minute device cache instead of a fresh full read on every app open */
-    var oSnap = Q.onSnapshot, oQGet = Q.get;
-    function cname(q) {
-      try {
-        var k = q._delegate._query;
-        if (k.filters.length || k.explicitOrderBy.length) return null;
-        var p = k.path.canonicalString();
-        return PUB[p] ? p : null;
-      } catch (e) { return null; }
-    }
-    function ser(docs) {
-      return JSON.stringify(docs.map(function (d) { return { i: d.id, d: d.data() }; }), function (k, v) {
-        var o = this[k];
-        if (o && TS && o instanceof TS) return { __ts: [o.seconds, o.nanoseconds] };
-        return v;
-      });
-    }
-    function rev(txt) {
-      return JSON.parse(txt, function (k, v) {
-        if (v && typeof v === 'object' && v.__ts && v.__ts.length === 2) return new TS(v.__ts[0], v.__ts[1]);
-        return v;
-      });
-    }
-    function mkSnap(arr) {
-      var docs = arr.map(function (x) { return { id: x.i, exists: true, data: function () { return x.d; }, get: function (f) { return x.d[f]; } }; });
-      return { docs: docs, size: docs.length, empty: !docs.length, forEach: function (f) { docs.forEach(f); }, docChanges: function () { return []; }, metadata: { fromCache: false, hasPendingWrites: false } };
-    }
-    Q.onSnapshot = function () {
-      var args = arguments, q = this, name = cname(q);
-      if (!name || typeof args[0] !== 'function') return oSnap.apply(this, args);
-      var next = args[0], err = args[1];
-      var key = PFX + name + ':' + (q._delegate._query.limit || 0);
-      var dead = false, last = 0, timer = null;
-      function readC() { try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.t && c.x) return c; } catch (e) { } return null; }
-      function emit(c) { try { next(mkSnap(rev(c.x))); } catch (e) { console.warn('cache emit', e); } }
-      function pull() {
-        oQGet.call(q).then(function (s) {
-          if (dead) return;
-          try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), x: ser(s.docs) })); } catch (e) { }
-          last = Date.now();
-          next(s);
-        }, function (e) {
-          if (dead) return;
-          var c = readC();
-          if (c) emit(c); else if (typeof err === 'function') err(e);
-        });
-      }
-      function tick() { if (dead || document.hidden) return; if (Date.now() - last >= TTL) pull(); }
-      var c0 = readC();
-      if (c0 && Date.now() - c0.t < TTL) { last = c0.t; setTimeout(function () { if (!dead) emit(c0); }, 0); } else { pull(); }
-      timer = setInterval(tick, 5 * 60 * 1000);
-      document.addEventListener('visibilitychange', tick);
-      return function () { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
     };
 
     /* 3) exam submissions: if the cloud save fails for a temporary reason, keep it on the device and retry */
