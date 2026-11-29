@@ -1,5 +1,6 @@
 /* MAHMOUD STUDY: بانر إعلان صغير (منصة الثقافة المالية) - سطر واحد، والتفاصيل بتتفتح بزر. بيتقفل 24 ساعة لو الطالب قفله */
 (function () {
+  if (window.__msAdLoaded || document.getElementById('msAdBar')) return; window.__msAdLoaded = 1;
   var KEY = 'ad_fin_x', bar = null, open = false;
   var LINES = [
     'لسه مخلّصتش منصة الثقافة المالية؟ 👀',
@@ -19,7 +20,7 @@
   function loggedIn() { var b = document.querySelector('[onclick*="go(\'tutor\')"]'); return !!(b && b.offsetParent !== null); }
   function btn(txt, css, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.style.cssText = css; b.onclick = fn; return b; }
   function show() {
-    if (bar) return;
+    if (bar || document.getElementById('msAdBar')) return;
     bar = document.createElement('div'); bar.id = 'msAdBar'; bar.dir = 'rtl';
     bar.style.cssText = 'position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:99998;width:min(92vw,520px);box-sizing:border-box;padding:6px 10px;border-radius:12px;background:linear-gradient(135deg,#3a49ba,#5b4bff);color:#fff;font:600 12.5px/1.5 inherit;box-shadow:0 6px 18px rgba(0,0,0,.35)';
     var row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:8px';
