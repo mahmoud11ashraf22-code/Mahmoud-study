@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان علم النفس (2): الذاكرة والتعلم والتفكير واتخاذ القرار - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان علم النفس (2): الذاكرة والتعلم والتفكير واتخاذ القرار</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الثانية: الدرسان الثالث والرابع</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "الذاكرة هي ____.", "opts": ["اختيار المثيرات", "تفسير المثيرات فقط", "الإحساس بالمثيرات", "العملية التي يتم بها تسجيل المعلومات وتخزينها ثم استرجاعها عند الحاجة"], "a": 3, "e": "هذا تعريف الدرس.", "n": 1}, {"type": "mcq", "q": "أنواع الذاكرة الثلاثة هي ____.", "opts": ["المطلقة والفارقة والقصوى", "الحسية وقصيرة المدى وطويلة المدى", "الإرادية واللاإرادية والمركبة", "الحسية والبصرية والسمعية"], "a": 1, "e": "الأنواع تختلف في المدة وما يعبر منها.", "n": 2}, {"type": "mcq", "q": "الذاكرة الحسية مرتبطة بـ ____.", "opts": ["الإدراك", "الانتباه", "الدافعية", "الإحساس"], "a": 3, "e": "وزمنها من أجزاء الثانية إلى أربع ثوان.", "n": 3}, {"type": "mcq", "q": "الذاكرة قصيرة المدى مرتبطة بـ ____.", "opts": ["الانتباه", "الإحساس", "الوراثة", "الإدراك"], "a": 0, "e": "ومدتها 15 إلى 30 ثانية وقد تمتد لدقيقة دون تشتيت.", "n": 4}, {"type": "mcq", "q": "الذاكرة طويلة المدى مرتبطة بـ ____.", "opts": ["الوراثة", "الإدراك", "الإحساس", "الانتباه"], "a": 1, "e": "تخزن ما فهم وربط بالخبرات.", "n": 5}, {"type": "mcq", "q": "مراحل الذاكرة الثلاث بالترتيب ____.", "opts": ["الترميز ثم الاسترجاع ثم التخزين", "الترميز ثم التخزين ثم الاسترجاع", "التخزين ثم الترميز ثم الاسترجاع", "الاسترجاع ثم الترميز ثم التخزين"], "a": 1, "e": "هذا هو الترتيب.", "n": 6}, {"type": "mcq", "q": "الترميز هو ____.", "opts": ["الاحتفاظ بالمعلومة", "استدعاء المعلومة", "تحويل المعلومة إلى صورة يتعامل معها العقل كمعنى أو صورة ذهنية أو علاقة بمعلومة سابقة", "نسيان المعلومة"], "a": 2, "e": "الترميز هو أولى مراحل الذاكرة.", "n": 7}, {"type": "mcq", "q": "كلما كانت المعالجة أعمق وأكثر فهمًا ____.", "opts": ["زاد ثبات المعلومة في الذاكرة", "قل ثبات المعلومة", "اختفت المعلومة", "لا يتغير شيء"], "a": 0, "e": "هذا هو عمق المعالجة.", "n": 8}, {"type": "mcq", "q": "طالب قرأ الدرس وهو شارد الذهن فلم يتذكر شيئًا، فالخلل في مرحلة ____.", "opts": ["الترميز", "الاسترجاع", "الإحساس فقط", "التخزين"], "a": 0, "e": "المعلومة لم تدخل أصلًا.", "n": 9}, {"type": "mcq", "q": "طالب يعرف الإجابة لكنه عجز عن كتابتها بسبب توتر الامتحان العالي، فالخلل في مرحلة ____.", "opts": ["الإحساس", "التخزين", "الترميز", "الاسترجاع"], "a": 3, "e": "المعلومة موجودة لكن الوصول إليها تعطل.", "n": 10}, {"type": "mcq", "q": "طالب فهم القاعدة ثم لم يتدرب عليها شهرًا فنسي خطواتها، فالخلل في ____.", "opts": ["الترميز", "الإحساس", "التخزين بسبب عدم الاسترجاع المتكرر", "الاسترجاع الفوري"], "a": 2, "e": "عدم استرجاع المعلومات بتكرار يضعف الوصول إليها.", "n": 11}, {"type": "mcq", "q": "أثر الانفعال المعتدل مثل الاهتمام والحماس على الذاكرة ____.", "opts": ["يحسن التذكر", "يمنع التذكر", "لا أثر له", "يضعف التذكر"], "a": 0, "e": "يزيد التركيز.", "n": 12}, {"type": "mcq", "q": "أثر الانفعال الشديد مثل القلق الزائد والخوف على الاسترجاع ____.", "opts": ["يحسن الاسترجاع", "لا أثر", "يشتت الانتباه ويضعف الاسترجاع", "يجعل الذاكرة حسية"], "a": 2, "e": "القاعدة: الاعتدال أفضل من الحد الأقصى.", "n": 13}, {"type": "mcq", "q": "من استراتيجيات تحسين التعلم المذكورة ____.", "opts": ["إعادة القراءة فقط", "الحفظ بلا فهم", "السهر فقط", "الفهم قبل الحفظ والربط والتكرار الهادف والاسترجاع والتنظيم والدافعية"], "a": 3, "e": "هذه الاستراتيجيات الست.", "n": 14}, {"type": "mcq", "q": "أقوى الاستراتيجيات لأنها تنشط الاستدعاء هي ____.", "opts": ["تظليل الكتاب", "إعادة قراءة الصفحة", "النسخ", "استرجاع المعلومات بمحاولة تذكرها دون النظر إليها"], "a": 3, "e": "الاسترجاع يقوي الوصول للمعلومة.", "n": 15}, {"type": "mcq", "q": "التفكير هو ____.", "opts": ["العملية العقلية التي يستخدمها الإنسان لفهم المواقف وتفسيرها والبحث عن حلول أو قرارات", "رد الفعل الانعكاسي", "استقبال المثيرات", "التخزين فقط"], "a": 0, "e": "هذا تعريف التفكير.", "n": 16}, {"type": "mcq", "q": "التفكير نشاط عقلي غير مباشر لأنه ____.", "opts": ["يحدث في العين", "يعتمد على الحواس فقط", "يعتمد على الخبرات والمعلومات المخزنة لا على الحواس وحدها", "لا يعتمد على شيء"], "a": 2, "e": "هذه الخاصية الأولى من خصائص التفكير.", "n": 17}, {"type": "mcq", "q": "التفكير النقدي هو ____.", "opts": ["الحدس فقط", "القدرة على تحليل المعلومات والتمييز بين الصحيح وغيره واتخاذ موقف قائم على الأدلة", "إنتاج أكبر عدد من الأفكار", "رد الفعل السريع"], "a": 1, "e": "سؤاله: هل هذا صحيح؟", "n": 18}, {"type": "mcq", "q": "سؤال التفكير الإبداعي المميز هو ____.", "opts": ["من قال ذلك؟", "وماذا أيضًا؟", "لماذا نسيت؟", "هل هذا صحيح؟"], "a": 1, "e": "الإبداعي يوسع من فكرة واحدة إلى كثير.", "n": 19}, {"type": "mcq", "q": "مهارات التفكير الإبداعي الثلاث هي ____.", "opts": ["الاستنباط والاستقراء والتفسير", "الترميز والتخزين والاسترجاع", "الطلاقة والمرونة والأصالة", "الانتباه والإحساس والإدراك"], "a": 2, "e": "هي الكم والتنوع والتفرد.", "n": 20}, {"type": "mcq", "q": "الطلاقة هي ____.", "opts": ["إنتاج فكرة جديدة غير مألوفة", "إنتاج أكبر عدد ممكن من الأفكار المناسبة", "تغيير زاوية التفكير", "تقييم الحجج"], "a": 1, "e": "الطلاقة تقيس الكم.", "n": 21}, {"type": "mcq", "q": "من مهارات التفكير النقدي ____.", "opts": ["الترميز", "الأصالة فقط", "الطلاقة والمرونة", "التعرف إلى الافتراضات وتقييم الحجج والاستنباط والاستقراء والتفسير"], "a": 3, "e": "هذه المهارات الخمس.", "n": 22}, {"type": "mcq", "q": "الوصول إلى نتائج عامة انطلاقًا من ملاحظات جزئية هو ____.", "opts": ["التفسير", "الاستقراء", "الطلاقة", "الاستنباط"], "a": 1, "e": "الاستنباط على العكس: تطبيق قاعدة عامة على موقف محدد.", "n": 23}, {"type": "mcq", "q": "خطوات حل المشكلات الخمس تبدأ بـ ____.", "opts": ["تحديد المشكلة ثم جمع المعلومات ثم اقتراح الحلول ثم تقييمها ثم اختيار الأنسب", "تقييم الحلول ثم جمع المعلومات", "اختيار الحل ثم تحديد المشكلة", "اقتراح الحلول ثم تحديد المشكلة"], "a": 0, "e": "هذا هو الترتيب.", "n": 24}, {"type": "mcq", "q": "اللوزة الدماغية تستجيب ____.", "opts": ["بسرعة قبل التحليل الكامل فتنتج استجابات انفعالية فورية كالخوف أو الغضب", "للذاكرة فقط", "ببطء بعد تحليل منطقي", "للتوازن"], "a": 0, "e": "الطريق السريع لاواع.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
