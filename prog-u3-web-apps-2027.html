@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان البرمجة (3): تطبيقات الويب والاتصال والواجهة الأمامية - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان البرمجة (3): تطبيقات الويب والاتصال والواجهة الأمامية</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الثالث: الدروس 1 و2 و3 (طبقات تطبيق الويب، HTTP وAPI، HTML وCSS وJavaScript)</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "تطبيق الويب هو تطبيق ____.", "opts": ["لا يحتاج إنترنت أبدًا", "يُستخدم من خلال المتصفح دون تنصيب برنامج مخصص", "يجب تنصيبه على الجهاز دائمًا", "يعمل على الطابعة فقط"], "a": 1, "e": "الكلمة المفتاحية: من غير تنصيب.", "n": 1}, {"type": "mcq", "q": "الجزء الذي يراه المستخدم مباشرة ويعمل على المتصفح هو ____.", "opts": ["قاعدة البيانات", "الخادم فقط", "الواجهة الخلفية", "الواجهة الأمامية"], "a": 3, "e": "الأمامية (Frontend) تستقبل مدخلات المستخدم وتعرض النتائج.", "n": 2}, {"type": "mcq", "q": "المعالجة التي تحدث على الخادم ولا يراها المستخدم هي ____.", "opts": ["CSS", "الواجهة الخلفية", "الواجهة الأمامية", "المتصفح"], "a": 1, "e": "الخلفية (Backend) تعالج البيانات وتتخذ القرارات.", "n": 3}, {"type": "mcq", "q": "النظام الذي ينظم البيانات ويخزنها ويديرها هو ____.", "opts": ["JSON", "الجدار الناري", "الواجهة الأمامية", "قاعدة البيانات"], "a": 3, "e": "قاعدة البيانات (Database) تخزن وتسترجع البيانات.", "n": 4}, {"type": "mcq", "q": "عند البحث عن منتج في موقع تسوق، من يبحث عن المنتجات المطابقة؟", "opts": ["الشاشة", "الواجهة الأمامية", "الواجهة الخلفية", "المتصفح فقط"], "a": 2, "e": "الخلفية هي التي ترسل الاستعلام وتقرر ما يرجع.", "n": 5}, {"type": "mcq", "q": "عبارة: الواجهة الخلفية تعمل على المتصفح ____.", "opts": ["لا يمكن الحكم", "صحيحة أحيانًا", "صحيحة", "خطأ، فهي تعمل على الخادم"], "a": 3, "e": "الذي يعمل على المتصفح هو الواجهة الأمامية.", "n": 6}, {"type": "mcq", "q": "الطبقة التي لا تتواصل مع الواجهة الأمامية مباشرة هي ____.", "opts": ["قاعدة البيانات", "CSS", "الواجهة الخلفية", "المتصفح"], "a": 0, "e": "الواجهة الخلفية دائمًا في المنتصف بين الأمامية وقاعدة البيانات.", "n": 7}, {"type": "mcq", "q": "عند نشر صورة على تطبيق تواصل، دور قاعدة البيانات هو ____.", "opts": ["تلوين الصفحة", "تسجيل المنشور الجديد (كتابة)", "عرض شاشة النشر", "التحقق من تسجيل الدخول فقط"], "a": 1, "e": "هنا تكتب قاعدة البيانات ولا تقرأ فقط.", "n": 8}, {"type": "mcq", "q": "الطرف الذي يطلب البيانات أو المعالجة من الخادم هو ____.", "opts": ["JSON", "API", "الخادم (Server)", "العميل (Client)"], "a": 3, "e": "المتصفح وتطبيقات الموبايل أمثلة على العميل.", "n": 9}, {"type": "mcq", "q": "الطرف الذي يستقبل الطلبات ويعالجها ويرجع الردود هو ____.", "opts": ["الخادم", "العميل", "CSS", "المتصفح"], "a": 0, "e": "الخادم يرد على طلبات العملاء.", "n": 10}, {"type": "mcq", "q": "البروتوكول الذي يضيف تشفير TLS إلى HTTP هو ____.", "opts": ["HTTPS", "GET", "FTP", "JSON"], "a": 0, "e": "HTTPS تقلل خطر قراءة أطراف ثالثة للمحتوى.", "n": 11}, {"type": "mcq", "q": "طريقة HTTP المستخدمة لاسترجاع بيانات من الخادم هي ____.", "opts": ["GET", "404", "POST", "JSON"], "a": 0, "e": "GET بمعنى هات.", "n": 12}, {"type": "mcq", "q": "طريقة HTTP المستخدمة لإرسال بيانات مثل بيانات تسجيل الدخول للخادم هي ____.", "opts": ["API", "POST", "GET", "CSS"], "a": 1, "e": "POST بمعنى ابعت.", "n": 13}, {"type": "mcq", "q": "رمز الحالة الذي يعني نجاح معالجة الطلب هو ____.", "opts": ["200", "500", "404", "301"], "a": 0, "e": "200 نجاح، 404 صفحة غير موجودة، 500 خطأ في الخادم.", "n": 14}, {"type": "mcq", "q": "رمز الحالة 404 يعني ____.", "opts": ["تم التشفير", "الصفحة غير موجودة", "خطأ في الخادم", "نجاح الطلب"], "a": 1, "e": "404 خطأ من ناحية العميل.", "n": 15}, {"type": "mcq", "q": "رمز الحالة 500 يعني ____.", "opts": ["خطأ في الخادم", "الصفحة غير موجودة", "اتصال مشفر", "نجاح العملية"], "a": 0, "e": "فئة 5xx كلها أخطاء من جانب الخادم.", "n": 16}, {"type": "mcq", "q": "لماذا يجب أن تستخدم صفحة تسجيل الدخول HTTPS؟", "opts": ["لأنها أسرع فقط", "لأن HTTP يرسل اسم المستخدم وكلمة السر بلا تشفير فيمكن التنصت عليها", "لا فرق بينهما", "لأن HTTP لا يعمل مع الصفحات"], "a": 1, "e": "التشفير يمنع قراءة البيانات عند اعتراض الاتصال.", "n": 17}, {"type": "mcq", "q": "واجهة برمجة التطبيقات (API) هي ____.", "opts": ["نوع من الجدران النارية", "لغة لتلوين الصفحات", "نظام يسمح لبرمجيات مختلفة بتبادل البيانات", "قاعدة بيانات فقط"], "a": 2, "e": "API تطلب البيانات نفسها بصيغة منظمة غالبًا JSON.", "n": 18}, {"type": "mcq", "q": "JSON هي ____.", "opts": ["صيغة بيانات سهلة القراءة تستخدم كثيرًا في تبادل البيانات عبر API", "رمز حالة", "طريقة HTTP", "بروتوكول تشفير"], "a": 0, "e": "JSON صيغة منظمة للبيانات.", "n": 19}, {"type": "mcq", "q": "التقنية التي تحدد بنية (هيكل) صفحة الويب هي ____.", "opts": ["CSS", "JavaScript", "HTTPS", "HTML"], "a": 3, "e": "HTML يصف العناوين والفقرات والصور والروابط.", "n": 20}, {"type": "mcq", "q": "التقنية المسؤولة عن مظهر الصفحة من ألوان وتخطيط وخطوط هي ____.", "opts": ["HTML", "CSS", "JavaScript", "GET"], "a": 1, "e": "CSS تحدد المظهر.", "n": 21}, {"type": "mcq", "q": "التقنية التي تضيف السلوك والتفاعلية مثل الاستجابة لضغط زر هي ____.", "opts": ["HTTP", "JavaScript", "CSS", "HTML"], "a": 1, "e": "جافاسكريبت تحدث جزءًا من الشاشة دون إعادة تحميل.", "n": 22}, {"type": "mcq", "q": "HTML الدلالي (Semantic HTML) يفيد في ____.", "opts": ["تشفير الاتصال", "تسريع الخادم", "تغيير ألوان الصفحة", "تحسين إمكانية الوصول ومحركات البحث"], "a": 3, "e": "الوسوم ذات المعنى تساعد قارئ الشاشة ومحركات البحث.", "n": 23}, {"type": "mcq", "q": "التصميم المتجاوب (Responsive design) يعني ____.", "opts": ["تشفير الصفحة", "إزالة CSS", "يتكيف التخطيط تلقائيًا مع مقاس الشاشة", "إنشاء نسخة منفصلة لكل جهاز"], "a": 2, "e": "نفس الصفحة تظهر جيدًا على الموبايل والتابلت واللابتوب.", "n": 24}, {"type": "mcq", "q": "إطار العمل (Framework) هو ____.", "opts": ["بروتوكول اتصال", "قاعدة بيانات", "نوع من الفيروسات", "مجموعة وظائف جاهزة تجعل التطوير أكفأ"], "a": 3, "e": "لا نحتاج لكتابة كل الكود من الصفر.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
