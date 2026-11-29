@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (9): The Lost World الفصل 2 و3 - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (9): The Lost World الفصل 2 و3</h1>
+<p class="sub">تانية بكالوريا 2027 | قصة The Lost World: Chapter 2 (Professor Challenger's Secret) وChapter 3 (The Expedition Is Chosen)</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "Who wrote The Lost World?", "opts": ["Charles Dickens", "Jules Verne", "H. G. Wells", "Arthur Conan Doyle"], "a": 3, "e": "The Lost World is by Arthur Conan Doyle.", "n": 1}, {"type": "mcq", "q": "What is the title of Chapter 2?", "opts": ["The Expedition Is Chosen", "Into the Unknown", "A Dream of Adventure", "Professor Challenger's Secret"], "a": 3, "e": "Chapter 2: Professor Challenger's Secret.", "n": 2}, {"type": "mcq", "q": "What is the title of Chapter 3?", "opts": ["Into the Unknown", "Trapped in the Lost World", "Professor Challenger's Secret", "The Expedition Is Chosen"], "a": 3, "e": "Chapter 3: The Expedition Is Chosen.", "n": 3}, {"type": "mcq", "q": "Who is the narrator of the story?", "opts": ["Edward Malone", "Lord John Roxton", "Professor Challenger", "Professor Summerlee"], "a": 0, "e": "The story is told in the first person by Edward Malone.", "n": 4}, {"type": "mcq", "q": "Which newspaper does Malone work for?", "opts": ["The Morning Post", "The Daily Gazette", "The Times", "The Daily News"], "a": 1, "e": "Malone introduces himself as Edward Malone of the Daily Gazette.", "n": 5}, {"type": "mcq", "q": "In Chapter 2, what does Malone tell the policeman after the fight with Challenger?", "opts": ["It was partly my fault.", "Arrest him.", "He is a thief.", "I will never return."], "a": 0, "e": "Malone admits it was partly his fault and does not press charges. This shows he is fair and honest.", "n": 6}, {"type": "mcq", "q": "Which sentence does Challenger say in Chapter 2?", "opts": ["I do not know.", "I do not believe. I know.", "It is only a dream.", "I hope so."], "a": 1, "e": "This line shows how certain Challenger is.", "n": 7}, {"type": "mcq", "q": "Whose sketchbook is the first evidence of the lost world?", "opts": ["Maple White's", "Summerlee's", "Zambo's", "Lord John's"], "a": 0, "e": "Maple White's sketchbook shows the red cliffs, the rock tower and a stegosaurus-like animal.", "n": 8}, {"type": "mcq", "q": "Where does Challenger's lecture take place in Chapter 3?", "opts": ["Manaos", "The British Museum", "The Daily Gazette office", "The Zoological Institute"], "a": 3, "e": "The lecture hall is at the Zoological Institute.", "n": 9}, {"type": "mcq", "q": "Who publicly challenges Challenger at the lecture?", "opts": ["Lord John Roxton", "Gomez", "Professor Summerlee", "Malone"], "a": 2, "e": "Summerlee demands proof that can be tested.", "n": 10}, {"type": "mcq", "q": "How does the writer describe Professor Summerlee?", "opts": ["Young and athletic", "Short and cheerful", "Tall with a black beard", "Thin and elderly, with a sharp face and an even sharper voice"], "a": 3, "e": "Summerlee is a thin, elderly man; Challenger is the one with the black beard.", "n": 11}, {"type": "mcq", "q": "Why does Summerlee agree to test Challenger's claim in person?", "opts": ["He was afraid of Challenger", "He needed money", "He wanted fame", "He had publicly demanded testable proof and was challenged to do it himself"], "a": 3, "e": "Summerlee insists claims must be tested, so he cannot refuse to do the testing himself.", "n": 12}, {"type": "mcq", "q": "Who volunteers at the lecture almost without deciding to stand?", "opts": ["Gomez", "Lord John Roxton", "Malone", "Zambo"], "a": 2, "e": "Malone says he does not remember deciding to stand.", "n": 13}, {"type": "mcq", "q": "Which member says \"I know the Amazon country and have travelled there before\"?", "opts": ["Challenger", "Summerlee", "Lord John Roxton", "Malone"], "a": 2, "e": "Lord John offers his experience rather than enthusiasm.", "n": 14}, {"type": "mcq", "q": "Who forms the committee chosen to investigate Challenger's claim?", "opts": ["Challenger, Summerlee and Manuel", "Summerlee, Roxton and Malone", "Challenger, Zambo and Gomez", "Malone, Gladys and McArdle"], "a": 1, "e": "Challenger proposes that Summerlee, Roxton and Malone form the investigating party.", "n": 15}, {"type": "mcq", "q": "What does Lord John ask Malone about, when they talk after the lecture?", "opts": ["Whether he can speak Portuguese", "Whether he can cook", "Whether he can drive", "Whether he can shoot, climb and swim"], "a": 3, "e": "He asks about skills the journey will need.", "n": 16}, {"type": "mcq", "q": "Malone answers Lord John, \"I can learn what I do not know\". This shows he is ____.", "opts": ["ashamed", "honest about his limits", "lazy", "angry"], "a": 1, "e": "He does not bluff.", "n": 17}, {"type": "mcq", "q": "Lord John once helped local workers escape from ____.", "opts": ["the ape-men", "Pedro Lopez's rubber-trading group", "the Zoological Institute", "the Accala"], "a": 1, "e": "He ended Pedro Lopez's influence over the workers.", "n": 18}, {"type": "mcq", "q": "Which word fits Lord John Roxton?", "opts": ["boastfulness", "laziness", "cowardice", "a sense of justice"], "a": 3, "e": "He helped workers escape cruel treatment.", "n": 19}, {"type": "mcq", "q": "Which person helps the expedition as a strong, cheerful and loyal man?", "opts": ["Gomez", "Summerlee", "McArdle", "Zambo"], "a": 3, "e": "Zambo is large, cheerful, strong, loyal and practical.", "n": 20}, {"type": "mcq", "q": "Gomez and Manuel are ____.", "opts": ["newspaper editors", "expert river men", "scientists", "policemen"], "a": 1, "e": "They are expert river men hired to help the party.", "n": 21}, {"type": "mcq", "q": "Challenger's instructions were to be opened at Manaos at ____.", "opts": ["midnight on 15 July", "noon on 15 July", "noon on 1 July", "dawn on 15 July"], "a": 1, "e": "The envelope was to be opened at exactly 12 noon on 15 July.", "n": 22}, {"type": "mcq", "q": "What do they find in the sealed envelope?", "opts": ["A photograph", "A detailed map", "A blank sheet of paper", "A letter from Gladys"], "a": 2, "e": "The envelope contains a single blank sheet of paper.", "n": 23}, {"type": "mcq", "q": "Why did Challenger send a blank sheet?", "opts": ["He was ill", "He wanted to trick the newspaper", "He planned to guide the expedition himself and kept it secret", "He forgot the instructions"], "a": 2, "e": "Challenger trusted his memory over written directions and wanted to avoid arguments, reporters and followers.", "n": 24}, {"type": "mcq", "q": "Malone does NOT tell Gladys he is going \"for her\" because ____.", "opts": ["he remembers her words about courage and approval", "she refuses to meet him", "he has forgotten her", "he is angry with her"], "a": 0, "e": "A brave act done only for approval is not true courage. This shows a change in his motivation.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
