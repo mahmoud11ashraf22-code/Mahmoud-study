@@ -212,3 +212,126 @@
   function init() { startEnforcement(); mountAdmin(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* read-saver + score guard + submission retry (free, no extra Firestore reads) */
+;(function () {
+  try {
+    var fb = self.__cl;
+    if (!fb || !fb.firestore || !fb.firestore.Query || !fb.firestore.DocumentReference) return;
+    var Q = fb.firestore.Query.prototype, D = fb.firestore.DocumentReference.prototype, C = fb.firestore.CollectionReference && fb.firestore.CollectionReference.prototype;
+    var TS = fb.firestore.Timestamp;
+    var PUB = { publicExams: 1, publicVideos: 1, publicHtmlExams: 1, publicAnnouncements: 1, forumPosts: 1 };
+    var TTL = 15 * 60 * 1000, PFX = 'msPC1:';
+
+    /* 1) never overwrite a public score with a capped one when the read of the old score failed */
+    var oGet = D.get, oSet = D.set, SG = {};
+    D.get = function () {
+      var p = oGet.apply(this, arguments), path = this.path;
+      if (path && path.indexOf('publicScores/') === 0) {
+        var id = this.id;
+        return p.then(function (s) { delete SG[id]; return s; }, function (e) { SG[id] = Date.now(); throw e; });
+      }
+      return p;
+    };
+    D.set = function () {
+      var path = this.path;
+      if (path && path.indexOf('publicScores/') === 0 && SG[this.id] && Date.now() - SG[this.id] < 15000) return Promise.resolve();
+      return oSet.apply(this, arguments);
+    };
+
+    /* 2) public lists: use a 15-minute device cache instead of a fresh full read on every app open */
+    var oSnap = Q.onSnapshot, oQGet = Q.get;
+    function cname(q) {
+      try {
+        var k = q._delegate._query;
+        if (k.filters.length || k.explicitOrderBy.length) return null;
+        var p = k.path.canonicalString();
+        return PUB[p] ? p : null;
+      } catch (e) { return null; }
+    }
+    function ser(docs) {
+      return JSON.stringify(docs.map(function (d) { return { i: d.id, d: d.data() }; }), function (k, v) {
+        var o = this[k];
+        if (o && TS && o instanceof TS) return { __ts: [o.seconds, o.nanoseconds] };
+        return v;
+      });
+    }
+    function rev(txt) {
+      return JSON.parse(txt, function (k, v) {
+        if (v && typeof v === 'object' && v.__ts && v.__ts.length === 2) return new TS(v.__ts[0], v.__ts[1]);
+        return v;
+      });
+    }
+    function mkSnap(arr) {
+      var docs = arr.map(function (x) { return { id: x.i, exists: true, data: function () { return x.d; }, get: function (f) { return x.d[f]; } }; });
+      return { docs: docs, size: docs.length, empty: !docs.length, forEach: function (f) { docs.forEach(f); }, docChanges: function () { return []; }, metadata: { fromCache: false, hasPendingWrites: false } };
+    }
+    Q.onSnapshot = function () {
+      var args = arguments, q = this, name = cname(q);
+      if (!name || typeof args[0] !== 'function') return oSnap.apply(this, args);
+      var next = args[0], err = args[1];
+      var key = PFX + name + ':' + (q._delegate._query.limit || 0);
+      var dead = false, last = 0, timer = null;
+      function readC() { try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && c.t && c.x) return c; } catch (e) { } return null; }
+      function emit(c) { try { next(mkSnap(rev(c.x))); } catch (e) { console.warn('cache emit', e); } }
+      function pull() {
+        oQGet.call(q).then(function (s) {
+          if (dead) return;
+          try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), x: ser(s.docs) })); } catch (e) { }
+          last = Date.now();
+          next(s);
+        }, function (e) {
+          if (dead) return;
+          var c = readC();
+          if (c) emit(c); else if (typeof err === 'function') err(e);
+        });
+      }
+      function tick() { if (dead || document.hidden) return; if (Date.now() - last >= TTL) pull(); }
+      var c0 = readC();
+      if (c0 && Date.now() - c0.t < TTL) { last = c0.t; setTimeout(function () { if (!dead) emit(c0); }, 0); } else { pull(); }
+      timer = setInterval(tick, 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', tick);
+      return function () { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
+    };
+
+    /* 3) exam submissions: if the cloud save fails for a temporary reason, keep it on the device and retry */
+    var QK = 'msQ1';
+    function qread() { try { return JSON.parse(localStorage.getItem(QK) || '[]') || []; } catch (e) { return []; } }
+    function qwrite(a) { try { localStorage.setItem(QK, JSON.stringify(a.slice(-30))); } catch (e) { } }
+    var TRANS = { unavailable: 1, 'resource-exhausted': 1, 'deadline-exceeded': 1, 'failed-precondition': 1, aborted: 1, cancelled: 1 };
+    var curUid = function () { try { for (var i = 0; i < fb.apps.length; i++) { var u = fb.apps[i].auth && fb.apps[i].auth().currentUser; if (u) return u.uid; } } catch (e) { } return null; };
+    if (C && C.add) {
+      var oAdd = C.add;
+      C.add = function (data) {
+        var coll = this, path = this.path;
+        var p = oAdd.apply(this, arguments);
+        if (path === 'examSubmissions' && data && data.studentUid) {
+          p.then(null, function (e) {
+            if (e && TRANS[e.code]) {
+              var copy = {}; Object.keys(data).forEach(function (k) { copy[k] = data[k]; });
+              copy.createdAt = new Date().toISOString();
+              var a = qread(); a.push({ d: copy, n: 0 }); qwrite(a);
+            }
+          });
+        }
+        return p;
+      };
+      var flushing = false;
+      var flush = function () {
+        if (flushing) return; var a = qread(); if (!a.length) return;
+        var uid = curUid(); if (!uid || document.hidden) return;
+        var db; try { db = fb.apps[0].firestore(); for (var i = 0; i < fb.apps.length; i++) { if (fb.apps[i].auth && fb.apps[i].auth().currentUser) { db = fb.apps[i].firestore(); break; } } } catch (e) { return; }
+        flushing = true;
+        var rest = [], chain = Promise.resolve();
+        a.forEach(function (it) {
+          chain = chain.then(function () {
+            if (it.d.studentUid !== uid) { rest.push(it); return; }
+            return oAdd.call(db.collection('examSubmissions'), it.d).then(function () { }, function (e) { it.n++; if (it.n < 20) rest.push(it); });
+          });
+        });
+        chain.then(function () { qwrite(rest); flushing = false; }, function () { flushing = false; });
+      };
+      setInterval(flush, 5 * 60 * 1000); setTimeout(flush, 20000); window.addEventListener('online', function () { setTimeout(flush, 3000); });
+    }
+  } catch (e) { try { console.warn('readsaver', e); } catch (_) { } }
+})();
