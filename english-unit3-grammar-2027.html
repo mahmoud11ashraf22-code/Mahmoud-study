@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (7): Unit 3 Grammar - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (7): Unit 3 Grammar</h1>
+<p class="sub">تانية بكالوريا 2027 | حروف الجر للمكان والزمان وجمل التنازل (Concession)</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "We arrived ____ the morning.", "opts": ["during", "on", "at", "in"], "a": 3, "e": "in + part of the day.", "n": 1}, {"type": "mcq", "q": "The guide spoke ____ the group about the temple.", "opts": ["on", "at", "for", "to"], "a": 3, "e": "speak to is the fixed collocation.", "n": 2}, {"type": "mcq", "q": "They walked ____ the Nile and enjoyed the view.", "opts": ["about", "along", "since", "during"], "a": 1, "e": "along + a line (river, avenue).", "n": 3}, {"type": "mcq", "q": "We had lunch ____ a small restaurant.", "opts": ["along", "during", "since", "at"], "a": 3, "e": "at + a specific place.", "n": 4}, {"type": "mcq", "q": "____ the end of the day, we were tired.", "opts": ["On", "During", "At", "In"], "a": 2, "e": "at the end of the day is a fixed phrase.", "n": 5}, {"type": "mcq", "q": "The Egyptian army crossed the canal ____ the 6th of October.", "opts": ["for", "in", "on", "at"], "a": 2, "e": "on + a date.", "n": 6}, {"type": "mcq", "q": "The king ruled ____ more than thirty years.", "opts": ["for", "during", "across", "since"], "a": 0, "e": "for + a length of time.", "n": 7}, {"type": "mcq", "q": "The temple was built ____ the reign of Ramesses II.", "opts": ["along", "during", "for", "at"], "a": 1, "e": "during + a period of time.", "n": 8}, {"type": "mcq", "q": "Rivers flow ____ the Nile Valley.", "opts": ["across", "during", "since", "for"], "a": 0, "e": "across + a wide area.", "n": 9}, {"type": "mcq", "q": "The statue stands ____ the entrance.", "opts": ["during", "at", "on", "since"], "a": 1, "e": "at + a specific point.", "n": 10}, {"type": "mcq", "q": "Choose the correct sentence.", "opts": ["Although of the GEM large, visitors can find their way.", "Although the GEM is very large, visitors can find their way easily.", "Despite the GEM is very large, visitors can find their way.", "Although the GEM is very large but visitors can find their way easily."], "a": 1, "e": "Although is followed by a full clause, and but is not used with it.", "n": 11}, {"type": "mcq", "q": "____ its modern design, the GEM places ancient history at its heart.", "opts": ["Although", "Even though", "Despite", "Because"], "a": 2, "e": "Despite is followed by a noun phrase (its modern design).", "n": 12}, {"type": "mcq", "q": "Choose the correct sentence.", "opts": ["Despite it is big, the museum is easy to explore.", "Despite the museum is big, it is easy to explore.", "Despite of its size, the museum is easy to explore.", "Despite its size, the museum is easy to explore."], "a": 3, "e": "Despite + noun phrase. We do not say despite of.", "n": 13}, {"type": "mcq", "q": "____ the GEM is not yet fully complete, it already attracts millions of visitors.", "opts": ["Because of", "In spite", "Even though", "Despite"], "a": 2, "e": "Even though + full clause.", "n": 14}, {"type": "mcq", "q": "\"While it is true that the museum cannot display every artifact, it offers a remarkable selection.\" The idea is ____.", "opts": ["concession (a point accepted before giving your view)", "result", "cause", "time"], "a": 0, "e": "While it is true that... is a concession structure.", "n": 15}, {"type": "mcq", "q": "\"Admittedly, building such a museum takes many years; however, the result is worth the wait.\" \"Admittedly\" introduces ____.", "opts": ["a question", "a future plan", "a reason", "a point the writer accepts"], "a": 3, "e": "Admittedly introduces a concession.", "n": 16}, {"type": "mcq", "q": "____ the rain, we visited the site.", "opts": ["Despite", "Although", "Unless", "Even though"], "a": 0, "e": "Despite + noun (the rain).", "n": 17}, {"type": "mcq", "q": "____ it was raining, we visited the site.", "opts": ["Although", "Because of", "Despite", "In spite of"], "a": 0, "e": "Although + full clause.", "n": 18}, {"type": "mcq", "q": "Correct the error: \"On the entrance of the temple.\"", "opts": ["In the entrance", "During the entrance", "Since the entrance", "At the entrance"], "a": 3, "e": "The book's correction is at the entrance.", "n": 19}, {"type": "mcq", "q": "Correct the error: \"during the Hypostyle Hall\".", "opts": ["for the Hypostyle Hall", "since the Hypostyle Hall", "in the Hypostyle Hall", "at the Hypostyle Hall"], "a": 2, "e": "during is for time; a hall is a place, so use in.", "n": 20}, {"type": "mcq", "q": "Correct the error: \"Built in more than two thousand years\".", "opts": ["Built on two thousand years", "Built over more than two thousand years", "Built at two thousand years", "Built since two thousand years"], "a": 1, "e": "for/over + a length of time.", "n": 21}, {"type": "mcq", "q": "Which structure is followed by a noun phrase, NOT a full clause?", "opts": ["While it is true that", "Although", "Despite", "Even though"], "a": 2, "e": "Despite + noun phrase; the others are followed by clauses.", "n": 22}, {"type": "mcq", "q": "It may be argued that digital tours are convenient; ____, visiting in person is a unique experience.", "opts": ["so that", "nevertheless", "unless", "because"], "a": 1, "e": "Nevertheless links a contrast between two ideas.", "n": 23}, {"type": "mcq", "q": "The statue stands ____ the top of the hill.", "opts": ["since", "for", "during", "at"], "a": 3, "e": "at + a specific point.", "n": 24}, {"type": "mcq", "q": "The wall paintings are ____ the walls of the tomb.", "opts": ["on", "for", "during", "since"], "a": 0, "e": "on + a surface.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
