@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الكيمياء (3): الإنثالبي والخلايا والتحليل الكهربي - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الكيمياء (3): الإنثالبي والخلايا والتحليل الكهربي</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الثاني: الدروس 2-1 إلى 2-6 (حتى كمية الكهربية وخليتان تحليليتان)</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "تفاعل يمتص حرارة من الوسط يكون ΔH له ____.", "opts": ["صفر", "موجبة (ماص للحرارة)", "سالبة (طارد للحرارة)", "غير محددة"], "a": 1, "e": "ΔH الموجبة تدل على امتصاص الطاقة والسالبة على إطلاقها.", "n": 1}, {"type": "mcq", "q": "ذوبان 4.0 g من NH₄NO₃ (الكتلة المولية 80 g/mol) في الماء امتص 1.3 kJ، فتكون ΔH للمول ____.", "opts": ["+1.3 kJ/mol", "−26 kJ/mol", "+5.2 kJ/mol", "+26 kJ/mol"], "a": 3, "e": "n = 4 ÷ 80 = 0.05 mol ثم ΔH = 1.3 ÷ 0.05 = +26 kJ/mol لأنه امتصاص.", "n": 2}, {"type": "mcq", "q": "ينص قانون هس على أن ΔH للتفاعل ____.", "opts": ["تعتمد على المحفز", "ثابتة مهما كان المسار", "تعتمد على عدد الخطوات", "تتغير بتغير المسار"], "a": 1, "e": "تعتمد على الحالتين الابتدائية والنهائية فقط.", "n": 3}, {"type": "mcq", "q": "عند عكس معادلة التفاعل فإن إشارة ΔH ____.", "opts": ["تتضاعف", "تصبح صفرًا", "لا تتغير", "تنعكس"], "a": 3, "e": "عكس التفاعل يعكس إشارة ΔH.", "n": 4}, {"type": "mcq", "q": "حرارة التفاعل من حرارات التكوين القياسية تساوي ____.", "opts": ["حاصل ضرب النواتج", "مجموع متفاعلات − مجموع نواتج", "مجموع نواتج − مجموع متفاعلات", "مجموع نواتج + مجموع متفاعلات"], "a": 2, "e": "ΔH = ΣΔHf (نواتج) − ΣΔHf (متفاعلات).", "n": 5}, {"type": "mcq", "q": "ΔHf القياسية للعناصر في حالتها القياسية مثل O₂(g) تساوي ____.", "opts": ["100", "−1", "1", "صفرًا"], "a": 3, "e": "حرارة تكوين العنصر في حالته القياسية = 0.", "n": 6}, {"type": "mcq", "q": "في خلية دانيال يكون ____.", "opts": ["الزنك أنود يتأكسد والنحاس كاثود يترسب عليه النحاس", "لا يحدث تفاعل", "الزنك كاثود", "النحاس أنود يذوب"], "a": 0, "e": "يتأكسد الزنك عند الأنود (Zn → Zn²⁺ + 2e⁻) ويترسب النحاس عند الكاثود.", "n": 7}, {"type": "mcq", "q": "اتجاه الإلكترونات في سلك خلية دانيال من ____.", "opts": ["الإلكتروليت إلى الأنود", "الزنك (الأنود) إلى النحاس (الكاثود)", "النحاس إلى الزنك", "الأيونات إلى السلك"], "a": 1, "e": "الإلكترونات تتحرك في السلك من الأنود إلى الكاثود.", "n": 8}, {"type": "mcq", "q": "في الخلية الجلفانية يحدث عند الأنود ____.", "opts": ["لا تغير", "ترسيب فقط", "اختزال", "أكسدة"], "a": 3, "e": "الأكسدة دائمًا عند الأنود في الخلية الجلفانية والتحليلية.", "n": 9}, {"type": "mcq", "q": "في بطارية الرصاص الحمضية يحدث عند أنود الرصاص ____.", "opts": ["Pb + SO₄²⁻ → PbSO₄ + 2e⁻", "PbO₂ → Pb", "2H₂O → O₂", "Pb²⁺ → Pb"], "a": 0, "e": "يتأكسد الرصاص ويتحول إلى كبريتات الرصاص PbSO₄.", "n": 10}, {"type": "mcq", "q": "عند تفريغ بطارية الرصاص ____.", "opts": ["يقل تركيز حمض الكبريتيك ويتكون الماء", "يتكون الرصاص النقي", "يزداد تركيز الحمض", "لا يتغير شيء"], "a": 0, "e": "التفاعل الكلي: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O.", "n": 11}, {"type": "mcq", "q": "التحليل الكهربي هو استخدام الطاقة الكهربية لحدوث تفاعلات أكسدة واختزال ____.", "opts": ["غير تلقائية", "نووية", "تلقائية", "لا تحتاج طاقة"], "a": 0, "e": "الخلية التحليلية تُجبر تفاعلًا غير تلقائي على الحدوث.", "n": 12}, {"type": "mcq", "q": "إشارة المصعد (الأنود) في الخلية التحليلية ____.", "opts": ["صفر", "موجبة (+)", "سالبة (−)", "متغيرة"], "a": 1, "e": "في التحليلية الأنود موجب، وفي الجلفانية سالب، والأكسدة عند الأنود في الحالتين.", "n": 13}, {"type": "mcq", "q": "عند التحليل الكهربي لمحلول CuCl₂ بقطبين من الكربون يتصاعد عند المصعد ____.", "opts": ["غاز الكلور Cl₂", "الهيدروجين", "غاز الأكسجين", "فلز النحاس"], "a": 0, "e": "الهاليد يتأكسد: 2Cl⁻ → Cl₂ + 2e⁻.", "n": 14}, {"type": "mcq", "q": "عند التحليل الكهربي لمحلول AgNO₃ بقطبين من الفضة يحدث عند المصعد ____.", "opts": ["ترسيب الفضة", "Ag → Ag⁺ + e⁻ (تذوب الفضة)", "2NO₃⁻ → N₂", "2H₂O → O₂ + 4H⁺ + 4e⁻"], "a": 1, "e": "القطب غير خامل فيتأكسد هو نفسه ويذوب.", "n": 15}, {"type": "mcq", "q": "عند التحليل الكهربي لمحلول NaOH بقطبين من البلاتين يحدث عند المهبط ____.", "opts": ["2H₂O + 2e⁻ → H₂ + 2OH⁻", "4OH⁻ → O₂", "Pt → Pt²⁺", "Na⁺ + e⁻ → Na"], "a": 0, "e": "الصوديوم أنشط من الهيدروجين فيُختزل الماء ويتصاعد H₂.", "n": 16}, {"type": "mcq", "q": "عند التحليل الكهربي لحمض الكبريتيك المخفف بقطبين من البلاتين يتصاعد عند المصعد ____.", "opts": ["الكبريت", "الأكسجين", "الهيدروجين", "ثاني أكسيد الكبريت"], "a": 1, "e": "SO₄²⁻ ليس هاليدًا، فيتأكسد الماء: 2H₂O → O₂ + 4H⁺ + 4e⁻.", "n": 17}, {"type": "mcq", "q": "لا يترسب فلز الصوديوم في التحليل الكهربي لمحلول NaCl المائي لأن ____.", "opts": ["الصوديوم لا يتأكسد", "الصوديوم غير موجود في المحلول", "الماء أسهل اختزالًا من Na⁺ فيتصاعد H₂", "المحلول حمضي"], "a": 2, "e": "Na⁺ أنشط من الهيدروجين فيُختزل الماء بدلًا منه.", "n": 18}, {"type": "mcq", "q": "غشاء التبادل الكاتيوني في إنتاج NaOH صناعيًا يسمح بمرور ____.", "opts": ["Na⁺ فقط", "Cl⁻ فقط", "كل الأيونات", "OH⁻ فقط"], "a": 0, "e": "لا يمر إلا الأيونات الموجبة، ويمنع Cl⁻ من الوصول للمهبط فيكون NaOH نقيًا.", "n": 19}, {"type": "mcq", "q": "كمية الكهربية المارة بتيار 10 A لمدة 32 min 10 s تساوي ____.", "opts": ["321 C", "1.93 × 10² C", "1.93 × 10⁶ C", "1.93 × 10⁴ C"], "a": 3, "e": "t = 32 × 60 + 10 = 1930 s ثم Q = 10 × 1930 = 1.93 × 10⁴ C.", "n": 20}, {"type": "mcq", "q": "عدد مولات الإلكترونات المقابلة لشحنة 1.93 × 10⁴ C (F = 9.65 × 10⁴ C/mol) يساوي ____.", "opts": ["0.0200 mol", "0.200 mol", "2.00 mol", "5.0 mol"], "a": 1, "e": "n(e⁻) = Q ÷ F = 1.93 × 10⁴ ÷ 9.65 × 10⁴ = 0.200 mol.", "n": 21}, {"type": "mcq", "q": "كتلة النحاس المترسبة بمرور 0.2 mol إلكترونات (Cu = 64) تساوي ____.", "opts": ["1.6 g", "6.4 g", "3.2 g", "12.8 g"], "a": 1, "e": "Cu²⁺ + 2e⁻ → Cu فـ n(Cu) = 0.1 mol وm = 0.1 × 64 = 6.4 g.", "n": 22}, {"type": "mcq", "q": "خليتان على التوالي: ترسب 5.4 g فضة (Ag = 108) في الأولى، فتكون كتلة النحاس المترسبة في خلية CuSO₄ ____ (Cu = 64).", "opts": ["5.4 g", "0.8 g", "3.2 g", "1.6 g"], "a": 3, "e": "n(Ag) = 0.05 mol = n(e⁻) ثم n(Cu) = 0.025 mol فتكون m = 1.6 g.", "n": 23}, {"type": "mcq", "q": "حجم الأكسجين الناتج عند المصعد عند STP بمرور 0.2 mol إلكترونات يساوي ____.", "opts": ["0.56 L", "4.48 L", "1.12 L", "2.24 L"], "a": 2, "e": "كل 4 mol إلكترونات تعطي 1 mol O₂ فـ n = 0.05 mol وV = 0.05 × 22.4 = 1.12 L.", "n": 24}, {"type": "mcq", "q": "في التنقية الكهربية للنحاس يكون النحاس غير النقي هو ____.", "opts": ["الإلكتروليت", "القنطرة الملحية", "الكاثود (−)", "الأنود (+)"], "a": 3, "e": "يتأكسد النحاس غير النقي ويذوب عند الأنود ويترسب النقي عند الكاثود.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
