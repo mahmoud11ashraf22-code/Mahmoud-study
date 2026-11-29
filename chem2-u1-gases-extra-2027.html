@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الكيمياء (4): الغازات وتغيرات الحالة - تدريب إضافي - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الكيمياء (4): الغازات وتغيرات الحالة - تدريب إضافي</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الأول (حالات المادة): الدروس 1-1 إلى 1-7</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "تتناسب العلاقة بين ضغط كمية معينة من غاز وحجمه عند ثبوت درجة الحرارة ____.", "opts": ["عكسيًا (قانون بويل)", "طرديًا (قانون بويل)", "طرديًا (قانون شارل)", "عكسيًا (قانون شارل)"], "a": 0, "e": "قانون بويل: P × V = ثابت عند ثبوت T وعدد المولات.", "n": 1}, {"type": "mcq", "q": "غاز حجمه 4 L عند ضغط 2 atm، فحجمه عند ضغط 8 atm (ثبوت درجة الحرارة) ____.", "opts": ["4 L", "2 L", "16 L", "1 L"], "a": 3, "e": "P₁V₁ = P₂V₂ فيكون V₂ = 2 × 4 ÷ 8 = 1 L.", "n": 2}, {"type": "mcq", "q": "ينص قانون شارل على أن حجم كتلة معينة من غاز عند ثبوت الضغط يتناسب طرديًا مع ____.", "opts": ["درجة الحرارة بالسلزيوس", "الضغط", "الكتلة المولية", "درجة الحرارة المطلقة (كلفن)"], "a": 3, "e": "V ÷ T = ثابت وتكون T بالكلفن.", "n": 3}, {"type": "mcq", "q": "غاز حجمه 2 L عند 300 K، فحجمه عند 600 K (ثبوت الضغط) ____.", "opts": ["8 L", "4 L", "1 L", "2 L"], "a": 1, "e": "V₂ = V₁ T₂ ÷ T₁ = 2 × 600 ÷ 300 = 4 L.", "n": 4}, {"type": "mcq", "q": "غاز ضغطه 1 atm عند 273 K سُخن في وعاء مغلق ثابت الحجم إلى 546 K، فضغطه ____.", "opts": ["0.5 atm", "2 atm", "1 atm", "4 atm"], "a": 1, "e": "P₁ ÷ T₁ = P₂ ÷ T₂ فيكون P₂ = 1 × 546 ÷ 273 = 2 atm.", "n": 5}, {"type": "mcq", "q": "الحجم الذي يشغله مول واحد من أي غاز في الظروف القياسية STP يساوي ____.", "opts": ["44.8 L", "1 L", "22.4 L", "24 L"], "a": 2, "e": "الحجم المولاري عند STP = 22.4 L.", "n": 6}, {"type": "mcq", "q": "حجم 2 mol من غاز النيتروجين عند STP ____.", "opts": ["11.2 L", "44.8 L", "22.4 L", "28 L"], "a": 1, "e": "V = 2 × 22.4 = 44.8 L.", "n": 7}, {"type": "mcq", "q": "عدد مولات 11.2 L من غاز عند STP ____.", "opts": ["1 mol", "2 mol", "0.5 mol", "0.25 mol"], "a": 2, "e": "n = 11.2 ÷ 22.4 = 0.5 mol.", "n": 8}, {"type": "mcq", "q": "معادلة الغاز المثالي هي ____.", "opts": ["P V = n R T", "P = n R T V", "P ÷ V = n R T", "P V = n R ÷ T"], "a": 0, "e": "قانون الغاز المثالي.", "n": 9}, {"type": "mcq", "q": "حجم 1 mol من غاز مثالي عند 300 K وضغط 2 atm (R = 0.0821 L·atm/mol·K) تقريبًا ____.", "opts": ["49.2 L", "6.2 L", "12.3 L", "24.6 L"], "a": 2, "e": "V = nRT ÷ P = 1 × 0.0821 × 300 ÷ 2 = 12.3 L.", "n": 10}, {"type": "mcq", "q": "ينص قانون دالتون للضغوط الجزئية على أن الضغط الكلي لمخلوط غازات ____.", "opts": ["يساوي حاصل ضرب الضغوط الجزئية", "يساوي أكبر ضغط جزئي", "يساوي متوسط الضغوط", "يساوي مجموع الضغوط الجزئية لمكوناته"], "a": 3, "e": "P_total = P₁ + P₂ + P₃ + ...", "n": 11}, {"type": "mcq", "q": "مخلوط من غازين ضغطاهما الجزئيان 0.3 atm و0.5 atm، فالضغط الكلي ____.", "opts": ["0.2 atm", "1.5 atm", "0.8 atm", "0.15 atm"], "a": 2, "e": "P = 0.3 + 0.5 = 0.8 atm.", "n": 12}, {"type": "mcq", "q": "ينص قانون جراهام للانتشار على أن معدل انتشار الغاز يتناسب ____.", "opts": ["طرديًا مع كتلته المولية", "عكسيًا مع كتلته المولية مباشرة", "عكسيًا مع الجذر التربيعي لكتلته المولية", "طرديًا مع مربع كتلته المولية"], "a": 2, "e": "r ∝ 1 ÷ √M.", "n": 13}, {"type": "mcq", "q": "أي الغازات الآتية أسرع انتشارًا في نفس الظروف؟", "opts": ["ثاني أكسيد الكربون CO₂", "الهيدروجين H₂", "النيتروجين N₂", "الأكسجين O₂"], "a": 1, "e": "الهيدروجين أخف الغازات (أقل كتلة مولية) فهو أسرع انتشارًا.", "n": 14}, {"type": "mcq", "q": "النسبة بين معدل انتشار H₂ (M = 2) إلى معدل انتشار O₂ (M = 32) تساوي ____.", "opts": ["2 : 1", "4 : 1", "16 : 1", "1 : 4"], "a": 1, "e": "r₁ ÷ r₂ = √(32 ÷ 2) = √16 = 4.", "n": 15}, {"type": "mcq", "q": "تفترض النظرية الحركية للغازات أن جزيئات الغاز ____.", "opts": ["حجمها كبير جدًا بالنسبة للمسافات بينها", "في حركة عشوائية مستمرة والتصادمات بينها مرنة", "ساكنة", "تتجاذب بقوة كبيرة"], "a": 1, "e": "من فروض النظرية الحركية: حركة عشوائية دائمة وتصادمات مرنة وقوى تجاذب مهملة.", "n": 16}, {"type": "mcq", "q": "الغاز الحقيقي يقترب من سلوك الغاز المثالي عند ____.", "opts": ["ضغط مرتفع ودرجة حرارة مرتفعة", "ضغط منخفض ودرجة حرارة مرتفعة", "ضغط منخفض ودرجة حرارة منخفضة", "ضغط مرتفع ودرجة حرارة منخفضة"], "a": 1, "e": "عند الضغط المنخفض والحرارة المرتفعة تقل تأثيرات حجم الجزيئات وقوى التجاذب.", "n": 17}, {"type": "mcq", "q": "عند ارتفاع درجة حرارة سائل فإن ضغط بخاره ____.", "opts": ["يصبح صفرًا", "يزداد", "يقل", "لا يتغير"], "a": 1, "e": "تزداد طاقة الجزيئات فيتبخر عدد أكبر منها ويزداد ضغط البخار.", "n": 18}, {"type": "mcq", "q": "يغلي السائل عندما ____.", "opts": ["تقل درجة حرارته", "يصبح ضغط بخاره صفرًا", "يتساوى ضغط بخاره مع الضغط الخارجي", "تتجمد جزيئاته"], "a": 2, "e": "نقطة الغليان هي درجة الحرارة التي يتساوى عندها ضغط البخار مع الضغط الجوي.", "n": 19}, {"type": "mcq", "q": "يغلي الماء عند درجة حرارة أقل من 100 °C على قمة جبل مرتفع لأن ____.", "opts": ["الضغط الجوي أقل", "الحرارة النوعية للماء تقل", "الضغط الجوي أكبر", "كثافة الماء أكبر"], "a": 0, "e": "انخفاض الضغط الخارجي يجعل ضغط البخار يعادله عند درجة أقل.", "n": 20}, {"type": "mcq", "q": "تحول المادة من الحالة الصلبة إلى الغازية مباشرة يسمى ____.", "opts": ["الانصهار", "التبخر", "التسامي", "التكثف"], "a": 2, "e": "مثل تسامي اليود الصلب والثلج الجاف.", "n": 21}, {"type": "mcq", "q": "تحول الغاز إلى سائل يسمى ____.", "opts": ["التبخر", "التكثف", "التسامي", "الانصهار"], "a": 1, "e": "التكثف عكس التبخر.", "n": 22}, {"type": "mcq", "q": "أقوى أنواع القوى بين الجزيئات من بين الآتية هي ____.", "opts": ["قوى ثنائي القطب", "قوى التجاذب الضعيفة بين الذرات المتعادلة", "قوى لندن (التشتت)", "الرابطة الهيدروجينية"], "a": 3, "e": "الرابطة الهيدروجينية أقوى القوى بين الجزيئية (تحدث مع F وO وN مرتبطة بالهيدروجين).", "n": 23}, {"type": "mcq", "q": "ارتفاع درجة غليان الماء مقارنة بـ H₂S يرجع إلى ____.", "opts": ["وجود أيونات", "الرابطة الهيدروجينية بين جزيئات الماء", "كبر الكتلة المولية للماء", "الرابطة التساهمية فقط"], "a": 1, "e": "جزيئات الماء ترتبط بروابط هيدروجينية قوية فترتفع درجة غليانه.", "n": 24}, {"type": "mcq", "q": "تزداد قوى لندن (التشتت) بين جزيئات الغازات النبيلة بزيادة ____.", "opts": ["العدد الذري (حجم الذرة)", "درجة الحرارة فقط", "الضغط الخارجي", "عدد الأيونات"], "a": 0, "e": "كلما زاد حجم السحابة الإلكترونية زادت قابلية الاستقطاب وقوة لندن.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
