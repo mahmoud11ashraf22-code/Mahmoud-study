@@ -1,28 +1,44 @@
-/* MAHMOUD STUDY: إعلان صغير "جرّب المدرّس الذكي" - بينتهي لوحده بعد 24 ساعة */
+/* MAHMOUD STUDY: بانر إعلان صغير (منصة الثقافة المالية) - سطر واحد، والتفاصيل بتتفتح بزر. بيتقفل 24 ساعة لو الطالب قفله */
 (function () {
-  var EXPIRE = Date.parse('2026-11-27T23:45:00Z'); /* = 28 نوفمبر 2026، 1:45 ص بتوقيت القاهرة */
-  if (Date.now() >= EXPIRE) return;
-  try { if (localStorage.getItem('ann_tutor_x') === '1') return; } catch (e) { }
-  var bar = null;
+  var KEY = 'ad_fin_x', bar = null, open = false;
+  var LINES = [
+    'لسه مخلّصتش منصة الثقافة المالية؟ 👀',
+    'أو مش عارف تخلّص المستويات والتقييمات المطلوبة؟',
+    'وفّر وقتك واختار الباقة المناسبة ليك 👇🏻',
+    '📌 الحل الجاهز للمنصة: 50 جنيه.',
+    '📚 الحل الجاهز + دخول روم حل التقييمات طوال السنة: 70 جنيه.',
+    '✍🏻 حل المنصة بالكامل عن طريقنا + دخول الروم طوال السنة: 150 جنيه.',
+    '✅ حلول منظمة وسهلة الوصول.',
+    '✅ روم لمتابعة حلول التقييمات على مدار السنة.',
+    '✅ أكتر من اختيار حسب احتياجك.',
+    '📩 للاستفسار والاشتراك:',
+    'متسيبش المطلوب يتراكم عليك، وابدأ خلّصه أول بأول 💪🏻❤️'
+  ];
+  var LINK = 'https://wa.me/201023901532';
+  try { var t = parseInt(localStorage.getItem(KEY) || '0', 10); if (t && Date.now() - t < 24 * 3600 * 1000) return; } catch (e) { }
   function loggedIn() { var b = document.querySelector('[onclick*="go(\'tutor\')"]'); return !!(b && b.offsetParent !== null); }
+  function btn(txt, css, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.style.cssText = css; b.onclick = fn; return b; }
   function show() {
     if (bar) return;
-    bar = document.createElement('div');
-    bar.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;max-width:92vw;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:linear-gradient(135deg,#5b4bff,#3a49ba);color:#fff;font:700 13px/1.3 inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);direction:rtl';
-    bar.innerHTML = '<span>🎓 جرّب المدرّس الذكي الجديد: كويز ذكي وتقرير ومراجعة أخطائك</span>';
-    var go1 = document.createElement('button'); go1.type = 'button'; go1.textContent = 'جرّبه';
-    go1.style.cssText = 'border:0;border-radius:8px;padding:5px 10px;font:inherit;font-weight:800;background:#fff;color:#3a49ba;cursor:pointer';
-    go1.onclick = function () { try { window.go('tutor'); } catch (e) { } kill(true); };
-    var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'إغلاق');
-    x.style.cssText = 'border:0;background:transparent;color:#fff;font-size:15px;cursor:pointer;padding:0 2px';
-    x.onclick = function () { kill(true); };
-    bar.appendChild(go1); bar.appendChild(x); document.body.appendChild(bar);
+    bar = document.createElement('div'); bar.id = 'msAdBar'; bar.dir = 'rtl';
+    bar.style.cssText = 'position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:99998;width:min(92vw,520px);box-sizing:border-box;padding:6px 10px;border-radius:12px;background:linear-gradient(135deg,#3a49ba,#5b4bff);color:#fff;font:600 12.5px/1.5 inherit;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+    var row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:center;gap:8px';
+    var sp = document.createElement('span'); sp.style.cssText = 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'; sp.textContent = '📢 منصة الثقافة المالية: حلول جاهزة من 50 جنيه';
+    var det = document.createElement('div'); det.style.cssText = 'display:none;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3);max-height:46vh;overflow:auto';
+    LINES.forEach(function (l) { var p = document.createElement('div'); p.textContent = l; det.appendChild(p); });
+    var a = document.createElement('a'); a.href = LINK; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = LINK;
+    a.style.cssText = 'color:#ffe08a;font-weight:800;word-break:break-all;display:block'; det.appendChild(a);
+    var more = btn('التفاصيل', 'border:0;border-radius:8px;padding:4px 9px;font:inherit;font-weight:800;background:#fff;color:#3a49ba;cursor:pointer', function () {
+      open = !open; det.style.display = open ? 'block' : 'none'; more.textContent = open ? 'إخفاء' : 'التفاصيل';
+    });
+    var x = btn('✕', 'border:0;background:transparent;color:#fff;font-size:15px;cursor:pointer;padding:0 2px', function () {
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { }
+      if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; clearInterval(iv);
+    });
+    x.setAttribute('aria-label', 'إغلاق');
+    row.appendChild(sp); row.appendChild(more); row.appendChild(x); bar.appendChild(row); bar.appendChild(det); document.body.appendChild(bar);
   }
-  function kill(save) { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; if (save) { try { localStorage.setItem('ann_tutor_x', '1'); } catch (e) { } } clearInterval(iv); }
   var iv = setInterval(function () {
-    if (Date.now() >= EXPIRE) { kill(false); return; }
-    if (loggedIn()) show(); else if (bar) { bar.parentNode && bar.parentNode.removeChild(bar); bar = null; }
+    if (loggedIn()) show(); else if (bar) { bar.parentNode && bar.parentNode.removeChild(bar); bar = null; open = false; }
   }, 2000);
 })();
-
-
