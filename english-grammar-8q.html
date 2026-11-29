@@ -172,5 +172,19 @@ function tick(){
 tick();
 const clock=setInterval(tick,1000);
 </script>
+<script>
+/* answer lock: after the first answer to a question with instant feedback, disable its options */
+(function(){
+ if(window.__msLock)return;window.__msLock=1;
+ document.addEventListener('change',function(e){
+  var t=e.target;
+  if(!t||t.type!=='radio'||!t.name)return;
+  var inst=t.hasAttribute('onchange')||(t.parentElement&&t.parentElement.hasAttribute('onclick'))||/english-grammar-8q/.test(location.pathname);
+  if(!inst)return;
+  var same=[].filter.call(document.querySelectorAll('input[type=radio]'),function(r){return r.name===t.name});
+  setTimeout(function(){same.forEach(function(r){r.disabled=true;var l=r.closest?r.closest('label'):null;if(l){l.style.cursor='not-allowed';}});},0);
+ },true);
+})();
+</script>
 </body>
 </html>
