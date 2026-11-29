@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان العربي (4): إعراب الممنوع من الصرف تطبيقات - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان العربي (4): إعراب الممنوع من الصرف تطبيقات</h1>
+<p class="sub">تانية بكالوريا 2027 | حالات الرفع والنصب والجر وتطبيقات على الممنوع من الصرف</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "\"مررت بأحمدَ\" كلمة \"أحمدَ\" ____.", "opts": ["اسم مجرور بالكسرة", "مفعول به منصوب", "اسم مجرور بالباء وعلامة جره الفتحة نيابة عن الكسرة لأنه ممنوع من الصرف", "فاعل مرفوع"], "a": 2, "e": "الممنوع من الصرف يجر بالفتحة نيابة عن الكسرة.", "n": 1}, {"type": "mcq", "q": "\"جاء إبراهيمُ\" كلمة \"إبراهيمُ\" ____.", "opts": ["فاعل مرفوع بالضمة الظاهرة", "فاعل منصوب", "فاعل مرفوع بالواو", "مضاف إليه"], "a": 0, "e": "الممنوع من الصرف يرفع بالضمة وينصب بالفتحة ولا ينون.", "n": 2}, {"type": "mcq", "q": "\"رأيت فاطمةَ\" كلمة \"فاطمةَ\" ____.", "opts": ["مفعول به منصوب بالكسرة", "مفعول به منصوب بالفتحة الظاهرة", "فاعل", "مجرور"], "a": 1, "e": "تنصب بالفتحة ولا تنون.", "n": 3}, {"type": "mcq", "q": "\"مررت بالمساجدِ\" جر \"المساجد\" بالكسرة لأنها ____.", "opts": ["مبنية", "مثناة", "اقترنت بأل", "ممنوعة من الصرف دائمًا"], "a": 2, "e": "إذا اقترن الممنوع من الصرف بأل جُرّ بالكسرة.", "n": 4}, {"type": "mcq", "q": "\"صليت في مساجدِكم\" جر \"مساجد\" بالكسرة لأنها ____.", "opts": ["مبنية", "فاعل", "اقترنت بأل", "أضيفت"], "a": 3, "e": "الإضافة تجعل الممنوع من الصرف يجر بالكسرة.", "n": 5}, {"type": "mcq", "q": "اختر الضبط الصحيح: مررت برجلٍ ____ منك.", "opts": ["أفضلًا", "أفضلَ", "أفضلٍ", "أفضلُ"], "a": 1, "e": "أفضل صفة على وزن أفعل ممنوعة من الصرف، فتجر بالفتحة.", "n": 6}, {"type": "mcq", "q": "اختر الضبط الصحيح: رأيت أحمدَ ____.", "opts": ["بتنوين الكسر", "بتنوين الفتح", "بلا تنوين", "بتنوين الضم"], "a": 2, "e": "أحمد ممنوع من الصرف فلا ينون.", "n": 7}, {"type": "mcq", "q": "اختر الضبط الصحيح: ذهبت إلى ____.", "opts": ["مصابيحًا", "مصابيحٌ", "مصابيحٍ", "مصابيحَ"], "a": 3, "e": "الجر بالفتحة لمنع الصرف.", "n": 8}, {"type": "mcq", "q": "اختر الضبط الصحيح: سلمت على ____.", "opts": ["عثمانًا", "عثمانَ", "عثمانٍ", "عثمانٌ"], "a": 1, "e": "عثمان علم ممنوع من الصرف، فيجر بالفتحة.", "n": 9}, {"type": "mcq", "q": "اختر الضبط الصحيح: كتبت إلى ____ في القاهرة.", "opts": ["زينبَ", "زينبُ", "زينبٍ", "زينبًا"], "a": 0, "e": "زينب علم مؤنث ممنوع من الصرف فتجر بالفتحة.", "n": 10}, {"type": "mcq", "q": "أي ضبط خاطئ؟", "opts": ["مررت بأحمدَ", "جاء أحمدُ", "مررت بأحمدٍ", "رأيت أحمدَ"], "a": 2, "e": "أحمد ممنوع من الصرف فلا ينون ولا يجر بالكسرة.", "n": 11}, {"type": "mcq", "q": "أي ضبط خاطئ؟", "opts": ["رأيت إبراهيمًا", "رأيت إبراهيمَ", "جاء إبراهيمُ", "مررت بإبراهيمَ"], "a": 0, "e": "لا ينون الممنوع من الصرف.", "n": 12}, {"type": "mcq", "q": "أي ضبط خاطئ؟", "opts": ["مررت بصحراءَ", "رأيت صحراءَ", "هذه صحراءٌ", "هذه صحراءُ"], "a": 2, "e": "صحراء ممنوعة من الصرف فلا تنون.", "n": 13}, {"type": "mcq", "q": "اختر الجملة التي فيها كلمة ممنوعة من الصرف:", "opts": ["زرت مدرسةً جديدة", "زرت مدارسَ القاهرة", "جلست في بيتٍ", "قرأت كتابًا"], "a": 1, "e": "مدارس على وزن مفاعل.", "n": 14}, {"type": "mcq", "q": "اختر الجملة التي ليس فيها ممنوع من الصرف:", "opts": ["رأيت أحمدَ", "هذه مصابيحُ مضيئة", "قرأت كتابًا مفيدًا", "مررت بسلمى"], "a": 2, "e": "كتابًا وكلمة مفيدًا مصروفتان.", "n": 15}, {"type": "mcq", "q": "\"إن محمدًا كريم\". \"محمد\" منون لأنه ____.", "opts": ["غير ممنوع من الصرف", "مبني", "مثنى", "ممنوع من الصرف"], "a": 0, "e": "محمد منصرف فينون.", "n": 16}, {"type": "mcq", "q": "\"هذا أحمدُ الفاضل\" كلمة \"أحمد\" ____.", "opts": ["مجرور", "مبتدأ أو خبر مرفوع بالضمة", "منصوب", "مبني"], "a": 1, "e": "ترفع الأعلام الممنوعة من الصرف بالضمة.", "n": 17}, {"type": "mcq", "q": "\"أعجبت بأفضلِ الطلاب\" جر \"أفضل\" بالكسرة لأنها ____.", "opts": ["مضافة", "فاعل", "مقترنة بأل", "ممنوعة من الصرف دائمًا"], "a": 0, "e": "أضيفت إلى الطلاب فجرت بالكسرة.", "n": 18}, {"type": "mcq", "q": "\"شاهدت سكرانَ\" كلمة \"سكرانَ\" ____.", "opts": ["مبنية", "ممنوعة من الصرف لأنها صفة على وزن فعلان", "منصرفة", "مثناة"], "a": 1, "e": "الصفة على وزن فعلان ممنوعة من الصرف.", "n": 19}, {"type": "mcq", "q": "\"ذهبتُ إلى سيناءَ\" كلمة \"سيناءَ\" ____.", "opts": ["ممنوعة من الصرف وتجر بالفتحة", "مصروفة", "مثناة", "مبنية"], "a": 0, "e": "سيناء علم مؤنث ممدود فتمنع من الصرف.", "n": 20}, {"type": "mcq", "q": "كلمة \"عمرَ\" في \"مررت بعمرَ\" ____.", "opts": ["ممنوعة من الصرف", "مبنية", "مصروفة", "مثناة"], "a": 0, "e": "عمر علم معدول فيمنع من الصرف ويجر بالفتحة.", "n": 21}, {"type": "mcq", "q": "كلمة \"بعلبكَ\" في \"زرت بعلبكَ\" ____.", "opts": ["فاعل", "مبنية", "مصروفة", "ممنوعة من الصرف لأنها علم مركب مزجي"], "a": 3, "e": "بعلبك علم مركب تركيبًا مزجيًا.", "n": 22}, {"type": "mcq", "q": "\"جاءت حمراءُ\" كلمة \"حمراءُ\" ____.", "opts": ["منصوب", "فاعل مرفوع بالضمة ولا تنون", "فاعل مرفوع بالواو", "مجرور"], "a": 1, "e": "ترفع بالضمة وتمنع من التنوين.", "n": 23}, {"type": "mcq", "q": "\"مررت بيوسفَ\" كلمة \"يوسفَ\" ____.", "opts": ["مجرورة بالكسرة", "منصوبة", "مجرورة بالفتحة لأنها ممنوعة من الصرف", "مرفوعة"], "a": 2, "e": "يوسف علم أعجمي ممنوع من الصرف.", "n": 24}, {"type": "mcq", "q": "\"هذه شواطئُ جميلة\" كلمة \"شواطئُ\" ____.", "opts": ["منصوبة", "مصروفة وتنون", "ممنوعة من الصرف مرفوعة بالضمة ولا تنون", "مجرورة"], "a": 2, "e": "شواطئ على وزن مفاعل وهي صيغة منتهى الجموع.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
