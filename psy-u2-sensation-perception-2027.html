@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان علم النفس (1): الإحساس والانتباه والإدراك - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان علم النفس (1): الإحساس والانتباه والإدراك</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الثانية: الدرسان الأول والثاني</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "الإحساس هو ____.", "opts": ["عملية استقبال المثيرات من البيئة الخارجية أو من داخل الجسم عن طريق أعضاء الحس", "تفسير المثير وإعطاؤه معنى", "تخزين المعلومات", "اختيار مثير والتركيز عليه"], "a": 0, "e": "الإدراك هو التفسير أما الإحساس فاستقبال أولي.", "n": 1}, {"type": "mcq", "q": "مراحل السلوك الأربع بالترتيب هي ____.", "opts": ["الاستجابة ثم الاستقبال ثم التفسير ثم النقل", "النقل ثم الاستجابة ثم الاستقبال ثم التفسير", "التفسير ثم الاستقبال ثم النقل ثم الاستجابة", "الاستقبال ثم النقل ثم التفسير ثم الاستجابة"], "a": 3, "e": "هذا هو ترتيب الدرس.", "n": 2}, {"type": "mcq", "q": "المرحلة التي يمكن أن تختلف من شخص لآخر في السلوك هي ____.", "opts": ["الاستقبال", "النقل", "كلها لا تختلف", "التفسير"], "a": 3, "e": "الأذن والموجة والجهاز العصبي متشابهة والفرق في التفسير.", "n": 3}, {"type": "mcq", "q": "العتبة المطلقة هي ____.", "opts": ["مجموع المثيرات", "الحد الأدنى لشدة المثير الذي يكفي لإثارة عضو الحس", "أقل فرق بين مثيرين يمكن ملاحظته", "الحد الأقصى لشدة المثير"], "a": 1, "e": "دونها لا ينشأ إحساس.", "n": 4}, {"type": "mcq", "q": "العتبة الفارقة هي ____.", "opts": ["الحد الأدنى للمثير", "أقل فرق بين مثيرين يمكن ملاحظته", "الحد الأقصى للمثير", "زمن الانتباه"], "a": 1, "e": "بها نميز بين شدتين.", "n": 5}, {"type": "mcq", "q": "العتبة القصوى هي ____.", "opts": ["قدرة الانتباه", "أقل فرق بين مثيرين", "الحد الأقصى لشدة المثير الذي يعجز عضو الحس عن الاقتراب منه لأنه يؤذيه", "الحد الأدنى للمثير"], "a": 2, "e": "عندها يؤلم المثير العضو.", "n": 6}, {"type": "mcq", "q": "عدد أنواع الإحساس في الكتاب ____.", "opts": ["ثلاثة", "تسعة", "خمسة", "اثنا عشر"], "a": 1, "e": "يشمل الألم والضغط والتوازن والحركة إضافة إلى الحواس الخمس.", "n": 7}, {"type": "mcq", "q": "المستقبلات الحسية هي ____.", "opts": ["مراكز التفكير", "عضلات", "خلايا متخصصة تحول طاقة المثير إلى إشارات عصبية كهروكيميائية", "هرمونات"], "a": 2, "e": "هذه وظيفتها في مرحلة تحويل الطاقة.", "n": 8}, {"type": "mcq", "q": "مراحل حدوث الإحساس الثلاث بالترتيب هي ____.", "opts": ["التنبيه والاستقبال ثم تحويل الطاقة ثم تسجيل الإحساس", "التفسير ثم الاستجابة ثم الاستقبال", "تحويل الطاقة ثم التسجيل ثم التنبيه", "تسجيل الإحساس ثم التنبيه ثم التحويل"], "a": 0, "e": "الأولى فيزيائية والثانية فسيولوجية والثالثة نفسية.", "n": 9}, {"type": "mcq", "q": "ينشأ الإحساس الواعي عندما تصل الإشارات العصبية إلى ____.", "opts": ["الجلد", "الأذن", "القشرة المخية", "اللسان"], "a": 2, "e": "التسجيل يتم في القشرة المخية.", "n": 10}, {"type": "mcq", "q": "الفرق بين الإحساس والإدراك أن الإحساس ____.", "opts": ["تفسير للمثير بينما الإدراك استقبال", "هو الإدراك نفسه", "لا علاقة لهما", "استقبال أولي للمثير بينما الإدراك تفسير له"], "a": 3, "e": "الإحساس يكاد لا يختلف بين الناس والإدراك يختلف كثيرًا.", "n": 11}, {"type": "mcq", "q": "الانتباه هو ____.", "opts": ["تخزين المعلومات", "تفسير المثيرات", "العملية التي يختار بها الإنسان بعض المثيرات ويركز عليها دون غيرها", "استقبال كل المثيرات"], "a": 2, "e": "الانتباه عملية انتقائية.", "n": 12}, {"type": "mcq", "q": "الانتباه الإرادي هو ____.", "opts": ["انجذاب تلقائي لمثير مفاجئ", "نسيان المثير", "أن يقرر الإنسان التركيز على مثير معين بإرادته", "ضعف الانتباه"], "a": 2, "e": "مثل تركيز الطالب على شرح المعلم.", "n": 13}, {"type": "mcq", "q": "الالتفات لصوت مفاجئ في الخارج دون قصد مثال على الانتباه ____.", "opts": ["المقصود", "اللاإرادي", "الانتقائي بإرادة", "الإرادي"], "a": 1, "e": "المثير القوي المفاجئ يجذب الانتباه دون قرار.", "n": 14}, {"type": "mcq", "q": "مدى الانتباه هو ____.", "opts": ["قوة المثير", "عدد المثيرات التي يمكن التركيز عليها في لحظة واحدة بوضوح ووعي", "المدة التي يستمر فيها الانتباه", "نوع الحاسة"], "a": 1, "e": "مدى الانتباه محدود ويختلف من شخص لآخر.", "n": 15}, {"type": "mcq", "q": "من العوامل الخارجية في الانتباه ____.", "opts": ["التهيؤ الذهني", "شدة المثير وحركته وتباينه وحداثته", "الحاجات العضوية", "الدوافع والميول"], "a": 1, "e": "العوامل الخارجية تتعلق بخصائص المثير نفسه.", "n": 16}, {"type": "mcq", "q": "من العوامل الداخلية في الانتباه ____.", "opts": ["تباين المثير", "الحاجات العضوية والدوافع والتهيؤ الذهني والخبرة", "حداثة المثير", "حركة المثير"], "a": 1, "e": "الداخلية تتعلق بحالة الفرد.", "n": 17}, {"type": "mcq", "q": "ينتبه الجائع للطعام أكثر من غيره، وهذا يرجع إلى عامل ____.", "opts": ["تباين المثير", "الحاجات العضوية", "حداثة المثير", "حركة المثير"], "a": 1, "e": "الجوع حاجة عضوية توجه الانتباه.", "n": 18}, {"type": "mcq", "q": "نقطة حمراء في ورقة بيضاء تجذب الانتباه بسبب ____.", "opts": ["التهيؤ الذهني", "تكرار المثير", "تباين المثير", "الحاجات العضوية"], "a": 2, "e": "التباين أن يختلف الشيء تمامًا عما حوله.", "n": 19}, {"type": "mcq", "q": "الإدراك هو ____.", "opts": ["عملية عقلية معرفية نضفي بها معنى على ما تنقله الحواس في ضوء خبراتنا السابقة", "اختيار المثيرات", "استقبال الضوء فقط", "تحويل الطاقة"], "a": 0, "e": "الإدراك تفسير ذو معنى.", "n": 20}, {"type": "mcq", "q": "قانون الجشطلت الذي ينص على أننا ندرك العناصر المتقاربة على أنها مجموعة واحدة هو ____.", "opts": ["التشابه الحسي", "الغلق", "التقارب", "الشكل والأرضية"], "a": 2, "e": "مثل نقاط متقاربة تدرك مجموعات.", "n": 21}, {"type": "mcq", "q": "قانون الغلق هو الميل إلى ____.", "opts": ["إدراك المتقارب معًا", "ملء فجوات الشيء غير المكتمل ليعطي معنى", "فصل الشكل عن الأرضية", "إهمال المثير"], "a": 1, "e": "مثل قراءة كلمات ناقصة النقاط قراءة صحيحة.", "n": 22}, {"type": "mcq", "q": "الخداع الإدراكي مصدره ____.", "opts": ["ضعف الذاكرة", "الدافعية", "توقعات الفرد وأفكاره المسبقة", "المثير نفسه كالتشابه في اللون أو اندماج الشكل بالأرضية"], "a": 3, "e": "حشرة خضراء على ورقة شجر مثال.", "n": 23}, {"type": "mcq", "q": "التحيز الإدراكي مصدره ____.", "opts": ["حجم الشيء", "توقعات الفرد وأفكاره المسبقة", "المثير نفسه", "الإضاءة"], "a": 1, "e": "مثل من يتوقع أن زميله يتجاهله فيفسر أي تصرف بسيط على ذلك.", "n": 24}, {"type": "mcq", "q": "اختبار التفرقة بين الخداع والتحيز يسأل: هل الخطأ ____.", "opts": ["في الشيء أم في الشخص", "في الصباح أم المساء", "في الصوت أم في اللون", "في الكتاب أم الدفتر"], "a": 0, "e": "لو كان أي شخص سيقع فيه فهو خداع وإلا فهو تحيز.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
