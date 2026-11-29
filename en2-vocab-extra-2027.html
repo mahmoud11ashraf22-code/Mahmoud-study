@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (13): Vocabulary Units 2/3 - تدريب إضافي - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (13): Vocabulary Units 2/3 - تدريب إضافي</h1>
+<p class="sub">تانية بكالوريا 2027 | مفردات Leisure Time وEchoes of the Past</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "What does \"ancient\" mean?", "opts": ["small", "very old", "modern", "expensive"], "a": 1, "e": "ancient means from a very long time ago.", "n": 1}, {"type": "mcq", "q": "What does \"artifact\" mean?", "opts": ["a modern machine", "a sport", "a type of animal", "an object made by people in the past"], "a": 3, "e": "artifacts are historic objects.", "n": 2}, {"type": "mcq", "q": "What does \"monument\" mean?", "opts": ["a type of food", "a building or statue that remembers a person or event", "a small shop", "a holiday"], "a": 1, "e": "monuments honor history.", "n": 3}, {"type": "mcq", "q": "What does \"curator\" mean?", "opts": ["a teacher", "a chef", "a tour bus driver", "a person who takes care of a museum collection"], "a": 3, "e": "a curator manages exhibits.", "n": 4}, {"type": "mcq", "q": "What does \"exhibit\" mean as a noun?", "opts": ["a tool for cleaning", "a meal", "an object displayed in a museum", "a sport"], "a": 2, "e": "exhibits are displayed items.", "n": 5}, {"type": "mcq", "q": "What does \"heritage\" mean?", "opts": ["a hobby", "daily weather", "future plans", "traditions and culture passed down from the past"], "a": 3, "e": "heritage is inherited culture.", "n": 6}, {"type": "mcq", "q": "What does \"document\" mean as a verb?", "opts": ["record in writing or pictures", "sell", "destroy", "ignore"], "a": 0, "e": "to document is to record.", "n": 7}, {"type": "mcq", "q": "What does \"viral\" mean on social media?", "opts": ["deleted", "spreading quickly to many people", "very slow", "private"], "a": 1, "e": "viral content spreads fast.", "n": 8}, {"type": "mcq", "q": "The opposite of \"ancient\" is ____.", "opts": ["broken", "historic", "old", "modern"], "a": 3, "e": "ancient is very old while modern is new.", "n": 9}, {"type": "mcq", "q": "A person who studies the past is called a ____.", "opts": ["historian", "dentist", "farmer", "pilot"], "a": 0, "e": "a historian studies history.", "n": 10}, {"type": "mcq", "q": "A person who digs up old sites to study the past is an ____.", "opts": ["archaeologist", "astronaut", "engineer", "athlete"], "a": 0, "e": "archaeologists excavate old sites.", "n": 11}, {"type": "mcq", "q": "Choose the word: People ____ photos online to share memories.", "opts": ["post", "boil", "sleep", "dig"], "a": 0, "e": "to post is to publish online.", "n": 12}, {"type": "mcq", "q": "What does \"leisure time\" mean?", "opts": ["school time", "free time", "work time", "sleeping time"], "a": 1, "e": "leisure is free time for enjoyment.", "n": 13}, {"type": "mcq", "q": "What does \"hobby\" mean?", "opts": ["an activity you do for fun", "a duty", "a job", "a rule"], "a": 0, "e": "a hobby is a fun activity.", "n": 14}, {"type": "mcq", "q": "Which is a leisure activity?", "opts": ["attending a business meeting", "playing chess", "cleaning the stairs for work", "paying taxes"], "a": 1, "e": "chess is a game people play for fun.", "n": 15}, {"type": "mcq", "q": "Choose the word: He is ____ in painting, so he joined an art club.", "opts": ["interested", "interest", "interests", "interesting"], "a": 0, "e": "interested describes how a person feels.", "n": 16}, {"type": "mcq", "q": "Choose the word: The film was very ____.", "opts": ["bored", "boring", "bores", "bore"], "a": 1, "e": "boring describes the thing that causes the feeling.", "n": 17}, {"type": "mcq", "q": "Choose the word: I felt ____ after the long lesson.", "opts": ["tire", "tiring", "tired", "tires"], "a": 2, "e": "tired describes how I feel.", "n": 18}, {"type": "mcq", "q": "What does \"storyteller\" mean?", "opts": ["a person who tells stories", "a book seller", "a cook", "a museum guard"], "a": 0, "e": "a storyteller tells stories.", "n": 19}, {"type": "mcq", "q": "What does \"memorial\" mean?", "opts": ["a kind of sport", "a market", "a toy", "something built to remember people or events"], "a": 3, "e": "a memorial commemorates.", "n": 20}, {"type": "mcq", "q": "Which word means \"to keep something safe from damage\"?", "opts": ["destroy", "preserve", "waste", "lose"], "a": 1, "e": "to preserve is to protect.", "n": 21}, {"type": "mcq", "q": "Which word means \"a long time ago in history\"?", "opts": ["tomorrow", "the past", "the present", "the future"], "a": 1, "e": "the past means earlier times.", "n": 22}, {"type": "mcq", "q": "What is a \"tour guide\"?", "opts": ["a map only", "a kind of hotel", "a ticket", "a person who shows visitors around a place"], "a": 3, "e": "tour guides lead visitors.", "n": 23}, {"type": "mcq", "q": "The sentence \"She has a talent for music\" means she is ____ at music.", "opts": ["tired", "afraid", "naturally good", "always late"], "a": 2, "e": "talent means natural ability.", "n": 24}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["The museum opens at every day except Friday.", "The museum open every day except Friday.", "The museum is open each day expect Friday.", "The museum is open every day except Friday."], "a": 3, "e": "except means not including.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
