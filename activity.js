@@ -158,7 +158,7 @@
     var anchor = document.getElementById('msBanCard') || document.getElementById('gradingQueue');
     var ref = anchor && anchor.closest ? anchor.closest('.card') : null;
     if (ref && ref.parentNode) ref.parentNode.insertBefore(c, ref); else admin.appendChild(c);
-    document.getElementById('msActReload').onclick = load;
+    document.getElementById('msActReload').onclick = function () { load(true); };
     return c;
   }
 
@@ -254,10 +254,21 @@
     }).catch(function () { return null; });
   }
 
-  function load() {
+  var CK = 'msActCacheV1', TTL = 12 * 3600 * 1000;
+  function load(force) {
     var st = document.getElementById('msActStatus');
     if (!isAdminNow()) { if (st) st.textContent = 'للإدارة فقط'; return; }
     if (!ready()) { if (st) st.textContent = 'جارٍ تجهيز الاتصال...'; return; }
+    if (force !== true) {
+      try {
+        var c = JSON.parse(localStorage.getItem(CK) || 'null');
+        if (c && c.d && c.t && (Date.now() - c.t) < TTL) {
+          render(c.d, c.h || null);
+          if (st) st.textContent = 'من الذاكرة (بيتحدث كل 12 ساعة أو بزر تحديث) | آخر تحديث: ' + new Date(c.t).toLocaleString('ar-EG', { timeZone: TZ });
+          return;
+        }
+      } catch (e) { }
+    }
     if (st) st.textContent = 'جارٍ التحميل...';
     var db = fb().firestore();
     Promise.all(['publicVisitors', 'examSubmissions', 'forumPosts', 'publicScores'].map(function (n) { return all(db, n); }))
@@ -266,6 +277,7 @@
         return history(db, d).then(function (hist) {
           render(d, hist);
           var failed = r.filter(function (x) { return x === null; }).length;
+          if (!failed) { try { localStorage.setItem(CK, JSON.stringify({ t: Date.now(), d: d, h: hist })); } catch (e) { } }
           if (st) st.textContent = (failed ? 'تم التحميل (تعذر قراءة ' + failed + ' مجموعة) | ' : '') + 'آخر تحديث: ' + new Date(d.now).toLocaleString('ar-EG', { timeZone: TZ });
         });
       }).catch(function () { if (st) st.textContent = 'حصل خطأ في التحميل، جرب تحديث'; });
