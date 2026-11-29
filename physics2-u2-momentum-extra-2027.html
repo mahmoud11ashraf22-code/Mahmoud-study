@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الفيزياء (4): كمية التحرك والدفع وحفظها - تدريب إضافي - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الفيزياء (4): كمية التحرك والدفع وحفظها - تدريب إضافي</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الأول (الميكانيكا): الدرس 7 والدرس 8</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "كمية التحرك لجسم كتلته 5 kg وسرعته 4 m/s تساوي ____.", "opts": ["20 kg·m/s", "9 kg·m/s", "80 kg·m/s", "1.25 kg·m/s"], "a": 0, "e": "p = m v = 5 × 4 = 20 kg·m/s.", "n": 1}, {"type": "mcq", "q": "كمية التحرك كمية ____.", "opts": ["لا اتجاه لها ولا مقدار", "قياسية دائمًا موجبة", "قياسية", "متجهة"], "a": 3, "e": "p = m v وهي متجهة في اتجاه السرعة.", "n": 2}, {"type": "mcq", "q": "جسم كتلته 2 kg تغيرت سرعته من 3 m/s إلى 8 m/s في نفس الاتجاه، فالتغير في كمية التحرك ____.", "opts": ["22 kg·m/s", "5 kg·m/s", "16 kg·m/s", "10 kg·m/s"], "a": 3, "e": "Δp = m (v₂ − v₁) = 2 × 5 = 10 kg·m/s.", "n": 3}, {"type": "mcq", "q": "قوة 20 N تؤثر على جسم مدة 3 s، فالدفع ____.", "opts": ["17 N·s", "60 N·s", "23 N·s", "6.7 N·s"], "a": 1, "e": "J = F Δt = 20 × 3 = 60 N·s.", "n": 4}, {"type": "mcq", "q": "قوة ثابتة تؤثر على جسم كتلته 4 kg ساكن فتكسبه سرعة 5 m/s، فالدفع ____.", "opts": ["1.25 N·s", "20 N·s", "9 N·s", "100 N·s"], "a": 1, "e": "J = Δp = 4 × 5 − 0 = 20 N·s.", "n": 5}, {"type": "mcq", "q": "جسم كتلته 0.5 kg يتحرك بسرعة 6 m/s اصطدم بحائط وارتد بنفس السرعة، فمقدار التغير في كمية التحرك ____.", "opts": ["12 kg·m/s", "3 kg·m/s", "6 kg·m/s", "0 kg·m/s"], "a": 2, "e": "Δp = 0.5 × (−6) − 0.5 × 6 = −6 فمقداره 6 kg·m/s.", "n": 6}, {"type": "mcq", "q": "كرة كتلتها 0.2 kg سرعتها 10 m/s ركلت فصارت سرعتها 15 m/s في عكس الاتجاه، فمقدار الدفع ____.", "opts": ["2 N·s", "5 N·s", "1 N·s", "3 N·s"], "a": 1, "e": "Δp = 0.2 × (−15) − 0.2 × 10 = −5 فمقداره 5 N·s.", "n": 7}, {"type": "mcq", "q": "قوة متوسطة 50 N أثرت على جسم فغيرت كمية تحركه بمقدار 10 kg·m/s، فزمن التأثير ____.", "opts": ["5 s", "500 s", "0.2 s", "0.02 s"], "a": 2, "e": "Δt = J ÷ F = 10 ÷ 50 = 0.2 s.", "n": 8}, {"type": "mcq", "q": "عند إطالة زمن التصادم لنفس التغير في كمية التحرك فإن القوة المتوسطة ____.", "opts": ["تقل", "تنعدم", "لا تتغير", "تزداد"], "a": 0, "e": "F = Δp ÷ Δt فعند زيادة Δt مع ثبات Δp تقل F.", "n": 9}, {"type": "mcq", "q": "تفسير استخدام الوسادة الهوائية في السيارات أنها ____.", "opts": ["تزيد سرعة السيارة", "تقلل كتلة الراكب", "تطيل زمن التصادم فتقل القوة", "تزيد كمية التحرك"], "a": 2, "e": "إطالة زمن التوقف تقلل القوة المؤثرة على الراكب لأن الدفع ثابت.", "n": 10}, {"type": "mcq", "q": "المساحة تحت منحنى (القوة − الزمن) تمثل ____.", "opts": ["القدرة", "الشغل", "العجلة", "الدفع"], "a": 3, "e": "المساحة تحت منحنى القوة والزمن = ∫F dt = الدفع.", "n": 11}, {"type": "mcq", "q": "ينص قانون حفظ كمية التحرك على أن كمية التحرك الكلية لنظام معزول ____.", "opts": ["تتناقص دائمًا", "تساوي صفرًا دائمًا", "تظل ثابتة", "تتزايد دائمًا"], "a": 2, "e": "في غياب قوة خارجية محصلة تبقى كمية التحرك الكلية ثابتة.", "n": 12}, {"type": "mcq", "q": "النظام المعزول هو نظام ____.", "opts": ["لا توجد فيه قوى داخلية", "كتلته صغيرة جدًا", "محصلة القوى الخارجية عليه تساوي صفرًا", "لا تتحرك أجزاؤه"], "a": 2, "e": "العزل يعني انعدام محصلة القوى الخارجية.", "n": 13}, {"type": "mcq", "q": "قذيفة كتلتها 2 kg انطلقت من مدفع كتلته 200 kg بسرعة 100 m/s، فسرعة ارتداد المدفع ____.", "opts": ["100 m/s", "1 m/s", "10 m/s", "0.01 m/s"], "a": 1, "e": "0 = 2 × 100 + 200 v فتكون v = −1 m/s ومقدارها 1 m/s.", "n": 14}, {"type": "mcq", "q": "بندقية كتلتها 4 kg أطلقت رصاصة كتلتها 20 g بسرعة 400 m/s، فسرعة ارتداد البندقية ____.", "opts": ["20 m/s", "2 m/s", "0.02 m/s", "8 m/s"], "a": 1, "e": "m₁v₁ = m₂v₂ فتكون 0.02 × 400 = 4 × v ومنها v = 2 m/s.", "n": 15}, {"type": "mcq", "q": "شخص كتلته 60 kg يقفز من قارب ساكن كتلته 120 kg بسرعة 4 m/s أفقيًا، فسرعة القارب بعد القفز ____.", "opts": ["0.5 m/s", "2 m/s", "8 m/s", "4 m/s"], "a": 1, "e": "60 × 4 = 120 × v فتكون v = 2 m/s في عكس الاتجاه.", "n": 16}, {"type": "mcq", "q": "جسم كتلته 3 kg يتحرك بسرعة 5 m/s، وجسم كتلته 2 kg ساكن. اصطدما والتحما، فسرعتهما بعد التصادم ____.", "opts": ["5 m/s", "3 m/s", "1.5 m/s", "2.5 m/s"], "a": 1, "e": "3 × 5 = (3 + 2) v فتكون v = 3 m/s.", "n": 17}, {"type": "mcq", "q": "عربتان كتلة كل منهما 2 kg، الأولى تتحرك بسرعة 6 m/s والثانية ساكنة، التحمتا. السرعة بعد التصادم ____.", "opts": ["1.5 m/s", "3 m/s", "6 m/s", "12 m/s"], "a": 1, "e": "2 × 6 = 4 v فتكون v = 3 m/s.", "n": 18}, {"type": "mcq", "q": "كمية التحرك لسيارة كتلتها 1000 kg وسرعتها 20 m/s تساوي ____.", "opts": ["200 kg·m/s", "50 kg·m/s", "20000 kg·m/s", "2000 kg·m/s"], "a": 2, "e": "p = 1000 × 20 = 20000 kg·m/s.", "n": 19}, {"type": "mcq", "q": "أي الوحدات الآتية تكافئ N·s ؟", "opts": ["kg·m/s", "kg·m²/s²", "kg·m/s²", "J/s"], "a": 0, "e": "N = kg·m/s² فتكون N·s = kg·m/s.", "n": 20}, {"type": "mcq", "q": "جسمان كتلتاهما m و 2m يتحركان بنفس كمية التحرك، فنسبة سرعتيهما v₁ : v₂ هي ____.", "opts": ["4 : 1", "1 : 2", "2 : 1", "1 : 1"], "a": 2, "e": "m v₁ = 2m v₂ فتكون v₁ ÷ v₂ = 2.", "n": 21}, {"type": "mcq", "q": "إذا تضاعفت سرعة جسم مع ثبات كتلته فإن كمية تحركه ____.", "opts": ["تقل للنصف", "تتضاعف", "تتضاعف أربع مرات", "لا تتغير"], "a": 1, "e": "p = m v فتتناسب طرديًا مع السرعة.", "n": 22}, {"type": "mcq", "q": "أثرت قوة 8 N على جسم ساكن كتلته 2 kg مدة 5 s، فسرعته النهائية ____.", "opts": ["5 m/s", "10 m/s", "80 m/s", "20 m/s"], "a": 3, "e": "J = F Δt = 40 N·s = m v فتكون v = 40 ÷ 2 = 20 m/s.", "n": 23}, {"type": "mcq", "q": "القوة المحصلة المؤثرة على جسم تساوي ____.", "opts": ["السرعة × الزمن", "المعدل الزمني للتغير في كمية التحرك", "كمية التحرك × الزمن", "الكتلة ÷ الزمن"], "a": 1, "e": "F = Δp ÷ Δt وهو الصياغة العامة لقانون نيوتن الثاني.", "n": 24}, {"type": "mcq", "q": "قذف لاعب كرة كتلتها 0.4 kg بسرعة 20 m/s بقوة مدة 0.01 s، فمتوسط القوة ____.", "opts": ["800 N", "80 N", "8 N", "200 N"], "a": 0, "e": "F = Δp ÷ Δt = 0.4 × 20 ÷ 0.01 = 800 N.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
