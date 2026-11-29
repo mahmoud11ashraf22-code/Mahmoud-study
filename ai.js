@@ -119,3 +119,71 @@
   }
   setInterval(init, 1500);
 })();
+
+/* الرئيسية: شريط اسأل المدرس + سؤال اليوم (ذكاء اصطناعي، مرة في اليوم، محلي) */
+(function () {
+  'use strict';
+  function $(i) { return document.getElementById(i); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function ds(d) { var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (x < 10 ? '0' : '') + x; }
+  var today = function () { return ds(new Date()); }, fetching = false, fails = 0;
+  function subj() {
+    var out = [];
+    try { var d = window.loadDB && window.loadDB(); (d.subjects || []).forEach(function (x) { if (x.name) out.push(x.name); }); } catch (e) { }
+    if (!out.length) out = ['فيزياء', 'كيمياء', 'أحياء', 'رياضيات', 'إنجليزي', 'عربي'];
+    return out;
+  }
+  function fetchDQ() {
+    if (fetching || fails >= 2) return; fetching = true;
+    var ss = subj(), s = ss[Math.floor(Math.random() * ss.length)];
+    var P = 'اعمل سؤال اختيار من متعدد واحد فقط، مستوى ثانوية عامة مصرية، في مادة: ' + s + '. ارجع JSON فقط من غير أي كلام تاني بالشكل: {"s":"المادة","q":"نص السؤال","o":["اختيار 1","اختيار 2","اختيار 3"],"a":رقم الإجابة الصح من 0 لـ2,"e":"شرح قصير بالعامية المصرية"}. لازم الإجابة تكون صحيحة 100% والسؤال واضح.';
+    fetch('https://text.pollinations.ai/openai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: P }], private: true, seed: Math.floor(Math.random() * 99999) }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        var t = j.choices[0].message.content, m = /\{[\s\S]*\}/.exec(t); var o = JSON.parse(m[0]);
+        if (!o.q || !Array.isArray(o.o) || o.o.length < 2 || typeof o.a !== 'number' || o.a < 0 || o.a >= o.o.length) throw 0;
+        localStorage.setItem('ai_dq', JSON.stringify({ d: today(), q: o, done: -1 })); fetching = false; render();
+      }).catch(function () { fails++; fetching = false; render(); });
+  }
+  function addPts(n) { try { var g = jget('sz_g', {}); g.pts = (g.pts || 0) + n; localStorage.setItem('sz_g', JSON.stringify(g)); } catch (e) { } }
+  function openTutor(q) {
+    try { if (typeof window.go === 'function') window.go('tutor'); else { var b = document.querySelector('.tab[data-page="tutor"]'); if (b) b.click(); } } catch (e) { }
+    var n = 0, iv = setInterval(function () {
+      var i = $('t2inp'), s = $('t2send'); n++;
+      if (i && s && i.offsetParent !== null) { clearInterval(iv); i.value = q; s.click(); } else if (n > 20) clearInterval(iv);
+    }, 250);
+  }
+  function render() {
+    var home = $('home'); if (!home) return;
+    var anchor = $('szGami') || home.querySelector('.hero'); if (!anchor) return;
+    var el = $('szAsk');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'szAsk'; el.className = 'card szg'; anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.id === 'szAskGo') { var i = $('szAskIn'), q = i.value.trim(); if (q) { i.value = ''; openTutor(q); } return; }
+        var k = b.getAttribute('data-o'); if (k == null) return;
+        var d = jget('ai_dq', null); if (!d || d.done >= 0) return; k = +k; d.done = k;
+        if (k === d.q.a) addPts(15); localStorage.setItem('ai_dq', JSON.stringify(d)); sig = ''; render();
+      });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'szAskIn') { e.preventDefault(); $('szAskGo').click(); } });
+    }
+    var d = jget('ai_dq', null), dq = '';
+    if (!d || d.d !== today()) { fetchDQ(); dq = fails >= 2 ? '' : '<div class="szg-sub">🧠 المدرس بيجهزلك سؤال اليوم…</div>'; }
+    else {
+      var q = d.q, ans = d.done >= 0;
+      dq = '<h3 class="szg-h">🎯 سؤال اليوم · ' + esc(q.s || '') + ' · +15 نقطة</h3><div dir="auto" style="font-weight:700;margin-bottom:8px">' + esc(q.q) + '</div>' +
+        q.o.map(function (x, i) {
+          var st = 'display:block;width:100%;text-align:right;margin:6px 0;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);font:inherit;font-size:14px;color:inherit;background:rgba(255,255,255,.07);cursor:' + (ans ? 'default' : 'pointer');
+          if (ans && i === q.a) st += ';background:rgba(46,230,166,.25);border-color:#2ee6a6'; else if (ans && i === d.done) st += ';background:rgba(255,90,82,.25);border-color:#ff5a52';
+          return '<button type="button" data-o="' + i + '" style="' + st + '" dir="auto">' + esc(x) + '</button>';
+        }).join('') + (ans ? '<div style="margin-top:8px;font-size:13px">' + (d.done === q.a ? '✅ صح! +15 نقطة 🔥' : '❌ الصح هو: ' + esc(q.o[q.a])) + '<br>💡 ' + esc(q.e || '') + '</div>' : '');
+    }
+    var html = '<h3 class="szg-h" style="margin-top:0!important">🧠 اسأل المدرس أي حاجة</h3><div style="display:flex;gap:8px"><input id="szAskIn" placeholder="اكتب سؤالك: مادة، مسألة، أي حاجة…" style="flex:1;min-width:0;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:inherit;font:inherit"><button id="szAskGo" type="button" style="border:0;border-radius:14px;padding:0 18px;font:inherit;font-weight:800;color:#3a49ba;background:#f4f3ff;cursor:pointer">اسأل</button></div>' + dq;
+    var sg = html;
+    if (el.getAttribute('data-s') !== sg) { var v = $('szAskIn') ? $('szAskIn').value : ''; el.setAttribute('data-s', sg); el.innerHTML = html; if (v && $('szAskIn')) $('szAskIn').value = v; }
+  }
+  var sig = '';
+  setInterval(render, 2500); setTimeout(render, 900);
+})();
