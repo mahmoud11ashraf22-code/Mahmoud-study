@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (23): Final Mixed Challenge Units 2 & 3 (صعب جدًا) - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (23): Final Mixed Challenge Units 2 & 3 (صعب جدًا)</h1>
+<p class="sub">تانية ثانوي بكالوريا 2027 | مراجعة نهائية Units 2/3</p>
+<p class="sub">اختياري (25 سؤال) — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة لكل سؤال لمشاهدة التصحيح الفوري والشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "Hardly ____ the gallery when the alarm sounded.", "opts": ["they had entered", "had they entered", "did they enter", "they entered"], "a": 1, "e": "Hardly + inverted past perfect + when + past simple.", "n": 1}, {"type": "mcq", "q": "She insisted ____ paying for the tickets.", "opts": ["for", "at", "on", "to"], "a": 2, "e": "insist on + -ing.", "n": 2}, {"type": "mcq", "q": "Despite ____ the long queue, we enjoyed the museum.", "opts": ["of", "the", "being the", "that"], "a": 1, "e": "Despite + noun phrase.", "n": 3}, {"type": "mcq", "q": "The noun from \"conserve\" is ____.", "opts": ["conservative", "conserving", "conserved", "conservation"], "a": 3, "e": "conserve becomes conservation.", "n": 4}, {"type": "mcq", "q": "Choose the correct sentence.", "opts": ["While we walked along the Nile, it was starting to rain.", "While we were walking along the Nile, it started to rain.", "While we had walked along the Nile, it started to rain.", "While we were walked along the Nile, it started to rain."], "a": 1, "e": "Past continuous + past simple.", "n": 5}, {"type": "mcq", "q": "The Grand Staircase of the GEM has ____ colossal royal statues.", "opts": ["78", "100", "134", "87"], "a": 3, "e": "The reading gives 87.", "n": 6}, {"type": "mcq", "q": "The opposite of \"passive leisure\" is ____ leisure.", "opts": ["idle", "sedentary", "active", "restful"], "a": 2, "e": "Active leisure (sport, creative arts) is the opposite of passive leisure such as streaming.", "n": 7}, {"type": "mcq", "q": "The Rosetta Stone was deciphered by Champollion in ____.", "opts": ["1822 AD", "1858 AD", "1799 AD", "2025 AD"], "a": 0, "e": "The timeline gives 1822 AD for the decipherment.", "n": 8}, {"type": "mcq", "q": "We regret ____ you that the tour is cancelled.", "opts": ["to tell", "telling", "told", "tell"], "a": 0, "e": "regret + to-infinitive = announce bad news.", "n": 9}, {"type": "mcq", "q": "The guard warned visitors against ____ the fragile artifacts.", "opts": ["touched", "touch", "to touch", "touching"], "a": 3, "e": "warn against + -ing.", "n": 10}, {"type": "mcq", "q": "She is capable of ____ three languages fluently.", "opts": ["speaking", "to speak", "speak", "spoke"], "a": 0, "e": "preposition + -ing.", "n": 11}, {"type": "mcq", "q": "Which linker is followed by a noun phrase?", "opts": ["Even though", "Whereas", "Although", "In spite of"], "a": 3, "e": "In spite of + noun phrase.", "n": 12}, {"type": "mcq", "q": "Which prefix gives the opposite of \"accurate\"?", "opts": ["non-", "in-", "dis-", "un-"], "a": 1, "e": "in + accurate = inaccurate.", "n": 13}, {"type": "mcq", "q": "There is no point in ____ a claim without checking its source.", "opts": ["shared", "to share", "sharing", "share"], "a": 2, "e": "no point in + -ing.", "n": 14}, {"type": "mcq", "q": "The noun from the verb \"discover\" is ____.", "opts": ["discovering", "discovered", "discovery", "discoverer"], "a": 2, "e": "The thing discovered is a discovery.", "n": 15}, {"type": "mcq", "q": "A museum is a \"storyteller\" because ____.", "opts": ["it has an audio guide", "curators choose what to show and how to arrange it", "it is old", "it sells stories"], "a": 1, "e": "The selection and arrangement build a story.", "n": 16}, {"type": "mcq", "q": "In a True/False/Not Given task, \"False\" means that the recording ____.", "opts": ["does not mention the point", "agrees with the statement", "repeats the same words", "says the opposite of the statement"], "a": 3, "e": "False = the text says the opposite; Not Given = it does not deal with the point.", "n": 17}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["The guide spoke to the group at length about the temple.", "The guide spoke at the group on length about the temple.", "The guide spoke with group in length about the temple.", "The guide spoke in the group at length of the temple."], "a": 0, "e": "speak to + person; at length.", "n": 18}, {"type": "mcq", "q": "Which sentence expresses a contrast?", "opts": ["She was ill; moreover, she attended the tour.", "She was ill; therefore, she attended the tour.", "She was ill; for example, she attended the tour.", "She was ill; nevertheless, she attended the tour."], "a": 3, "e": "Nevertheless expresses contrast.", "n": 19}, {"type": "mcq", "q": "The noun from the adjective \"accurate\" is ____.", "opts": ["accuracy", "accurate", "accurately", "accurating"], "a": 0, "e": "accurate becomes accuracy.", "n": 20}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["He used to play football every Friday.", "He was used to play football every Friday.", "He used to playing football every Friday.", "He use to play football every Friday."], "a": 0, "e": "used to + base verb for a past habit.", "n": 21}, {"type": "mcq", "q": "Which phrase is an example of \"selective framing\"?", "opts": ["citing sources", "showing only the details that support your opinion", "verifying claims", "showing all details"], "a": 1, "e": "Selective framing means choosing details to shape understanding.", "n": 22}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["We arrived on the museum at the morning and left in Friday evening.", "We arrived in the museum on the morning and left at Friday evening.", "We arrived at the museum at morning and left at Friday evening.", "We arrived at the museum in the morning and left on Friday evening."], "a": 3, "e": "at + place; in the morning; on + day.", "n": 23}, {"type": "mcq", "q": "The Egyptian Museum in Cairo was founded in ____.", "opts": ["2025 AD", "1822 AD", "1858 AD", "1902 AD"], "a": 2, "e": "The timeline gives 1858 AD (it opened to the public in 1902).", "n": 24}, {"type": "mcq", "q": "She spent the whole afternoon ____ the old photographs.", "opts": ["sorted", "sort", "sorting", "to sort"], "a": 2, "e": "spend time + -ing.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
