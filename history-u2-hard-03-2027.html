@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان التاريخ (16): الديون والاحتلال البريطاني 1838-1914 (صعب) - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان التاريخ (16): الديون والاحتلال البريطاني 1838-1914 (صعب)</h1>
+<p class="sub">تانية ثانوي بكالوريا 2027 | الوحدة الثانية: التدخل الأوروبي وسياسات الاحتلال</p>
+<p class="sub">اختياري (25 سؤال) — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة لكل سؤال لمشاهدة التصحيح الفوري والشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "عقدت بريطانيا اتفاقية التجارة الحرة مع الدولة العثمانية عام ____.", "opts": ["1805م", "1838م", "1882م", "1840م"], "a": 1, "e": "هي اتفاقية بلطة ليمان.", "n": 1}, {"type": "mcq", "q": "ما الغاية الاقتصادية لبريطانيا من توقيع اتفاقية بلطة ليمان؟", "opts": ["توسيع نفوذها الاقتصادي في الشرق", "إنشاء قناة السويس", "احتلال الإسكندرية", "إنهاء الحكم العثماني"], "a": 0, "e": "أرادت توسيع نفوذها الاقتصادي مع اتساع التجارة العالمية.", "n": 2}, {"type": "mcq", "q": "كم سنة بين اتفاقية بلطة ليمان (1838م) ومؤتمر لندن (1840م)؟", "opts": ["سنتان", "ثلاث سنوات", "أربع سنوات", "سنة"], "a": 0, "e": "1840 - 1838 = سنتان.", "n": 3}, {"type": "mcq", "q": "هدف مؤتمر لندن عام 1840م ____.", "opts": ["تأسيس الوفد", "دعم محمد علي", "الحد من نفوذ محمد علي وإعادة التوازن السياسي", "إنهاء الدولة العثمانية"], "a": 2, "e": "الهدف كان الحد من نفوذ محمد علي.", "n": 4}, {"type": "mcq", "q": "أي مما يأتي فُرض على محمد علي بموجب معاهدة لندن؟", "opts": ["تأميم القناة", "إلغاء الدواوين", "انسحاب القوات المصرية من بلاد الشام", "إنشاء المجمع العلمي"], "a": 2, "e": "فرضت المعاهدة انسحاب القوات المصرية من الشام.", "n": 5}, {"type": "mcq", "q": "ماذا أظهر مؤتمر لندن عمن يحدد مستقبل المنطقة؟", "opts": ["قرارات القوى الأوروبية الكبرى", "إرادة الشعب وحده", "الدولة العثمانية وحدها", "الجيش المصري"], "a": 0, "e": "هذا ما ذكره الدرس عن المؤتمر.", "n": 6}, {"type": "mcq", "q": "ما الوسيلة التي استخدمتها الدول الأوروبية للتدخل في شؤون مصر المالية قبل الاحتلال؟", "opts": ["الإصلاح الزراعي", "المواد الخام", "الصناعة", "الديون"], "a": 3, "e": "تآمرت الدول الأوروبية وأغرقتها في الديون.", "n": 7}, {"type": "mcq", "q": "اشتدت أزمة الديون المصرية في عهد أي خديو؟", "opts": ["فؤاد", "توفيق", "إسماعيل", "عباس"], "a": 2, "e": "ذكر الدرس تزايد الأزمة في عهد إسماعيل.", "n": 8}, {"type": "mcq", "q": "ما مهمة اللجان المالية الأوروبية في مصر؟", "opts": ["تمويل السد العالي", "دراسة الوضع المالي وتحديد حجم الديون والموارد وتقديم مقترحات", "حماية الدستور", "إلغاء الديون"], "a": 1, "e": "هذه أهداف اللجان.", "n": 9}, {"type": "mcq", "q": "أتاحت اللجان المالية للقوى الأوروبية ____.", "opts": ["التدخل المباشر في الإدارة المالية المصرية", "بناء المصانع", "سحب الديون", "إعلان الجمهورية"], "a": 0, "e": "مهدت لفرض رقابة مالية أجنبية.", "n": 10}, {"type": "mcq", "q": "المقصود بمصطلح «الرقابة المالية» في درس التدخل الأوروبي هو ____.", "opts": ["تمصير الشركات", "إلغاء الضرائب", "إشرافًا مصريًا على البنوك", "إشرافًا أجنبيًا على موارد الدولة ونفقاتها لضمان سداد الديون"], "a": 3, "e": "هذا تعريفها في الدرس.", "n": 11}, {"type": "mcq", "q": "أي تسلسل يعكس مسار التدخل الأوروبي قبل الاحتلال؟", "opts": ["احتلال ثم ديون ثم لجان", "ديون ثم لجان مالية ثم رقابة مالية ثم احتلال", "رقابة مالية ثم ديون ثم ثورة", "لجان مالية ثم تأميم ثم ديون"], "a": 1, "e": "هكذا مهدت الديون للتدخل ثم الاحتلال 1882م.", "n": 12}, {"type": "mcq", "q": "الفترة التي تناولها الدرس لسياسات الاحتلال البريطاني هي ____.", "opts": ["1805-1848م", "1919-1952م", "1798-1801م", "1882-1914م"], "a": 3, "e": "حدد الدرس سياسات الاحتلال بين 1882 و1914.", "n": 13}, {"type": "mcq", "q": "كم سنة تمتد الفترة 1882-1914م؟", "opts": ["12 سنة", "42 سنة", "22 سنة", "32 سنة"], "a": 3, "e": "1914 - 1882 = 32 سنة.", "n": 14}, {"type": "mcq", "q": "من صاحب القرار الفعلي في مصر أثناء الاحتلال البريطاني؟", "opts": ["مجلس النواب", "الأزهر", "الخديو", "المعتمد البريطاني"], "a": 3, "e": "بقي الشكل الرسمي للحكم والسلطة بيد المعتمد.", "n": 15}, {"type": "mcq", "q": "بماذا يوصف نموذج الحكم البريطاني في مصر؟", "opts": ["التبعية الجمركية", "الاحتلال غير المباشر", "الاحتلال العسكري الكامل", "الحماية الدولية"], "a": 1, "e": "بقي الخديو شكلًا وكانت السلطة بيد المعتمد.", "n": 16}, {"type": "mcq", "q": "أي عبارة تعبر عن معنى «الحكم غير المباشر»؟", "opts": ["الحكم بالقوة العسكرية فقط", "إلغاء مؤسسات الدولة", "إبقاء مؤسسات الدولة شكلًا مع التحكم الفعلي في القرارات", "انسحاب الاحتلال"], "a": 2, "e": "هذا تعريف المصطلح.", "n": 17}, {"type": "mcq", "q": "أي ممارسة تدل على السيطرة السياسية البريطانية؟", "opts": ["حماية استقلال القرار", "التدخل في تعيين وعزل الحكومات", "إشراك الأعيان", "إجراء انتخابات حرة"], "a": 1, "e": "منها فرض سياسات تخدم المصالح البريطانية.", "n": 18}, {"type": "mcq", "q": "ما سبب تقليص بريطانيا لحجم الجيش المصري؟", "opts": ["الجيش كان يؤيدها", "الدستور يطلب ذلك", "جيشًا قويًا يهدد وجودها", "الجيش لا يهمها"], "a": 2, "e": "قلصت حجمه وأخضعته للإشراف لمنع قيادته للمقاومة.", "n": 19}, {"type": "mcq", "q": "أي إجراء يعد من مظاهر سيطرة الاحتلال على القضاء؟", "opts": ["استمرار المحاكم المختلطة ومنح الأجانب امتيازات", "استقلال القضاء الوطني", "توحيد القضاء", "إلغاء الامتيازات الأجنبية"], "a": 0, "e": "أدى ذلك لازدواجية قانونية.", "n": 20}, {"type": "mcq", "q": "ما النتيجة المترتبة على استمرار المحاكم المختلطة وامتيازات الأجانب؟", "opts": ["تقوية القضاء الوطني", "عدالة اجتماعية", "إلغاء الاحتلال", "ازدواجية قانونية في المجتمع المصري"], "a": 3, "e": "قلص دور القضاء الوطني.", "n": 21}, {"type": "mcq", "q": "أي سياسة اقتصادية خدمت مصالح بريطانيا في مصر؟", "opts": ["التصنيع الثقيل", "الإصلاح الزراعي", "التوسع في زراعة القطن وتصدير المواد الخام", "تمصير الشركات"], "a": 2, "e": "وجهت الاقتصاد لخدمة مصالحها.", "n": 22}, {"type": "mcq", "q": "ما القطاع الذي تضرر من فتح الأسواق للمنتجات البريطانية؟", "opts": ["الصناعة المحلية", "زراعة القطن", "سلطة المعتمد", "التجارة مع بريطانيا"], "a": 0, "e": "فتح الأسواق للمنتجات البريطانية وأضعف الصناعة المحلية.", "n": 23}, {"type": "mcq", "q": "الهدف الذي تخدمه سياسات الاحتلال الأربع هو ____.", "opts": ["بناء جيش وطني", "تحديث مصر", "استقلال مصر", "بقاء مصر دولة شكلًا وتابعة فعلًا"], "a": 3, "e": "الأربعة خدمت هذا الهدف.", "n": 24}, {"type": "mcq", "q": "أي حدث يقع داخل فترة الاحتلال 1882-1914م؟", "opts": ["ثورة 1919م", "حادثة دنشواي 1906م", "حريق القاهرة", "حجر رشيد"], "a": 1, "e": "دنشواي وقعت عام 1906م.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
