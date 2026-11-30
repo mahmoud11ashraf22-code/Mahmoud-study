@@ -4,7 +4,9 @@
   'use strict';
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
-  var POLL_MS = 20000;
+  var POLL_MS = 8000;
+  var KICK = [];
+  function kickAll() { [0, 400, 1500].forEach(function (t) { setTimeout(function () { KICK.slice().forEach(function (f) { try { f(); } catch (e) { } }); }, t); }); }
   var BUCKET = 'public-files';
 
   /* ---------- helpers ---------- */
@@ -181,7 +183,8 @@
     timer = setInterval(function () { run(false); }, POLL_MS);
     var vis = function () { if (!document.hidden) run(false); };
     document.addEventListener('visibilitychange', vis);
-    return function () { stopped = true; clearInterval(timer); document.removeEventListener('visibilitychange', vis); };
+    var kick = function () { run(false); }; KICK.push(kick);
+    return function () { var i = KICK.indexOf(kick); if (i > -1) KICK.splice(i, 1); stopped = true; clearInterval(timer); document.removeEventListener('visibilitychange', vis); };
   }
 
   function DocumentReference(db, path) { this.firestore = db; this.path = path; var sp = splitPath(path); this.id = sp.id; this._coll = sp.coll; }
@@ -233,6 +236,8 @@
       function () { return self._row(); },
       function (row) { cb && cb(new DocSnap(self, row)); }, eb);
   };
+
+  ['set', 'update', 'delete'].forEach(function (m) { var o = DocumentReference.prototype[m]; DocumentReference.prototype[m] = function () { var p = o.apply(this, arguments); p.then(kickAll, function () { }); return p; }; });
 
   function Query(db, path, spec) { this.firestore = db; this.path = path; this._s = spec || { wh: [], ob: [], lim: null }; }
   function clone(qy, patch) { var s = { wh: qy._s.wh.slice(), ob: qy._s.ob.slice(), lim: qy._s.lim }; patch(s); return new Query(qy.firestore, qy.path, s); }
