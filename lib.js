@@ -231,7 +231,7 @@
     return rest('docs?path=eq.' + q(this.path), { method: 'DELETE', prefer: 'return=minimal,count=exact' }).then(function (r) {
       if (r.cr && /\/0$/.test(r.cr)) {
         /* nothing deleted: if the row is still there, the database refused */
-        return self._row().then(function (row) { if (row) throw ferr('permission-denied', 'delete not allowed'); }, function () { });
+        return self._row().then(function (row) { if (row) throw ferr('permission-denied', 'الحذف ماتمش: حسابك مالوش صلاحية حذف في قاعدة البيانات'); }, function () { });
       }
     });
   };
