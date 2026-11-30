@@ -227,7 +227,13 @@
     return this._write(o, true, true);
   };
   DocumentReference.prototype.delete = function () {
-    return rest('docs?path=eq.' + q(this.path), { method: 'DELETE', prefer: 'return=minimal,count=exact' }).then(function () { });
+    var self = this;
+    return rest('docs?path=eq.' + q(this.path), { method: 'DELETE', prefer: 'return=minimal,count=exact' }).then(function (r) {
+      if (r.cr && /\/0$/.test(r.cr)) {
+        /* nothing deleted: if the row is still there, the database refused */
+        return self._row().then(function (row) { if (row) throw ferr('permission-denied', 'delete not allowed'); }, function () { });
+      }
+    });
   };
   DocumentReference.prototype.onSnapshot = function (a, b) {
     var self = this, cb = typeof a === 'function' ? a : (a && a.next), eb = typeof a === 'function' ? b : (a && a.error);
