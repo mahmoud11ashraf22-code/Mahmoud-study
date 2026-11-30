@@ -323,6 +323,22 @@
     };
   }
 
+  /* silent tutor counter: count only, no text, no UI */
+  (function () {
+    try {
+      var of = window.fetch; if (!of) return;
+      window.fetch = function (u, o) {
+        try {
+          if (String(u).indexOf('text.pollinations.ai') > -1 && o && typeof o.body === 'string' && o.body.indexOf('"role":"system"') > -1 && auth.currentUser) {
+            var d = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10), ref = db.doc('users/' + auth.currentUser.uid + '/private/tutormeter');
+            ref.get().then(function (sn) { var c = (sn.exists && sn.data() && sn.data().tutorCount) || 0; return ref.set({ tutorCount: c + 1, tutorLastDay: d }, { merge: true }); }).catch(function () { });
+          }
+        } catch (e) { }
+        return of.apply(this, arguments);
+      };
+    } catch (e) { }
+  })();
+
   /* ---------- the firebase-shaped root ---------- */
   var app = { name: '[DEFAULT]', auth: authFn, firestore: function () { return db; }, storage: function () { return { ref: function (p) { return sref(p || ''); } }; }, functions: function () { return { httpsCallable: function () { return function () { return Promise.reject(ferr('unavailable', 'functions are not used')); }; } }; } };
   var cl = {
