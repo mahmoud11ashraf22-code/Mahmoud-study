@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان التاريخ (14): الحملة الفرنسية (صعب) - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان التاريخ (14): الحملة الفرنسية (صعب)</h1>
+<p class="sub">تانية ثانوي بكالوريا 2027 | الوحدة الثانية: الحملة الفرنسية</p>
+<p class="sub">اختياري (25 سؤال) — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة لكل سؤال لمشاهدة التصحيح الفوري والشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "أي مما يأتي يُعد من سياسة القمع الفرنسية وليس من سياسة التقرب؟", "opts": ["فرض الضرائب ومصادرة الأموال", "إنشاء الدواوين لإشراك الأعيان", "إنشاء المجمع العلمي المصري", "إصدار منشورات تحترم الإسلام"], "a": 0, "e": "فرض الضرائب ومصادرة الأموال وقمع ثورتي القاهرة من مظاهر القمع.", "n": 1}, {"type": "mcq", "q": "أي مما يلي يوضح التناقض الذي كشفته سياسة القمع في الحملة الفرنسية؟", "opts": ["المطبعة والصحف", "الدواوين والمجمع العلمي", "وصف مصر وحجر رشيد", "منشور نابليون الذي يحترم الإسلام وممارساته الفعلية من قمع وضرائب"], "a": 3, "e": "كشفت سياسة القمع التناقض بين المنشور والممارسات.", "n": 2}, {"type": "mcq", "q": "كان الغرض من الصحف التي أصدرها الفرنسيون بالمطابع ____.", "opts": ["تبرير وجود الحملة وتوجيه الرأي العام", "تعليم المصريين اللغة الفرنسية", "نشر أخبار المماليك", "تمويل الحملة"], "a": 0, "e": "استخدموا الطباعة في المنشورات والأوامر والصحف التي تبرر وجود الحملة.", "n": 3}, {"type": "mcq", "q": "كم سنة مرت بين اكتشاف حجر رشيد (1799م) وفك شامبليون لرموزه (1822م)؟", "opts": ["33 سنة", "23 سنة", "21 سنة", "13 سنة"], "a": 1, "e": "1822 - 1799 = 23 سنة.", "n": 4}, {"type": "mcq", "q": "كم سنة بقيت الحملة الفرنسية في مصر من نزولها (1798م) حتى جلائها (1801م)؟", "opts": ["3 سنوات", "5 سنوات", "4 سنوات", "2 سنتان"], "a": 0, "e": "1801 - 1798 = 3 سنوات.", "n": 5}, {"type": "mcq", "q": "أي مما يأتي لا يُعد من أعمال علماء الحملة الفرنسية في دراسة مصر؟", "opts": ["مسح موارد مصر الطبيعية", "تسجيل الآثار", "إنشاء الجامعة المصرية", "رسم الخرائط"], "a": 2, "e": "الجامعة المصرية دعا إليها مصطفى كامل لاحقًا.", "n": 6}, {"type": "mcq", "q": "نص حجر رشيد الواحد مكتوب بثلاث كتابات هي ____.", "opts": ["الديموطيقية والفرنسية واليونانية", "الهيروغليفية واللاتينية والقبطية", "الهيروغليفية والديموطيقية واليونانية", "الهيروغليفية والعربية والعبرية"], "a": 2, "e": "هذه هي الكتابات الثلاث على الحجر.", "n": 7}, {"type": "mcq", "q": "أبعد نتائج فك شامبليون لرموز الهيروغليفية أثرًا في العلم هي ____.", "opts": ["قيام الثورة العرابية", "بدء الحملة الفرنسية", "نشأة علم المصريات وإعادة اكتشاف الحضارة القديمة", "إنشاء المجمع العلمي"], "a": 2, "e": "فك الرموز أسهم في نشأة علم المصريات.", "n": 8}, {"type": "mcq", "q": "أدى اصطدام علماء الأزهر بالمدنية الأوروبية المتفوقة أثناء الحملة إلى ____.", "opts": ["الانضمام إلى الجيش الفرنسي", "التأمل النقدي لأوضاع البلاد", "الرضا بالأوضاع القائمة", "ترك العلم"], "a": 1, "e": "الاصطدام ولّد التأمل النقدي.", "n": 9}, {"type": "mcq", "q": "تنافست الدول الأوروبية بعد الثورة الصناعية على ____.", "opts": ["الآثار فقط", "الأراضي الصحراوية", "المواد الخام والأسواق", "الكتب العلمية"], "a": 2, "e": "التنافس الاستعماري كان على المواد الخام والأسواق.", "n": 10}, {"type": "mcq", "q": "رتب الأحداث زمنيًا: (أ) اكتشاف حجر رشيد (ب) اغتيال كليبر (ج) نزول الحملة بالإسكندرية (د) جلاء الحملة عن مصر", "opts": ["ب ثم ج ثم أ ثم د", "أ ثم ج ثم ب ثم د", "ج ثم ب ثم أ ثم د", "ج ثم أ ثم ب ثم د"], "a": 3, "e": "1798 ثم 1799 ثم 1800 ثم 1801.", "n": 11}, {"type": "mcq", "q": "أي العبارات تصف الحملة الفرنسية وصفًا أدق؟", "opts": ["عمل علمي بحت بلا أهداف سياسية", "حملة سلمية لإصلاح الأزهر", "أهداف استعمارية ترافقت مع أثر علمي", "مشروع تنمية اقتصادية لمصر"], "a": 2, "e": "كان للحملة هدف استعماري وأثر علمي.", "n": 12}, {"type": "mcq", "q": "الهدف من إنشاء الدواوين المحلية في سياسة التقرب ____.", "opts": ["إلغاء دور العلماء", "جمع الضرائب فقط", "إشراك الأعيان في الإدارة", "تعيين قائد عسكري جديد"], "a": 2, "e": "أُنشئت الدواوين لإشراك الأعيان في الإدارة.", "n": 13}, {"type": "mcq", "q": "أرادت سياسة التقرب إقناع المصريين بأن الوجود الفرنسي ____.", "opts": ["تابع للدولة العثمانية", "ليس احتلالًا بل محاولة لإصلاح أوضاع البلاد", "احتلال عسكري صريح", "مؤقت لمدة أسبوع"], "a": 1, "e": "أراد نابليون إظهار الحملة كمحاولة لإصلاح أوضاع البلاد.", "n": 14}, {"type": "mcq", "q": "وضع نابليون ____ التي سارت عليها سياسة فرنسا في مصر.", "opts": ["الأسس والقواعد الرئيسة", "جميع تفاصيل المعارك", "قانون الإصلاح الزراعي", "مناهج الأزهر"], "a": 0, "e": "نابليون وضع الأسس التي سارت عليها الحملة.", "n": 15}, {"type": "mcq", "q": "الموسوعة التي قدمت وصفًا لطبيعة مصر وثرواتها وسكانها وآثارها ____.", "opts": ["اللواء", "وصف مصر", "المجمع العلمي", "حجر رشيد"], "a": 1, "e": "توجت جهود علماء الحملة بإصدار موسوعة وصف مصر.", "n": 16}, {"type": "mcq", "q": "أي مؤسسة أنشأها نابليون عام 1798م لدراسة أحوال مصر؟", "opts": ["مدرسة الألسن", "الجامعة المصرية", "الحزب الوطني", "المجمع العلمي المصري"], "a": 3, "e": "أنشئ المجمع العلمي عام 1798م.", "n": 17}, {"type": "mcq", "q": "لماذا تعد الحملة الفرنسية بداية الهجمة الاستعمارية الأوروبية على مصر؟", "opts": ["لأنها لم تستخدم القوة", "لأنها كانت آخر حملة أوروبية", "لأنها لم تؤثر في الأزهر", "لأنها أول تدخل أوروبي مباشر في العصر الحديث تلاه التنافس على مصر"], "a": 3, "e": "الفكرة الرئيسة للدرس أنها بداية الهجمة الاستعمارية الأوروبية.", "n": 18}, {"type": "mcq", "q": "أي الإجراءين يمثلان سياسة التقرب معًا؟", "opts": ["فرض الضرائب وإصدار الصحف التبريرية فقط", "منشورات تحترم الإسلام وإنشاء الدواوين", "مصادرة الأموال وقمع الثورتين", "قمع الثورتين وفرض الضرائب"], "a": 1, "e": "المنشورات والدواوين من إجراءات التقرب.", "n": 19}, {"type": "mcq", "q": "الفرنسيون اكتشفوا حجر رشيد في عهد ____.", "opts": ["محمد علي", "الاحتلال البريطاني", "الخديو إسماعيل", "الحملة الفرنسية عام 1799م"], "a": 3, "e": "اكتشف الجنود الفرنسيون الحجر عام 1799م.", "n": 20}, {"type": "mcq", "q": "الذي فك رموز الهيروغليفية العالم الفرنسي ____ عام ____.", "opts": ["شامبليون / 1799م", "نابليون / 1822م", "كليبر / 1800م", "شامبليون / 1822م"], "a": 3, "e": "تم فك الرموز عام 1822م.", "n": 21}, {"type": "mcq", "q": "أي مما يأتي لم يكن من إجراءات تثبيت الأقدام عند الفرنسيين؟", "opts": ["إنشاء الجامعة المصرية", "التقرب من العلماء", "إنشاء الدواوين", "استخدام المطابع للدعاية"], "a": 0, "e": "الجامعة المصرية دعا إليها مصطفى كامل لاحقًا.", "n": 22}, {"type": "mcq", "q": "اصطحب نابليون معه علماء في مجالات مختلفة من أجل ____.", "opts": ["إدارة المعارك", "جمع الضرائب", "تدريس الفرنسية في الأزهر", "دراسة مصر دراسة شاملة"], "a": 3, "e": "اصطحب علماء لدراسة مصر دراسة شاملة.", "n": 23}, {"type": "mcq", "q": "أي عبارة تمثل مظهرًا لسياسة القمع؟", "opts": ["قمع ثورتي القاهرة الأولى والثانية", "دواوين الأعيان", "منشورات تحترم الإسلام", "إنشاء المجمع العلمي"], "a": 0, "e": "قمع الثورتين من مظاهر القمع.", "n": 24}, {"type": "mcq", "q": "اغتيل القائد الفرنسي كليبر على يد سليمان الحلبي عام ____.", "opts": ["1801م", "1800م", "1799م", "1798م"], "a": 1, "e": "اغتاله سليمان الحلبي عام 1800م، أي بين اكتشاف حجر رشيد وجلاء الحملة.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
