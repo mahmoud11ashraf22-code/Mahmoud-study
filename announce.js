@@ -1,4 +1,4 @@
-/* MAHMOUD STUDY: بانر إعلان صغير (منصة الثقافة المالية) - سطر واحد، والتفاصيل بتتفتح بزر. بيتقفل 24 ساعة لو الطالب قفله */
+(function(){try{var K="ms_fab_open",o=localStorage.getItem(K)==="1",b=document.createElement("button");b.id="msFabToggle";b.type="button";b.setAttribute("aria-label","أدوات سريعة");function a(){document.documentElement.classList.toggle("ms-fab-open",o);b.textContent=o?"✕":"＋"}b.onclick=function(){o=!o;try{localStorage.setItem(K,o?"1":"0")}catch(e){}a()};document.body.appendChild(b);a()}catch(e){}})();/* MAHMOUD STUDY: بانر إعلان صغير (منصة الثقافة المالية) - سطر واحد، والتفاصيل بتتفتح بزر. بيتقفل 24 ساعة لو الطالب قفله */
 (function () {
   if (window.__msAdLoaded || document.getElementById('msAdBar')) return; window.__msAdLoaded = 1;
   var KEY = 'ad_fin_x', bar = null, open = false;
