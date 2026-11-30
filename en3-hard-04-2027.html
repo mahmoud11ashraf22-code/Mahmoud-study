@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (17): Vocabulary Unit 2 Leisure Time (صعب) - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (17): Vocabulary Unit 2 Leisure Time (صعب)</h1>
+<p class="sub">تانية ثانوي بكالوريا 2027 | Unit 2: مفردات Leisure Time</p>
+<p class="sub">اختياري (25 سؤال) — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة لكل سؤال لمشاهدة التصحيح الفوري والشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "Which word means \"to copy something exactly or produce something similar\"?", "opts": ["interfere", "replicate", "withdraw", "shimmer"], "a": 1, "e": "replicate = copy exactly or produce something similar.", "n": 1}, {"type": "mcq", "q": "A ____ person pays full, conscious attention to the present moment.", "opts": ["mindful", "sedentary", "cognitive", "addictive"], "a": 0, "e": "mindful = aware of the present moment.", "n": 2}, {"type": "mcq", "q": "\"Sedentary\" describes a lifestyle in which a person ____.", "opts": ["works at night", "exercises daily", "sits down a lot and moves very little", "travels abroad often"], "a": 2, "e": "sedentary = involving much sitting and little exercise.", "n": 3}, {"type": "mcq", "q": "Choose the word that best completes the sentence: \"Doctors warn that a ____ lifestyle increases the risk of heart disease.\"", "opts": ["sedentary", "flexible", "cognitive", "authentic"], "a": 0, "e": "A lack of movement is the risk factor.", "n": 4}, {"type": "mcq", "q": "Which word describes the mental process of thinking, learning and remembering?", "opts": ["cognitive", "sedentary", "passive", "rehearsal"], "a": 0, "e": "cognitive = connected with thinking and understanding.", "n": 5}, {"type": "mcq", "q": "The drama club held a long ____ before the opening night.", "opts": ["withdrawal", "anxiety", "rehearsal", "engagement"], "a": 2, "e": "rehearsal = a practice session before a performance.", "n": 6}, {"type": "mcq", "q": "\"Passive leisure\" is best defined as ____.", "opts": ["playing team sports", "relaxing without much physical or mental effort", "creating art", "volunteering"], "a": 1, "e": "Passive leisure, such as streaming, needs little effort.", "n": 7}, {"type": "mcq", "q": "Which pair of words is closest in meaning?", "opts": ["interfere - help", "withdraw - join in", "struggle to keep up - find it difficult to stay at the same pace", "replicate - invent"], "a": 2, "e": "struggle to keep up = have difficulty moving at the same speed as others.", "n": 8}, {"type": "mcq", "q": "She decided to ____ from the competition because of her injury.", "opts": ["withdraw", "rehearse", "shimmer", "replicate"], "a": 0, "e": "withdraw = take yourself out.", "n": 9}, {"type": "mcq", "q": "Which word is closest in meaning to \"authentic\"?", "opts": ["temporary", "genuine", "artificial", "imaginary"], "a": 1, "e": "authentic = real and genuine.", "n": 10}, {"type": "mcq", "q": "Too much screen time may ____ with your sleep.", "opts": ["withdraw", "shimmer", "replicate", "interfere"], "a": 3, "e": "interfere with = disturb or get in the way of.", "n": 11}, {"type": "mcq", "q": "\"The lake shimmered in the moonlight.\" What does \"shimmered\" mean?", "opts": ["became dirty", "made a loud noise", "froze completely", "shone with a soft, trembling light"], "a": 3, "e": "shimmer = shine with a soft, wavering light.", "n": 12}, {"type": "mcq", "q": "Which sentence uses \"insist\" correctly?", "opts": ["He insisted paying for the tickets.", "He insisted to pay for the tickets.", "He insisted for pay the tickets.", "He insisted on paying for the tickets."], "a": 3, "e": "insist on + -ing.", "n": 13}, {"type": "mcq", "q": "Learners with high ____ often forget what they know during an exam.", "opts": ["anxiety", "flexibility", "mindfulness", "engagement"], "a": 0, "e": "anxiety = an uncomfortable feeling of worry.", "n": 14}, {"type": "mcq", "q": "The company wants more ____ from its customers; it hopes they will take an active interest.", "opts": ["interference", "rehearsal", "engagement", "withdrawal"], "a": 2, "e": "engagement = active involvement.", "n": 15}, {"type": "mcq", "q": "Choose the best collocation: \"She tried to ____ a healthy balance between screen time and sleep.\"", "opts": ["set", "hit", "strike", "drag"], "a": 2, "e": "strike a balance is a fixed collocation.", "n": 16}, {"type": "mcq", "q": "Choose the best collocation: \"Spending too much time online can ____ a negative effect on mental health.\"", "opts": ["give", "do", "make", "have"], "a": 3, "e": "have an effect is the usual collocation.", "n": 17}, {"type": "mcq", "q": "\"Leisure spectrum\" in the unit refers to ____.", "opts": ["a type of light", "the range of activities from passive to active", "a sports league", "a school timetable"], "a": 1, "e": "The leisure spectrum puts leisure activities from relaxing to active.", "n": 18}, {"type": "mcq", "q": "Which activity is the most \"sedentary\"?", "opts": ["streaming a series", "cycling", "playing football", "swimming"], "a": 0, "e": "Streaming involves sitting still.", "n": 19}, {"type": "mcq", "q": "The adjective \"sociable\" describes someone who ____.", "opts": ["speaks little", "works alone", "enjoys being with other people", "avoids people"], "a": 2, "e": "sociable = friendly and fond of company.", "n": 20}, {"type": "mcq", "q": "Which word is the odd one out?", "opts": ["football", "withdrawal", "cycling", "swimming"], "a": 1, "e": "Football, swimming and cycling are activities; withdrawal is not.", "n": 21}, {"type": "mcq", "q": "\"Cognitive flexibility\" is the ability to ____.", "opts": ["run fast", "sleep deeply", "play an instrument", "adapt your thinking to new situations"], "a": 3, "e": "flexibility = ability to change or adapt easily.", "n": 22}, {"type": "mcq", "q": "Which statement about creative hobbies is supported by the unit?", "opts": ["They replace sleep.", "They are only for experts.", "They harm concentration.", "They are linked to improved cognitive flexibility."], "a": 3, "e": "Creative hobbies are linked by neuroscientists to improved cognitive flexibility.", "n": 23}, {"type": "mcq", "q": "A \"ram-headed sphinx\" is a statue with ____.", "opts": ["a human body and a ram's head", "a ram's body and a lion's head", "a falcon's body and a lion's head", "a lion's body and a ram's head"], "a": 3, "e": "It has a lion's body and a ram's head.", "n": 24}, {"type": "mcq", "q": "\"Dynasties\" are ____.", "opts": ["large temples", "series of rulers from the same family", "ancient museums", "types of statues"], "a": 1, "e": "dynasty = a series of rulers from the same family who rule a country over a long time.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
