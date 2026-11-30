@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (19): Prepositions of Place & Time (صعب) - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (19): Prepositions of Place & Time (صعب)</h1>
+<p class="sub">تانية ثانوي بكالوريا 2027 | Unit 3: حروف الجر للمكان والزمن</p>
+<p class="sub">اختياري (25 سؤال) — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة لكل سؤال لمشاهدة التصحيح الفوري والشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "The Rosetta Stone was found ____ 1799 near the town of Rashid.", "opts": ["on", "during", "in", "at"], "a": 2, "e": "in + year.", "n": 1}, {"type": "mcq", "q": "The Grand Egyptian Museum opened to the public ____ 4 November 2025.", "opts": ["on", "at", "by", "in"], "a": 0, "e": "on + a full date.", "n": 2}, {"type": "mcq", "q": "The guided tour starts ____ half past nine, so please be on time.", "opts": ["at", "in", "on", "by"], "a": 0, "e": "at + a clock time.", "n": 3}, {"type": "mcq", "q": "We reached the temple ____ dawn, before the crowds arrived.", "opts": ["on", "in", "during", "at"], "a": 3, "e": "at dawn is a fixed phrase.", "n": 4}, {"type": "mcq", "q": "The guide stood ____ front of the group and explained the inscription.", "opts": ["on", "by", "in", "at"], "a": 2, "e": "in front of.", "n": 5}, {"type": "mcq", "q": "The Karnak complex stands ____ the east bank of the Nile.", "opts": ["in", "on", "by the", "at"], "a": 1, "e": "on the bank of a river.", "n": 6}, {"type": "mcq", "q": "The scribes wrote their records ____ papyrus.", "opts": ["in", "on", "with", "at"], "a": 1, "e": "write on papyrus (a surface).", "n": 7}, {"type": "mcq", "q": "The ancient city was surrounded ____ high stone walls.", "opts": ["in", "with", "from", "by"], "a": 3, "e": "passive + by.", "n": 8}, {"type": "mcq", "q": "The temple was built ____ the reign of Ramesses II.", "opts": ["on", "at", "by", "during"], "a": 3, "e": "during + a period of time.", "n": 9}, {"type": "mcq", "q": "They worked from sunrise ____ sunset every day.", "opts": ["at", "since", "until", "during"], "a": 2, "e": "from ... until/till.", "n": 10}, {"type": "mcq", "q": "She has worked as a curator ____ 2015.", "opts": ["from", "for", "during", "since"], "a": 3, "e": "since + a point in time.", "n": 11}, {"type": "mcq", "q": "The exhibition will last ____ three months.", "opts": ["during", "for", "since", "on"], "a": 1, "e": "for + a length of time.", "n": 12}, {"type": "mcq", "q": "____ the end of the tour, we bought some souvenirs.", "opts": ["By the", "In", "On", "At"], "a": 3, "e": "at the end of.", "n": 13}, {"type": "mcq", "q": "The discovery was made ____ the nineteenth century.", "opts": ["at", "in", "on", "by"], "a": 1, "e": "in + century.", "n": 14}, {"type": "mcq", "q": "Hieroglyphs were used ____ more than three thousand years.", "opts": ["for", "in", "since", "during"], "a": 0, "e": "for + length of time.", "n": 15}, {"type": "mcq", "q": "Correct the error: \"The statue stands in the entrance of the museum.\"", "opts": ["at the entrance", "to the entrance", "on the entrance", "by the entrance of"], "a": 0, "e": "A specific point is at the entrance.", "n": 16}, {"type": "mcq", "q": "Correct the error: \"The coins were displayed during the glass case.\"", "opts": ["by the glass case", "at the glass case", "in the glass case", "on the glass case"], "a": 2, "e": "during is for time; a glass case is a container, so in.", "n": 17}, {"type": "mcq", "q": "Choose the correct sentence.", "opts": ["The tour starts at nine and ends in the afternoon.", "The tour starts at nine and ends on the afternoon.", "The tour starts on nine and ends in afternoon.", "The tour starts in nine and ends at the afternoon."], "a": 0, "e": "at + clock time; in the afternoon.", "n": 18}, {"type": "mcq", "q": "Choose the correct sentence.", "opts": ["The festival takes place in July at the first Friday.", "The festival takes place on July in the first Friday.", "The festival takes place at July in the first Friday.", "The festival takes place in July on the first Friday."], "a": 3, "e": "in + month; on + day.", "n": 19}, {"type": "mcq", "q": "Choose the correct sentence.", "opts": ["We walked along the Nile and then in the bridge.", "We walked along the Nile and then across the bridge.", "We walked across the Nile and then on the bridge.", "We walked on the Nile and then along the bridge."], "a": 1, "e": "along a river; across a bridge or an area.", "n": 20}, {"type": "mcq", "q": "Which sentence uses \"for\" correctly?", "opts": ["The museum has been closed for 2020.", "The museum has been closed for last week.", "The museum has been closed for two weeks.", "The museum has been closed for Monday."], "a": 2, "e": "for + length of time.", "n": 21}, {"type": "mcq", "q": "Which sentence uses \"since\" correctly?", "opts": ["He has studied history since three years.", "He has studied history since two hours.", "He has studied history since a long time.", "He has studied history since he was twelve."], "a": 3, "e": "since + a point in time or a clause.", "n": 22}, {"type": "mcq", "q": "Which of the following is a gerund or an infinitive error?", "opts": ["He avoided touching the artifacts.", "We decided to take a tour.", "I am looking forward to see the new gallery.", "She enjoys visiting museums."], "a": 2, "e": "look forward to + -ing, so \"to see\" is wrong.", "n": 23}, {"type": "mcq", "q": "Choose the best answer: \"She is fed up ____ waiting in the queue.\"", "opts": ["with", "of", "to", "from"], "a": 0, "e": "fed up with.", "n": 24}, {"type": "mcq", "q": "Choose the best answer: \"They have little confidence ____ the old map.\"", "opts": ["on", "in", "to", "at"], "a": 1, "e": "confidence in.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
