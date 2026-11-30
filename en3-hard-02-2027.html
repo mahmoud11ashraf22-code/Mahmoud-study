@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (15): Narrative Tenses (صعب) - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (15): Narrative Tenses (صعب)</h1>
+<p class="sub">تانية ثانوي بكالوريا 2027 | Unit 2: الأزمنة السردية</p>
+<p class="sub">اختياري (25 سؤال) — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة لكل سؤال لمشاهدة التصحيح الفوري والشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "By the time the ambulance arrived, the injured cyclist ____ consciousness.", "opts": ["had lost", "has lost", "was losing", "lost"], "a": 0, "e": "Past perfect for an action completed before another past action.", "n": 1}, {"type": "mcq", "q": "When I phoned her, she ____ for the exam for three hours.", "opts": ["had been studying", "has studied", "was studied", "studied"], "a": 0, "e": "Past perfect continuous stresses duration up to a past moment.", "n": 2}, {"type": "mcq", "q": "While the guide ____ the history of the temple, a tourist fainted.", "opts": ["had explained", "has explained", "was explaining", "explained"], "a": 2, "e": "Past continuous for the longer background action interrupted by a short one.", "n": 3}, {"type": "mcq", "q": "He was exhausted because he ____ since dawn.", "opts": ["was walking", "has walked", "walked", "had been walking"], "a": 3, "e": "Past perfect continuous explains a past state with a cause that lasted for some time.", "n": 4}, {"type": "mcq", "q": "After she ____ her homework, she went out to play.", "opts": ["finishes", "has finished", "was finishing", "had finished"], "a": 3, "e": "After + past perfect, then past simple.", "n": 5}, {"type": "mcq", "q": "We ____ the lake before the storm began to build.", "opts": ["had left", "were leaving", "leave", "have left"], "a": 0, "e": "Leaving finished before the storm began.", "n": 6}, {"type": "mcq", "q": "As soon as the teacher entered, the students ____ talking.", "opts": ["have stopped", "stopped", "had been stopping", "were stopped"], "a": 1, "e": "Two quick consecutive past actions use the past simple.", "n": 7}, {"type": "mcq", "q": "I ____ the film for ten minutes when I realised I had seen it before.", "opts": ["was watched", "watch", "have watched", "had been watching"], "a": 3, "e": "Past perfect continuous with for + period.", "n": 8}, {"type": "mcq", "q": "When we were young, we ____ to the sea every Friday.", "opts": ["would go", "would have gone", "had been going", "were going"], "a": 0, "e": "would + base verb describes a repeated past habit.", "n": 9}, {"type": "mcq", "q": "He ____ in Aswan before he moved to Cairo in 2015.", "opts": ["lives", "has lived", "was living", "had lived"], "a": 3, "e": "Past perfect for the earlier situation.", "n": 10}, {"type": "mcq", "q": "She ____ on the phone when the doorbell rang, so she did not answer at once.", "opts": ["was talking", "had talked", "talked", "has talked"], "a": 0, "e": "Past continuous for the action in progress.", "n": 11}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["By the time we had got to the stadium, the gates closed.", "By the time we got to the stadium, the gates had closed.", "By the time we got to the stadium, the gates were closing since an hour.", "By the time we got to the stadium, the gates have closed."], "a": 1, "e": "By the time + past simple, main clause in the past perfect.", "n": 12}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["I was never seeing such a beautiful sunset until I visited Siwa.", "I had never seen such a beautiful sunset until I visited Siwa.", "I never have seen such a beautiful sunset until I visited Siwa.", "I had never saw such a beautiful sunset until I visited Siwa."], "a": 1, "e": "Until + past simple, with had never + past participle.", "n": 13}, {"type": "mcq", "q": "\"He had been waiting for an hour when the bus finally came.\" Which sentence has the same meaning?", "opts": ["He waited for the bus after it came for an hour.", "The bus had come before he was waiting.", "The bus came after he had waited for an hour.", "He was waiting for an hour after the bus came."], "a": 2, "e": "The waiting lasted an hour and ended when the bus came.", "n": 14}, {"type": "mcq", "q": "Choose the sentence that uses the narrative tenses correctly.", "opts": ["The sun was setting as we reached the village, and the streets had emptied.", "The sun was setting as we had reached the village, and the streets empty.", "The sun set as we were reached the village, and the streets had been emptying.", "The sun had set as we were reaching the village, and the streets emptied."], "a": 0, "e": "Background in the past continuous, earlier completed result in the past perfect.", "n": 15}, {"type": "mcq", "q": "They ____ to Alexandria for hours when the car broke down.", "opts": ["were drive", "have driven", "had been driving", "had driven"], "a": 2, "e": "Long action before the break-down: past perfect continuous.", "n": 16}, {"type": "mcq", "q": "While she ____ the door, she heard a strange noise behind her.", "opts": ["locks", "has locked", "was locking", "had locked"], "a": 2, "e": "While + past continuous for the action in progress.", "n": 17}, {"type": "mcq", "q": "It ____ all night, so the roads were flooded in the morning.", "opts": ["has rained", "rained", "had been raining", "was rained"], "a": 2, "e": "Cause and duration: past perfect continuous.", "n": 18}, {"type": "mcq", "q": "Hardly ____ the room when the phone rang.", "opts": ["he entered", "he had entered", "did he entered", "had he entered"], "a": 3, "e": "Hardly + inverted past perfect + when + past simple.", "n": 19}, {"type": "mcq", "q": "No sooner had she sat down ____ the lights went out.", "opts": ["when", "than", "as soon", "that"], "a": 1, "e": "No sooner ... than.", "n": 20}, {"type": "mcq", "q": "Only after he ____ the letter did he understand the problem.", "opts": ["has been reading", "reads", "had read", "was reading"], "a": 2, "e": "Only after + inverted auxiliary; earlier action in the past perfect.", "n": 21}, {"type": "mcq", "q": "The students ____ quietly when the headmaster walked into the hall, so he praised them.", "opts": ["have been working", "were working", "work", "had worked"], "a": 1, "e": "Past continuous for an action in progress at a past moment.", "n": 22}, {"type": "mcq", "q": "Which sentence is correct?", "opts": ["While she was cooked, the electricity went off.", "While she had cooked, the electricity went off.", "While she cooked, the electricity was going off.", "While she was cooking, the electricity went off."], "a": 3, "e": "The longer action uses the past continuous and the interruption uses the past simple.", "n": 23}, {"type": "mcq", "q": "Which list puts these events in the correct chronological order? (Alexander the Great founds Alexandria / King Narmer unites Egypt / Champollion deciphers the Rosetta Stone / The Egyptian Museum in Cairo is founded)", "opts": ["Champollion, Narmer, Alexander, the Egyptian Museum", "Narmer, Alexander, Champollion, the Egyptian Museum", "Alexander, Narmer, the Egyptian Museum, Champollion", "Narmer, Alexander, the Egyptian Museum, Champollion"], "a": 1, "e": "Narmer c. 3100 BC, Alexandria 332 BC, Rosetta Stone 1822 AD, Egyptian Museum 1858 AD.", "n": 24}, {"type": "mcq", "q": "According to the Unit 3 timeline, how many years passed between Champollion deciphering the Rosetta Stone (1822 AD) and the founding of the Egyptian Museum in Cairo (1858 AD)?", "opts": ["63", "46", "26", "36"], "a": 3, "e": "1858 minus 1822 equals 36.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
