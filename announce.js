@@ -89,7 +89,7 @@ function build(){
   var t='';
   t+='<section class="bn-hero"><div class="bn-orb o1"></div><div class="bn-orb o2"></div>'
    +'<div class="bn-top"><div class="bn-hi"><small id="bnHi"></small><h2 id="bnNm"></h2></div>'
-   +'<div class="bn-ring"><svg viewBox="0 0 100 100"><circle class="r0" cx="50" cy="50" r="42"/><circle class="r1" id="bnArc" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg><div><b id="bnPct">0</b><small>\u0627\u0644\u064A\u0648\u0645</small></div></div></div>'
+   +'<div class="bn-ring"><svg viewBox="0 0 100 100"><circle class="r0" cx="50" cy="50" r="42"/><circle class="r1" id="bnArc" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg><div><b id="bnPct">0</b><small>\u062C\u0627\u0647\u0632\u064A\u062A\u0643</small></div></div></div>'
    +'<div class="bn-stats"><div><i>'+ic('flame',18)+'</i><b id="bnS">0</b><small>\u064A\u0648\u0645 \u0645\u062A\u0648\u0627\u0635\u0644</small></div><div><i>'+ic('star',18)+'</i><b id="bnP">0</b><small>\u0646\u0642\u0637\u0629</small></div><div><i>'+ic('clock',18)+'</i><b id="bnD">\u2014</b><small>\u064A\u0648\u0645 \u0644\u0644\u0627\u0645\u062A\u062D\u0627\u0646</small></div></div>'
    +'<div class="bn-cta"><button type="button" class="bn-go" onclick="go(\'exams\')">'+ic('exam',20)+'<span>\u0627\u0628\u062F\u0623 \u0627\u0645\u062A\u062D\u0627\u0646</span></button><button type="button" class="bn-foc" aria-label="\u062C\u0644\u0633\u0629 \u062A\u0631\u0643\u064A\u0632" onclick="go(\'focus\')">'+ic('clock',22)+'</button></div></section>';
   t+='<button type="button" class="bn-mission" id="bnMis"><div class="bn-mi">'+ic('bolt',26)+'</div><div class="bn-mt"><b>\u0645\u0647\u0645\u062A\u0643 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629</b><small>\u062D\u0644 \u062A\u062D\u062F\u064A \u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0643\u0633\u0628 \u0646\u0642\u0637</small><span class="bn-dots" id="bnDots"><i></i><i></i><i></i></span></div><div class="bn-ar">'+ic('left',22)+'</div></button>';
@@ -104,19 +104,34 @@ function build(){
   document.getElementById('bnMis').onclick=function(){var g=document.getElementById('pxGo');if(g)g.click();else go('exams')};
   sync();
 }
+function real(){
+  try{
+    var n=function(x){x=Number(x);return isFinite(x)?x:0};
+    var d=(typeof loadDB==='function'&&loadDB())||{},a=(typeof arenaGet==='function'&&arenaGet());a=(a&&a.st)||{};
+    var pts=n(a.points),str=n(a.streak),ex=n(a.exams);
+    var subs=d.subjects||[],left=0;subs.forEach(function(x){left+=Math.max(0,n(x.backlog)-n(x.backlogDone))});
+    left=Math.max(left,Math.max(0,n(d.backlogTotal)-n(d.backlogDone)));
+    var tot=n(d.backlogTotal)||subs.reduce(function(t,x){return t+n(x.backlog)},0),bd=Math.max(0,tot-left);
+    var tasks=d.tasks||[],open=tasks.filter(function(t){return !t.done}).length,dn=tasks.length-open;
+    var foc=d.focus?n(d.focus.minutes):0;
+    var p=Math.min(str,7)/7*20+Math.min(ex,8)/8*25+(tot>0?bd/tot:0)*25+Math.min(foc,300)/300*15+(open+dn>0?dn/(open+dn):0)*15;
+    var days=null,ed=d.profile&&d.profile.examDate;if(ed){var t=new Date(ed+'T00:00:00');if(!isNaN(t))days=Math.ceil((t-new Date())/86400000)}
+    return{points:pts,streak:str,days:days,ready:Math.round(Math.max(0,Math.min(100,p)))};
+  }catch(e){return null}
+}
 function sync(){
   var b=document.getElementById('msBento');if(!b)return;
   var set=function(id,v){var e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
   set('bnHi',stripE(tx('v3hi'))||'\u0623\u0647\u0644\u0627\u064B');set('bnNm',stripE(tx('v3nm'))||'\u0623\u0647\u0644\u0627\u064B \u064A\u0627 \u0628\u0637\u0644');
-  set('bnS',tx('v3s')||'0');set('bnP',tx('v3p')||'0');set('bnD',tx('v3d')||'\u2014');
-  var pct=0,g=document.getElementById('dailyGoalCard');if(g){var m=(g.textContent||'').match(/(\d{1,3})\s*%/);if(m)pct=Math.min(100,+m[1])}
+  var st=real();
+  set('bnS',String(st?st.streak:(tx('v3s')||'0')));set('bnP',String(st?st.points:(tx('v3p')||'0')));
+  var dd=st&&st.days!=null?st.days:null;set('bnD',dd!=null?String(Math.max(0,dd)):(tx('v3d')||'\u2014'));
+  var pct=0;if(st){pct=st.ready}else{var g0=document.getElementById('dailyGoalCard');if(g0){var m=(g0.textContent||'').match(/(\d{1,3})\s*%/);if(m)pct=Math.min(100,+m[1])}}
   var px=document.getElementById('pxToday'),done=0;
   if(px){Array.prototype.forEach.call(px.querySelectorAll('span'),function(s){if((s.textContent||'').indexOf('\u2705')>-1)done++})}
   var dots=document.querySelectorAll('#bnDots i');for(var i=0;i<dots.length;i++)dots[i].className=i<done?'on':'';
-  if(!pct&&done)pct=Math.round(done/3*100);
   set('bnPct',pct+'%');var arc=document.getElementById('bnArc');if(arc){var C=2*Math.PI*42;arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C*(1-pct/100)}
   var q=tx('v3q').replace('\u0641\u0643\u0631\u0629 \u0627\u0644\u064A\u0648\u0645','').replace(/^[\s\p{Extended_Pictographic}\uFE0F]+/u,'').trim();set('bnQ',q);
-  var gm=g&&g.querySelector('button');
 }
 var PAL=[[/\u062A\u0627\u0631\u064A\u062E/,'#ffb020','#ff7a3c'],[/\u0641\u064A\u0632\u064A\u0627/,'#2f7bff','#5b4bff'],[/\u0643\u064A\u0645\u064A\u0627/,'#14b8a6','#2ee6a6'],[/\u0646\u062D\u0648|\u0639\u0631\u0628|\u0628\u0644\u0627\u063A|\u0646\u0635\u0648\u0635|\u0625\u0645\u0644\u0627\u0621|\u0627\u0645\u0644\u0627\u0621|\u0646\u0639\u062A/,'#ff5d8f','#ff8a5c'],[/\u0625\u0646\u062C\u0644\u064A\u0632|\u0627\u0646\u062C\u0644\u064A\u0632|English|grammar/i,'#1fb6c9','#2f7bff'],[/\u0645\u062D\u0627\u0633\u0628|\u0625\u062F\u0627\u0631|\u0623\u0639\u0645\u0627\u0644|\u0627\u0639\u0645\u0627\u0644/,'#8b7bff','#a06bff'],[/\u0641\u0631\u0646\u0633|\u0623\u0644\u0645\u0627\u0646|\u0625\u064A\u0637\u0627\u0644/,'#f06292','#ba68c8'],[/\u0623\u062D\u064A\u0627\u0621|\u0627\u062D\u064A\u0627\u0621/,'#3ccf6e','#12a37f']];
 function pal(s){for(var i=0;i<PAL.length;i++)if(PAL[i][0].test(s))return PAL[i].slice(1);return['#6a5cff','#8b7bff']}
