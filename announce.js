@@ -6,3 +6,39 @@ try{var s=document.createElement("style");s.textContent="#msWel{position:fixed;i
 var d=document.createElement("div");d.id="msWel";d.innerHTML='<div class="a">MAHMOUD STUDY</div><div class="b">Developer<br>Mahmoud Ashraf</div><div class="c">welcomes you</div><div class="d"></div>';
 (document.body||document.documentElement).appendChild(d);
 setTimeout(function(){d.className="o"},3000);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},3800)}catch(e){}})();
+
+/* MAHMOUD STUDY premium layer v1: simplify without removing anything (extras sit behind "show more") */
+(function(){
+if(window.__msPrem)return;window.__msPrem=1;
+function setup(id,keep,label){
+  var sec=document.getElementById(id);if(!sec||sec.__pm)return;sec.__pm=1;
+  var btn=document.createElement('button');btn.type='button';btn.className='pm-more';btn.id='pm-'+id;
+  btn.innerHTML='<span>'+label+'</span><i>\u2304</i>';
+  btn.onclick=function(){var o=sec.classList.toggle('pm-open');btn.classList.toggle('on',o)};
+  var q=0;
+  function run(){q=0;var last=null,any=false;
+    Array.prototype.forEach.call(sec.children,function(c){if(c===btn)return;var k=false;try{k=keep(c)}catch(e){}
+      c.classList.toggle('pm-x',!k);if(k)last=c;else any=true});
+    btn.style.display=any?'':'none';
+    var want=last?last.nextSibling:sec.firstChild;
+    if(btn.parentNode!==sec||btn.previousSibling!==last)sec.insertBefore(btn,want);}
+  function sched(){if(q)return;q=requestAnimationFrame(run)}
+  new MutationObserver(sched).observe(sec,{childList:true});run();
+}
+function tiles(){
+  var cc=document.getElementById('v3cc');if(!cc)return;var g=cc.querySelector('.v3-tiles');if(!g)return;
+  function add(page,ico,t,s){if(g.querySelector('[onclick="go(\''+page+'\')"]'))return;
+    var b=document.createElement('button');b.className='v3-tile';b.setAttribute('onclick',"go('"+page+"')");
+    b.innerHTML='<i>'+ico+'</i><b>'+t+'</b><small>'+s+'</small>';g.insertBefore(b,g.firstChild)}
+  add('videos','\uD83C\uDFAC','\u0627\u0644\u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A','\u0634\u0631\u0648\u062D\u0627\u062A');
+  add('planner','\uD83D\uDDD3\uFE0F','\u062C\u062F\u0648\u0644 \u0627\u0644\u0645\u0630\u0627\u0643\u0631\u0629','\u0646\u0638\u0651\u0645 \u064A\u0648\u0645\u0643');
+}
+function init(){
+  setup('home',function(c){return c.id==='v3cc'},'\u0639\u0631\u0636 \u0627\u0644\u0645\u0632\u064A\u062F');
+  setup('more',function(c){return c.tagName==='H1'||c.classList.contains('sub')||c.classList.contains('ar-entry')||c.classList.contains('dev-card')},'\u0623\u062F\u0648\u0627\u062A \u0625\u0636\u0627\u0641\u064A\u0629');
+  setup('videos',function(c){return c.tagName==='H1'||c.classList.contains('sub')||!c.querySelector('#videoTitle')},'\uFF0B \u0625\u0636\u0627\u0641\u0629 \u0641\u064A\u062F\u064A\u0648');
+  tiles();
+}
+init();
+var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;init()},150)}).observe(document.body,{childList:true,subtree:true});
+})();
