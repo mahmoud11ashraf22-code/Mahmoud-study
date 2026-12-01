@@ -216,7 +216,7 @@ function enhance(box){
     prevKey=k;prevAuthor=author;
   });
   var sigStr=sig.join(';');
-  if(sigStr!==box.__fxSig){
+  if(sigStr!==box.__fxSig||(seps.length&&!box.querySelector(':scope > .fx-day'))){
     box.__fxSig=sigStr;
     [].slice.call(box.querySelectorAll(':scope > .fx-day')).forEach(function(n){n.remove()});
     seps.forEach(function(s){
