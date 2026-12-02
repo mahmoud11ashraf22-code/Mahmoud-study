@@ -510,3 +510,24 @@ function goal(){var e=document.getElementById('goalPct');if(!e)return;var v=pars
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){hero();podium();goal();wall();milestone()},150)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 setTimeout(function(){hero();podium();wall();if(lsget('ms_ms')===null){var p=pts(),h=0;ms.forEach(function(m){if(p>=m[0])h=m[0]});lsset('ms_ms',String(h))}},1800);
 }catch(e){}})();
+
+;(function(){try{
+if(window.__msApp3)return;window.__msApp3=1;
+var st=document.createElement('style');st.textContent='#msChips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:4px 0 10px;position:sticky;top:0;z-index:30;scrollbar-width:none;-webkit-overflow-scrolling:touch}#msChips::-webkit-scrollbar{display:none}#msChips button{flex:none;border:1.5px solid rgba(128,128,160,.35);background:rgba(128,128,160,.12);color:inherit;border-radius:99px;padding:7px 15px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .18s}#msChips button small{opacity:.65;margin-right:4px;font-weight:700}#msChips button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.4)}#exams .card.msfx{display:none!important}.page>h1{font-weight:900;letter-spacing:-.2px}.card h2{line-height:1.65}';
+document.head.appendChild(st);
+var subs=[['كل الامتحانات',''],['⭐ مستوى رفيع','رفيع'],['فيزياء','فيزياء'],['كيمياء','كيمياء'],['رياضيات','رياض|تفاضل|تكامل|جبر|متتاب'],['برمجة','برمج|شبك'],['إدارة أعمال','إدارة|ادارة'],['محاسبة','محاسب|القيد|دفتر'],['علم نفس','نفس'],['فرنسي','فرنس|Unité'],['إنجليزي','إنجليز|انجليز|English|Gerund|Narrative|Vocab'],['عربي','عربي|نحو|بلاغة|النعت'],['تاريخ','تاريخ']];
+var cur=0;
+function cards(){var ex=document.getElementById('exams');return ex?[].slice.call(ex.querySelectorAll(':scope > .card')):[]}
+function isExam(c){return !!c.querySelector('a[href$=".html"],a[href*=".html?"]')}
+function title(c){var h=c.querySelector('h2');return h?h.textContent:''}
+function apply(){var cs=cards(),re=subs[cur][1]?new RegExp(subs[cur][1]):null;cs.forEach(function(c){var show=!re||(isExam(c)&&re.test(title(c)));c.classList.toggle('msfx',!show)});
+ var bar=document.getElementById('msChips');if(bar){[].forEach.call(bar.children,function(b,i){b.classList.toggle('on',i===cur)})}}
+function build(){var ex=document.getElementById('exams');if(!ex)return;var bar=document.getElementById('msChips');var cs=cards().filter(isExam);
+ if(!bar){bar=document.createElement('div');bar.id='msChips';var sub=ex.querySelector('.sub');(sub||ex.firstChild).parentNode.insertBefore(bar,sub?sub.nextSibling:ex.firstChild)}
+ var sig=cs.length;if(bar.__n===sig)return;bar.__n=sig;
+ bar.innerHTML=subs.map(function(s,i){var n=s[1]?cs.filter(function(c){return new RegExp(s[1]).test(title(c))}).length:cs.length;return n||i===0?'<button data-i="'+i+'">'+s[0]+'<small>'+n+'</small></button>':''}).join('');
+ [].forEach.call(bar.children,function(b){b.onclick=function(){cur=+b.getAttribute('data-i');apply();var f=cards().filter(function(c){return !c.classList.contains('msfx')})[0];try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}});
+ apply()}
+var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){build();if(cur)apply()},200)}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(build,1200);
+}catch(e){}})();
