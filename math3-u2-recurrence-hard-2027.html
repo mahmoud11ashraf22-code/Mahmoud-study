@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الرياضيات (8): الفروق وعلاقات التكرار والاستقراء - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الرياضيات (8): الفروق وعلاقات التكرار والاستقراء - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الثاني: الدروس 15 إلى 26</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "الحد العام للمتتابعة 2 ، 5 ، 10 ، 17 ، 26 ، ... ثم حدها الثاني عشر ____.", "opts": ["133", "156", "144", "145"], "a": 3, "e": "الفروق الثانية ثابتة = 2 فالحد n² + 1 و T₁₂ = 145.", "n": 1}, {"type": "mcq", "q": "الحد العاشر في المتتابعة 3 ، 8 ، 15 ، 24 ، ... ____.", "opts": ["121", "120", "100", "99"], "a": 1, "e": "الحد العام n² + 2n فعند 10 يكون 120.", "n": 2}, {"type": "mcq", "q": "المتتابعة 1 ، 4 ، 10 ، 20 ، 35 ، ... الحد الثامن ____.", "opts": ["165", "84", "100", "120"], "a": 3, "e": "الفروق الثالثة ثابتة والحد العام n(n+1)(n+2) ÷ 6 فيكون 8×9×10÷6 = 120.", "n": 3}, {"type": "mcq", "q": "متتابعة فيها a₁ = 3 و a_(n+1) = 2 a_n − 1. قيمة a₅ ____.", "opts": ["33", "31", "25", "47"], "a": 0, "e": "3 ، 5 ، 9 ، 17 ، 33.", "n": 4}, {"type": "mcq", "q": "متتابعة فيها a₁ = 1 و a_(n+1) = a_n + 2n. قيمة a₁₀ ____.", "opts": ["81", "91", "90", "100"], "a": 1, "e": "a_n = n² − n + 1 فعند 10: 91.", "n": 5}, {"type": "mcq", "q": "متتابعة هندسية بعلاقة a_(n+1) = 3 a_n وحدها الثالث 54. حدها السادس ____.", "opts": ["4374", "1458", "486", "162"], "a": 1, "e": "a₁ = 6 ثم a₆ = 6 × 3⁵ = 1458.", "n": 6}, {"type": "mcq", "q": "a₁ = 2 و a₂ = 3 و a_(n+2) = a_(n+1) + a_n. قيمة a₇ ____.", "opts": ["21", "55", "34", "29"], "a": 2, "e": "2 ، 3 ، 5 ، 8 ، 13 ، 21 ، 34.", "n": 7}, {"type": "mcq", "q": "a₁ = 1 و a₂ = 2 و a_(n+2) = a_(n+1) × a_n. قيمة a₆ ____.", "opts": ["32", "16", "12", "64"], "a": 0, "e": "1 ، 2 ، 2 ، 4 ، 8 ، 32.", "n": 8}, {"type": "mcq", "q": "في خطوة الاستقراء الرياضي لإثبات 1 + 3 + ... + (2n − 1) = n² نفترض صحتها عند n = k ونثبت أن ____.", "opts": ["n² عند k + 1 تعطي (k + 1)² بإضافة الحد (2k + 1) إلى k²", "k² + 1 = (k + 1)²", "المجموع عند k يساوي k + 1", "المجموع صحيح لكل n بالتجريب"], "a": 0, "e": "k² + (2k + 1) = (k + 1)².", "n": 9}, {"type": "mcq", "q": "لإثبات أن 3^(2n) − 1 يقبل القسمة على 8 بالاستقراء، الخطوة الاستقرائية تستخدم أن 3^(2k+2) − 1 = ____.", "opts": ["9 (3^(2k) + 1) − 8", "(3^(2k) − 1) + 8k", "3 (3^(2k) − 1) + 2", "9 (3^(2k) − 1) + 8"], "a": 3, "e": "9 × 3^(2k) − 1 = 9 (3^(2k) − 1) + 8 فكلا الحدين يقبل القسمة على 8.", "n": 10}, {"type": "mcq", "q": "Σ r(r+1) من r = 1 إلى n يساوي n(n+1)(n+2) ÷ 3. قيمته عند n = 5 ____.", "opts": ["55", "105", "70", "60"], "a": 2, "e": "5 × 6 × 7 ÷ 3 = 70.", "n": 11}, {"type": "mcq", "q": "التحقق من صحة عبارة عند n = 1 و2 و3 فقط ____.", "opts": ["لا يكفي لإثبات صحتها لكل n", "هو الخطوة الاستقرائية", "يثبت أنها خاطئة", "يكفي دائمًا"], "a": 0, "e": "لا بد من خطوة الاستقراء أو برهان عام.", "n": 12}, {"type": "mcq", "q": "العبارة \"n² + n + 41 عدد أولي لكل عدد طبيعي n\" ____.", "opts": ["صحيحة لأنها تصح لأول 30 عددًا", "صحيحة بالاستقراء", "خاطئة لأن n = 40 مثال مضاد (1681 = 41²)", "لا يمكن تقرير صحتها"], "a": 2, "e": "مثال مضاد واحد يكفي لنفي العبارة العامة.", "n": 13}, {"type": "mcq", "q": "مجموع مربعات أول 4 أعداد طبيعية ____.", "opts": ["20", "100", "55", "30"], "a": 3, "e": "1 + 4 + 9 + 16 = 30.", "n": 14}, {"type": "mcq", "q": "في إثبات 1 + 2 + ... + n = n(n+1)/2 بالاستقراء، المطلوب عند k + 1 ____.", "opts": ["(k+1)²/2", "k(k+1)/2 + 1", "k(k+2)/2", "(k+1)(k+2)/2"], "a": 3, "e": "k(k+1)/2 + (k+1) = (k+1)(k+2)/2.", "n": 15}, {"type": "mcq", "q": "علاقة التكرار التي تعبر عن متتابعة حسابية أساسها d ____.", "opts": ["a_(n+1) = a_n + d", "a_(n+1) = a_n − n", "a_(n+1) = d a_n", "a_(n+1) = a_n²"], "a": 0, "e": "جمع مقدار ثابت.", "n": 16}, {"type": "mcq", "q": "a₁ = 5 و a_(n+1) = a_n − 3. قيمة a₂₀ ____.", "opts": ["−57", "−49", "−52", "−55"], "a": 2, "e": "a₂₀ = 5 + 19 × (−3) = −52.", "n": 17}, {"type": "mcq", "q": "a₁ = 64 و a_(n+1) = a_n ÷ 2. قيمة a₈ ____.", "opts": ["0.25", "0.5", "1", "2"], "a": 1, "e": "a₈ = 64 ÷ 2⁷ = 0.5.", "n": 18}, {"type": "mcq", "q": "متتابعة حدها العام n³ + n، فالفروق الثابتة تظهر عند ____.", "opts": ["لا تظهر", "الفروق الثالثة", "الفروق الثانية", "الفروق الأولى"], "a": 1, "e": "كثيرة حدود من الدرجة الثالثة فالفروق الثالثة ثابتة.", "n": 19}, {"type": "mcq", "q": "برج هانوي: a₁ = 1 و a_(n+1) = 2 a_n + 1. قيمة a₆ ____.", "opts": ["31", "64", "63", "127"], "a": 2, "e": "1 ، 3 ، 7 ، 15 ، 31 ، 63.", "n": 20}, {"type": "mcq", "q": "في حفلة n شخصًا يصافح كل منهم الآخرين مرة واحدة. عدد المصافحات لـ 8 أشخاص ____.", "opts": ["36", "28", "56", "64"], "a": 1, "e": "8 × 7 ÷ 2 = 28 وهي a_n = a_(n−1) + (n − 1).", "n": 21}, {"type": "mcq", "q": "عدد أقطار مضلع محدب له 10 أضلاع (n(n − 3) ÷ 2) ____.", "opts": ["25", "70", "45", "35"], "a": 3, "e": "10 × 7 ÷ 2 = 35.", "n": 22}, {"type": "mcq", "q": "متتابعة a₁ = 3 و a_(n+1) = 2 a_n. الحد السابع ____.", "opts": ["96", "192", "128", "384"], "a": 1, "e": "a₇ = 3 × 2⁶ = 192.", "n": 23}, {"type": "mcq", "q": "إذا كانت العبارة P(1) خاطئة لكن خطوة الاستقراء (P(k) ⇒ P(k+1)) صحيحة، فإن ____.", "opts": ["لا يثبت الاستقراء صحة العبارة", "العبارة خاطئة لكل n", "العبارة صحيحة لكل n", "العبارة صحيحة لـ n الزوجية"], "a": 0, "e": "يلزم تحقق الخطوة الأساسية.", "n": 24}, {"type": "mcq", "q": "a₁ = 2 و a_(n+1) = a_n + n². قيمة a₄ ____.", "opts": ["16", "23", "14", "18"], "a": 0, "e": "a₂ = 3 ثم a₃ = 7 ثم a₄ = 7 + 9 = 16.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
