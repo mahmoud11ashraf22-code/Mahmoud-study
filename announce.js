@@ -422,3 +422,31 @@ function setup(){
 }
 var tries=0,iv=setInterval(function(){if(setup()||++tries>60)clearInterval(iv)},500);
 })();
+
+/* exam look v5 */
+;(function(){
+function enh(){
+  var box=document.getElementById('examTaking');
+  if(!box||box.style.display==='none'||box.querySelector('.exBar'))return;
+  var items=box.querySelectorAll('.item');
+  if(!items.length)return;
+  var bar=document.createElement('div');bar.className='exBar';
+  bar.innerHTML='<div class="exRow"><span class="exC"></span><span class="exT">00:00</span></div><div class="exTrack"><div class="exFill"></div></div>';
+  var h=box.querySelector('h2');var after=box.querySelector('p:not(.smallnote)')||box.querySelector('.smallnote')||h;
+  after.parentNode.insertBefore(bar,after.nextSibling);
+  var t0=Date.now();
+  function upd(){
+    var n=items.length,a=0;
+    items.forEach(function(it){if(it.querySelector('input:checked'))a++});
+    bar.querySelector('.exC').textContent='\u062a\u0645 \u0627\u0644\u0631\u062f \u0639\u0644\u0649 '+a+' \u0645\u0646 '+n;
+    bar.querySelector('.exFill').style.width=(n?a*100/n:0)+'%';
+  }
+  box.addEventListener('change',upd);upd();
+  var iv=setInterval(function(){
+    if(!document.body.contains(bar)){clearInterval(iv);return}
+    var s=Math.floor((Date.now()-t0)/1000),m=Math.floor(s/60);s=s%60;
+    bar.querySelector('.exT').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+new MutationObserver(function(){try{enh()}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+})();
