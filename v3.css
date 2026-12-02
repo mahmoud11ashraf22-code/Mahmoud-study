@@ -271,3 +271,22 @@ body.day-theme .tabs{background:rgba(255,255,255,.82)!important}
 .fx-emo.on{display:flex;animation:fxDrop .2s ease}
 .fx-emo button{width:38px;height:38px;border-radius:12px;border:1px solid var(--v-line);background:var(--v-card2);font-size:20px;cursor:pointer;padding:0}
 /* ===== end forum pro layer v4 ===== */
+
+/* exam look v5 */
+#examTaking{padding:18px 14px 20px;border-radius:22px}
+#examTaking>h2{margin:0 0 4px;font-size:21px;font-weight:900}
+#examTaking>.smallnote:first-of-type{display:inline-block;padding:3px 12px;border-radius:99px;background:rgba(99,102,241,.14);color:#6366f1;font-weight:800;margin:2px 0 8px}
+#examTaking .exBar{position:sticky;top:58px;z-index:20;margin:10px -4px 14px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(99,102,241,.18);box-shadow:0 6px 20px rgba(60,60,140,.12)}
+html[data-theme=dark] #examTaking .exBar,.dark #examTaking .exBar{background:rgba(24,26,44,.85)}
+#examTaking .exBar .exRow{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin-bottom:7px}
+#examTaking .exBar .exT{font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:99px;background:rgba(99,102,241,.14)}
+#examTaking .exTrack{height:8px;border-radius:99px;background:rgba(120,120,160,.2);overflow:hidden}
+#examTaking .exFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6366f1,#22d3ee,#34d399);transition:width .35s}
+#examTaking .item{padding:14px;border-radius:18px;margin:0 0 12px;border:1px solid rgba(99,102,241,.16);transition:border-color .2s,box-shadow .2s;position:relative}
+#examTaking .item:has(input:checked){border-color:rgba(52,211,153,.7);box-shadow:0 4px 16px rgba(52,211,153,.14)}
+#examTaking .item>b{display:block;font-size:16px;line-height:1.7;margin-bottom:10px}
+#examTaking .checkline{display:flex;align-items:center;gap:10px;margin:7px 0;padding:11px 13px;border-radius:14px;border:1.5px solid rgba(120,120,160,.26);cursor:pointer;font-weight:700;transition:all .15s}
+#examTaking .checkline:active{transform:scale(.985)}
+#examTaking .checkline input{accent-color:#6366f1;width:18px;height:18px;flex:none}
+#examTaking .checkline:has(input:checked){background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(34,211,238,.14));border-color:#6366f1;box-shadow:0 3px 12px rgba(99,102,241,.2)}
+#examTaking>.btn.full{margin-top:6px;padding:15px;border-radius:16px;font-size:16px;font-weight:900;box-shadow:0 10px 24px rgba(99,102,241,.35)}
