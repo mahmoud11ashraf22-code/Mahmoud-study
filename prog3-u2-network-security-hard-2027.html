@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان البرمجة (7): تصميم أمن الشبكات - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان البرمجة (7): تصميم أمن الشبكات - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الثاني (الأمن السيبراني): الدرس 2</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "شركة لديها خادم ويب عام وقاعدة بيانات موظفين داخلية. التوزيع الأنسب ____.", "opts": ["خادم الويب في DMZ وقاعدة البيانات في الشبكة الداخلية خلف جدار ناري آخر", "الاثنان في DMZ", "قاعدة البيانات في DMZ وخادم الويب داخليًا", "الاثنان على الإنترنت مباشرة"], "a": 0, "e": "DMZ تعزل الخدمات المكشوفة فإذا اخترق الخادم لا يصل المهاجم مباشرة إلى الداخل.", "n": 1}, {"type": "mcq", "q": "جدار ناري يمنع كل الاتصالات الواردة ويسمح بكل الصادرة. أكبر ثغرة ____.", "opts": ["يمنع تحديثات النظام", "تتوقف الشبكة الداخلية", "لا يمكن للموظفين تصفح الإنترنت", "برمجية خبيثة داخل الشبكة تستطيع الاتصال بالمهاجم وإرسال البيانات للخارج"], "a": 3, "e": "يلزم تقييد الصادر أيضًا بمبدأ السماح فقط بما هو لازم.", "n": 2}, {"type": "mcq", "q": "موظف يتصل عبر VPN من واي فاي عام وجهازه مصاب ببرمجية تسجيل لوحة المفاتيح. ما الذي يحميه VPN هنا؟", "opts": ["يحمي الجهاز من الإصابة", "يمنع تسجيل المفاتيح", "يحذف البرمجية", "يحمي مسار الاتصال من التنصت فقط ولا يحمي الجهاز المصاب"], "a": 3, "e": "VPN يشفر المسار ولا يحل محل حماية نقاط النهاية.", "n": 3}, {"type": "mcq", "q": "المبدأ الأساسي لنموذج انعدام الثقة ____.", "opts": ["تحقق مرة واحدة عند أول دخول فقط", "لا تثق بأي طلب وتحقق منه دائمًا حتى لو جاء من داخل الشبكة", "ثق بكل ما في الشبكة الداخلية", "ثق بالأجهزة المسجلة دون فحص"], "a": 1, "e": "التحقق مستمر من الهوية والجهاز والصلاحيات.", "n": 4}, {"type": "mcq", "q": "المقصود بالدفاع في العمق ____.", "opts": ["جدار ناري قوي واحد", "طبقات حماية متعددة بحيث إذا فشلت إحداها بقيت الأخرى", "تشفير البيانات فقط", "حماية أعمق للجهاز الأهم فقط"], "a": 1, "e": "لا تعتمد الحماية على طبقة واحدة.", "n": 5}, {"type": "mcq", "q": "اختُرق خادم في DMZ. أي عنصر يحد من وصول المهاجم لبقية الشبكة؟", "opts": ["إضافة مستخدمين", "إيقاف التحديثات", "جدار ناري داخلي يقيد الاتصال بين DMZ والشبكة الداخلية", "زيادة سرعة الإنترنت"], "a": 2, "e": "فصل المناطق بقواعد صارمة يقلل الانتشار الجانبي.", "n": 6}, {"type": "mcq", "q": "مهاجم حصل على اسم مستخدم وكلمة سر صحيحين لموظف ويستخدم VPN للدخول. أفضل إجراء إضافي ____.", "opts": ["زيادة عدد الجدران الناري فقط", "المصادقة متعددة العوامل", "تغيير لون الواجهة", "إيقاف التشفير"], "a": 1, "e": "كلمة السر وحدها لا تكفي فيضاف عامل ثانٍ للتحقق.", "n": 7}, {"type": "mcq", "q": "مبدأ أقل صلاحية (Least Privilege) يعني ____.", "opts": ["إعطاء الجميع صلاحيات المدير", "حذف كلمات السر", "إعطاء كل مستخدم الصلاحيات اللازمة لعمله فقط", "منع الوصول لكل الملفات"], "a": 2, "e": "يقلل الضرر لو اختُرق حساب.", "n": 8}, {"type": "mcq", "q": "القاعدة الافتراضية الأكثر أمانًا في قواعد الجدار الناري ____.", "opts": ["منع كل شيء ثم السماح بما يلزم فقط", "السماح لكل الأجهزة الداخلية", "عدم وجود قواعد", "السماح بكل شيء ثم المنع عند الحاجة"], "a": 0, "e": "سياسة (Deny by default).", "n": 9}, {"type": "mcq", "q": "أي مما يلي ليس من نقاط النهاية (Endpoints)؟", "opts": ["خادم", "هاتف ذكي", "الراوتر الرئيسي للشبكة", "لابتوب موظف"], "a": 2, "e": "نقاط النهاية أجهزة طرفية تتصل بالشبكة وتستخدم البيانات.", "n": 10}, {"type": "mcq", "q": "فائدة تقسيم الشبكة إلى أجزاء (Segmentation) ____.", "opts": ["زيادة عدد كلمات السر", "إلغاء الحاجة للجدار الناري", "جعل الشبكة بلا حماية", "تقليل قدرة المهاجم على الانتقال من جهاز لآخر"], "a": 3, "e": "يحصر الضرر في الجزء المصاب.", "n": 11}, {"type": "mcq", "q": "شركة تعمل معظمها عن بعد وتستخدم خدمات سحابية. لماذا يناسبها انعدام الثقة أكثر من نموذج الحدود؟", "opts": ["لأنه يلغي الجدار الناري تمامًا", "لأن السحابة آمنة تلقائيًا", "لأن الحدود بين الداخل والخارج لم تعد واضحة", "لأنه لا يحتاج لتحقق"], "a": 2, "e": "لا يمكن افتراض أن كل ما داخل المبنى موثوق.", "n": 12}, {"type": "mcq", "q": "اعتماد الشركة على جدار ناري واحد فقط لا يكفي لأن ____.", "opts": ["الجدار الناري لا يمنع شيئًا", "الجدار يعمل على الورق", "التصيد وجهاز مصاب بالداخل لا يمر دائمًا عبر الجدار", "الجدار يقلل سرعة الإنترنت فقط"], "a": 2, "e": "الهجمات قد تأتي من الداخل أو عبر أخطاء المستخدمين.", "n": 13}, {"type": "mcq", "q": "تشفير البيانات المنتقلة عبر الشبكة تقوم به عادة ____.", "opts": ["الترقية للنسخة الأحدث", "طبقة مسار الاتصال مثل VPN وHTTPS", "نسخ احتياطي", "الجدار الناري فقط"], "a": 1, "e": "حماية البيانات أثناء النقل.", "n": 14}, {"type": "mcq", "q": "أفضل إجراء لزائر يريد استخدام الإنترنت داخل الشركة ____.", "opts": ["إعطاؤه كلمة سر المدير", "شبكة ضيوف معزولة عن الشبكة الداخلية", "وصله بالشبكة الداخلية مباشرة", "إيقاف الجدار الناري"], "a": 1, "e": "العزل يمنع وصول جهاز غير موثوق لموارد حساسة.", "n": 15}, {"type": "mcq", "q": "الترتيب من الخارج إلى الداخل لطبقات الدفاع في العمق ____.", "opts": ["نقطة النهاية فقط", "المحيط ثم الشبكة ثم نقطة النهاية ثم التطبيق ثم البيانات", "البيانات ثم المحيط ثم الشبكة", "التطبيق ثم المحيط ثم البيانات"], "a": 1, "e": "كل طبقة تضيف حاجزًا أمام المهاجم.", "n": 16}, {"type": "mcq", "q": "أي إجراء يقلل خطر استغلال ثغرة معروفة في جهاز موظف؟", "opts": ["تقليل ذاكرة الجهاز", "تثبيت تحديثات الأمان باستمرار", "إيقاف تسجيل الدخول", "تغيير خلفية الشاشة"], "a": 1, "e": "التحديثات تغلق الثغرات المعروفة.", "n": 17}, {"type": "mcq", "q": "فائدة سجلات الأحداث والمراقبة في الشبكة ____.", "opts": ["حذف الملفات القديمة", "اكتشاف النشاط المشبوه مبكرًا والتحقيق فيه", "منع كل الهجمات تلقائيًا", "زيادة السرعة"], "a": 1, "e": "بدونها لا يعرف الفريق ما حدث.", "n": 18}, {"type": "mcq", "q": "نموذج انعدام الثقة يفحص عند الوصول ____.", "opts": ["لون الجهاز", "الاسم فقط", "هوية المستخدم وصحة الجهاز وصلاحياته", "موقع المبنى فقط"], "a": 2, "e": "التحقق من عدة عوامل لكل طلب.", "n": 19}, {"type": "mcq", "q": "الجدار الناري الخارجي والداخلي حول DMZ يعني ____.", "opts": ["قواعد مختلفة للإنترنت نحو DMZ ومن DMZ نحو الداخل", "جدارًا واحدًا فقط", "قواعد متطابقة", "لا قواعد على الداخلي"], "a": 0, "e": "كل جدار يحمي منطقة بسياسة تناسبها.", "n": 20}, {"type": "mcq", "q": "الاعتماد على VPN وحده كحماية كاملة خطأ لأن ____.", "opts": ["VPN يعطل الجدار الناري", "VPN يقلل السرعة فقط", "VPN لا يمنع الإصابة ولا يتحقق من سلامة الجهاز", "VPN لا يشفر"], "a": 2, "e": "يشفر المسار ولا يحمي نقطة النهاية.", "n": 21}, {"type": "mcq", "q": "زيادة طبقات الأمان تعني عادة ____.", "opts": ["أمانًا مطلقًا بلا سلبيات", "تكلفة وتعقيدًا أكثر مقابل مرونة أكبر أمام الهجمات", "سرعة أعلى دائمًا", "لا حاجة لفريق أمني"], "a": 1, "e": "الأمن مقايضة بين الحماية والتكلفة وسهولة الاستخدام.", "n": 22}, {"type": "mcq", "q": "نسخة احتياطية غير متصلة بالشبكة تفيد في مواجهة ____.", "opts": ["قوائم المراقبة", "الترشيح", "التنصت على الواي فاي", "برمجيات الفدية لأنها لا تصل للنسخة"], "a": 3, "e": "يمكن الاستعادة دون دفع فدية.", "n": 23}, {"type": "mcq", "q": "أي المواقف يعد تطبيقًا لمبدأ أقل صلاحية؟", "opts": ["حذف سجل الدخول", "موظف المبيعات لا يصل لملفات الرواتب", "كل الموظفين مديرون", "كلمة سر واحدة للجميع"], "a": 1, "e": "الوصول بحسب الحاجة الوظيفية فقط.", "n": 24}, {"type": "mcq", "q": "مهاجم دخل عبر حساب موظف في المبيعات ويحاول الوصول إلى خادم الرواتب. أي ضابط يوقفه أولًا؟", "opts": ["تقسيم الشبكة وأقل صلاحية فلا يملك الحساب حق الوصول", "تغيير اسم الشبكة", "زيادة سرعة الإنترنت", "إيقاف السجلات"], "a": 0, "e": "الجمع بين العزل وأقل صلاحية يحصر الضرر.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
