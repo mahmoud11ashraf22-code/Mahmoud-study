@@ -715,3 +715,28 @@ function load(){var c=cl(),my=++seq;if(!c)return;var f=mode==='day'?'dayPoints':
 var t2=0;new MutationObserver(function(){clearTimeout(t2);t2=setTimeout(ensure,250)}).observe(document.documentElement,{childList:true,subtree:true});
 setTimeout(ensure,1200);
 }catch(e){}})();
+
+;(function(){try{
+if(window.__msApp5)return;window.__msApp5=1;
+var COLL='publicScores';
+function cairoDay(ms){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms||Date.now()))}catch(e){return new Date(ms||Date.now()).toISOString().slice(0,10)}}
+function cl(){return self.__cl}
+/* A) daily points counted from the stored doc itself: today's points = previous today points + what this write added. Works on the very first write too, no local baseline. */
+function hook(){var c=cl();if(!c||!c.firestore||!c.firestore.DocumentReference)return false;var DR=c.firestore.DocumentReference;if(DR.prototype.__ms5)return true;DR.prototype.__ms5=1;
+ var os=DR.prototype.set;
+ DR.prototype.set=function(data,opt){var self=this;
+  try{if(self._coll===COLL&&data&&typeof data==='object'&&data.uid&&typeof data.points==='number'&&!data.dayKey){
+   return self.get().then(function(sn){var pv=null;try{pv=sn&&sn.data?sn.data():null}catch(e){}
+    var today=cairoDay();
+    var prev=(pv&&typeof pv.points==='number')?pv.points:0;
+    var earned=Math.max(0,data.points-prev);
+    var base=(pv&&pv.dayKey===today)?(pv.dayPoints|0):0;
+    var d2={};Object.keys(data).forEach(function(x){d2[x]=data[x]});
+    d2.dayKey=today;d2.dayPoints=Math.max(0,Math.min(5000,base+earned));
+    return os.call(self,d2,opt)}).catch(function(){return os.call(self,data,opt)})}}catch(e){}
+  return os.apply(this,arguments)};return true}
+if(!hook()){var n=0,t=setInterval(function(){if(hook()||++n>40)clearInterval(t)},500)}
+/* B) no glass blur: it smears and lags the sticky bars on mid-range phones. Bars get solid dark backgrounds instead (same look, no GPU blur). */
+var st=document.createElement('style');st.textContent='header,.tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-ds=b] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-ds=b] header{background:rgba(7,10,20,.94)!important}html[data-ds=b] .tabs{background:rgba(7,10,20,.97)!important}';
+document.head.appendChild(st);
+}catch(e){}})();
