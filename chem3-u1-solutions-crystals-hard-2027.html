@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الكيمياء (8): المحاليل والغرويات والبلورات - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الكيمياء (8): المحاليل والغرويات والبلورات - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الأول (حالات المادة): الدروس 1-8 إلى 1-13</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "مواللية محلول من 20 g هيدروكسيد صوديوم (NaOH = 40) في 250 g ماء ____.", "opts": ["0.2 m", "8 m", "0.5 m", "2 m"], "a": 3, "e": "n = 0.5 mol والكتلة 0.25 kg فتكون m = 2 mol/kg.", "n": 1}, {"type": "mcq", "q": "درجة تجمد محلول كلوريد صوديوم 0.1 m (Kf = 1.86، i = 2) ____.", "opts": ["−1.86 °C", "−0.372 °C", "−0.93 °C", "−0.186 °C"], "a": 1, "e": "ΔTf = i Kf m = 2 × 1.86 × 0.1 = 0.372 فتكون درجة التجمد −0.372 °C.", "n": 2}, {"type": "mcq", "q": "درجة غليان محلول جلوكوز 1 m في الماء (Kb = 0.52) ____.", "opts": ["101.04 °C", "99.48 °C", "100 °C", "100.52 °C"], "a": 3, "e": "ΔTb = Kb m = 0.52 فتصبح 100.52 °C.", "n": 3}, {"type": "mcq", "q": "أذيب 9 g من مادة غير متأينة في 100 g ماء فانخفضت درجة التجمد 0.93 °C (Kf = 1.86). الكتلة المولية ____.", "opts": ["180 g/mol", "90 g/mol", "360 g/mol", "18 g/mol"], "a": 0, "e": "m = 0.93 ÷ 1.86 = 0.5 mol/kg فعدد المولات = 0.05 mol ثم M = 9 ÷ 0.05 = 180.", "n": 4}, {"type": "mcq", "q": "الضغط الأسموزي لمحلول تركيزه 0.1 mol/L عند 300 K (R = 0.082) ____.", "opts": ["0.82 atm", "2.46 atm", "24.6 atm", "0.246 atm"], "a": 1, "e": "π = M R T = 0.1 × 0.082 × 300 = 2.46 atm.", "n": 5}, {"type": "mcq", "q": "ضاعفنا الضغط الجزئي لغاز فوق سائل عند ثبوت الحرارة. ذوبانية الغاز ____.", "opts": ["تزيد 4 أضعاف", "تتضاعف (قانون هنري)", "تقل للنصف", "لا تتغير"], "a": 1, "e": "ينص قانون هنري على تناسب الذوبانية طرديًا مع الضغط الجزئي.", "n": 6}, {"type": "mcq", "q": "كسر مولي للمذيب 0.9 وضغط بخاره النقي 100 mmHg. ضغط بخار المحلول (قانون راوول) ____.", "opts": ["10 mmHg", "100 mmHg", "90 mmHg", "110 mmHg"], "a": 2, "e": "P = X(مذيب) × P° = 0.9 × 100 = 90 mmHg.", "n": 7}, {"type": "mcq", "q": "أقل المحاليل تجمدًا من محاليل متساوية المواللية 0.1 m ____.", "opts": ["كبريتات الألومنيوم Al₂(SO₄)₃", "الجلوكوز", "كلوريد الكالسيوم", "كلوريد الصوديوم"], "a": 0, "e": "أكبر عدد جسيمات (5 أيونات) فأكبر انخفاض في درجة التجمد.", "n": 8}, {"type": "mcq", "q": "أي ما يلي صحيح عن النظام الغروي؟", "opts": ["يمر عبر ورق الترشيح ولا يمر عبر الغشاء شبه المنفذ", "لا يشتت الضوء", "دقائقه أصغر من 1 nm", "يرسب بالترك لوقت قصير"], "a": 0, "e": "حجم الدقائق بين 1 و1000 nm فتمر من ورق الترشيح وتحتجزها الأغشية الدقيقة.", "n": 9}, {"type": "mcq", "q": "الحليب مثال على غروي نوعه ____.", "opts": ["رذاذ (سائل في غاز)", "هلام", "رغوة", "مستحلب (سائل في سائل)"], "a": 3, "e": "الدهن سائل منتشر في الماء.", "n": 10}, {"type": "mcq", "q": "الضباب نظام غروي ____.", "opts": ["غاز منتشر في سائل", "سائل منتشر في صلب", "سائل منتشر في غاز", "صلب منتشر في سائل"], "a": 2, "e": "قطرات الماء في الهواء.", "n": 11}, {"type": "mcq", "q": "عدد الذرات في وحدة الخلية BCC ____.", "opts": ["2", "8", "4", "1"], "a": 0, "e": "ذرة في المركز + 8 × 1/8 = 2.", "n": 12}, {"type": "mcq", "q": "عدد الذرات في وحدة الخلية FCC ____.", "opts": ["2", "6", "4", "14"], "a": 2, "e": "8 × 1/8 في الأركان + 6 × 1/2 في الأوجه = 4.", "n": 13}, {"type": "mcq", "q": "في التركيب BCC تتلامس الذرات على ____.", "opts": ["المحور الأوسط فقط", "حرف المكعب", "قطر الوجه", "القطر الرئيسي للمكعب (4r = √3 a)"], "a": 3, "e": "ذرة المركز تلمس ذرتين في ركنين متقابلين على القطر الداخلي.", "n": 14}, {"type": "mcq", "q": "في التركيب FCC تتلامس الذرات على ____.", "opts": ["قطر المكعب الداخلي", "حرف المكعب", "لا تتلامس", "قطر الوجه (4r = √2 a)"], "a": 3, "e": "الذرات الركنية تلمس ذرة مركز الوجه على قطر الوجه.", "n": 15}, {"type": "mcq", "q": "عدد أيونات Na⁺ وCl⁻ لكل وحدة خلية من NaCl ____.", "opts": ["4 أيونات Na⁺ و4 أيونات Cl⁻", "6 و6", "1 و1", "2 و2"], "a": 0, "e": "وحدة مكعب متمركز الوجه لكل أيون.", "n": 16}, {"type": "mcq", "q": "في بلورة CsCl عدد التناسق لكل أيون ____.", "opts": ["12", "4", "8", "6"], "a": 2, "e": "كل أيون محاط بـ 8 أيونات مخالفة.", "n": 17}, {"type": "mcq", "q": "كثافة النحاس (FCC، M = 63.5 g/mol، طول الحرف 3.61×10⁻⁸ cm، N = 6.02×10²³) ____ تقريبًا.", "opts": ["17.9 g/cm³", "8.97 g/cm³", "4.49 g/cm³", "2.24 g/cm³"], "a": 1, "e": "ρ = Z M ÷ (N a³) = (4 × 63.5) ÷ (6.02×10²³ × 4.70×10⁻²³) ≈ 8.97 g/cm³.", "n": 18}, {"type": "mcq", "q": "مادة صلبة عالية الانصهار قاسية لا توصل الكهرباء صلبة أو منصهرة، ذراتها مرتبطة في شبكة تساهمية. نوع البلورة ____.", "opts": ["جزيئية", "تساهمية شبكية", "فلزية", "أيونية"], "a": 1, "e": "مثل الماس وSiO₂.", "n": 19}, {"type": "mcq", "q": "البلورات الأيونية تكون هشة لأن ____.", "opts": ["الروابط ضعيفة جدًا", "الإلكترونات حرة", "انزلاق الطبقات يضع أيونات متشابهة الشحنة متجاورة فتتنافر", "جزيئاتها قطبية فقط"], "a": 2, "e": "الطرق يزيح الطبقات فتتنافر الأيونات المتشابهة وتنكسر.", "n": 20}, {"type": "mcq", "q": "عند ارتفاع درجة الحرارة، ذوبانية معظم الغازات في الماء ____.", "opts": ["لا تتغير", "تقل", "تزيد", "تتضاعف دائمًا"], "a": 1, "e": "الغاز الذائب يفلت عند التسخين (مثل فقاعات الماء الساخن).", "n": 21}, {"type": "mcq", "q": "تخفيف 50 mL من محلول 2 M إلى 200 mL. التركيز الجديد ____.", "opts": ["0.25 M", "1 M", "8 M", "0.5 M"], "a": 3, "e": "M₁V₁ = M₂V₂ فتكون M₂ = (2 × 50) ÷ 200 = 0.5.", "n": 22}, {"type": "mcq", "q": "تحتاج الأسموزية العكسية إلى ضغط خارجي ____.", "opts": ["مساوٍ تمامًا للضغط الجوي", "أكبر من الضغط الأسموزي للمحلول", "صفر", "أقل من الضغط الأسموزي"], "a": 1, "e": "لدفع المذيب عكس اتجاه الانتقال التلقائي.", "n": 23}, {"type": "mcq", "q": "كرات الدم الحمراء في ماء نقي ____.", "opts": ["تنتفخ وتنفجر لدخول الماء إليها بالخاصية الأسموزية", "تبقى كما هي", "تنكمش", "تتحول إلى بلورات"], "a": 0, "e": "الوسط الخارجي أقل تركيزًا فينتقل الماء إلى الداخل.", "n": 24}, {"type": "mcq", "q": "عامل فانت هوف المثالي لمحلول Na₂SO₄ يساوي ____.", "opts": ["3", "1", "2", "4"], "a": 0, "e": "يتفكك إلى 2 Na⁺ و SO₄²⁻.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
