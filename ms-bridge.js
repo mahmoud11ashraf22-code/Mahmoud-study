@@ -11,3 +11,36 @@ function _0x1fd5(_0x14c8a3,_0x5c7293){_0x14c8a3=_0x14c8a3-0x142;var _0x39a4fb=_0
   setTimeout(function(){same.forEach(function(r){r.disabled=true;var l=r.closest?r.closest('label'):null;if(l){l.style.cursor='not-allowed';}});},0);
  },true);
 })();
+
+;(function(){try{
+if(window.__msCheer)return;window.__msCheer=1;
+var good=['برافو عليك! 🔥 إجابة زي الفل','عظمة يا بطل! 👏 كمّل كده','إنت جامد جدًا! 💪 كمّل على نفس المستوى','تحفة! ⭐ دماغك شغالة صح','ممتاز ممتاز! 🚀 ما تقفش','شاطر أوي! 🏆 كمّل يا وحش','إجابة نضيفة! ✨ إنت ماشي صح','يا سلام عليك! 🌟 كمّل وهتبهرهم','أسطورة! 👑 كمّل ولا يهمك حد','برافو! 🎯 تركيزك عالي النهاردة','صح 100%! 💯 كمّل يا بطل','إنت مولّع! 🔥🔥 السؤال اللي بعده كمان'];
+var bad=['ولا يهمك! 💪 الغلطة بتعلّمك، اقرا الشرح وكمّل','قريب! 🌱 كل غلطة خطوة للإجابة الصح، كمّل','ما تزعلش، إنت قدها! 🔥 راجع الشرح وهتصيدها المرة الجاية','الغلط هنا أحسن من الغلط في الامتحان الحقيقي 😉 كمّل','متحبطش! 🚀 الأبطال بيتعلموا من الغلط، السؤال الجاي ليك','مفيش مشكلة! ⭐ فهّم الشرح وكمّل بثقة','إنت بتتعلم وده المهم! 🌟 كمّل وما توقفش','خلّي عندك إصرار! 💯 السؤال الجاي هتجيبه','ولا يهمك يا بطل! 🏆 اقرا الإجابة الصح وانطلق','محاولة حلوة! 👏 المرة الجاية هتبقى صح','نفَس طويل! 🌈 المذاكرة كده، غلطة النهارده نجاح بكره','إنت أقوى من السؤال ده! 💪 كمّل'];
+var big={3:'🔥 3 إجابات صح ورا بعض! كمّل',5:'⚡ 5 ورا بعض! إنت ولّعتها',7:'🚀 7 صح متتالية! مستوى عالي',10:'👑 10 ورا بعض! أسطورة بجد',15:'🏆 15 ورا بعض! ما حدش يوقفك'};
+var lastG=-1,lastB=-1,streak=0,seen={};
+function pick(a,k){var i;do{i=Math.floor(Math.random()*a.length)}while(i===(k?lastG:lastB)&&a.length>1);if(k)lastG=i;else lastB=i;return a[i]}
+var st=document.createElement('style');st.textContent='.mscheer{margin:8px 0 2px;padding:12px 14px;border-radius:14px;font-weight:800;font-size:17px;line-height:1.6;text-align:center;animation:mspop .45s cubic-bezier(.2,1.6,.4,1)}.mscheer.g{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.35)}.mscheer.b{background:linear-gradient(135deg,#f59e0b,#fb923c);color:#fff;box-shadow:0 6px 18px rgba(245,158,11,.3)}@keyframes mspop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}.mstoast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:#111827;color:#fde047;border:2px solid #fde047;padding:12px 20px;border-radius:999px;font-weight:900;font-size:18px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:mspop .4s cubic-bezier(.2,1.6,.4,1);max-width:92vw;text-align:center}.msconf{position:fixed;top:-30px;z-index:99998;font-size:26px;pointer-events:none;animation:msfall 1.8s linear forwards}@keyframes msfall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}.mscheer.fin{font-size:20px;margin:12px 0}';
+document.head.appendChild(st);
+function confetti(n){var e=['🎉','⭐','✨','🔥','🏆','💯'];for(var i=0;i<n;i++){var s=document.createElement('span');s.className='msconf';s.textContent=e[i%e.length];s.style.left=(Math.random()*96)+'vw';s.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},2600)})(s)}}
+function toast(t){var d=document.createElement('div');d.className='mstoast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function handle(fb){
+ var t=(fb.textContent||'').trim().slice(0,32);if(!t)return;
+ var ok=null;if(/غير صحيح|✗|✕|❌/.test(t))ok=false;else if(/صحيح|✓|✅/.test(t))ok=true;if(ok===null)return;
+ var key=fb.id||'';if(key&&seen[key]===t)return;seen[key]=t;
+ var nx=fb.nextElementSibling;if(nx&&nx.classList&&nx.classList.contains('mscheer'))nx.remove();
+ var d=document.createElement('div');d.className='mscheer '+(ok?'g':'b');d.textContent=ok?pick(good,1):pick(bad,0);
+ fb.parentNode.insertBefore(d,fb.nextSibling);
+ if(ok){streak++;confetti(streak>=3?26:10);if(big[streak])toast(big[streak])}else{streak=0}
+}
+function score(el){
+ var m=(el.textContent||'').match(/([\d.]+)\s*\/\s*([\d.]+)/);if(!m)return;var p=parseFloat(m[1])/parseFloat(m[2]);if(!(p>=0))return;
+ var r=el.parentNode.querySelector('.mscheer.fin');if(r)r.remove();
+ var msg,c='g';
+ if(p>=.9){msg='🏆 أسطورة! نتيجة خرافية، إنت فخر! كمّل على كده'}else if(p>=.75){msg='🔥 برافو عليك! نتيجة قوية جدًا، شوية تركيز وتوصل للكمال'}else if(p>=.5){msg='💪 كويس! إنت في الطريق الصح، راجع الغلطات وهتطلع أعلى'}else{msg='🌱 ولا يهمك! دي بداية، راجع الشرح وحاول تاني وهتفرق معاك. إنت قدها';c='b'}
+ var d=document.createElement('div');d.className='mscheer fin '+c;d.textContent=msg;el.parentNode.insertBefore(d,el.nextSibling);if(p>=.75)confetti(36)
+}
+var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(!t)continue;var e=t.nodeType===1?t:t.parentElement;if(!e)continue;
+ var fb=e.closest&&e.closest('.feedback,[id^="fb"]');if(fb){handle(fb);continue}
+ var ts=e.closest&&e.closest('#totalScore');if(ts)score(ts)}});
+mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+}catch(e){}})();
