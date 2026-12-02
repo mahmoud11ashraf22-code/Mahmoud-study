@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان إدارة الأعمال (7): أنواع منظمات الأعمال - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان إدارة الأعمال (7): أنواع منظمات الأعمال - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الثانية: المنظمة الفردية وشركة الأشخاص وشركة الأموال</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "سارة تدير مشغل خياطة وحدها وتحقق أرباحًا جيدة، وتخسر ورشتها فتتراكم ديون أكبر من أصولها. ما الذي قد تفقده بحكم الشكل القانوني؟", "opts": ["مدخراتها الشخصية لأن مسؤوليتها غير محدودة", "فقط رأس مال الورشة", "حصة المساهمين الآخرين", "لا شيء لأنها شركة أموال"], "a": 0, "e": "في المنظمة الفردية لا فصل بين أموال المالك والمنظمة.", "n": 1}, {"type": "mcq", "q": "ثلاثة أصدقاء فتحوا مكتبًا معًا دون اتفاق مكتوب ونشب خلاف على توزيع الأرباح. الإجراء الذي كان سيقلل الخلاف ____.", "opts": ["إيقاف التسجيل", "أن يقرر أكبرهم سنًا وحده", "زيادة عدد الشركاء", "عقد شراكة يحدد النسب والقرارات والانسحاب"], "a": 3, "e": "الاتفاق المكتوب المسبق يوضح الحقوق والواجبات.", "n": 2}, {"type": "mcq", "q": "أي هيكل يمنح أكبر قدرة على جمع رأس المال من عدد كبير من المستثمرين؟", "opts": ["المنظمة الفردية", "شركة تضامن صغيرة", "شراكة بين شخصين", "شركة الأموال بإصدار أسهم"], "a": 3, "e": "يمكن بيع الأسهم للجمهور دون دخول الجميع في الإدارة.", "n": 3}, {"type": "mcq", "q": "أنسب وصف لعيب شركة الأموال مقارنة بالمنظمة الفردية ____.", "opts": ["لا تحتاج لإجراءات", "إجراءات تنظيمية وإفصاح أكثر وتنازل عن جزء من السيطرة", "مسؤولية غير محدودة", "لا يمكنها التوسع"], "a": 1, "e": "الاتساع يقابله التزامات تنظيمية.", "n": 4}, {"type": "mcq", "q": "ما العائق الأول أمام نمو المنظمة الفردية غالبًا؟", "opts": ["كثرة المساهمين", "وقت وطاقة وقدرات شخص واحد", "انفصال المسؤولية", "قوانين الأسهم"], "a": 1, "e": "يسمى السقف البشري.", "n": 5}, {"type": "mcq", "q": "شريكان: الأول يريد إعادة استثمار الأرباح والثاني يريد توزيعها. أفضل مدخل لحل الخلاف ____.", "opts": ["القرار بالقوة", "إخفاء الحسابات", "اتفاق مكتوب مسبق على نسب التوزيع وآلية القرار", "أن ينسحب أحدهما فورًا دون ترتيب"], "a": 2, "e": "الخلاف متوقع لذا يُنظم مسبقًا.", "n": 6}, {"type": "mcq", "q": "ميزة القرار المشترك في شركات الأشخاص ____.", "opts": ["سرعة مطلقة", "تنوع الخبرات ومراجعة القرارات الكبيرة، مع بطء القرارات اليومية السريعة", "لا خلافات أبدًا", "لا حاجة لاتفاق"], "a": 1, "e": "له مزايا وعيوب بحسب نوع القرار.", "n": 7}, {"type": "mcq", "q": "العبارة: شركات الأشخاص دائمًا أفضل من المنظمة الفردية ____.", "opts": ["صحيحة دائمًا", "صحيحة للمشروعات الكبيرة فقط", "غير صحيحة لأن الأفضل يعتمد على الحالة والهدف", "صحيحة لأنها بلا مخاطر"], "a": 2, "e": "لكل هيكل مزايا وعيوب.", "n": 8}, {"type": "mcq", "q": "مشروع صغير يريد البقاء بسيطًا وبسرعة قرار وملكية كاملة. الأنسب ____.", "opts": ["المنظمة الفردية", "شركة مساهمة مدرجة", "شراكة كبيرة", "شركة أموال عامة"], "a": 0, "e": "تعطي السيطرة الكاملة وبساطة التأسيس.", "n": 9}, {"type": "mcq", "q": "شخص رفض الشراكة ووظف مساعدًا بأجر ثابت. كسب ____.", "opts": ["زيادة رأس المال بالأسهم", "مساهمًا", "مساعدة في العمل دون تقاسم الملكية", "شريكًا في القرارات"], "a": 2, "e": "الموظف بأجر لا يملك حصة.", "n": 10}, {"type": "mcq", "q": "كشك عصائر موسمي يحقق أرباحًا صيفًا وخسائر شتاء. أنسب سياسة لصاحبه ____.", "opts": ["إنفاق كل الأرباح", "الاقتراض بلا خطة", "إغلاق المشروع كل عام", "الادخار من فائض الصيف وتنويع المنتجات ومساعدة موسمية"], "a": 3, "e": "التخطيط للمخاطر الموسمية.", "n": 11}, {"type": "mcq", "q": "أي شكل تكون فيه الملكية قابلة للانتقال بسهولة عبر بيع الأسهم؟", "opts": ["شراكة التضامن", "لا شكل", "شركة الأموال", "المنظمة الفردية"], "a": 2, "e": "قابلية تحويل الملكية ميزة.", "n": 12}, {"type": "mcq", "q": "أي ما يلي من عيوب المنظمة الفردية؟", "opts": ["سيطرة موزعة", "سهولة بيع الأسهم", "محدودية رأس المال والمسؤولية غير المحدودة", "إفصاح كبير"], "a": 2, "e": "الملكية والإدارة بيد شخص واحد.", "n": 13}, {"type": "mcq", "q": "عند وفاة المالك في المنظمة الفردية، فإن استمرارية المشروع ____.", "opts": ["تنتقل للمساهمين", "مهددة لأنها مرتبطة بشخص المالك", "لا تتأثر", "مضمونة قانونيًا"], "a": 1, "e": "لا يوجد كيان منفصل.", "n": 14}, {"type": "mcq", "q": "أي هيكل يحتاج إلى تقاسم الأرباح والقرارات بين عدد محدود من الأشخاص؟", "opts": ["المنظمة الفردية", "شركة الأشخاص", "شركة الأموال العامة", "الجمعية الخيرية فقط"], "a": 1, "e": "شركات الأشخاص تعتمد على الشركاء.", "n": 15}, {"type": "mcq", "q": "المسؤولية المحدودة تعني ____.", "opts": ["عدم الربح", "أن خسارة المستثمر تتوقف عادة عند قيمة ما استثمره", "خسارة كل ثروته", "عدم وجود مخاطر"], "a": 1, "e": "تحمي أمواله الشخصية.", "n": 16}, {"type": "mcq", "q": "أحمد يريد التوسع لكنه لا يملك تمويلًا كافيًا ولا يريد شركاء كثيرين. أنسب خيار ____.", "opts": ["حل المشروع", "تقييم الشراكة أو شركة أموال حسب الحاجة والرقابة", "قرض بلا ضمان", "البقاء كما هو دون خطة"], "a": 1, "e": "القرار يوازن بين التمويل والسيطرة والمخاطر.", "n": 17}, {"type": "mcq", "q": "سبب بطء القرارات اليومية في شراكة كبيرة ____.", "opts": ["المسؤولية المحدودة", "الحاجة لموافقة عدة شركاء", "وجود مالك واحد", "عدم وجود أرباح"], "a": 1, "e": "القرار الجماعي يستغرق وقتًا.", "n": 18}, {"type": "mcq", "q": "أي عبارة عن شركة الأموال صحيحة؟", "opts": ["لا يمكن بيع أسهمها", "المالك مسؤول بكل أمواله عن كل الديون", "تنفصل الشخصية القانونية للشركة عن المالكين", "لا يمكنها التعاقد"], "a": 2, "e": "هذا يميزها عن الفردية.", "n": 19}, {"type": "mcq", "q": "مخبز عائلي يريد توظيف خبرة ومالًا من صديق مقابل حصة في الأرباح والقرارات. هذا يتطلب ____.", "opts": ["شراكة بعقد واضح", "لا اتفاق", "منظمة فردية بحتة", "إصدار أسهم عامة فورًا"], "a": 0, "e": "تقاسم الأرباح والإدارة يعني شراكة.", "n": 20}, {"type": "mcq", "q": "ميزة المنظمة الفردية الأكبر ____.", "opts": ["انتقال الملكية بسهولة", "جمع رأس مال ضخم", "السيطرة الكاملة وسرعة القرار", "مسؤولية محدودة"], "a": 2, "e": "القرار بيد المالك.", "n": 21}, {"type": "mcq", "q": "أي شكل يلائم مشروعًا يحتاج رأس مال ضخمًا وخبرات متعددة وملكية موزعة؟", "opts": ["منظمة فردية", "شركة الأموال", "كشك صغير", "عمل منزلي بدون تسجيل"], "a": 1, "e": "تجمع المال والخبرات.", "n": 22}, {"type": "mcq", "q": "حين تتعثر شركة أموال، يخسر المساهم ____.", "opts": ["لا شيء مطلقًا", "ضعف ما استثمر", "كل ممتلكاته الشخصية دائمًا", "عادة قيمة ما استثمره فقط"], "a": 3, "e": "مسؤوليته محدودة بقيمة الأسهم.", "n": 23}, {"type": "mcq", "q": "أنسب معيار للمفاضلة بين الهياكل هو ____.", "opts": ["عدد العملاء فقط", "التوازن بين التمويل والسيطرة والمسؤولية والاستمرارية", "اسم المشروع", "لون الشعار"], "a": 1, "e": "لا يوجد هيكل أفضل لكل الحالات.", "n": 24}, {"type": "mcq", "q": "شريكان في مكتب هندسي، وأحدهما اقترض بدون علم الآخر ثم عجز عن السداد. في شراكة التضامن يترتب على ذلك ____.", "opts": ["أن الشريك الآخر قد يُسأل عن الدين بأمواله الشخصية", "تتحمل الحكومة الدين", "لا مسؤولية على الآخر إطلاقًا", "تلغى الشراكة تلقائيًا بلا التزامات"], "a": 0, "e": "المسؤولية غير المحدودة في شركات الأشخاص تمتد للشركاء.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
