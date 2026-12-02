@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان المحاسبة (9): دفاتر اليومية المساعدة - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان المحاسبة (9): دفاتر اليومية المساعدة - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الثالثة: المبيعات والمشتريات والمردودات والخصومات والنقدية والنثرية</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "فاتورة بيع بسعر 20000 مع خصم تجاري 10%. المبلغ الذي يسجل في المبيعات ____.", "opts": ["2000", "18000", "20000", "22000"], "a": 1, "e": "الخصم التجاري لا يسجل ويثبت الصافي.", "n": 1}, {"type": "mcq", "q": "عميل مدين 18000 سدد خلال المدة بخصم نقدي 2%. المبلغ المحصل والخصم ____.", "opts": ["17640 والخصم المكتسب 360", "18000 دون خصم", "18360 والخصم 360", "17640 والخصم المسموح به 360"], "a": 3, "e": "2% × 18000 = 360 ويعد مصروفًا.", "n": 2}, {"type": "mcq", "q": "مدين لمورد 60000 سدد 54000 خلال مدة الخصم. الخصم ____.", "opts": ["6000 خصم تجاري", "6000 خصم مكتسب (إيراد)", "6000 خصم مسموح به", "لا خصم"], "a": 1, "e": "نربح عند سدادنا مبكرًا.", "n": 3}, {"type": "mcq", "q": "عميل ردّ بضاعة بـ 2000. القيد في يومية مردودات المبيعات ____.", "opts": ["من المبيعات إلى العميل", "من النقدية إلى المبيعات", "من العميل إلى مردودات المبيعات", "من مردودات المبيعات إلى العميل 2000"], "a": 3, "e": "ينقص المبيعات ويقل دين العميل.", "n": 4}, {"type": "mcq", "q": "عهدة نثرية 1000 أنفق منها 650. المبلغ الذي يسترد لتعود العهدة كاملة ____.", "opts": ["1650", "1000", "650", "350"], "a": 2, "e": "نظام السلفة المستديمة يعوض المصروف فقط.", "n": 5}, {"type": "mcq", "q": "أي العمليات التالية تسجل في يومية المبيعات؟", "opts": ["شراء بضاعة", "بيع بضاعة نقدًا", "بيع آلة قديمة", "بيع بضاعة بالآجل بغرض التجارة"], "a": 3, "e": "تسجل المبيعات الآجلة للبضاعة.", "n": 6}, {"type": "mcq", "q": "شراء آلة بالآجل يسجل في ____.", "opts": ["اليومية العامة", "يومية المردودات", "يومية المشتريات", "يومية المبيعات"], "a": 0, "e": "يومية المشتريات للبضاعة المعدة للبيع.", "n": 7}, {"type": "mcq", "q": "شراء بضاعة نقدًا يسجل في ____.", "opts": ["يومية مردودات المبيعات", "دفتر النقدية", "يومية المشتريات الآجلة", "يومية المبيعات"], "a": 1, "e": "البيع أو الشراء النقدي يسجل بالنقدية.", "n": 8}, {"type": "mcq", "q": "عند ترحيل يومية المبيعات ____.", "opts": ["لا يرحل شيء", "العملاء دائنون", "كل المبيعات للدائنين", "يرحل كل عميل على حدة مدينًا والإجمالي دائنًا للمبيعات"], "a": 3, "e": "الترحيل الفردي والإجمالي.", "n": 9}, {"type": "mcq", "q": "مردودات المشتريات يرحل إجمالها دائنًا إلى ____ ويرحل كل مورد ____.", "opts": ["مردودات المشتريات ، مدينًا", "المشتريات ، دائنًا", "النقدية ، دائنًا", "المبيعات ، مدينًا"], "a": 0, "e": "العكس للمشتريات.", "n": 10}, {"type": "mcq", "q": "دفتر نقدية رصيد افتتاحي 15000 وقبض 8200 + 3300 ودفع 6700 + 2100. الرصيد ____.", "opts": ["17700", "10400", "19000", "34300"], "a": 0, "e": "15000 + 11500 − 8800 = 17700.", "n": 11}, {"type": "mcq", "q": "مبيعات 120000 ومردوداتها 8000. صافي المبيعات ____.", "opts": ["112000", "8000", "128000", "120000"], "a": 0, "e": "120000 − 8000.", "n": 12}, {"type": "mcq", "q": "مشتريات 85000 ومردوداتها 5000. صافي المشتريات ____.", "opts": ["85000", "80000", "90000", "5000"], "a": 1, "e": "85000 − 5000.", "n": 13}, {"type": "mcq", "q": "الخصم الذي لا يسجل في الدفاتر هو ____.", "opts": ["الخصم التجاري", "الخصم المكتسب", "الخصم المسموح به", "الخصومات كلها"], "a": 0, "e": "يخصم من السعر قبل التسجيل.", "n": 14}, {"type": "mcq", "q": "المستند الأصلي لعملية بيع آجلة ____.", "opts": ["كشف الحساب", "فاتورة المبيعات", "إشعار الدائن", "فاتورة الشراء"], "a": 1, "e": "تسجل منها يومية المبيعات.", "n": 15}, {"type": "mcq", "q": "إشعار الدائن (Credit Note) يصدره البائع عندما ____.", "opts": ["يرد العميل بضاعة أو تصحح فاتورته بتخفيض", "يسدد العميل نقدًا", "يغلق الحساب", "يزيد السعر"], "a": 0, "e": "يخفض دين العميل.", "n": 16}, {"type": "mcq", "q": "ميزة نظام العهدة المستديمة ____.", "opts": ["تزيد المصروفات", "تحكم أفضل في المصروفات النثرية", "لا مستندات", "تلغي الرقابة"], "a": 1, "e": "تعويض منتظم بحسب المستندات.", "n": 17}, {"type": "mcq", "q": "عميل: مبيعات آجلة 40000 ومردودات 3000 وسداد 25000 وخصم مسموح به 500. الرصيد ____.", "opts": ["15000", "12000", "11500", "11000"], "a": 2, "e": "40000 − 3000 − 25000 − 500.", "n": 18}, {"type": "mcq", "q": "مورد: مشتريات آجلة 30000 ومردودات 2000 وسداد 20000 وخصم مكتسب 600. الرصيد ____.", "opts": ["7400", "8000", "7800", "10000"], "a": 0, "e": "30000 − 2000 − 20000 − 600.", "n": 19}, {"type": "mcq", "q": "الخصم المسموح به يعالج كـ ____.", "opts": ["إيراد", "أصل", "خصم", "مصروف يقلل الربح"], "a": 3, "e": "تتنازل المنشأة عن جزء من حقها.", "n": 20}, {"type": "mcq", "q": "قيمة الخصم التجاري 15% على قائمة 40000 ____.", "opts": ["4000 والصافي 36000", "6000 والصافي 34000", "15000", "60000"], "a": 1, "e": "40000 × 15% = 6000.", "n": 21}, {"type": "mcq", "q": "فاتورة 1000 سددت بـ 970. نسبة الخصم النقدي ____.", "opts": ["5%", "3%", "0.3%", "30%"], "a": 1, "e": "30 ÷ 1000.", "n": 22}, {"type": "mcq", "q": "عمولة بنكية تخصم من البنك تسجل ____.", "opts": ["في يومية المردودات", "لا تسجل", "في يومية المبيعات", "في دفتر النقدية (البنك) كمصروف"], "a": 3, "e": "تنقص رصيد البنك.", "n": 23}, {"type": "mcq", "q": "بيع آلة قديمة بالآجل يسجل في ____.", "opts": ["دفتر النقدية", "يومية المردودات", "اليومية العامة", "يومية المبيعات"], "a": 2, "e": "ليست بضاعة للتجارة.", "n": 24}, {"type": "mcq", "q": "الاستخدام الصحيح لدفتر الأستاذ المساعد للعملاء ____.", "opts": ["تسجيل رأس المال", "حساب الضريبة", "تسجيل المصروفات", "متابعة رصيد كل عميل على حدة"], "a": 3, "e": "يرتبط بإجمالي المدينين في الأستاذ العام.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
