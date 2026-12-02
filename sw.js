@@ -1,4 +1,4 @@
-const CACHE='ms-v5';
+const CACHE='ms-v6';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','v3.css','v3.js','tutor.js','extras.js','plus.js'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
