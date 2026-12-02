@@ -99,6 +99,7 @@
   }
   function setSession(s) {
     session = s;
+    try { if (s && s.refresh_token) localStorage.setItem('ms_sess', JSON.stringify({ a: s.access_token, r: s.refresh_token, e: s.expires_in, u: s.user })); else localStorage.removeItem('ms_sess'); } catch (e) { }
     if (refreshTimer) { clearTimeout(refreshTimer); refreshTimer = null; }
     if (s && s.refresh_token) {
       var wait = Math.max(30, (s.expires_in || 3600) - 120) * 1000;
@@ -137,6 +138,18 @@
     }
   };
   var authFn = function () { return auth; };
+  /* keep the student signed in across reloads (stored on this device only) */
+  try {
+    var __st = JSON.parse(localStorage.getItem('ms_sess') || 'null');
+    if (__st && __st.r) {
+      session = { access_token: __st.a, refresh_token: __st.r, expires_in: __st.e, user: __st.u };
+      auth.currentUser = makeUser(__st.u);
+      authFetch('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: __st.r }).then(function (res) {
+        if (res.ok && res.j.access_token) { var __cb = authCbs; authCbs = []; setSession(res.j); authCbs = __cb; }
+        else if (res.status === 400 || res.status === 401 || res.status === 403) { setSession(null); }
+      }, function () { });
+    }
+  } catch (e) { }
   authFn.Auth = { Persistence: { NONE: 'none', SESSION: 'session', LOCAL: 'local' } };
 
   /* ---------- Firestore-style layer over public.docs ---------- */
