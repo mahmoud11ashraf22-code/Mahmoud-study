@@ -660,3 +660,58 @@ var st=document.createElement('style');st.id='msds';st.textContent=css;document.
 }
 applyDs();
 }catch(e){}})();
+
+;(function(){try{
+if(window.__msApp4)return;window.__msApp4=1;
+var COLL='publicScores';
+function cairoDay(ms){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms||Date.now()))}catch(e){return new Date(ms||Date.now()).toISOString().slice(0,10)}}
+function cl(){return self.__cl}
+/* 1) every score write also carries today's points (dated, nothing is deleted; all-time points stay as they are) */
+function addDay(data){
+ var uid=String(data.uid),k='ms_dbase_'+uid,rec=null,today=cairoDay(),pts=data.points|0;
+ try{rec=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+ if(!rec||typeof rec!=='object')rec={k:today,b:pts,l:pts};
+ if(rec.k!==today){rec={k:today,b:(typeof rec.l==='number'?rec.l:pts),l:pts}}
+ rec.l=pts;
+ if(pts<rec.b)rec.b=pts;
+ try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
+ return {dayKey:today,dayPoints:Math.max(0,Math.min(5000,pts-rec.b))}}
+function hook(){var c=cl();if(!c||!c.firestore||!c.firestore.DocumentReference)return false;var DR=c.firestore.DocumentReference;if(DR.prototype.__ms4)return true;DR.prototype.__ms4=1;
+ var os=DR.prototype.set;
+ DR.prototype.set=function(data,opt){var self=this;
+  try{if(self._coll===COLL&&data&&typeof data==='object'&&data.uid&&typeof data.points==='number'&&!data.dayKey){
+   var ex=addDay(data),d2={};Object.keys(data).forEach(function(x){d2[x]=data[x]});d2.dayKey=ex.dayKey;d2.dayPoints=ex.dayPoints;
+   return os.call(self,d2,opt).catch(function(){return os.call(self,data,opt)})}}catch(e){}
+  return os.apply(this,arguments)};return true}
+if(!hook()){var n=0,t=setInterval(function(){if(hook()||++n>40)clearInterval(t)},500)}
+/* 2) Today / This week / All time tabs */
+var st=document.createElement('style');st.textContent='.msLBt{display:flex;gap:8px;margin:6px 0 10px}.msLBt button{flex:1;border:1.5px solid rgba(128,128,160,.35);background:rgba(128,128,160,.12);color:inherit;border-radius:99px;padding:8px 6px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:all .18s}.msLBt button.on{background:linear-gradient(135deg,#22d3ee,#a3e635);border-color:transparent;color:#04121a;box-shadow:0 6px 16px rgba(34,211,238,.3)}html[data-ds=a] .msLBt button{background:transparent!important;color:#1f1a14!important;box-shadow:none!important;border-radius:4px!important}html[data-ds=a] .msLBt button.on{background:#1f1a14!important;color:#f6f1e7!important}#msLBlist .ar-row{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px;margin:6px 0;border:1px solid rgba(128,128,160,.3);background:rgba(128,128,160,.08)}#msLBlist .ar-row.me{border-color:#a3e635;background:rgba(163,230,53,.1)}#msLBlist .ar-rank{min-width:30px;text-align:center;font-weight:800}#msLBlist .ar-name{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#msLBlist .ar-pts{font-weight:800;direction:ltr}#msLBlist .msnote{font-size:12px;opacity:.7;margin:4px 2px 8px}html[data-ds=b] .msLBt button{background:rgba(255,255,255,.06)!important;color:#cfe0f7!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important}html[data-ds=b] .msLBt button.on{background:linear-gradient(135deg,#22d3ee,#a3e635)!important;color:#04121a!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(34,211,238,.3)!important}html[data-ds=b] .mspod .nm{color:#dbe8fb!important}html[data-ds=a] .mspod .nm{color:#1f1a14!important}html[data-ds=b] #msLBlist .ar-row{background:rgba(255,255,255,.05)}html[data-ds=b] #msLBlist .ar-name{color:#eaf2ff}html[data-ds=b] #msLBlist .ar-pts{color:#a3e635}';document.head.appendChild(st);
+var mode='all',timer=null,seq=0;
+function myUid(){try{var u=cl().auth().currentUser;return u&&u.uid}catch(e){return null}}
+function curWeekKey(){var d=new Date(cairoDay()+'T00:00:00Z');var back=(d.getUTCDay()+1)%7;d=new Date(d.getTime()-back*86400000);return d.toISOString().slice(0,10)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function board(){return document.getElementById('arBoard')}
+function ensure(){var b=board();if(!b)return false;var card=b.closest('.card')||b.parentNode;if(card.querySelector('.msLBt'))return true;
+ var bar=document.createElement('div');bar.className='msLBt';bar.innerHTML='<button data-m="day">النهاردة</button><button data-m="week">الأسبوع</button><button data-m="all" class="on">الكل</button>';
+ var h=card.querySelector('h2');if(h)h.parentNode.insertBefore(bar,h.nextSibling);else card.insertBefore(bar,card.firstChild);
+ var l=document.createElement('div');l.id='msLBlist';l.style.display='none';b.parentNode.insertBefore(l,b.nextSibling);
+ bar.addEventListener('click',function(e){var bt=e.target.closest('button[data-m]');if(!bt)return;setMode(bt.getAttribute('data-m'))});
+ return true}
+function setMode(m){mode=m;var card=board().closest('.card')||board().parentNode;[].forEach.call(card.querySelectorAll('.msLBt button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});
+ var l=document.getElementById('msLBlist');clearInterval(timer);
+ if(m==='all'){l.style.display='none';board().style.display='';return}
+ board().style.display='none';l.style.display='';l.innerHTML='<p class="muted">جاري التحميل...</p>';load();timer=setInterval(function(){if(mode!=='all'&&document.getElementById('msLBlist')&&document.getElementById('msLBlist').offsetParent)load()},20000)}
+function load(){var c=cl(),my=++seq;if(!c)return;var f=mode==='day'?'dayPoints':'weekPoints';var m=mode;
+ try{c.firestore().collection(COLL).orderBy(f,'desc').limit(60).get().then(function(s){if(my!==seq||mode!==m)return;
+  var rows=[];s.forEach(function(d){var x=d.data();if(x)rows.push(x)});
+  var key;if(m==='day'){key=cairoDay();rows=rows.filter(function(x){return x.dayKey===key&&(x.dayPoints|0)>0})}
+  else{key=curWeekKey();rows=rows.filter(function(x){return x.weekKey&&String(x.weekKey)===String(key)&&(x.weekPoints|0)>0})}
+  rows.sort(function(a,b){return (m==='day'?b.dayPoints-a.dayPoints:b.weekPoints-a.weekPoints)});rows=rows.slice(0,20);
+  var me=myUid(),l=document.getElementById('msLBlist');if(!l)return;
+  var note='<div class="msnote">'+(m==='day'?'نقاط النهاردة بس، بتتصفر كل يوم 12 بالليل. نقاطك الكلية محفوظة.':'نقاط الأسبوع بس، بتتصفر مع بداية كل أسبوع. نقاطك الكلية محفوظة.')+'</div>';
+  if(!rows.length){l.innerHTML=note+'<p class="muted">لسه محدش جمع نقط '+(m==='day'?'النهاردة':'الأسبوع ده')+'، كن أول واحد 💪</p>';return}
+  l.innerHTML=note+rows.map(function(x,i){var p=m==='day'?x.dayPoints:x.weekPoints;var r=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);return '<div class="ar-row'+(me&&x.uid===me?' me':'')+'"><div class="ar-rank">'+r+'</div><div class="ar-name">'+esc(x.name||'طالب')+(me&&x.uid===me?' (أنت)':'')+'</div><div class="ar-pts">'+(p|0)+'</div></div>'}).join('')
+ },function(){var l=document.getElementById('msLBlist');if(l&&my===seq)l.innerHTML='<p class="muted">مش قادر أحمّل دلوقتي، جرب تاني.</p>'})}catch(e){}}
+var t2=0;new MutationObserver(function(){clearTimeout(t2);t2=setTimeout(ensure,250)}).observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(ensure,1200);
+}catch(e){}})();
