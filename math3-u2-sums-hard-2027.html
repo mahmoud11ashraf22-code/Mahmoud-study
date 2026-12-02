@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الرياضيات (7): مجموع المتتابعات ورمز Σ - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الرياضيات (7): مجموع المتتابعات ورمز Σ - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الثاني: من الدرس 6 إلى الدرس 14</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "مجموع أول 30 حدًا من متتابعة حسابية حدها الأول 7 وأساسها 3 يساوي ____.", "opts": ["1515", "1500", "1488", "1530"], "a": 0, "e": "S = 15 (2×7 + 29×3) = 15 × 101 = 1515.", "n": 1}, {"type": "mcq", "q": "متتابعة حسابية حدها الخامس 17 وحدها الثاني عشر 45. مجموع أول 20 حدًا ____.", "opts": ["800", "820", "760", "780"], "a": 3, "e": "7d = 28 فـ d = 4 و a = 1 ثم S₂₀ = 10 (2 + 76) = 780.", "n": 2}, {"type": "mcq", "q": "عدد حدود المتتابعة الحسابية 5 + 8 + 11 + ... التي مجموعها 440 ____.", "opts": ["15", "14", "17", "16"], "a": 3, "e": "n(10 + 3(n − 1)) ÷ 2 = 440 فتعطي n = 16.", "n": 3}, {"type": "mcq", "q": "مجموع أول 10 حدود من المتتابعة الهندسية 3 ، 6 ، 12 ، ... ____.", "opts": ["6138", "3069", "3072", "1023"], "a": 1, "e": "S = 3 (2¹⁰ − 1) ÷ (2 − 1) = 3 × 1023 = 3069.", "n": 4}, {"type": "mcq", "q": "مجموع المتتابعة الهندسية اللانهائية 12 − 6 + 3 − ... ____.", "opts": ["24", "8", "12", "4"], "a": 1, "e": "r = −1/2 فالمجموع = 12 ÷ (1 + 1/2) = 8.", "n": 5}, {"type": "mcq", "q": "العدد العشري الدوري 0.171717... يساوي ____.", "opts": ["17/90", "1.7/9", "17/99", "17/100"], "a": 2, "e": "مجموع هندسي لانهائي: 0.17 ÷ (1 − 0.01) = 17/99.", "n": 6}, {"type": "mcq", "q": "قيمة Σ (2r + 1) من r = 1 إلى 10 تساوي ____.", "opts": ["130", "120", "110", "121"], "a": 1, "e": "2 × 55 + 10 = 120.", "n": 7}, {"type": "mcq", "q": "قيمة Σ r³ من r = 1 إلى 6 تساوي ____.", "opts": ["91", "216", "441", "506"], "a": 2, "e": "(6 × 7 ÷ 2)² = 21² = 441.", "n": 8}, {"type": "mcq", "q": "قيمة Σ (r² − r) من r = 1 إلى 20 تساوي ____.", "opts": ["2660", "2450", "210", "2870"], "a": 0, "e": "Σr² = 2870 و Σr = 210 فالفرق 2660.", "n": 9}, {"type": "mcq", "q": "قيمة Σ 1/(r(r+1)) من r = 1 إلى 99 تساوي ____.", "opts": ["100/101", "98/99", "99/100", "1"], "a": 2, "e": "متتابعة متلاشية: 1 − 1/100 = 99/100.", "n": 10}, {"type": "mcq", "q": "قيمة Σ r من r = 5 إلى 12 تساوي ____.", "opts": ["78", "72", "60", "68"], "a": 3, "e": "Σ(1..12) − Σ(1..4) = 78 − 10 = 68.", "n": 11}, {"type": "mcq", "q": "قيمة Σ 3·2^(r−1) من r = 1 إلى 6 تساوي ____.", "opts": ["186", "378", "189", "192"], "a": 2, "e": "S = 3 (2⁶ − 1) = 189.", "n": 12}, {"type": "mcq", "q": "قيمة k التي تجعل k ، k + 2 ، k + 8 ثلاثة حدود متتالية في متتابعة هندسية ____.", "opts": ["2", "−1", "1", "4"], "a": 2, "e": "(k + 2)² = k (k + 8) فيعطي 4k + 4 = 8k و k = 1 (الحدود 1 ، 3 ، 9).", "n": 13}, {"type": "mcq", "q": "أدخل 4 أوساط حسابية بين 3 و28. الوسط الثالث ____.", "opts": ["15.5", "18", "23", "13"], "a": 1, "e": "d = 25 ÷ 5 = 5 فالأوساط 8 ، 13 ، 18 ، 23.", "n": 14}, {"type": "mcq", "q": "أدخل وسطين هندسيين بين 3 و81. مجموع الوسطين ____.", "opts": ["27", "36", "30", "108"], "a": 1, "e": "r³ = 27 فـ r = 3 والوسطان 9 و27.", "n": 15}, {"type": "mcq", "q": "مجموع متتابعة هندسية لانهائية 6 وحدها الأول 4. الحد الثاني ____.", "opts": ["1/3", "4/3", "2", "8/3"], "a": 1, "e": "6 = 4 ÷ (1 − r) فـ r = 1/3 والحد الثاني 4/3.", "n": 16}, {"type": "mcq", "q": "إذا كان S_n = n² + 2n لمتتابعة، فالحد العاشر ____.", "opts": ["99", "21", "23", "120"], "a": 1, "e": "T₁₀ = S₁₀ − S₉ = 120 − 99 = 21.", "n": 17}, {"type": "mcq", "q": "مجموع مضاعفات العدد 7 الأقل من أو تساوي 200 ____.", "opts": ["2940", "2842", "2800", "2849"], "a": 1, "e": "الحدود 7 ... 196 وعددها 28: 28 × (7 + 196) ÷ 2 = 2842.", "n": 18}, {"type": "mcq", "q": "أي المتتابعات الهندسية اللانهائية الآتية له مجموع محدود؟", "opts": ["4 + 6 + 9 + ...", "2 − 3 + 4.5 − ...", "9 + 6 + 4 + ...", "1 + 1 + 1 + ..."], "a": 2, "e": "يلزم أن تكون القيمة المطلقة لـ r أقل من 1 وهنا r = 2/3.", "n": 19}, {"type": "mcq", "q": "إذا كان Σ (2r − 1) من r = 1 إلى n يساوي 144، فإن n = ____.", "opts": ["12", "13", "11", "72"], "a": 0, "e": "المجموع = n² = 144 فـ n = 12.", "n": 20}, {"type": "mcq", "q": "إذا كان 1/(1·2) + 1/(2·3) + ... + 1/(n(n+1)) = 20/21 فإن n = ____.", "opts": ["22", "21", "20", "19"], "a": 2, "e": "المجموع = n ÷ (n + 1) = 20/21 فـ n = 20.", "n": 21}, {"type": "mcq", "q": "متتابعة هندسية حدها الثالث 12 وحدها السادس 96. حدها الثامن ____.", "opts": ["192", "384", "768", "48"], "a": 1, "e": "r³ = 8 فـ r = 2 و a = 3 ثم T₈ = 3 × 2⁷ = 384.", "n": 22}, {"type": "mcq", "q": "كرة تسقط من ارتفاع 10 m وترتد كل مرة إلى 60% من الارتفاع السابق. المسافة الكلية حتى تستقر ____.", "opts": ["35 m", "60 m", "25 m", "40 m"], "a": 3, "e": "10 + 2 × (6 ÷ (1 − 0.6)) = 10 + 30 = 40 m.", "n": 23}, {"type": "mcq", "q": "متتابعة مجموع أول n حدودها 3n² + 2n، فهي حسابية أساسها ____.", "opts": ["11", "6", "3", "5"], "a": 1, "e": "T₁ = 5 و T₂ = 16 − 5 = 11 فالأساس 6.", "n": 24}, {"type": "mcq", "q": "قيمة Σ (5r − 2) من r = 1 إلى 8 تساوي ____.", "opts": ["164", "148", "180", "154"], "a": 0, "e": "5 × 36 − 16 = 164.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
