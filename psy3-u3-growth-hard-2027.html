@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان علم النفس (9): النمو وقوانينه ومراحل الطفولة - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان علم النفس (9): النمو وقوانينه ومراحل الطفولة - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الثالثة: الدرس الأول</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "علم نفس النمو هو ____.", "opts": ["دراسة الاقتصاد", "الدراسة العلمية للمراحل النمائية وما يطرأ فيها من تغيرات", "دراسة الجهاز الهضمي", "دراسة الحاسب"], "a": 1, "e": "يدرس المراحل وتغيراتها.", "n": 1}, {"type": "mcq", "q": "ليس كل تغير نموًا لأن التغير قد يكون ____.", "opts": ["وراثيًا فقط", "مؤقتًا فقط", "إيجابيًا دائمًا", "إيجابيًا أو سلبيًا أو محايدًا ولا يؤدي بالضرورة إلى نضج"], "a": 3, "e": "النمو تغير نحو النضج.", "n": 2}, {"type": "mcq", "q": "عدد قوانين النمو في الدرس ____.", "opts": ["اثنان", "خمسة", "ثلاثة", "عشرة"], "a": 1, "e": "تقسم إلى الزمن والاتجاه والفرد.", "n": 3}, {"type": "mcq", "q": "القانون الذي ينص على أنه لا يمكن تجاوز مرحلة لأن كل مرحلة تبني على التي قبلها ____.", "opts": ["من البسيط إلى المركب", "من العام إلى الخاص", "اختلاف السرعة بين الأفراد", "مراحل متتابعة مترابطة متكاملة"], "a": 3, "e": "المراحل متتابعة.", "n": 4}, {"type": "mcq", "q": "الطفل يمسك الشيء بكل يده ثم يستطيع الإمساك بالأصابع بدقة. هذا قانون ____.", "opts": ["المراحل المتتابعة فقط", "الاستمرار فقط", "من العام إلى الخاص", "اختلاف السرعة"], "a": 2, "e": "الاستجابات تبدأ عامة ثم تضيق.", "n": 5}, {"type": "mcq", "q": "ينتقل الطفل من الكلمة الواحدة إلى جمل مركبة. هذا قانون ____.", "opts": ["التتابع فقط", "اختلاف السرعة بين الأفراد", "من العام إلى الخاص", "من البسيط إلى المركب"], "a": 3, "e": "القدرات تصير أكثر تعقيدًا.", "n": 6}, {"type": "mcq", "q": "أخوان في العمر نفسه، أحدهما مشى مبكرًا والآخر متأخرًا. القانون الأنسب ____.", "opts": ["اختلاف سرعة النمو بين الأفراد", "التتابع", "من العام إلى الخاص", "من البسيط إلى المركب"], "a": 0, "e": "الأفراد يختلفون في السرعة.", "n": 7}, {"type": "mcq", "q": "النمو عملية مستمرة لا تتوقف يعني ____.", "opts": ["يتوقف عند البلوغ تمامًا", "يستمر بلا قفزات مفاجئة إلى أن يكتمل", "يتوقف في مرحلة الطفولة", "يحدث في الصغر فقط"], "a": 1, "e": "قانون الاستمرار.", "n": 8}, {"type": "mcq", "q": "مراحل الطفولة الثلاث هي ____.", "opts": ["المبكرة والمتأخرة فقط", "الجنينية والشيخوخة", "الرضاعة والمراهقة والرشد", "المبكرة (2–6) والمتوسطة (6–9) والمتأخرة (9–12)"], "a": 3, "e": "هذه التقسيمات في الدرس.", "n": 9}, {"type": "mcq", "q": "الطفل في الطفولة المبكرة ينتقل حركيًا ____.", "opts": ["من الحركات الكبيرة كالمشي والجري إلى الدقيقة كالقلم والمقص", "من الدقيقة إلى الكبيرة", "يتوقف عن الحركة", "لا يتحرك"], "a": 0, "e": "تطور النمو الحركي.", "n": 10}, {"type": "mcq", "q": "من العوامل الداخلية المؤثرة في النمو ____.", "opts": ["الوراثة والتكوين العضوي الغدي", "الإعلام", "الأسرة والمدرسة", "الوسط الاجتماعي"], "a": 0, "e": "العوامل الخارجية تأتي من البيئة.", "n": 11}, {"type": "mcq", "q": "أدق صياغة للعلاقة بين الوراثة والبيئة ____.", "opts": ["الوراثة تعطي الاستعداد والبيئة تحدد مدى تحققه", "لا علاقة بينهما", "الوراثة وحدها تحدد كل شيء", "البيئة وحدها تحدد كل شيء"], "a": 0, "e": "يتفاعلان.", "n": 12}, {"type": "mcq", "q": "طفل ذكي بالفطرة لكنه نشأ دون تحفيز فتأخرت مهاراته. هذا يدل على ____.", "opts": ["الوراثة وحدها", "أهمية البيئة في تحقيق الاستعداد", "لا أثر للبيئة", "النمو لا يتأثر"], "a": 1, "e": "الاستعداد يحتاج بيئة.", "n": 13}, {"type": "mcq", "q": "أي مما يلي من العوامل الخارجية في النمو؟", "opts": ["التغذية والأسرة والتعليم", "الغدد", "الجينات", "التكوين العضوي"], "a": 0, "e": "من البيئة.", "n": 14}, {"type": "mcq", "q": "ملاحظة أن التغيرات تظهر في شكل مراحل لكل منها خصائص يدل على ____.", "opts": ["أن البيئة لا تؤثر", "أن النمو مراحل متتابعة", "أن النمو يتوقف", "أن النمو عشوائي"], "a": 1, "e": "لكل مرحلة سماتها.", "n": 15}, {"type": "mcq", "q": "قبل أن يمشي الطفل يجلس ثم يحبو. يدل ذلك على ____.", "opts": ["التتابع بين المراحل", "الاستمرار فقط", "لا قانون", "اختلاف سرعة الأفراد فقط"], "a": 0, "e": "كل مرحلة تمهد لما بعدها.", "n": 16}, {"type": "mcq", "q": "طفل في الثامنة من عمره ينتمي إلى مرحلة الطفولة ____.", "opts": ["المبكرة", "المتوسطة", "الجنينية", "المتأخرة"], "a": 1, "e": "من 6 إلى 9.", "n": 17}, {"type": "mcq", "q": "طفلة في الحادية عشرة تنتمي إلى مرحلة الطفولة ____.", "opts": ["المتوسطة", "المبكرة", "المتأخرة", "الرضاعة"], "a": 2, "e": "من 9 إلى 12.", "n": 18}, {"type": "mcq", "q": "أي الخصائص الحركية أنسب للطفولة المبكرة؟", "opts": ["الانتقال من الحركات الكبيرة إلى الدقيقة", "أداء كل المهارات الدقيقة", "التحكم الكامل بالأصابع", "عدم الحركة"], "a": 0, "e": "المهارات الدقيقة تتطور تدريجيًا.", "n": 19}, {"type": "mcq", "q": "تغير الصوت والطول في سن معينة هو مثال على ____.", "opts": ["خداع إدراكي", "نسيان", "انتباه", "تغيرات نمائية"], "a": 3, "e": "تغيرات مرتبطة بمراحل النمو.", "n": 20}, {"type": "mcq", "q": "اختلاف النمو بين الجنسين وبين الأفراد يعني أن ____.", "opts": ["كل الأطفال متشابهون", "لا نحكم على تأخر الطفل بمقارنة واحدة دون النظر لسرعته", "النمو ثابت", "الوراثة لا تؤثر"], "a": 1, "e": "اختلاف السرعة طبيعي ضمن حدود.", "n": 21}, {"type": "mcq", "q": "نمو الطفل من حركة الجسم كله لحركة اليد فقط يوضح ____.", "opts": ["الاختلاف فقط", "النمو من العام إلى الخاص", "الاستمرار فقط", "النمو بلا قوانين"], "a": 1, "e": "تضييق الاستجابة.", "n": 22}, {"type": "mcq", "q": "بدء الطفل بكلمات ثم جمل ثم قصص يوضح ____.", "opts": ["التوقف", "عدم الاستمرار", "من الخاص إلى العام", "التدرج من البسيط إلى المركب"], "a": 3, "e": "أمثلة على التعقيد.", "n": 23}, {"type": "mcq", "q": "مراعاة المعلم لاختلاف سرعة النمو بين طلابه ____.", "opts": ["معاقبة المتأخر", "تجاهل الفروق", "تنويع الأنشطة وعدم المقارنة الجائرة", "معاملة الجميع بنفس السرعة"], "a": 2, "e": "تطبيق قانون الفروق الفردية.", "n": 24}, {"type": "mcq", "q": "الوراثة تنقل للطفل ____.", "opts": ["المعلومات الدراسية", "اللغة", "المهارات الجاهزة", "الاستعدادات والصفات الجينية"], "a": 3, "e": "اللغة والمهارات تكتسب بالبيئة.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
