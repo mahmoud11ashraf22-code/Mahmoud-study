@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الفيزياء (9): الحركة الدائرية الرأسية وكبلر والجاذبية - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الفيزياء (9): الحركة الدائرية الرأسية وكبلر والجاذبية - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الأول (الميكانيكا): الدرس 11 والدرس 12</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "أقل سرعة عند قمة دائرة رأسية نصف قطرها 0.9 m لجسم مربوط بخيط حتى يبقى الخيط مشدودًا (g = 10 m/s²) ____.", "opts": ["0 m/s", "3 m/s", "9 m/s", "4.5 m/s"], "a": 1, "e": "عند الحد الأدنى T = 0 فيكون mg = m v² ÷ r و v = √(g r) = 3 m/s.", "n": 1}, {"type": "mcq", "q": "حجر كتلته 0.5 kg يدور في دائرة رأسية نصف قطرها 1 m بسرعة 5 m/s عند أدنى نقطة (g = 10 m/s²). الشد عندها ____.", "opts": ["7.5 N", "5 N", "12.5 N", "17.5 N"], "a": 3, "e": "T − mg = m v² ÷ r فتكون T = 5 + 12.5 = 17.5 N.", "n": 2}, {"type": "mcq", "q": "نفس الحجر عند أعلى نقطة وسرعته 5 m/s (نصف القطر 1 m، g = 10). الشد ____.", "opts": ["12.5 N", "7.5 N", "17.5 N", "2.5 N"], "a": 1, "e": "T + mg = m v² ÷ r فتكون T = 12.5 − 5 = 7.5 N.", "n": 3}, {"type": "mcq", "q": "أقل سرعة عند أدنى نقطة لإتمام دورة رأسية كاملة بخيط نصف قطره 0.4 m (g = 10 m/s²) ____.", "opts": ["4 m/s", "√8 ≈ 2.83 m/s", "2 m/s", "√20 ≈ 4.47 m/s"], "a": 3, "e": "v² = 5 g r = 5 × 10 × 0.4 = 20 فتكون v ≈ 4.47 m/s.", "n": 4}, {"type": "mcq", "q": "سيارة تمر بقاع منخفض نصف قطر انحنائه 20 m بسرعة 10 m/s وكتلة سائقها 60 kg (g = 10). قوة رد فعل المقعد على السائق ____.", "opts": ["1200 N", "600 N", "900 N", "300 N"], "a": 2, "e": "N − mg = m v² ÷ r فتكون N = 600 + 300 = 900 N.", "n": 5}, {"type": "mcq", "q": "السائق نفسه عند قمة تل بنفس نصف القطر والسرعة. قوة رد فعل المقعد ____.", "opts": ["0 N", "600 N", "900 N", "300 N"], "a": 3, "e": "mg − N = m v² ÷ r فتكون N = 600 − 300 = 300 N.", "n": 6}, {"type": "mcq", "q": "عند قمة دائرة رأسية يكون الجسم على وشك فقدان التلامس مع المسار عندما ____.", "opts": ["تنعدم قوة رد الفعل ويكون v² = g r", "تتضاعف قوة رد الفعل", "تكون سرعته صفرًا", "يكون v² = 2 g r"], "a": 0, "e": "تنعدم قوة التلامس عندما يكفي الوزن وحده كقوة مركزية.", "n": 7}, {"type": "mcq", "q": "ينص القانون الثاني لكبلر على أن ____.", "opts": ["سرعة الكوكب ثابتة طوال المدار", "الخط الواصل بين الكوكب والشمس يمسح مساحات متساوية في أزمنة متساوية", "مربع الزمن الدوري يتناسب مع مكعب نصف القطر فقط للأرض", "مدار الكوكب دائري تمامًا"], "a": 1, "e": "ينتج عنه أن السرعة تكبر عند الحضيض وتقل عند الأوج.", "n": 8}, {"type": "mcq", "q": "كوكب يبعد عن الشمس 4 وحدات فلكية (4 AU). زمنه الدوري بالسنوات (قانون كبلر الثالث) ____.", "opts": ["2 سنة", "16 سنة", "4 سنوات", "8 سنوات"], "a": 3, "e": "T² = r³ فـ T = √64 = 8 سنوات.", "n": 9}, {"type": "mcq", "q": "إذا زاد نصف قطر مدار كوكب إلى 9 أمثاله، فإن زمنه الدوري يزيد إلى ____.", "opts": ["27 مثلًا", "9 أمثال", "3 أمثال", "81 مثلًا"], "a": 0, "e": "T ∝ r^1.5 فتكون النسبة 9^1.5 = 27.", "n": 10}, {"type": "mcq", "q": "إذا زادت المسافة بين جسمين إلى ثلاثة أمثالها، فإن قوة الجذب بينهما ____.", "opts": ["تقل إلى 1/9", "تزيد 9 أضعاف", "تقل إلى 1/3", "تقل إلى 1/6"], "a": 0, "e": "F ∝ 1 ÷ r² فتصبح 1/9.", "n": 11}, {"type": "mcq", "q": "كوكب كتلته 8 أمثال كتلة الأرض ونصف قطره ضعف نصف قطر الأرض. عجلة الجاذبية على سطحه بدلالة g الأرض ____.", "opts": ["2 g", "g/2", "4 g", "8 g"], "a": 0, "e": "g ∝ M ÷ R² = 8 ÷ 4 = 2.", "n": 12}, {"type": "mcq", "q": "على أي ارتفاع فوق سطح الأرض (بدلالة نصف قطر الأرض R) تصبح عجلة الجاذبية g/4؟", "opts": ["R/2", "R", "2R", "4R"], "a": 1, "e": "g ∝ 1 ÷ r² فتكون r = 2R أي الارتفاع h = R.", "n": 13}, {"type": "mcq", "q": "وزن جسم على ارتفاع يساوي نصف قطر الأرض فوق السطح مقارنة بوزنه على السطح ____.", "opts": ["ربع وزنه", "يساوي وزنه", "نصف وزنه", "صفر"], "a": 0, "e": "المسافة من المركز 2R فتقل القوة إلى 1/4.", "n": 14}, {"type": "mcq", "q": "إذا تضاعف نصف قطر مدار قمر صناعي دائري فإن سرعته المدارية ____.", "opts": ["لا تتغير", "تقل إلى 1/√2", "تتضاعف", "تقل للنصف"], "a": 1, "e": "v = √(G M ÷ r) فتتناسب مع 1 ÷ √r.", "n": 15}, {"type": "mcq", "q": "تتوقف السرعة المدارية لقمر صناعي على ____.", "opts": ["كتلة الأرض ونصف قطر المدار فقط", "كتلة القمر الصناعي فقط", "شكل القمر الصناعي", "كتلة القمر الصناعي ونصف قطر المدار"], "a": 0, "e": "v = √(G M ÷ r) ولا تدخل كتلة القمر الصناعي.", "n": 16}, {"type": "mcq", "q": "النسبة بين سرعة الإفلات من سطح الأرض والسرعة المدارية عند السطح ____.", "opts": ["2", "√2", "1/√2", "1"], "a": 1, "e": "v_esc = √(2GM ÷ R) و v_orb = √(GM ÷ R).", "n": 17}, {"type": "mcq", "q": "انعدام الوزن الظاهري لرائد الفضاء داخل المحطة الفضائية سببه ____.", "opts": ["انعدام كتلة الرائد", "انعدام الجاذبية عند ذلك الارتفاع", "أنه والمحطة في حالة سقوط حر بنفس العجلة رغم وجود الجاذبية", "قوة طرد مركزية تلغي الكتلة"], "a": 2, "e": "الجاذبية ما زالت تؤثر لكن لا توجد قوة تلامس تعطي الإحساس بالوزن.", "n": 18}, {"type": "mcq", "q": "باستخدام G = 6.67×10⁻¹¹ وكتلة الأرض 6×10²⁴ kg ونصف قطرها 6.4×10⁶ m تكون عجلة الجاذبية عند السطح ____ تقريبًا.", "opts": ["9.8 m/s²", "6.1 m/s²", "3.1 m/s²", "12.5 m/s²"], "a": 0, "e": "g = G M ÷ R² = 4.0×10¹⁴ ÷ 4.1×10¹³ ≈ 9.8 m/s².", "n": 19}, {"type": "mcq", "q": "قوة الجذب بين كتلتين 1000 kg لكل منهما والمسافة بينهما 1 m (G = 6.67×10⁻¹¹) ____.", "opts": ["6.67×10⁻¹¹ N", "6.67×10⁻² N", "6.67×10⁻⁸ N", "6.67×10⁻⁵ N"], "a": 3, "e": "F = G m1 m2 ÷ r² = 6.67×10⁻¹¹ × 10⁶ = 6.67×10⁻⁵ N.", "n": 20}, {"type": "mcq", "q": "السرعة المدارية لقمر صناعي قريب جدًا من سطح الأرض (g = 9.8 و R = 6.4×10⁶ m) ____.", "opts": ["حوالي 11.2 km/s", "حوالي 7.9 km/s", "حوالي 3.1 km/s", "حوالي 29.8 km/s"], "a": 1, "e": "v = √(g R) = √(9.8 × 6.4×10⁶) ≈ 7920 m/s.", "n": 21}, {"type": "mcq", "q": "كوكب سرعته عند الحضيض 3 أمثال سرعته عند الأوج. النسبة بين بعده عند الأوج وبعده عند الحضيض ____.", "opts": ["1/9", "3", "9", "1/3"], "a": 1, "e": "من حفظ كمية التحرك الزاوي: v_p r_p = v_a r_a فتكون r_a ÷ r_p = 3.", "n": 22}, {"type": "mcq", "q": "إذا تضاعفت كتلة كل من جسمين وتضاعفت المسافة بينهما، فإن قوة الجذب بينهما ____.", "opts": ["تقل للنصف", "تزيد 4 أضعاف", "تتضاعف", "لا تتغير"], "a": 3, "e": "F = G (2m)(2m) ÷ (2r)² = G m² ÷ r².", "n": 23}, {"type": "mcq", "q": "عجلة الجاذبية عند القمر على بعد 60 R من مركز الأرض (R نصف قطر الأرض، g = 9.8) ____.", "opts": ["حوالي 0.98 m/s²", "حوالي 9.8 m/s²", "حوالي 0.0027 m/s²", "حوالي 0.16 m/s²"], "a": 2, "e": "g ÷ 60² = 9.8 ÷ 3600 ≈ 0.0027 m/s².", "n": 24}, {"type": "mcq", "q": "جسم يدور في دائرة رأسية بخيط وسرعته عند أعلى نقطة 3 m/s ونصف القطر 0.9 m (g = 10). سرعته عند أدنى نقطة ____.", "opts": ["√9 = 3 m/s", "√81 = 9 m/s", "3 m/s", "√45 ≈ 6.7 m/s"], "a": 3, "e": "v_b² = v_t² + 4 g r = 9 + 36 = 45 فتكون v_b ≈ 6.7 m/s.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
