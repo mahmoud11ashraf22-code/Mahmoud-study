@@ -89,3 +89,27 @@ var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i
  var t=ms[i].target,e=t&&(t.nodeType===1?t:t.parentElement);var ts=e&&e.closest&&e.closest('#totalScore');if(ts&&!ts.__r){(function(x){x.__r=1;setTimeout(function(){x.__r=0;result(x)},350)})(ts)}}});
 mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 }catch(e){}})();
+
+;(function(){try{
+if(window.__msExam2)return;window.__msExam2=1;
+var radios=document.querySelectorAll('input[type=radio]');if(radios.length<5)return;
+var names={};[].forEach.call(radios,function(r){names[r.name]=1});var total=Object.keys(names).length;
+var st=document.createElement('style');st.textContent='.mssp{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;direction:rtl;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at 30% 20%,#4f46e5,#1e1b4b 60%,#0f0d2e);transition:opacity .5s}.mssp.out{opacity:0;pointer-events:none}.mssp .big{font-size:84px;font-weight:900;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.5)}.mssp h2{margin:0;font-size:22px;font-weight:900;max-width:90vw}.mssp p{margin:0;opacity:.85;font-weight:700}.mssp .num{font-size:130px;font-weight:900;color:#fde047;animation:msnum .9s ease-out both}@keyframes msnum{0%{transform:scale(2.2);opacity:0}30%{opacity:1}100%{transform:scale(.9);opacity:.95}}.mssp .pc2{font-size:96px;font-weight:900;color:#fde047}.mssp .lv2{padding:10px 26px;border-radius:99px;font-size:26px;font-weight:900;background:rgba(255,255,255,.16);border:2px solid #fde047}.mssp small{opacity:.7}.mssp .sh{animation:msshim 1.8s ease-in-out infinite}@keyframes msshim{50%{transform:scale(1.08)}}.mswarn{color:#ef4444!important;animation:mswp .8s ease-in-out infinite}.mswarn.fast{animation-duration:.4s}@keyframes mswp{50%{transform:scale(1.15)}}';
+document.head.appendChild(st);
+function conf(n){var e=['🎉','⭐','✨','🔥','🏆','💯'];for(var i=0;i<n;i++){var s=document.createElement('span');s.className='msconf';s.style.zIndex=100001;s.textContent=e[i%e.length];s.style.left=(Math.random()*96)+'vw';s.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},2800)})(s)}}
+// start splash
+var h=document.querySelector('h1,.title,h2');var title=h?h.textContent.trim():'الامتحان';
+var sp=document.createElement('div');sp.className='mssp';sp.innerHTML='<div class="big sh">📝</div><h2></h2><p>'+total+' سؤال • اختار الإجابة وشوف النتيجة فورًا</p><div class="num" id="msn3">3</div><small>ركّز وإنت قدها 💪</small>';
+sp.querySelector('h2').textContent=title;document.body.appendChild(sp);
+var k=3,iv=setInterval(function(){k--;var n=document.getElementById('msn3');if(!n)return;if(k>0){n.textContent=k;n.style.animation='none';void n.offsetWidth;n.style.animation=''}else{n.textContent='ابدأ! 🚀';n.style.fontSize='64px';clearInterval(iv);setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},600)},500)}},800);
+sp.onclick=function(){if(k<=0){sp.classList.add('out')}};
+// timer warning
+var tm=document.getElementById('timer');if(tm){new MutationObserver(function(){var m=(tm.textContent||'').match(/(\d+):(\d+)/);if(!m)return;var mins=parseInt(m[1],10);tm.classList.toggle('mswarn',mins<5);tm.classList.toggle('fast',mins<1)}).observe(tm,{childList:true,characterData:true,subtree:true})}
+// finish splash
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&n.id==='msres')fin(n)}}}).observe(document.documentElement,{childList:true,subtree:true});
+function fin(r){var sm=r.querySelector('.pc small'),lv=r.querySelector('.lvl');if(!sm||!lv)return;var m=sm.textContent.match(/([\d.]+)\s*\/\s*([\d.]+)/);if(!m)return;var p=Math.round(parseFloat(m[1])/parseFloat(m[2])*100);
+ var o=document.createElement('div');o.className='mssp';o.innerHTML='<div class="big sh">'+(p>=90?'👑':p>=75?'🏆':p>=50?'⭐':'🌱')+'</div><div class="pc2">0%</div><div class="lv2">'+lv.textContent+'</div><p>'+(p>=75?'إنت عظمة! نتيجة تفتخر بيها':p>=50?'كويس! شوية كمان وتوصل للقمة':'بداية حلوة! راجع وحاول تاني وهتبهرنا')+'</p><small>اضغط في أي مكان للمتابعة</small>';
+ document.body.appendChild(o);var e=o.querySelector('.pc2'),t=Date.now();(function f(){var x=Math.min(1,(Date.now()-t)/1300);e.textContent=Math.round(p*x)+'%';if(x<1)requestAnimationFrame(f)})();
+ if(p>=50)conf(p>=75?60:24);
+ function close(){o.classList.add('out');setTimeout(function(){o.remove();r.scrollIntoView({behavior:'smooth',block:'center'})},500)}o.onclick=close;setTimeout(close,4200)}
+}catch(e){}})();
