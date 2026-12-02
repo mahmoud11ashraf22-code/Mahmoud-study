@@ -450,3 +450,32 @@ function enh(){
 }
 new MutationObserver(function(){try{enh()}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
 })();
+
+;(function(){try{
+if(window.__msApp)return;window.__msApp=1;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var st=document.createElement('style');st.textContent='.btn,.tab,.modebtn{transition:transform .12s ease,box-shadow .2s ease,filter .2s ease}.btn:active,.tab:active,.modebtn:active{transform:scale(.95)}@media(hover:hover){.btn:hover{filter:brightness(1.06);box-shadow:0 6px 16px rgba(0,0,0,.14)}}.msr{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:msrip .55s ease-out forwards;pointer-events:none}@keyframes msrip{to{transform:scale(3.2);opacity:0}}.btn,.tab{position:relative;overflow:hidden}.msh{opacity:0;transform:translateY(22px) scale(.97)}.card.msv{animation:mscard .55s cubic-bezier(.2,.9,.3,1) both}@keyframes mscard{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}#levelBar,.progress>div,.progress>span{transition:width .9s cubic-bezier(.2,.9,.3,1)}.msplus{position:fixed;z-index:99999;left:50%;top:38%;transform:translateX(-50%);font-size:34px;font-weight:900;color:#fde047;text-shadow:0 3px 12px rgba(0,0,0,.45);pointer-events:none;animation:msup 1.4s ease-out forwards}@keyframes msup{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.25)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}.mslvl{position:fixed;z-index:99999;left:50%;top:20%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;padding:18px 26px;border-radius:22px;font-weight:900;font-size:21px;text-align:center;direction:rtl;box-shadow:0 14px 40px rgba(124,58,237,.5);animation:mspop2 .5s cubic-bezier(.2,1.6,.4,1);max-width:88vw}@keyframes mspop2{from{transform:translateX(-50%) scale(.4);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}.msconf2{position:fixed;top:-30px;z-index:99998;font-size:26px;pointer-events:none;animation:msfall2 1.9s linear forwards}@keyframes msfall2{to{transform:translateY(112vh) rotate(540deg);opacity:.85}}#msup{position:fixed;z-index:9980;bottom:84px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#4f46e5;color:#fff;font-size:20px;font-weight:900;box-shadow:0 6px 18px rgba(79,70,229,.5);cursor:pointer;opacity:0;transform:scale(.6);pointer-events:none;transition:all .25s}#msup.on{opacity:1;transform:none;pointer-events:auto}.ms-pulse{animation:mspulse .7s ease 2}@keyframes mspulse{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.card.msv,.msh{animation:none;opacity:1;transform:none}}';
+document.head.appendChild(st);
+function conf(n){if(rm)return;var e=['🎉','⭐','✨','🔥','🏆','💯'];for(var i=0;i<n;i++){var s=document.createElement('span');s.className='msconf2';s.textContent=e[i%e.length];s.style.left=(Math.random()*96)+'vw';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},2800)})(s)}}
+function plus(t){var d=document.createElement('div');d.className='msplus';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1500)}
+// ripple + haptic
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn,.tab');if(!b)return;try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}if(rm)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='msr';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},600)},true);
+// scroll reveal
+var io=null;if('IntersectionObserver' in window&&!rm){io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var c=en.target;io.unobserve(c);c.classList.remove('msh');c.classList.add('msv')}})},{threshold:.08});}
+function seen(c){if(c.__ms)return;c.__ms=1;if(!io)return;var r=c.getBoundingClientRect();if(r.height>0&&r.top>innerHeight){c.classList.add('msh')}io.observe(c)}
+function scan(){[].forEach.call(document.querySelectorAll('.card'),seen)}
+setTimeout(function(){[].forEach.call(document.querySelectorAll('.msh'),function(c){c.classList.remove('msh')})},6000);
+var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(scan,120)}).observe(document.documentElement,{childList:true,subtree:true});scan();
+// stagger on page change
+var og=window.go;if(typeof og==='function'&&!rm){window.go=function(){var r=og.apply(this,arguments);try{var cs=document.querySelectorAll('.page.active .card');[].slice.call(cs,0,12).forEach(function(c,i){c.classList.remove('msv');void c.offsetWidth;c.style.animationDelay=(i*55)+'ms';c.classList.add('msv');setTimeout(function(){c.style.animationDelay=''},900)});window.scrollTo(0,0)}catch(e){}return r}}
+// points / level celebration
+var lastP=null,lastL=null;
+function pts(){var e=document.getElementById('totalPoints');if(!e)return;var v=parseInt((e.textContent||'').replace(/[^\d]/g,''),10);if(isNaN(v))return;
+ if(lastP!==null&&v>lastP){plus('+'+(v-lastP)+' ⭐');conf(14);e.classList.remove('ms-pulse');void e.offsetWidth;e.classList.add('ms-pulse')}
+ lastP=v;
+ var l=document.getElementById('levelBadge');if(l){var t=(l.textContent||'').trim();if(lastL!==null&&t&&t!==lastL){var d=document.createElement('div');d.className='mslvl';d.innerHTML='🎊 ترقّيت لمستوى جديد!<br>'+t;document.body.appendChild(d);conf(46);setTimeout(function(){d.remove()},3200)}if(t)lastL=t}}
+var pm=0;new MutationObserver(function(){clearTimeout(pm);pm=setTimeout(pts,80)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});setTimeout(pts,1500);
+// back to top
+var up=document.createElement('button');up.id='msup';up.textContent='↑';up.setAttribute('aria-label','للأعلى');up.onclick=function(){window.scrollTo({top:0,behavior:rm?'auto':'smooth'})};document.body.appendChild(up);
+addEventListener('scroll',function(){up.classList.toggle('on',scrollY>700)},{passive:true});
+}catch(e){}})();
