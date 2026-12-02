@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الفيزياء (8): التصادمات والحركة الدائرية المنتظمة - مستوى رفيع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الفيزياء (8): التصادمات والحركة الدائرية المنتظمة - مستوى رفيع</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل الأول (الميكانيكا): الدرس 9 والدرس 10</p>
+<p class="sub">اختياري ومقالي — الدرجة النهائية: 25 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<div class="panel"><p class="instructions">اختر الإجابة في الأسئلة الاختيارية لمشاهدة التصحيح الفوري. أجب عن الأسئلة المقالية باللغة الإنجليزية، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الاختياري تلقائيًا، وتقدير المقالي وفق درجة التشابه مع الإجابة النموذجية.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "كرة تتحرك بسرعة 4 m/s تصطدم تصادمًا مرنًا مباشرًا بكرة مماثلة لها في الكتلة وساكنة. بعد التصادم ____.", "opts": ["ترتد الأولى بـ 4 m/s وتبقى الثانية ساكنة", "تتحرك كل منهما بـ 2 m/s", "تتحركان معًا بـ 2 m/s", "تتوقف الأولى وتتحرك الثانية بـ 4 m/s"], "a": 3, "e": "عند تساوي الكتلتين في تصادم مرن مباشر تتبادلان السرعتين.", "n": 1}, {"type": "mcq", "q": "كتلة 2 kg بسرعة 6 m/s تصطدم تصادمًا مرنًا مباشرًا بكتلة 1 kg ساكنة. سرعة الكتلة الأولى بعد التصادم ____.", "opts": ["8 m/s", "2 m/s", "6 m/s", "4 m/s"], "a": 1, "e": "v1' = (m1 − m2) ÷ (m1 + m2) × v = (1 ÷ 3) × 6 = 2 m/s.", "n": 2}, {"type": "mcq", "q": "في التصادم السابق (2 kg و1 kg)، سرعة الكتلة 1 kg بعد التصادم ____.", "opts": ["6 m/s", "2 m/s", "4 m/s", "8 m/s"], "a": 3, "e": "v2' = 2 m1 ÷ (m1 + m2) × v = (4 ÷ 3) × 6 = 8 m/s، والتحقق: 2×2 + 1×8 = 12 = 2×6.", "n": 3}, {"type": "mcq", "q": "كتلة 3 kg بسرعة 4 m/s تلحق بكتلة 1 kg بسرعة 8 m/s في نفس الاتجاه فتلتحمان. الطاقة الحركية المفقودة ____.", "opts": ["6 J", "56 J", "50 J", "0 J"], "a": 0, "e": "v = (12 + 8) ÷ 4 = 5 m/s. KE قبل = 24 + 32 = 56 J وبعد = ½ × 4 × 25 = 50 J فالفقد 6 J.", "n": 4}, {"type": "mcq", "q": "ما الذي يبقى محفوظًا في جميع أنواع التصادم لنظام معزول؟", "opts": ["كمية تحرك كل جسم", "كمية التحرك الكلية", "الطاقة الحركية الكلية", "سرعة كل جسم"], "a": 1, "e": "كمية التحرك محفوظة دائمًا، أما الطاقة الحركية فتُحفظ في المرن فقط.", "n": 5}, {"type": "mcq", "q": "رصاصة 20 g بسرعة 300 m/s تستقر في قالب (البندول القذفي) فتصبح كتلة المجموع 2 kg. أقصى ارتفاع يصعده المجموع (g = 10 m/s²) ____.", "opts": ["1.8 m", "0.45 m", "4.5 m", "0.9 m"], "a": 1, "e": "v = 0.02 × 300 ÷ 2 = 3 m/s ثم h = v² ÷ 2g = 9 ÷ 20 = 0.45 m.", "n": 6}, {"type": "mcq", "q": "في البندول القذفي السابق، الطاقة الحركية التي تضيع في الاصطدام (J) تقريبًا ____.", "opts": ["900 J", "9 J", "891 J", "450 J"], "a": 2, "e": "KE قبل = ½ × 0.02 × 300² = 900 J وبعد = ½ × 2 × 9 = 9 J فالفقد 891 J.", "n": 7}, {"type": "mcq", "q": "جسم يتحرك في دائرة نصف قطرها 0.5 m وزمنه الدوري 2 s. سرعته الخطية ____.", "opts": ["π ≈ 3.14 m/s", "π/2 ≈ 1.57 m/s", "0.25 m/s", "2π ≈ 6.28 m/s"], "a": 0, "e": "v = 2π r ÷ T = 2π × 0.5 ÷ 2 = π m/s.", "n": 8}, {"type": "mcq", "q": "جسم يتحرك بسرعة منتظمة 6 m/s على دائرة نصف قطرها 3 m. عجلته المركزية ____.", "opts": ["12 m/s²", "18 m/s²", "6 m/s²", "2 m/s²"], "a": 0, "e": "a = v² ÷ r = 36 ÷ 3 = 12 m/s².", "n": 9}, {"type": "mcq", "q": "إذا زاد نصف قطر المسار الدائري إلى الضعف مع ثبات الكتلة والسرعة، فإن القوة المركزية ____.", "opts": ["لا تتغير", "تزيد 4 أضعاف", "تتضاعف", "تقل إلى النصف"], "a": 3, "e": "Fc = m v² ÷ r فتتناسب عكسيًا مع r.", "n": 10}, {"type": "mcq", "q": "إذا تضاعفت سرعة جسم في مسار دائري ثابت نصف القطر والكتلة، فإن القوة المركزية ____.", "opts": ["تتضاعف", "لا تتغير", "تصبح 4 أضعاف", "تقل للنصف"], "a": 2, "e": "Fc ∝ v² فتتضاعف السرعة فتزيد القوة 4 أضعاف.", "n": 11}, {"type": "mcq", "q": "سيارة كتلتها 1000 kg على منعطف أفقي نصف قطره 20 m ومعامل الاحتكاك السكوني 0.5 (g = 10 m/s²). أقصى سرعة آمنة ____.", "opts": ["10 m/s", "5 m/s", "14 m/s", "100 m/s"], "a": 0, "e": "v = √(μ g r) = √(0.5 × 10 × 20) = 10 m/s.", "n": 12}, {"type": "mcq", "q": "حجر كتلته 0.5 kg مربوط بخيط طوله 1 m يدور في مستوى أفقي بسرعة 4 m/s. الشد في الخيط ____.", "opts": ["2 N", "32 N", "8 N", "4 N"], "a": 2, "e": "T = m v² ÷ r = 0.5 × 16 ÷ 1 = 8 N.", "n": 13}, {"type": "mcq", "q": "الشغل الذي تبذله القوة المركزية في دورة كاملة لجسم في حركة دائرية منتظمة ____.", "opts": ["يتناسب مع السرعة", "يساوي القوة × محيط الدائرة", "موجب دائمًا", "صفر"], "a": 3, "e": "القوة المركزية عمودية على السرعة اللحظية فلا تبذل شغلًا.", "n": 14}, {"type": "mcq", "q": "جسم يدور 120 دورة في الدقيقة. سرعته الزاوية ____.", "opts": ["120 rad/s", "2π ≈ 6.28 rad/s", "8π ≈ 25.1 rad/s", "4π ≈ 12.57 rad/s"], "a": 3, "e": "f = 2 Hz و ω = 2π f = 4π rad/s.", "n": 15}, {"type": "mcq", "q": "جسم تردده 5 Hz يدور في دائرة نصف قطرها 0.1 m. سرعته الخطية ____.", "opts": ["π ≈ 3.14 m/s", "π/5 ≈ 0.63 m/s", "0.5 m/s", "10π ≈ 31.4 m/s"], "a": 0, "e": "v = 2π r f = 2π × 0.1 × 5 = π m/s.", "n": 16}, {"type": "mcq", "q": "جسم في حركة دائرية منتظمة، اتجاها السرعة اللحظية والعجلة اللحظية على الترتيب ____.", "opts": ["مماس للمسار في الحالتين", "نحو المركز في الحالتين", "مماس للمسار ثم نحو المركز", "نحو المركز ثم مماس للمسار"], "a": 2, "e": "السرعة مماسية والعجلة المركزية تتجه نحو المركز.", "n": 17}, {"type": "mcq", "q": "جسمان لهما نفس الكتلة يدوران على قرص دوار بنفس السرعة الزاوية على بعدين r و2r من المركز. نسبة قوتيهما المركزيتين ____.", "opts": ["2 : 1", "1 : 2", "1 : 4", "1 : 1"], "a": 1, "e": "Fc = m ω² r فمع ثبات m و ω تتناسب مع r.", "n": 18}, {"type": "mcq", "q": "كتلة 2 kg بسرعة 3 m/s وكتلة 4 kg بسرعة 1.5 m/s في الاتجاه المعاكس تتصادمان وتلتحمان. الطاقة الحركية المفقودة ____.", "opts": ["4.5 J", "13.5 J", "9 J", "0 J"], "a": 1, "e": "كمية التحرك الكلية 6 − 6 = 0 فتتوقفان. KE الابتدائية = 9 + 4.5 = 13.5 J كلها مفقودة.", "n": 19}, {"type": "mcq", "q": "كرة تسقط من ارتفاع 1.8 m وترتد إلى ارتفاع 0.45 m (g = 10 m/s²). نسبة سرعة الارتداد إلى سرعة الوصول ____.", "opts": ["0.25", "2", "0.5", "0.75"], "a": 2, "e": "v₁ = 6 m/s و v₂ = 3 m/s فتكون النسبة 0.5.", "n": 20}, {"type": "mcq", "q": "الفرق الجوهري بين الانفجار والتصادم عديم المرونة لنظام معزول ____.", "opts": ["الطاقة الحركية محفوظة في الانفجار", "في الانفجار تزيد الطاقة الحركية وفي عديم المرونة تقل مع ثبات كمية التحرك", "كمية التحرك محفوظة في الثاني فقط", "الانفجار لا يحقق حفظ كمية التحرك"], "a": 1, "e": "كمية التحرك محفوظة في الحالتين، لكن الانفجار يحول طاقة كامنة إلى حركية.", "n": 21}, {"type": "mcq", "q": "جسم يتحرك بسرعة 20 m/s على مسار دائري نصف قطره 10 m. زمن الدورة الواحدة ____.", "opts": ["π/2 ≈ 1.57 s", "0.5 s", "2π ≈ 6.28 s", "π ≈ 3.14 s"], "a": 3, "e": "T = 2π r ÷ v = 2π × 10 ÷ 20 = π s.", "n": 22}, {"type": "mcq", "q": "يدور حجر في دائرة أفقية بخيط ثم ينقطع الخيط فجأة. يتحرك الحجر بعدها ____.", "opts": ["بعيدًا عن المركز على نصف القطر", "في خط مستقيم مماس للدائرة عند نقطة الانقطاع", "في نفس الدائرة", "نحو مركز الدائرة"], "a": 1, "e": "تنعدم القوة المركزية فيستمر بسرعته اللحظية المماسية (قانون نيوتن الأول).", "n": 23}, {"type": "mcq", "q": "أي مما يلي لا يعد قوة مستقلة جديدة تضاف إلى القوى المؤثرة في الحركة الدائرية؟", "opts": ["القوة المركزية نفسها (هي محصلة قوى موجهة نحو المركز)", "قوة الجاذبية على القمر", "قوة الاحتكاك على منعطف", "الشد في الخيط"], "a": 0, "e": "القوة المركزية اسم لمحصلة القوى نحو المركز وليست قوة إضافية.", "n": 24}, {"type": "mcq", "q": "في تصادم مرن مباشر بين جسمين، أي الكميتين تبقى محفوظة معًا؟", "opts": ["كمية التحرك الكلية والطاقة الحركية الكلية", "الطاقة الحركية فقط", "كمية التحرك فقط", "سرعة كل جسم"], "a": 0, "e": "التصادم المرن يحفظ كمية التحرك والطاقة الحركية معًا.", "n": 25}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
