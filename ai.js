@@ -138,7 +138,7 @@
     if (fetching || fails >= 2) return; fetching = true;
     var ss = subj(), s = ss[Math.floor(Math.random() * ss.length)];
     var P = 'اعمل سؤال اختيار من متعدد واحد فقط، مستوى ثانوية عامة مصرية، في مادة: ' + s + '. ارجع JSON فقط من غير أي كلام تاني بالشكل: {"s":"المادة","q":"نص السؤال","o":["اختيار 1","اختيار 2","اختيار 3"],"a":رقم الإجابة الصح من 0 لـ2,"e":"شرح قصير بالعامية المصرية"}. لازم الإجابة تكون صحيحة 100% والسؤال واضح.';
-    fetch('https://text.pollinations.ai/openai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: P }], private: true, seed: Math.floor(Math.random() * 99999) }) })
+    fetch('https://text.pollinations.ai/openai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: P }], private: true }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) {
         var t = j.choices[0].message.content, m = /\{[\s\S]*\}/.exec(t); var o = JSON.parse(m[0]);
