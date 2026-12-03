@@ -740,3 +740,22 @@ if(!hook()){var n=0,t=setInterval(function(){if(hook()||++n>40)clearInterval(t)}
 var st=document.createElement('style');st.textContent='header,.tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-ds=b] *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-ds=b] header{background:rgba(7,10,20,.94)!important}html[data-ds=b] .tabs{background:rgba(7,10,20,.97)!important}';
 document.head.appendChild(st);
 }catch(e){}})();
+
+;(function(){try{
+if(window.__msApp6)return;window.__msApp6=1;
+function cl(){return self.__cl}
+function bad(n){n=(n==null?'':String(n)).replace(/^\s+|\s+$/g,'');return !n||n==='طالب'||n==='طالبة'}
+function profName(uid){try{var c=cl();return c.firestore().collection('users').doc(uid).collection('private').doc('profile').get().then(function(s){var d=null;try{d=s&&s.data?s.data():null}catch(e){}
+ var n=d&&d.name?String(d.name).replace(/^\s+|\s+$/g,''):'';return bad(n)?null:n})}catch(e){return Promise.resolve(null)}}
+/* a missing local name must not stick as "طالب": heal board/submission names from the student's saved profile */
+function hook(){var c=cl();if(!c||!c.firestore||!c.firestore.DocumentReference)return false;var DR=c.firestore.DocumentReference;if(DR.prototype.__ms6)return true;DR.prototype.__ms6=1;
+ var os=DR.prototype.set;
+ DR.prototype.set=function(data,opt){var self=this;
+  try{var coll=self._coll,uid=null,fld=null;
+   if(coll==='publicScores'&&data&&typeof data==='object'&&data.uid&&typeof data.points==='number'&&bad(data.name)){uid=String(data.uid);fld='name'}
+   else if(coll==='examSubmissions'&&data&&typeof data==='object'&&data.studentUid&&bad(data.studentName)){uid=String(data.studentUid);fld='studentName'}
+   if(uid)return profName(uid).then(function(n){if(!n)return os.call(self,data,opt);
+    var d2={};Object.keys(data).forEach(function(x){d2[x]=data[x]});d2[fld]=n;return os.call(self,d2,opt)}).catch(function(){return os.call(self,data,opt)})}catch(e){}
+  return os.apply(this,arguments)};return true}
+if(!hook()){var n=0,t=setInterval(function(){if(hook()||++n>40)clearInterval(t)},500)}
+}catch(e){}})();
