@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان التاريخ (19): مراجعة شاملة على الوحدتين الأولى والثالثة - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان التاريخ (19): مراجعة شاملة على الوحدتين الأولى والثالثة</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الأولى: مصر عبر العصور، الوحدة الثالثة: حركات التحرر والدور المصري</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "عاصمة الهكسوس في مصر هي ____.", "opts": ["طيبة", "الفسطاط", "منف", "أواريس"], "a": 3, "e": "الهكسوس اتخذوا أواريس في شرق الدلتا عاصمة لهم.", "n": 1}, {"type": "mcq", "q": "بدأت حركة مقاومة الهكسوس من ____.", "opts": ["أواريس", "الفسطاط", "الإسكندرية", "طيبة"], "a": 3, "e": "قادها أمراء طيبة مثل سقنن رع وكامس.", "n": 2}, {"type": "mcq", "q": "قطع كامس الإمدادات عن الهكسوس من جهة ____.", "opts": ["الحجاز", "فلسطين", "ليبيا", "كوش (النوبة)"], "a": 3, "e": "تحالف الهكسوس مع كوش فقطع كامس خطوط الإمداد.", "n": 3}, {"type": "mcq", "q": "أول عاصمة لمصر الإسلامية هي ____.", "opts": ["الفسطاط", "الإسكندرية", "القاهرة", "العسكر"], "a": 0, "e": "بناها عمرو بن العاص.", "n": 4}, {"type": "mcq", "q": "وُقعت معاهدة بلطة ليمان عام ____.", "opts": ["1882", "1838", "1841", "1840"], "a": 1, "e": "هي معاهدة تجارية بين الدولة العثمانية وبريطانيا في عهد محمد علي.", "n": 5}, {"type": "mcq", "q": "بدأت الحملة الفرنسية على مصر عام ____.", "opts": ["1798", "1805", "1882", "1830"], "a": 0, "e": "قادها نابليون بونابرت.", "n": 6}, {"type": "mcq", "q": "احتلت فرنسا الجزائر عام ____.", "opts": ["1912", "1830", "1881", "1798"], "a": 1, "e": "بدأت بإنزال القوات الفرنسية قرب العاصمة.", "n": 7}, {"type": "mcq", "q": "فرضت فرنسا حمايتها على تونس عام ____.", "opts": ["1881", "1912", "1925", "1830"], "a": 0, "e": "بعد معاهدة باردو.", "n": 8}, {"type": "mcq", "q": "فرضت فرنسا حمايتها على المغرب عام ____.", "opts": ["1954", "1830", "1881", "1912"], "a": 3, "e": "بعد معاهدة فاس.", "n": 9}, {"type": "mcq", "q": "فرضت فرنسا الانتداب على سوريا ولبنان في عام ____.", "opts": ["1798", "1962", "1920", "1954"], "a": 2, "e": "بعد الحرب العالمية الأولى.", "n": 10}, {"type": "mcq", "q": "قاد عمر المختار مقاومة الاحتلال ____ في ليبيا.", "opts": ["البريطاني", "الإسباني", "الفرنسي", "الإيطالي"], "a": 3, "e": "عُرف بأسد الصحراء.", "n": 11}, {"type": "mcq", "q": "بدأت الثورة الجزائرية عام ____ وانتهت باستقلال عام 1962.", "opts": ["1930", "1970", "1945", "1954"], "a": 3, "e": "قادتها جبهة التحرير الوطني.", "n": 12}, {"type": "mcq", "q": "قاد الثورة السورية الكبرى عام 1925 ____.", "opts": ["الحبيب بورقيبة", "عمر المختار", "سلطان الأطرش", "أحمد بن بلة"], "a": 2, "e": "اندلعت من جبل الدروز ضد الانتداب الفرنسي.", "n": 13}, {"type": "mcq", "q": "قاوم الشيخ ماء العينين الاستعمار الفرنسي في ____.", "opts": ["اليمن", "العراق", "موريتانيا والمغرب", "مصر"], "a": 2, "e": "كان من رموز المقاومة في تلك المنطقة.", "n": 14}, {"type": "mcq", "q": "ارتبط حزب الاستقلال بحركة التحرر في ____.", "opts": ["الصومال", "المغرب", "ليبيا", "سوريا"], "a": 1, "e": "قاد المطالبة باستقلال المغرب.", "n": 15}, {"type": "mcq", "q": "ارتبط اسم الحبيب بورقيبة بتحرر ____.", "opts": ["السودان", "الجزائر", "ليبيا", "تونس"], "a": 3, "e": "كان زعيم الحركة الوطنية ثم أول رئيس لتونس.", "n": 16}, {"type": "mcq", "q": "قدّم جمال حمدان تصور الدور المصري في ثلاث دوائر هي ____.", "opts": ["الأوروبية والأمريكية والآسيوية", "العربية والإفريقية والإسلامية", "الشرقية والغربية والجنوبية", "الخليجية والمتوسطية والأطلسية"], "a": 1, "e": "هي دوائر الدور المصري في كتاب المنهج.", "n": 17}, {"type": "mcq", "q": "من أدوات القوة الناعمة المصرية ____.", "opts": ["الجيش فقط", "الإذاعة والصحافة والبعثات التعليمية والدينية", "الاحتلال العسكري", "الحصار الاقتصادي"], "a": 1, "e": "القوة الناعمة تعتمد على التأثير الثقافي والإعلامي.", "n": 18}, {"type": "mcq", "q": "الإذاعة التي خاطبت الشعوب العربية والإفريقية دعمًا لحركات التحرر هي ____.", "opts": ["إذاعة فرنسا", "إذاعة إسرائيل", "راديو لندن", "صوت العرب"], "a": 3, "e": "لعبت دورًا كبيرًا في دعم حركات التحرر.", "n": 19}, {"type": "mcq", "q": "قامت ثورة اليمن في ____ ودعمتها قوات مصرية.", "opts": ["23 يوليو 1952", "6 أكتوبر 1973", "14 يوليو 1958", "26 سبتمبر 1962"], "a": 3, "e": "دعمت مصر الثورة اليمنية بقوات.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
