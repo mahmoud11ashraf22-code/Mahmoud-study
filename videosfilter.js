@@ -16,6 +16,14 @@
     var t = (p.textContent || '').split('\u2022')[0];
     return t.trim();
   }
+
+  function ensureStyle() {
+    if (document.getElementById('msVidFilterCss')) return;
+    var s = document.createElement('style');
+    s.id = 'msVidFilterCss';
+    s.textContent = '#videoLibrary .item{color:#eaf1ee}#videoLibrary .item b{color:#ffffff}';
+    document.head.appendChild(s);
+  }
   function ensureBar() {
     var l = lib();
     if (!l || !l.parentNode) return null;
@@ -64,6 +72,7 @@
     });
   }
   function start() {
+    ensureStyle();
     var l = lib();
     if (!l) return false;
     apply();
