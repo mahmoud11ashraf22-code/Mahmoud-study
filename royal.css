@@ -408,3 +408,17 @@ html body.day-theme.day-theme .brand, html body.day-theme.day-theme .brand * {
   background-image:none !important; background:none !important;
   color:#221539 !important; -webkit-text-fill-color:#221539 !important;
 }
+
+/* ---------- stat numbers: gold (dark) / bronze (light) ---------- */
+html[data-ds="b"][data-ds="b"][data-ds="b"] .stat b, html[data-ds="b"][data-ds="b"][data-ds="b"] .stat strong,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .stat .num {
+  background:linear-gradient(90deg,#F4B942,#FFD98A) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+}
+html body.day-theme.day-theme .stat b, html body.day-theme.day-theme .stat strong,
+html body.day-theme.day-theme .stat .num {
+  background:linear-gradient(90deg,#8A5E00,#B57E10) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  color:transparent !important; -webkit-text-fill-color:transparent !important;
+}
