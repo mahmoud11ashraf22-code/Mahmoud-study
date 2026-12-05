@@ -363,3 +363,23 @@ html body.day-theme.day-theme .muted *, html body.day-theme.day-theme .sub * { c
 html body.day-theme.day-theme #dayNightToggle, html body.day-theme.day-theme #dayNightToggle * { color:#4B2C97 !important; }
 html body.day-theme.day-theme .option.optok, html body.day-theme.day-theme .option.optok * { color:#0F7A50 !important; }
 html body.day-theme.day-theme .option.optno, html body.day-theme.day-theme .option.optno * { color:#B3223B !important; }
+
+/* ---------- light mode: kill washed gradient text, keep buttons purple ---------- */
+html body.day-theme.day-theme main *, html body.day-theme.day-theme .page *,
+html body.day-theme.day-theme .card *, html body.day-theme.day-theme .bn-hero *,
+html body.day-theme.day-theme .panel *, html body.day-theme.day-theme .question *,
+html body.day-theme.day-theme header * { -webkit-text-fill-color:currentColor !important; background-clip:border-box !important; -webkit-background-clip:border-box !important; }
+html body.day-theme.day-theme .btn, html body.day-theme.day-theme .btn *,
+html body.day-theme.day-theme .bn-go, html body.day-theme.day-theme .bn-go *,
+html body.day-theme.day-theme nav button, html body.day-theme.day-theme nav button *,
+html body.day-theme.day-theme .qnum, html body.day-theme.day-theme .qnum * { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+html body.day-theme.day-theme .btn.ghost, html body.day-theme.day-theme .btn.ghost * { color:#4B2C97 !important; -webkit-text-fill-color:#4B2C97 !important; }
+html body.day-theme.day-theme .tag *, html body.day-theme.day-theme .timer * { -webkit-text-fill-color:#8A5E00 !important; }
+html body.day-theme.day-theme .muted *, html body.day-theme.day-theme .sub * { -webkit-text-fill-color:#6B5B8F !important; }
+html body.day-theme.day-theme .bn-hero [role="button"], html body.day-theme.day-theme .bn-hero .btn,
+html body.day-theme.day-theme .bn-hero button {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important; border:1px solid rgba(146,112,255,.5) !important;
+  box-shadow:0 10px 24px rgba(108,59,219,.28) !important;
+}
