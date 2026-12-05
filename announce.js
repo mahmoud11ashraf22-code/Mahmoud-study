@@ -704,8 +704,8 @@ function setMode(m){mode=m;var card=board().closest('.card')||board().parentNode
 function load(){var c=cl(),my=++seq;if(!c)return;var f=mode==='day'?'dayPoints':'weekPoints';var m=mode;
  try{c.firestore().collection(COLL).orderBy(f,'desc').limit(60).get().then(function(s){if(my!==seq||mode!==m)return;
   var rows=[];s.forEach(function(d){var x=d.data();if(x)rows.push(x)});
-  var key;if(m==='day'){key=cairoDay();rows=rows.filter(function(x){return x.dayKey===key&&(x.dayPoints|0)>0})}
-  else{key=curWeekKey();rows=rows.filter(function(x){return x.weekKey&&String(x.weekKey)===String(key)&&(x.weekPoints|0)>0})}
+  var key;if(m==='day'){key=cairoDay();rows=rows.filter(function(x){var __msSrvDay=(x.updatedAt&&x.updatedAt.seconds)?cairoDay(x.updatedAt.seconds*1000):'';return (x.dayKey===key||(x.dayKey>key&&__msSrvDay===key))&&(x.dayPoints|0)>0})}
+  else{key=curWeekKey();rows=rows.filter(function(x){var sd=(x.updatedAt&&x.updatedAt.seconds)?cairoDay(x.updatedAt.seconds*1000):'';var sw='';if(sd){var t=new Date(sd+'T00:00:00Z');sw=new Date(t.getTime()-((t.getUTCDay()+1)%7)*86400000).toISOString().slice(0,10)}return x.weekKey&&(String(x.weekKey)===String(key)||(String(x.weekKey)>String(key)&&sw===String(key)))&&(x.weekPoints|0)>0})}
   rows.sort(function(a,b){return (m==='day'?b.dayPoints-a.dayPoints:b.weekPoints-a.weekPoints)});rows=rows.slice(0,20);
   var me=myUid(),l=document.getElementById('msLBlist');if(!l)return;
   var note='<div class="msnote">'+(m==='day'?'نقاط النهاردة بس، بتتصفر كل يوم 12 بالليل. نقاطك الكلية محفوظة.':'نقاط الأسبوع بس، بتتصفر مع بداية كل أسبوع. نقاطك الكلية محفوظة.')+'</div>';
