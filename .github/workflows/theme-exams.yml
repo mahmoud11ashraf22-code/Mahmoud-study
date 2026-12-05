@@ -10,21 +10,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: add royal.css link to exam pages
+      - name: add royal.css and royal.js to exam pages
         run: |
           python3 - <<'PY'
           import glob
-          link = '<link rel="stylesheet" href="royal.css?v=13">'
+          css = '<link rel="stylesheet" href="royal.css?v=13">'
+          js = '<script defer src="royal.js?v=1"></script>'
           files = sorted(glob.glob('*-review-*.html'))
           changed = []
           for f in files:
               s = open(f, encoding='utf-8').read()
-              if 'royal.css' in s:
+              add = ''
+              if 'royal.css' not in s:
+                  add += css + '\n'
+              if 'royal.js' not in s:
+                  add += js + '\n'
+              if not add:
                   continue
               i = s.lower().rfind('</head>')
               if i == -1:
                   continue
-              open(f, 'w', encoding='utf-8').write(s[:i] + link + '\n' + s[i:])
+              open(f, 'w', encoding='utf-8').write(s[:i] + add + s[i:])
               changed.append(f)
           print('changed', changed)
           PY
@@ -33,5 +39,5 @@ jobs:
           git config user.name "theme-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "Add royal.css to exam pages" || echo "nothing to commit"
+          git commit -m "Load royal.css and royal.js on exam pages" || echo "nothing to commit"
           git push
