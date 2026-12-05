@@ -401,3 +401,10 @@ html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profi
 }
 html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(.btn.ghost) { background:#F1EBFF !important; background-image:none !important; color:#4B2C97 !important; -webkit-text-fill-color:#4B2C97 !important; }
 html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(.tag,.timer,.motivation) { color:#8A5E00 !important; }
+
+/* ---------- light mode: header brand reads as solid text ---------- */
+html body.day-theme.day-theme header h1, html body.day-theme.day-theme header h1 *,
+html body.day-theme.day-theme .brand, html body.day-theme.day-theme .brand * {
+  background-image:none !important; background:none !important;
+  color:#221539 !important; -webkit-text-fill-color:#221539 !important;
+}
