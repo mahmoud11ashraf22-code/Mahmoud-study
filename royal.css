@@ -309,3 +309,30 @@ html[data-ds="b"][data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-
   -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
 }
 html[data-ds="b"][data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card > div:not([class]) { color:#3B2B5E !important; }
+
+/* ---------- hard overrides by id (beats every injected class rule) ---------- */
+html body #authGate .btn, html body #authGate .btn.active, html body #authGate .gate-tabs .btn.active,
+html body #authGate .gate-submit, html body #authGate button {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(146,112,255,.55) !important;
+  box-shadow:0 10px 26px rgba(108,59,219,.38) !important;
+}
+html body #authGate .btn.ghost, html body #authGate .btn.ghost.full {
+  background:rgba(146,112,255,.14) !important;
+  background-image:none !important;
+  color:#E9DEFF !important;
+  border:1px solid rgba(146,112,255,.42) !important;
+  box-shadow:none !important;
+}
+html body.day-theme.day-theme #authGate .btn, html body.day-theme.day-theme #authGate .gate-submit,
+html body.day-theme.day-theme #authGate button {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important;
+}
+html body.day-theme.day-theme #authGate .btn.ghost {
+  background:#F1EBFF !important; background-image:none !important; color:#4B2C97 !important;
+  border:1px solid #C9B4F2 !important;
+}
