@@ -331,7 +331,7 @@
           method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token(), 'Content-Type': (meta && meta.contentType) || file.type || 'application/octet-stream', 'x-upsert': 'true' }, body: file
         }).then(function (r) { if (!r.ok) throw httpErr(r.status, null); return { ref: sref(path) }; }, function () { throw httpErr(0, null, true); });
       },
-      getDownloadURL: function () { return Promise.resolve(URL_ + '/storage/v1/object/public/' + BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/')); },
+      getDownloadURL: function () { return Promise.resolve(path.indexOf('publicHtmlExams/') === 0 ? 'viewer.html?p=' + encodeURIComponent(path) : URL_ + '/storage/v1/object/public/' + BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/')); },
       delete: function () { return fetch(URL_ + '/storage/v1/object/' + BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/'), { method: 'DELETE', headers: { apikey: KEY, Authorization: 'Bearer ' + token() } }).then(function () { }); }
     };
   }
