@@ -383,3 +383,21 @@ html body.day-theme.day-theme .bn-hero button {
   color:#FFFFFF !important; border:1px solid rgba(146,112,255,.5) !important;
   box-shadow:0 10px 24px rgba(108,59,219,.28) !important;
 }
+
+/* ---------- light mode: page-level overrides with id weight ---------- */
+html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(h1,h2,h3,h4,.section-title,.bn-sh,.tab,.bn-row,.bn-eb,.qhead,strong) {
+  color:#221539 !important; -webkit-text-fill-color:#221539 !important;
+}
+html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(p,span,div,li,label,small,em,b,td,th,a) {
+  -webkit-text-fill-color:currentColor !important;
+}
+html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(.muted,.sub,.smallnote) { color:#6B5B8F !important; }
+html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(.btn,.bn-go,[role="button"],.pm-more) {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  border:1px solid rgba(146,112,255,.5) !important;
+  box-shadow:0 10px 24px rgba(108,59,219,.26) !important;
+}
+html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(.btn.ghost) { background:#F1EBFF !important; background-image:none !important; color:#4B2C97 !important; -webkit-text-fill-color:#4B2C97 !important; }
+html body.day-theme.day-theme :is(#home,#exams,#forum,#admin,#tutor,#more,#profile,#arena,#videos) :is(.tag,.timer,.motivation) { color:#8A5E00 !important; }
