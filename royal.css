@@ -229,3 +229,49 @@ html[data-ds="b"][data-ds="b"] .card, html[data-ds="b"][data-ds="b"] .page, html
   html[data-ds="b"][data-ds="b"] .card, body:not(.day-theme):not(.day-theme) .card { border-radius:20px; }
   html[data-ds="b"][data-ds="b"] header h1 { letter-spacing:0; }
 }
+
+/* ---------- day (light) mode, boosted over the neon block ---------- */
+html body.day-theme.day-theme {
+  background:radial-gradient(820px 480px at 100% -8%, #EDE4FF, transparent 62%),
+             radial-gradient(680px 420px at -10% 6%, #F2EAFF, transparent 60%),
+             #F7F4FF !important;
+  color:#221539 !important;
+}
+html body.day-theme.day-theme .card, html body.day-theme.day-theme .panel,
+html body.day-theme.day-theme .question, html body.day-theme.day-theme .bn-ex,
+html body.day-theme.day-theme .bn-t, html body.day-theme.day-theme .bn-mission,
+html body.day-theme.day-theme .bn-foc, html body.day-theme.day-theme .bn-q {
+  background:linear-gradient(160deg, #FFFFFF, #F7F2FF) !important;
+  border:1px solid rgba(108,59,219,.16) !important;
+  box-shadow:0 12px 30px rgba(76,45,140,.12), inset 0 1px 0 #FFFFFF !important;
+}
+html body.day-theme.day-theme input, html body.day-theme.day-theme textarea,
+html body.day-theme.day-theme select {
+  background:#FFFFFF !important; color:#221539 !important;
+  border:1px solid #D8C9F5 !important;
+}
+html body.day-theme.day-theme .top, html body.day-theme.day-theme .topbar,
+html body.day-theme.day-theme nav, html body.day-theme.day-theme .tabs,
+html body.day-theme.day-theme header {
+  background:rgba(255,255,255,.88) !important;
+  border-color:#E2D8F8 !important;
+}
+html body.day-theme.day-theme header h1 {
+  background:linear-gradient(90deg,#3B1F7A,#6C3BDB 58%,#B57E10) !important;
+  -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important;
+}
+html body.day-theme.day-theme .muted, html body.day-theme.day-theme .sub,
+html body.day-theme.day-theme .smallnote, html body.day-theme.day-theme footer,
+html body.day-theme.day-theme .bn-sh, html body.day-theme.day-theme .tab,
+html body.day-theme.day-theme .bn-row, html body.day-theme.day-theme .section-title,
+html body.day-theme.day-theme .qhead, html body.day-theme.day-theme .page>h1 { color:#4A3A6E !important; }
+html body.day-theme.day-theme .option {
+  background:#FBF8FF !important; border:1px solid #DCD0F5 !important; color:#221539 !important;
+}
+html body.day-theme.day-theme .option:hover { background:#F3ECFF !important; border-color:#9270FF !important; }
+html body.day-theme.day-theme .feedback { background:#F7F2FF !important; color:#3B2B5E !important; border-right-color:#6C3BDB !important; }
+html body.day-theme.day-theme .tag, html body.day-theme.day-theme .motivation,
+html body.day-theme.day-theme .timer { background:#FBF0D6 !important; color:#8A5E00 !important; border-color:#EBCE93 !important; }
+html body.day-theme.day-theme .tab.active { background:#EDE3FF !important; color:#5A2FC4 !important; box-shadow:inset 0 0 0 1px #C9B4F2 !important; }
+html body.day-theme.day-theme .btn.ghost { background:#F1EBFF !important; color:#4B2C97 !important; border-color:#C9B4F2 !important; }
+html body.day-theme.day-theme #dayNightToggle { background:#EDE3FF !important; color:#4B2C97 !important; border-color:#C9B4F2 !important; }
