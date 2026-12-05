@@ -336,3 +336,30 @@ html body.day-theme.day-theme #authGate .btn.ghost {
   background:#F1EBFF !important; background-image:none !important; color:#4B2C97 !important;
   border:1px solid #C9B4F2 !important;
 }
+
+/* ---------- light mode: readable text everywhere in the app shell ---------- */
+html body.day-theme.day-theme main, html body.day-theme.day-theme .page,
+html body.day-theme.day-theme .card, html body.day-theme.day-theme .bn-hero,
+html body.day-theme.day-theme .panel, html body.day-theme.day-theme .question,
+html body.day-theme.day-theme .option, html body.day-theme.day-theme .feedback { color:#2A1B47 !important; }
+html body.day-theme.day-theme main *, html body.day-theme.day-theme .page *,
+html body.day-theme.day-theme .card *, html body.day-theme.day-theme .bn-hero *,
+html body.day-theme.day-theme .panel *, html body.day-theme.day-theme .option *,
+html body.day-theme.day-theme .question * { color:#2A1B47 !important; }
+html body.day-theme.day-theme h1, html body.day-theme.day-theme h2, html body.day-theme.day-theme h3,
+html body.day-theme.day-theme h4, html body.day-theme.day-theme .section-title,
+html body.day-theme.day-theme .qhead, html body.day-theme.day-theme strong { color:#221539 !important; }
+/* exceptions keep their own contrast */
+html body.day-theme.day-theme .btn, html body.day-theme.day-theme .btn *,
+html body.day-theme.day-theme .qnum, html body.day-theme.day-theme .qnum *,
+html body.day-theme.day-theme nav button, html body.day-theme.day-theme nav button *,
+html body.day-theme.day-theme .bn-go, html body.day-theme.day-theme .bn-go * { color:#FFFFFF !important; }
+html body.day-theme.day-theme .btn.ghost, html body.day-theme.day-theme .btn.ghost * { color:#4B2C97 !important; }
+html body.day-theme.day-theme .tag, html body.day-theme.day-theme .tag *,
+html body.day-theme.day-theme .motivation, html body.day-theme.day-theme .motivation *,
+html body.day-theme.day-theme .timer, html body.day-theme.day-theme .timer * { color:#8A5E00 !important; }
+html body.day-theme.day-theme .muted, html body.day-theme.day-theme .sub, html body.day-theme.day-theme .smallnote,
+html body.day-theme.day-theme .muted *, html body.day-theme.day-theme .sub * { color:#6B5B8F !important; }
+html body.day-theme.day-theme #dayNightToggle, html body.day-theme.day-theme #dayNightToggle * { color:#4B2C97 !important; }
+html body.day-theme.day-theme .option.optok, html body.day-theme.day-theme .option.optok * { color:#0F7A50 !important; }
+html body.day-theme.day-theme .option.optno, html body.day-theme.day-theme .option.optno * { color:#B3223B !important; }
