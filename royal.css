@@ -290,3 +290,11 @@ html body.day-theme.day-theme .auth-gate-card {
   border:1px solid rgba(108,59,219,.18) !important;
   box-shadow:0 18px 44px rgba(76,45,140,.14), inset 0 1px 0 #FFFFFF !important;
 }
+
+/* ---------- auth gate contrast (light) ---------- */
+html body.day-theme.day-theme .auth-gate-card { color:#2A1B47 !important; }
+html body.day-theme.day-theme .auth-gate-card label,
+html body.day-theme.day-theme .auth-gate-card .lbl { color:#3B2B5E !important; }
+html body.day-theme.day-theme .gate-status { color:#8A5E00 !important; }
+html body.day-theme.day-theme .auth-gate-card .btn, html body.day-theme.day-theme .auth-gate-card .btn * { color:#FFFFFF !important; }
+html body.day-theme.day-theme .auth-gate-card .btn.ghost, html body.day-theme.day-theme .auth-gate-card .btn.ghost * { color:#4B2C97 !important; }
