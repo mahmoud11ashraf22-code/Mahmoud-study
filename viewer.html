@@ -38,6 +38,9 @@
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.text();
   }).then(function(html){
+    var csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; frame-ancestors \'none\'; base-uri \'none\'">';
+    if(/<head[^>]*>/i.test(html)) html=html.replace(/<head[^>]*>/i,function(m){return m+csp;});
+    else html='<!doctype html><html><head>'+csp+'</head><body>'+html+'</body></html>';
     var f=document.createElement('iframe');
     f.setAttribute('sandbox','allow-scripts');
     f.setAttribute('referrerpolicy','no-referrer');
