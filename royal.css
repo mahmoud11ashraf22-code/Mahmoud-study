@@ -577,3 +577,10 @@ html[data-ds="a"] body:not(.day-theme) #visitorsList .tag.redtag{color:#fff!impo
 html[data-ds="a"] body:not(.day-theme) .tag,
 html[data-ds="a"] body:not(.day-theme) .redtag,
 html[data-ds="a"] body:not(.day-theme) .tag.redtag{color:#fff!important}
+
+/* v37: answer pills in cream night, outranking the runtime sheet */
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) .tag,
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) .redtag,
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) .tag.redtag,
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) main .tag,
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) main .redtag{color:#fff!important}
