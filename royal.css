@@ -567,3 +567,8 @@ html[data-ds="a"] body:not(.day-theme) .tag,html[data-ds="a"] body:not(.day-them
 /* v34: visitor rows read on the cream surface; only the delete pill inside them is dark */
 html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item),html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) *{color:#2A1B47 !important}
 html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) .btn.danger,html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) .btn.danger *{color:#F6F1E7 !important}
+
+/* v35: status pills readable in cream night */
+html[data-ds="a"] body:not(.day-theme) #visitorsList .tag,
+html[data-ds="a"] body:not(.day-theme) #visitorsList .redtag,
+html[data-ds="a"] body:not(.day-theme) #visitorsList .tag.redtag{color:#fff!important}
