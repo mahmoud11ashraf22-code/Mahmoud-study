@@ -487,3 +487,12 @@ html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab { color:#FFFFFF !im
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab.active { background:#FFFFFF !important; color:#4B2C97 !important; box-shadow:0 6px 16px rgba(76,45,140,.18) !important; }
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab.active * { color:#4B2C97 !important; }
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh button, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh button * { color:#FFFFFF !important; }
+
+/* v18: exam-card titles and hero stat captions in both modes */
+html[data-ds="b"][data-ds="b"][data-ds="b"] .card.msx h2, html[data-ds="b"][data-ds="b"][data-ds="b"] .card.msx .row h2,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .msx h2, html[data-ds="b"][data-ds="b"][data-ds="b"] .card.msx .row { color:#F3EEFF !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card.msx h2, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card.msx .row h2,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .msx h2, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card.msx .row { color:#221539 !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-hero small, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .stat small,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-hero .stat span, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-hero .stat b + span { color:#4A3A6E !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-hero small, html[data-ds="b"][data-ds="b"][data-ds="b"] .stat small { color:#CFC4EC !important; }
