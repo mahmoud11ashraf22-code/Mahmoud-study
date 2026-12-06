@@ -422,3 +422,45 @@ html body.day-theme.day-theme .stat .num {
   -webkit-background-clip:text !important; background-clip:text !important;
   color:transparent !important; -webkit-text-fill-color:transparent !important;
 }
+
+/* ================= v14 — readability / contrast pass ================= */
+/* dark mode: lift every muted tone off the deep purple */
+html[data-ds="b"][data-ds="b"][data-ds="b"] { --muted:#CFC4EC; --v-mut:#CFC4EC; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .muted,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .sub,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .smallnote,
+html[data-ds="b"][data-ds="b"][data-ds="b"] small,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-tile small,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-sh,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-row,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .eyebrow,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .card small,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .card p { color:#CFC4EC !important; }
+
+/* light mode: no more washed-out grey-lavender text on white */
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme { --muted:#574779; --v-mut:#574779; color:#221539 !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .muted,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .sub,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .smallnote,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme small,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-tile small,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .eyebrow,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card small,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card p,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-row,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme footer,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme footer * { color:#574779 !important; }
+
+/* login screen: the near-invisible lines */
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .gate-sub { color:#453569 !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .sz-feats div { color:#3A2A5E !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .sz-feats b { color:#6C3BDB !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .sz-chips span {
+  background:#FBF0D6 !important; color:#6F4A00 !important; border:1px solid #E6C88A !important;
+}
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .gate-dev { color:#453569 !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .gate-dev b { color:#0B7A46 !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .gate-sub { color:#CFC4EC !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .sz-feats div { color:#E4DBFA !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .gate-dev b { color:#4ADE9B !important; }
