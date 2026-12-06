@@ -589,3 +589,9 @@ html[data-ds="a"][data-ds="a"] body:not(.day-theme) main .redtag{color:#fff!impo
 html[data-ds="a"][data-ds="a"] body:not(.day-theme) .card.msv .empty .tag,
 html[data-ds="a"][data-ds="a"] body:not(.day-theme) .card.msv .empty .redtag,
 html[data-ds="a"][data-ds="a"] body:not(.day-theme) .card.msv .empty .tag.redtag{color:#fff!important}
+
+/* v39: cream day view-all chip and load-more pill */
+html[data-ds="a"][data-ds="a"] body.day-theme #msBento .bn-sh > button,
+html[data-ds="a"][data-ds="a"] body.day-theme #msBento .bn-sh > button *{background:rgba(42,27,71,.10)!important;color:#2A1B47!important}
+html[data-ds="a"][data-ds="a"] body.day-theme #pm-home.pm-more,
+html[data-ds="a"][data-ds="a"] body.day-theme #pm-home.pm-more *{color:#2A1B47!important}
