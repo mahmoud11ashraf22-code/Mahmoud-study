@@ -584,3 +584,8 @@ html[data-ds="a"][data-ds="a"] body:not(.day-theme) .redtag,
 html[data-ds="a"][data-ds="a"] body:not(.day-theme) .tag.redtag,
 html[data-ds="a"][data-ds="a"] body:not(.day-theme) main .tag,
 html[data-ds="a"][data-ds="a"] body:not(.day-theme) main .redtag{color:#fff!important}
+
+/* v38: grading-queue pills in cream night */
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) .card.msv .empty .tag,
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) .card.msv .empty .redtag,
+html[data-ds="a"][data-ds="a"] body:not(.day-theme) .card.msv .empty .tag.redtag{color:#fff!important}
