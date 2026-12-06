@@ -488,11 +488,10 @@ html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab.active { background
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab.active * { color:#4B2C97 !important; }
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh button, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh button * { color:#FFFFFF !important; }
 
-/* v18: exam-card titles and hero stat captions in both modes */
-html[data-ds="b"][data-ds="b"][data-ds="b"] .card.msx h2, html[data-ds="b"][data-ds="b"][data-ds="b"] .card.msx .row h2,
-html[data-ds="b"][data-ds="b"][data-ds="b"] .msx h2, html[data-ds="b"][data-ds="b"][data-ds="b"] .card.msx .row { color:#F3EEFF !important; }
-html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card.msx h2, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card.msx .row h2,
-html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .msx h2, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .card.msx .row { color:#221539 !important; }
-html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-hero small, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .stat small,
-html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-hero .stat span, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-hero .stat b + span { color:#4A3A6E !important; }
-html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-hero small, html[data-ds="b"][data-ds="b"][data-ds="b"] .stat small { color:#CFC4EC !important; }
+/* v19: purple pills keep white labels in both modes */
+html[data-ds="b"][data-ds="b"][data-ds="b"] .pm-more, html[data-ds="b"][data-ds="b"][data-ds="b"] .pm-more *,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .pm-more, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .pm-more * {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important; border:0 !important; border-radius:999px !important;
+}
