@@ -534,3 +534,6 @@ html[data-ds="a"][data-ds="a"][data-ds="a"] body .v3-jump,html[data-ds="a"][data
 
 /* v26: cream day theme — active nav chip sits on a light lavender pill */
 html[data-ds="a"] body.day-theme.day-theme .tab.active,html[data-ds="a"] body.day-theme.day-theme .tab.on{color:#3B2A63 !important}
+
+/* v27: cream day theme — "عرض المزيد" pill sits on the cream card, keep its label solid */
+html[data-ds="a"] body.day-theme.day-theme .pm-more,html[data-ds="a"] body.day-theme.day-theme .pm-more i{color:#1F1A14 !important}
