@@ -519,3 +519,10 @@ html[data-ds="a"] body #forumPosts .chat-message-head b,html[data-ds="a"] body #
 html[data-ds="a"] body #forumPosts .chat-message-body a{color:#10327A !important}
 html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) .footer b:not(.dev-link),html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) .footer span:not(.dev-link){color:#CFC4EC !important}
 html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) .modebtn{color:#FFFFFF !important}
+
+/* v24: cream theme (data-ds="a") — chrome labels and forum pills */
+html[data-ds="a"] #dayNightToggle{color:#1F1A14 !important}
+html[data-ds="a"] .footer b{color:#8A3D05 !important}
+html[data-ds="a"] #forumPosts .fx-rep,html[data-ds="a"] #forumPosts .fx-rep *,html[data-ds="a"] .v3-jump,html[data-ds="a"] .v3-jump *{color:#FFFFFF !important;opacity:1 !important}
+html[data-ds="a"] .tab{color:#1F1A14 !important}
+html[data-ds="a"] .tab.active,html[data-ds="a"] .tab.on{color:#FFFFFF !important}
