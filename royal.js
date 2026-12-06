@@ -157,9 +157,17 @@
     }
 
     try {
+      var lastMode = isDay();
       new MutationObserver(function () {
         save(isDay());
         syncLabel();
+        if (isDay() !== lastMode) {
+          lastMode = isDay();
+          document.querySelectorAll('[data-rp-fixed]').forEach(function (el) {
+            el.style.removeProperty('color');
+            el.removeAttribute('data-rp-fixed');
+          });
+        }
         scheduleScan();
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     } catch (e) {}
