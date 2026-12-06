@@ -563,3 +563,7 @@ html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item),html[data-ds=
 /* v33: cream night — visitor rows are dark pills, and the answer tags sit on orange */
 html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item),html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) *{color:#F6F1E7 !important}
 html[data-ds="a"] body:not(.day-theme) .tag,html[data-ds="a"] body:not(.day-theme) .tag *,html[data-ds="a"] body:not(.day-theme) .redtag,html[data-ds="a"] body:not(.day-theme) .redtag *{color:#F6F1E7 !important}
+
+/* v34: visitor rows read on the cream surface; only the delete pill inside them is dark */
+html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item),html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) *{color:#2A1B47 !important}
+html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) .btn.danger,html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) .btn.danger *{color:#F6F1E7 !important}
