@@ -545,3 +545,10 @@ html[data-ds="b"] body.day-theme.day-theme .t2-chips button,html[data-ds="b"] bo
 /* v29: cream night — upload drop zone labels on the dark drop panel */
 html[data-ds="a"] body:not(.day-theme) .up-drop b,html[data-ds="a"] body:not(.day-theme) .up-drop b *{color:#F6F1E7 !important}
 html[data-ds="a"] body:not(.day-theme) .up-drop small{color:#D9D2C2 !important}
+
+/* v30: cream themes — dark admin panels and status chips inside main */
+html[data-ds="a"] body:not(.day-theme) .up-drop,html[data-ds="a"] body:not(.day-theme) .up-drop *{color:#F6F1E7 !important}
+html[data-ds="a"] body:not(.day-theme) .card.msv .empty{color:#CFC9BE !important}
+html[data-ds="a"] body:not(.day-theme) .up-fmts i{color:#F5C877 !important}
+html[data-ds="a"] body:not(.day-theme) #msActCard .ak i{color:#14663A !important}
+html body.day-theme.day-theme main .t2-chips button,html body.day-theme.day-theme main .t2-chips button *{color:#F6F1E7 !important}
