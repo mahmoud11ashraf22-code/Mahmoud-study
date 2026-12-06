@@ -503,3 +503,19 @@ html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-ring small { color:#D9CFF0 !impo
 /* v22: forum meta text (times, counts, day separators) */
 html[data-ds="b"][data-ds="b"][data-ds="b"] .status, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-bar, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-bar *, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-count, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-day, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-time, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-nm, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-day * { color:#CFC4EC !important; }
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-count, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-day, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-time { color:#4A3A6E !important; }
+
+
+/* v23: forum meta text (times, counts, day separators, quote lines) in every theme.
+   Root cause: the theme engine sets --v-mut on <body>, which beats a value set on <html>,
+   and the time label is a plain <time> element carrying opacity .85. */
+html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme){--v-mut:#CFC4EC !important;--muted:#CFC4EC !important}
+html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) #forumPosts .chat-message time,html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) #forumPosts .fx-count,html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) #forumPosts .fx-day span,html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) #forumPosts .fx-quote span{color:#D9CFF0 !important;opacity:1 !important}
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme #forumPosts .chat-message time,html[data-ds="b"][data-ds="b"] body.day-theme.day-theme #forumPosts .fx-count,html[data-ds="b"][data-ds="b"] body.day-theme.day-theme #forumPosts .fx-day span,html[data-ds="b"][data-ds="b"] body.day-theme.day-theme #forumPosts .fx-quote span{color:#4A3A6E !important;opacity:1 !important}
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .status{color:#41316A !important}
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .smallnote{color:#4A3A6E !important;opacity:1 !important}
+html[data-ds="b"][data-ds="b"] #forumPosts .fx-rep,html[data-ds="b"][data-ds="b"] #forumPosts .fx-rep *,html[data-ds="b"][data-ds="b"] .v3-jump,html[data-ds="b"][data-ds="b"] .v3-jump *,html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-jump,html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-jump *{color:#FFFFFF !important;opacity:1 !important}
+html[data-ds="a"] body #forumPosts .chat-message time,html[data-ds="a"] body #forumPosts .fx-count,html[data-ds="a"] body #forumPosts .fx-day span,html[data-ds="a"] body #forumPosts .fx-quote span,html[data-ds="a"] body .smallnote,html[data-ds="a"] body #forumPosts .smallnote{color:#3B3427 !important;opacity:1 !important}
+html[data-ds="a"] body #forumPosts .chat-message-head b,html[data-ds="a"] body #forumPosts .fx-quote b{color:#5C1F00 !important}
+html[data-ds="a"] body #forumPosts .chat-message-body a{color:#10327A !important}
+html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) .footer b:not(.dev-link),html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) .footer span:not(.dev-link){color:#CFC4EC !important}
+html[data-ds="b"][data-ds="b"][data-ds="b"] body:not(.day-theme) .modebtn{color:#FFFFFF !important}
