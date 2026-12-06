@@ -541,3 +541,7 @@ html[data-ds="a"] body.day-theme.day-theme .pm-more,html[data-ds="a"] body.day-t
 /* v28: admin panel chips sit on ink pills in the light themes */
 html[data-ds="a"] .t2-chips button,html[data-ds="a"] .t2-chips button *{color:#F6F1E7 !important}
 html[data-ds="b"] body.day-theme.day-theme .t2-chips button,html[data-ds="b"] body.day-theme.day-theme .t2-chips button *{color:#FFFFFF !important}
+
+/* v29: cream night — upload drop zone labels on the dark drop panel */
+html[data-ds="a"] body:not(.day-theme) .up-drop b,html[data-ds="a"] body:not(.day-theme) .up-drop b *{color:#F6F1E7 !important}
+html[data-ds="a"] body:not(.day-theme) .up-drop small{color:#D9D2C2 !important}
