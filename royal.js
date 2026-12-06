@@ -1,4 +1,4 @@
-/* MAHMOUD STUDY — Royal Purple theme controller (v2)
+/* MAHMOUD STUDY — Royal Purple theme controller (v6)
    Keeps the app's existing day/night switch, remembers the choice, and adds a
    readability guard that keeps every label legible in both modes.
    No layout, data, auth or feature behaviour is touched. */
@@ -85,7 +85,10 @@
       if (n.nodeType === 3 && n.textContent.replace(/\s+/g, '').length > 1) { hasText = true; break; }
     }
     if (!hasText) return;
-    if (el.getAttribute('data-rp-fixed')) return;
+    if (el.getAttribute('data-rp-fixed')) {
+      el.style.removeProperty('color');
+      el.removeAttribute('data-rp-fixed');
+    }
     if (!el.getClientRects().length) return;
 
     var cs = getComputedStyle(el);
@@ -113,7 +116,10 @@
 
     var target = ratio(WHITE, bg) >= ratio(INK, bg) ? WHITE : INK;
     if (ratio(target, bg) < 3.0) return;
-    el.style.setProperty('color', 'rgb(' + target.join(',') + ')', 'important');
+    var col = 'rgb(' + target.join(',') + ')';
+    if (el.style.getPropertyValue('color') !== col) {
+      el.style.setProperty('color', col, 'important');
+    }
     el.setAttribute('data-rp-fixed', '1');
   }
 
@@ -174,6 +180,13 @@
 
     try {
       new MutationObserver(scheduleScan).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+
+    /* the colour themes also flip via data-ds on <html>, not only via body.day-theme */
+    try {
+      new MutationObserver(scheduleScan).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-ds']
+      });
     } catch (e) {}
 
     scheduleScan();
