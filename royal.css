@@ -552,3 +552,7 @@ html[data-ds="a"] body:not(.day-theme) .card.msv .empty{color:#CFC9BE !important
 html[data-ds="a"] body:not(.day-theme) .up-fmts i{color:#F5C877 !important}
 html[data-ds="a"] body:not(.day-theme) #msActCard .ak i{color:#14663A !important}
 html body.day-theme.day-theme main .t2-chips button,html body.day-theme.day-theme main .t2-chips button *{color:#F6F1E7 !important}
+
+/* v31: keep the upload file rows on the cream surface; only the drop labels go light */
+html[data-ds="a"] body:not(.day-theme) .up-drop .item,html[data-ds="a"] body:not(.day-theme) .up-drop .item *{color:#2A1B47 !important}
+html[data-ds="a"] body:not(.day-theme) .ak i{color:#14663A !important;opacity:1 !important}
