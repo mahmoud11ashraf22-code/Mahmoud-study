@@ -500,8 +500,6 @@ html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .pm-more, html[data-ds="
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-ring small { color:#41316A !important; }
 html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-ring small { color:#D9CFF0 !important; }
 
-/* v21: forum reply buttons and jump pill */
-html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-rep, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-rep *,
-html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-rep, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-rep *,
-html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-jump, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-jump *,
-html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-jump, html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-jump * { color:#FFFFFF !important; }
+/* v22: forum meta text (times, counts, day separators) */
+html[data-ds="b"][data-ds="b"][data-ds="b"] .status, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-bar, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-bar *, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-count, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-day, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-time, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-nm, html[data-ds="b"][data-ds="b"][data-ds="b"] .fx-day * { color:#CFC4EC !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-count, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-day, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .fx-time { color:#4A3A6E !important; }
