@@ -526,3 +526,8 @@ html[data-ds="a"] .footer b{color:#8A3D05 !important}
 html[data-ds="a"] #forumPosts .fx-rep,html[data-ds="a"] #forumPosts .fx-rep *,html[data-ds="a"] .v3-jump,html[data-ds="a"] .v3-jump *{color:#FFFFFF !important;opacity:1 !important}
 html[data-ds="a"] .tab{color:#1F1A14 !important}
 html[data-ds="a"] .tab.active,html[data-ds="a"] .tab.on{color:#FFFFFF !important}
+
+/* v25: cream theme (data-ds="a") bottom nav labels and jump pill */
+html[data-ds="a"][data-ds="a"][data-ds="a"] body .tab{color:#1F1A14 !important}
+html[data-ds="a"][data-ds="a"][data-ds="a"] body .tab.active,html[data-ds="a"][data-ds="a"][data-ds="a"] body .tab.on{color:#FFFFFF !important}
+html[data-ds="a"][data-ds="a"][data-ds="a"] body .v3-jump,html[data-ds="a"][data-ds="a"][data-ds="a"] body .v3-jump *{color:#FFFFFF !important;opacity:1 !important}
