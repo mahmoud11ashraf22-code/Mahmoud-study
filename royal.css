@@ -572,3 +572,8 @@ html[data-ds="a"] body:not(.day-theme) .card.msv .empty:has(.item) .btn.danger,h
 html[data-ds="a"] body:not(.day-theme) #visitorsList .tag,
 html[data-ds="a"] body:not(.day-theme) #visitorsList .redtag,
 html[data-ds="a"] body:not(.day-theme) #visitorsList .tag.redtag{color:#fff!important}
+
+/* v36: answer pills readable in cream night */
+html[data-ds="a"] body:not(.day-theme) .tag,
+html[data-ds="a"] body:not(.day-theme) .redtag,
+html[data-ds="a"] body:not(.day-theme) .tag.redtag{color:#fff!important}
