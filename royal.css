@@ -464,3 +464,20 @@ html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .auth-gate-card .gate-de
 html[data-ds="b"][data-ds="b"][data-ds="b"] .gate-sub { color:#CFC4EC !important; }
 html[data-ds="b"][data-ds="b"][data-ds="b"] .sz-feats div { color:#E4DBFA !important; }
 html[data-ds="b"][data-ds="b"][data-ds="b"] .gate-dev b { color:#4ADE9B !important; }
+
+/* v15: primary CTA keeps the purple gradient and white label in both modes */
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-go, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-go {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important; border:1px solid rgba(146,112,255,.55) !important;
+  box-shadow:0 10px 26px rgba(108,59,219,.38) !important;
+}
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-go *, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-go *,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-cta button, html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-cta button *,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-cta button, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-cta button * {
+  color:#FFFFFF !important;
+}
+html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-cta button.alt, html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-cta button.alt *,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-cta button.alt, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-cta button.alt * {
+  color:#4B2C97 !important;
+}
