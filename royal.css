@@ -537,3 +537,7 @@ html[data-ds="a"] body.day-theme.day-theme .tab.active,html[data-ds="a"] body.da
 
 /* v27: cream day theme — "عرض المزيد" pill sits on the cream card, keep its label solid */
 html[data-ds="a"] body.day-theme.day-theme .pm-more,html[data-ds="a"] body.day-theme.day-theme .pm-more i{color:#1F1A14 !important}
+
+/* v28: admin panel chips sit on ink pills in the light themes */
+html[data-ds="a"] .t2-chips button,html[data-ds="a"] .t2-chips button *{color:#F6F1E7 !important}
+html[data-ds="b"] body.day-theme.day-theme .t2-chips button,html[data-ds="b"] body.day-theme.day-theme .t2-chips button *{color:#FFFFFF !important}
