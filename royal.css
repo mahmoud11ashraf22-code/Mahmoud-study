@@ -495,3 +495,7 @@ html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .pm-more, html[data-ds="
   background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
   color:#FFFFFF !important; border:0 !important; border-radius:999px !important;
 }
+
+/* v20: readiness-ring caption */
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-ring small { color:#41316A !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-ring small { color:#D9CFF0 !important; }
