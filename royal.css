@@ -481,3 +481,25 @@ html[data-ds="b"][data-ds="b"][data-ds="b"] .v3-cta button.alt, html[data-ds="b"
 html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-cta button.alt, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .v3-cta button.alt * {
   color:#4B2C97 !important;
 }
+
+/* v16: solid surfaces so the remaining labels cannot wash out */
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-ex, html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-t, html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-q,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-mission { background:#221641 !important; border:1px solid rgba(146,112,255,.34) !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-ex small, html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-ex b,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-t small, html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-t b,
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-q small, html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-mission small { color:#E6DEF8 !important; }
+html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-sh button, html[data-ds="b"][data-ds="b"][data-ds="b"] .bn-sh button *,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh button, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-sh button * {
+  background:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  background-image:linear-gradient(135deg,#6C3BDB,#9270FF) !important;
+  color:#FFFFFF !important; border:0 !important; border-radius:999px !important;
+}
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-ex, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-t,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-q, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-mission {
+  background:#FFFFFF !important; border:1px solid rgba(108,59,219,.16) !important;
+}
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-ex small, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-ex b,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-t small, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-t b,
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-q small, html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .bn-mission small { color:#3E2E62 !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab.active { background:#4B2C97 !important; color:#FFFFFF !important; box-shadow:none !important; }
+html[data-ds="b"][data-ds="b"] body.day-theme.day-theme .tab.active * { color:#FFFFFF !important; }
