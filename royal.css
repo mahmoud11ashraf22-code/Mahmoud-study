@@ -599,3 +599,9 @@ html[data-ds="a"][data-ds="a"] body.day-theme #pm-home.pm-more *{color:#2A1B47!i
 /* v40: signed-out auth gate helper texts in cream day */
 html[data-ds="a"][data-ds="a"] body.day-theme .auth-gate-card .gate-note{color:#D9D4F0!important}
 html[data-ds="a"][data-ds="a"] body.day-theme .auth-gate-card .gate-dev{color:#8FE0B4!important}
+
+/* v41: leaderboard / arena panels solid and readable (was transparent glass) */
+html body #arena .card{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body:not(.day-theme) #arena .card{background:#1E1238!important}
+html body #arena .muted,html body #arena .arRankLine{color:#4A4160!important}
+html body:not(.day-theme) #arena .muted,html body:not(.day-theme) #arena .arRankLine{color:#CFC6E6!important}
