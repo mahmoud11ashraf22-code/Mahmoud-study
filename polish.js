@@ -370,7 +370,19 @@
       }
     }
   }
-  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
+  /* filter chips: keep the text readable whatever background the app gives them */
+  function chipFix() {
+    var bs = document.querySelectorAll('button[data-k]');
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i], s = null;
+      try { s = getComputedStyle(b); } catch (e) { continue; }
+      var m = (s.backgroundColor || '').match(/[\d.]+/g);
+      if (!m || m.length < 3) continue;
+      var l = (0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2]) / 255;
+      b.style.setProperty('color', l < 0.5 ? '#FFFFFF' : '#22143D', 'important');
+    }
+  }
+  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -388,5 +400,5 @@
   watchGreeting();
 
   /* the app swaps pages without reloading: top up when home comes back */
-  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 })();
