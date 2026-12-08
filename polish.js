@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v19'; } catch (e) { }
+  try { window.__PS_VER = 'v20'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -431,6 +431,13 @@
 
   /* card media: a real thumbnail for videos, a clean placeholder for exams */
   function cleanEmpty(e) {
+    var txt = (e.textContent || '').replace(/\s+/g, '');
+    var hh = 0;
+    try { hh = e.getBoundingClientRect().height; } catch (x) { }
+    if (!e.querySelector('.item') && txt.length === 0 && hh < 170) {
+      e.style.setProperty('display', 'none', 'important');
+      return;
+    }
     e.style.setProperty('border', '0', 'important');
     e.style.setProperty('background', 'transparent', 'important');
     e.style.setProperty('box-shadow', 'none', 'important');
