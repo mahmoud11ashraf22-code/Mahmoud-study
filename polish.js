@@ -370,28 +370,87 @@
       }
     }
   }
-  /* filter chips: keep the text readable whatever background the app gives them */
+  /* filter chips: one clear selected state, neutral the rest, no orange shadow */
   function chipFix() {
-    var bs = document.querySelectorAll('button[data-k]');
-    for (var i = 0; i < bs.length; i++) {
-      var b = bs[i], s = null;
-      try { s = getComputedStyle(b); } catch (e) { continue; }
-      var m = (s.backgroundColor || '').match(/[\d.]+/g);
-      if (!m || m.length < 3) continue;
-      var l = (0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2]) / 255;
-      b.style.setProperty('color', l < 0.5 ? '#FFFFFF' : '#22143D', 'important');
+    var chips = document.querySelectorAll('button[data-k]');
+    var day = document.body.classList.contains('day-theme');
+    for (var i = 0; i < chips.length; i++) {
+      var b = chips[i], st = b.getAttribute('style') || '';
+      var sel = /background:\s*(?!transparent)/.test(st) && st.indexOf('background: transparent') < 0;
+      b.style.setProperty('box-shadow', 'none', 'important');
+      if (sel) {
+        b.style.setProperty('background', '#5B2BD6', 'important');
+        b.style.setProperty('border', '1px solid #5B2BD6', 'important');
+        b.style.setProperty('color', '#FFFFFF', 'important');
+        b.style.setProperty('font-weight', '800', 'important');
+      } else {
+        b.style.setProperty('background', day ? '#FFFFFF' : '#251A3F', 'important');
+        b.style.setProperty('border', '1px solid ' + (day ? 'rgba(91,43,214,.22)' : 'rgba(169,139,255,.30)'), 'important');
+        b.style.setProperty('color', day ? '#3B2A63' : '#E8E1FA', 'important');
+        b.style.setProperty('font-weight', '600', 'important');
+      }
+    }
+    if (chips.length && chips[0].parentElement) {
+      chips[0].parentElement.style.setProperty('padding-inline-end', '16px', 'important');
+      chips[0].parentElement.style.setProperty('padding-inline-start', '4px', 'important');
     }
   }
-  function watchChrome() {
-    var t = null;
-    try {
-      new MutationObserver(function () {
-        if (t) return;
-        t = setTimeout(function () { t = null; try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } }, 150);
-      }).observe(document.body, { childList: true, subtree: true });
-    } catch (e) { }
+
+  /* card actions: keep the delete button off the watch link */
+  function cardActions() {
+    var links = document.querySelectorAll('.item a[href*="youtube"], .item a[href*="youtu.be"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].style.setProperty('display', 'inline-flex', 'important');
+      links[i].style.setProperty('align-items', 'center', 'important');
+      links[i].style.setProperty('max-width', '100%', 'important');
+      links[i].style.setProperty('margin', '0 0 8px', 'important');
+    }
+    var btns = document.querySelectorAll('.item .btn.danger, .item .btn.ghost');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].style.setProperty('display', 'inline-flex', 'important');
+      btns[j].style.setProperty('position', 'static', 'important');
+      btns[j].style.setProperty('margin-top', '8px', 'important');
+      btns[j].style.setProperty('clear', 'both', 'important');
+    }
   }
-  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
+
+  /* card media: a real thumbnail for videos, a clean placeholder for exams */
+  function mediaFix() {
+    var items = document.querySelectorAll('.item');
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var ph = it.querySelector('.empty');
+      if (!ph || ph.getAttribute('data-ps-ph')) continue;
+      ph.setAttribute('data-ps-ph', '1');
+      ph.style.setProperty('border', '0', 'important');
+      ph.style.setProperty('background', 'transparent', 'important');
+      var reds = ph.querySelectorAll('*');
+      for (var r = 0; r < reds.length; r++) {
+        try {
+          var bg = getComputedStyle(reds[r]).backgroundColor || '';
+          var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (m && +m[1] > 150 && +m[2] < 90 && +m[3] < 90) reds[r].style.setProperty('display', 'none', 'important');
+        } catch (e) { }
+      }
+      var svg = ph.querySelector('svg');
+      if (svg) { svg.style.setProperty('color', '#5B2BD6', 'important'); svg.style.setProperty('stroke', 'currentColor', 'important'); }
+      var a = it.querySelector('a[href*="youtube"], a[href*="youtu.be"]');
+      if (a) {
+        var mm = (a.href || '').match(/[?&]v=([\w-]{6,})/) || (a.href || '').match(/youtu\.be\/([\w-]{6,})/);
+        if (mm) {
+          var img = document.createElement('img');
+          img.src = 'https://i.ytimg.com/vi/' + mm[1] + '/hqdefault.jpg';
+          img.loading = 'lazy';
+          img.alt = '';
+          img.setAttribute('data-ps-thumb', '1');
+          img.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 10px;background:rgba(0,0,0,.06)';
+          ph.replaceWith(img);
+        }
+      }
+    }
+  }
+
+  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -410,5 +469,5 @@
   watchChrome();
 
   /* the app swaps pages without reloading: top up when home comes back */
-  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 })();
