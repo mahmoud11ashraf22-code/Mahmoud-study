@@ -292,6 +292,7 @@
       g.style.setProperty('white-space', 'normal', 'important');
       g.style.setProperty('line-height', '1.4', 'important');
       g.style.setProperty('text-align', 'right', 'important');
+      g.style.setProperty('font-size', (window.innerWidth < 430 ? '17px' : '22px'), 'important');
     } catch (e) { }
   }
   function greetName() {
