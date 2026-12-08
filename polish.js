@@ -43,6 +43,15 @@
         return isNaN(n) ? null : n;
       }).catch(function () { return null; });
   }
+  function examCount() {
+    try {
+      var chip = document.querySelector('#msChips button');
+      if (chip) { var m = (chip.textContent || '').replace(/\s+/g, '').match(/(\d+)/); if (m) return parseInt(m[1], 10); }
+      var ex = document.getElementById('exams');
+      if (ex) { var n = ex.querySelectorAll('a[href$=".html"]').length; if (n) return n; }
+    } catch (e) { }
+    return null;
+  }
   function el(tag, cls, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -74,20 +83,20 @@
     if (!box) {
     box = el('div', 'ps-live');
     box.innerHTML =
-      '<div><b data-k="students">—</b><span>طالب مسجّل</span></div>' +
+      '<div><b data-k="students">—</b><span>طالب على المنصة</span></div>' +
       '<div><b data-k="exams">—</b><span>امتحان متاح</span></div>' +
       '<div><b data-k="videos">—</b><span>فيديو في المكتبة</span></div>';
     var cta = hero.querySelector('.bn-cta');
     if (cta && cta.parentNode === hero) hero.insertBefore(box, cta); else hero.appendChild(box);
     }
-    Promise.all([countOf('publicScores'), countOf('publicExams'), countOf('publicHtmlExams'), countOf('publicVideos')])
+    Promise.all([countOf('publicScores'), countOf('publicVideos')])
       .then(function (r) {
         var students = r[0];
-        var exams = (r[1] == null && r[2] == null) ? null : (r[1] || 0) + (r[2] || 0);
+        var exams = examCount();
         countUp(box.querySelector('[data-k="students"]'), students);
         countUp(box.querySelector('[data-k="exams"]'), exams);
-        countUp(box.querySelector('[data-k="videos"]'), r[3]);
-        liveLoaded = (r[0] != null || r[1] != null || r[3] != null);
+        countUp(box.querySelector('[data-k="videos"]'), r[1]);
+        liveLoaded = (r[0] != null || r[1] != null || exams != null);
       });
   }
 
@@ -191,11 +200,42 @@
       });
   }
 
+  function teamPicker() {
+    var host = document.getElementById('msBento');
+    if (!host) return;
+    var pick = null;
+    var all = document.querySelectorAll('div,section');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.querySelector('button') && /اختار فريقك/.test(e.textContent || '') && /فريق الأولاد/.test(e.textContent || '') && e.textContent.length < 200) { pick = e; break; }
+    }
+    if (!pick) return;
+    if (document.querySelector('.ps-team')) { pick.style.display = 'none'; return; }
+    pick.style.display = 'none';
+    var card = el('div', 'ps-team');
+    card.innerHTML = '<div class="ps-team-t">اختار فريقك ⚔️</div><div class="ps-team-s">أولاد × بنات. كل نقطة بتتحسب لفريقك.</div>' +
+      '<div class="ps-team-b"><button type="button" data-team="boys">👦 فريق الأولاد</button><button type="button" data-team="girls">👧 فريق البنات</button></div>' +
+      '<button type="button" class="ps-team-later">بعدين</button>';
+    var anchor = document.querySelector('#msBento .ps-comp') || document.querySelector('#msBento .bn-hero');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling); else host.appendChild(card);
+    card.addEventListener('click', function (ev) {
+      var t = ev.target.closest ? ev.target.closest('button') : null;
+      if (!t) return;
+      if (t.className === 'ps-team-later') { card.remove(); return; }
+      var want = t.getAttribute('data-team');
+      var src = [].slice.call(pick.querySelectorAll('button')).filter(function (b) {
+        return want === 'boys' ? /الأولاد/.test(b.textContent) : /البنات/.test(b.textContent);
+      })[0];
+      if (src) { src.click(); card.remove(); }
+    });
+  }
+
   function boot() {
     if (!token()) return;
     buildLive();
     buildComp();
     buildNewExam();
+    teamPicker();
   }
   function later(fn) { setTimeout(function () { try { fn(); } catch (e) { } }, 900); }
 
@@ -203,5 +243,5 @@
   else document.addEventListener('DOMContentLoaded', function () { later(boot); });
 
   /* the app swaps pages without reloading: top up when home comes back */
-  document.addEventListener('click', function () { setTimeout(function () { try { buildLive(); buildComp(); buildNewExam(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 })();
