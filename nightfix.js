@@ -1,6 +1,6 @@
-/* MAHMOUD STUDY - night is deep purple (v1)
-   The header moon switches between the cream day theme and a dark purple
-   night theme. It keeps the design flag in sync so night is never cream. */
+/* MAHMOUD STUDY - night is deep purple (v2)
+   The header moon cycles auto / light / dark. Light keeps the cream design,
+   dark always uses the deep purple night palette, so night is never cream. */
 (function () {
   'use strict';
   function isDay() { return !!(document.body && document.body.classList.contains('day-theme')); }
@@ -12,15 +12,18 @@
       try { localStorage.setItem('msds2', want); } catch (e) {}
     }
   }
-  function bind() {
-    var b = document.getElementById('dayNightToggle');
-    if (b && !b.__nf) {
-      b.__nf = 1;
-      b.addEventListener('click', function () { setTimeout(sync, 120); setTimeout(sync, 500); });
-    }
+  function init() {
+    sync();
+    try {
+      new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      try { if (t && t.closest && t.closest('#dayNightToggle')) { setTimeout(sync, 150); setTimeout(sync, 600); } } catch (x) {}
+    }, true);
+    setTimeout(sync, 400); setTimeout(sync, 1200); setTimeout(sync, 2500);
   }
-  function init() { sync(); bind(); setTimeout(sync, 400); setTimeout(sync, 1500); setTimeout(bind, 1200); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.addEventListener('load', function () { setTimeout(sync, 200); bind(); });
+  window.addEventListener('load', function () { setTimeout(sync, 200); });
 })();
