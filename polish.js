@@ -287,6 +287,12 @@
     if (!g || !nm) return;
     var html = 'أهلاً <span class="ps-nm">' + esc(nm) + '</span> 👋';
     if (g.innerHTML !== html) g.innerHTML = html;
+    try {
+      g.style.setProperty('display', 'block', 'important');
+      g.style.setProperty('white-space', 'normal', 'important');
+      g.style.setProperty('line-height', '1.4', 'important');
+      g.style.setProperty('text-align', 'right', 'important');
+    } catch (e) { }
   }
   function greetName() {
     var g = document.getElementById('bnNm');
@@ -318,7 +324,7 @@
     var s = document.createElement('style');
     s.id = 'ps-extra';
     s.textContent = '#bnNm{display:block !important;flex-wrap:wrap;white-space:normal !important;line-height:1.35 !important}' +
-      '#bnNm .ps-nm{display:inline !important;font-size:.78em !important;font-weight:800 !important;' +
+      '#bnNm .ps-nm{display:inline !important;font-size:.72em !important;font-weight:800 !important;' +
       'color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px;direction:ltr;unicode-bidi:isolate}';
     document.head.appendChild(s);
   }
