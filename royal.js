@@ -241,3 +241,71 @@
   setTimeout(run, 1000); setTimeout(run, 2500); setTimeout(run, 5000);
   try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
+
+/* ms-orderfix v2: label and sort the published platform exams by subject */
+(function () {
+  if (window.__msSubjLabels) { return; }
+  window.__msSubjLabels = 1;
+  var ORDER = ['عربي', 'تاريخ', 'إنجليزي'];
+  var MAP = null, busy = false;
+  function num(t) { var m = /([٠-٩]+)/.exec(t || ''); if (!m) { return 99; } var ar = '٠١٢٣٤٥٦٧٨٩', s = m[1], out = ''; for (var i = 0; i < s.length; i++) { out += String(ar.indexOf(s[i])); } return parseInt(out, 10) || 99; }
+  async function load() {
+    if (MAP) { return MAP; }
+    var key = null;
+    try { var lr = await fetch('lib.js?v=5', { cache: 'force-cache' }); var lib = await lr.text(); var mk = lib.match(/sb_publishable_[A-Za-z0-9_-]+/); if (mk) { key = mk[0]; } } catch (e) {}
+    var tok = null;
+    try { tok = JSON.parse(localStorage.getItem('ms_sess') || '{}').a; } catch (e) {}
+    if (!key) { return null; }
+    try {
+      var r = await fetch('https://zxlcseftismsoztaadiw.supabase.co/rest/v1/docs?select=id,data&coll=eq.publicExams&limit=300', { headers: { apikey: key, Authorization: 'Bearer ' + tok } });
+      var rows = await r.json();
+      MAP = {};
+      rows.forEach(function (x) { if (x.data && x.data.subject) { MAP[x.id] = { subject: x.data.subject, title: x.data.title || '' }; } });
+    } catch (e) { MAP = null; }
+    return MAP;
+  }
+  async function decorate() {
+    if (busy) { return; }
+    var pl = document.getElementById('platformExamList');
+    if (!pl) { return; }
+    var items = [].slice.call(pl.querySelectorAll('.item'));
+    if (items.length < 2) { return; }
+    if (pl.getAttribute('data-mslabel') === '1') { return; }
+    busy = true;
+    var map = await load();
+    if (!map) { busy = false; return; }
+    items.forEach(function (it) {
+      var b = it.querySelector('button[onclick]');
+      var oc = b ? (b.getAttribute('onclick') || '') : '';
+      var m = /startPlatformExam\(\s*['"]([^'"]+)/.exec(oc);
+      if (!m) { return; }
+      var info = map[m[1]];
+      if (!info) { return; }
+      it.setAttribute('data-ms-subj', info.subject);
+      it.setAttribute('data-ms-num', String(num(info.title)));
+      if (!it.querySelector('.ms-subj')) {
+        var s = document.createElement('div');
+        s.className = 'ms-subj';
+        s.textContent = info.subject;
+        s.style.cssText = 'font-size:12px;font-weight:700;opacity:.7;margin-bottom:4px';
+        it.insertBefore(s, it.firstChild);
+      }
+    });
+    items.sort(function (a, b) {
+      var sa = a.getAttribute('data-ms-subj') || '', sb = b.getAttribute('data-ms-subj') || '';
+      var ia = ORDER.indexOf(sa), ib = ORDER.indexOf(sb);
+      if (ia < 0) { ia = 90; } if (ib < 0) { ib = 90; }
+      if (ia !== ib) { return ia - ib; }
+      return num(a.getAttribute('data-ms-num')) - num(b.getAttribute('data-ms-num'));
+    });
+    items.forEach(function (it) { pl.appendChild(it); });
+    pl.setAttribute('data-mslabel', '1');
+    busy = false;
+  }
+  var t = null;
+  function run() { if (t) { return; } t = setTimeout(function () { t = null; decorate(); }, 200); }
+  run();
+  window.addEventListener('load', run);
+  setTimeout(run, 1200); setTimeout(run, 3000); setTimeout(run, 6000);
+  try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
