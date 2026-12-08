@@ -249,10 +249,56 @@
       t.textContent = 'جلسة تركيز';
       foc.appendChild(t);
     }
-    foc.classList.add('ps-ghost');
+    var st = foc.style;
+    st.setProperty('background', 'transparent', 'important');
+    st.setProperty('background-image', 'none', 'important');
+    st.setProperty('border', '1.5px solid color-mix(in srgb, var(--ps-accent, #7c5cff) 60%, transparent)', 'important');
+    st.setProperty('color', 'var(--ps-accent, #7c5cff)', 'important');
+    st.setProperty('width', 'auto', 'important');
+    st.setProperty('min-width', '0', 'important');
+    st.setProperty('height', '44px', 'important');
+    st.setProperty('padding', '0 18px', 'important');
+    st.setProperty('display', 'inline-flex', 'important');
+    st.setProperty('align-items', 'center', 'important');
+    st.setProperty('justify-content', 'center', 'important');
+    st.setProperty('gap', '8px', 'important');
+    st.setProperty('box-shadow', 'none', 'important');
+    st.setProperty('align-self', 'center', 'important');
+    st.setProperty('font-weight', '700', 'important');
+    st.setProperty('font-size', '14px', 'important');
     if (!foc.getAttribute('aria-label')) foc.setAttribute('aria-label', 'جلسة تركيز');
   }
-  function chrome() { try { focusLabel(); } catch (e) { } }
+
+  /* the greeting: Arabic greeting + the name as its own token */
+  function greetName() {
+    var uid = myUid(); if (!uid) return;
+    var g = document.getElementById('bnNm'); if (!g) return;
+    if (g.querySelector('.ps-nm')) return;
+    api('coll=eq.publicScores&id=eq.' + encodeURIComponent(uid) + '&select=name:data->>name&limit=1').then(function (r) {
+      var name = r && r[0] && r[0].name;
+      if (!name) return;
+      api('path=eq.' + encodeURIComponent('users/' + uid + '/private profile') + '&select=name:data->>name&limit=1').then(function (p) {
+        var pn = p && p[0] && p[0].name;
+        render((pn && /[\u0600-\u06FF]/.test(pn)) ? pn : name);
+      }).catch(function () { render(name); });
+      function render(nm) {
+        var g2 = document.getElementById('bnNm');
+        if (!g2 || !nm) return;
+        var html = 'أهلاً <span class="ps-nm">' + esc(nm) + '</span> 👋';
+        if (g2.innerHTML !== html) g2.innerHTML = html;
+      }
+    });
+  }
+  function watchGreeting() {
+    try {
+      new MutationObserver(function () {
+        var g = document.getElementById('bnNm');
+        if (g && !g.querySelector('.ps-nm')) setTimeout(greetName, 250);
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) { }
+  }
+
+  function chrome() { try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -266,8 +312,9 @@
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') later(boot);
   else document.addEventListener('DOMContentLoaded', function () { later(boot); });
-  setTimeout(chrome, 1200); setTimeout(chrome, 3000);
+  setTimeout(chrome, 1200); setTimeout(chrome, 3000); setTimeout(chrome, 6000);
+  watchGreeting();
 
   /* the app swaps pages without reloading: top up when home comes back */
-  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 })();
