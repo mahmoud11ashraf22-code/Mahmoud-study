@@ -3,7 +3,8 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v16'; } catch (e) { }
+  try { window.__PS_VER = 'v17'; } catch (e) { }
+  try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
   var SEEN = 'ps_exam_seen_v1';
@@ -466,8 +467,6 @@
   if (document.readyState === 'complete' || document.readyState === 'interactive') later(boot);
   else document.addEventListener('DOMContentLoaded', function () { later(boot); });
   setTimeout(chrome, 1200); setTimeout(chrome, 3000); setTimeout(chrome, 6000);
-  watchGreeting();
-  watchChrome();
   var _psTicks = 0;
   var _psIv = setInterval(function () {
     try { navFix(); } catch (e) { }
@@ -477,7 +476,9 @@
     if (++_psTicks > 90) clearInterval(_psIv);
   }, 1500);
   try { window.__psFix = function () { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
+  try { watchGreeting(); } catch (e) { }
+  try { watchChrome(); } catch (e) { }
 
-  /* the app swaps pages without reloading: top up when home comes back */
   document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+} catch (_psErr) { try { window.__PS_ERR = String((_psErr && _psErr.message) || _psErr); } catch (x) { } }
 })();
