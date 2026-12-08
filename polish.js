@@ -270,30 +270,45 @@
   }
 
   /* the greeting: Arabic greeting + the name as its own token */
+  function localName() {
+    try {
+      var mu = JSON.parse(localStorage.getItem('ms_user') || 'null');
+      if (mu && mu.name && String(mu.name).trim().length > 1) return mu.name;
+    } catch (e) { }
+    var uid = myUid(); if (!uid) return null;
+    try {
+      var st = JSON.parse(localStorage.getItem('mahmoud_study_v2_' + uid) || 'null');
+      if (st && st.profile && st.profile.name && String(st.profile.name).trim().length > 1) return st.profile.name;
+    } catch (e) { }
+    return null;
+  }
+  function paintGreeting(nm) {
+    var g = document.getElementById('bnNm');
+    if (!g || !nm) return;
+    var html = 'أهلاً <span class="ps-nm">' + esc(nm) + '</span> 👋';
+    if (g.innerHTML !== html) g.innerHTML = html;
+  }
   function greetName() {
+    var g = document.getElementById('bnNm');
+    if (!g || g.querySelector('.ps-nm')) return;
+    var local = localName();
+    if (local) paintGreeting(local);
     var uid = myUid(); if (!uid) return;
-    var g = document.getElementById('bnNm'); if (!g) return;
-    if (g.querySelector('.ps-nm')) return;
     api('coll=eq.publicScores&id=eq.' + encodeURIComponent(uid) + '&select=name:data->>name&limit=1').then(function (r) {
       var name = r && r[0] && r[0].name;
       if (!name) return;
+      paintGreeting(name);
       api('path=eq.' + encodeURIComponent('users/' + uid + '/private profile') + '&select=name:data->>name&limit=1').then(function (p) {
         var pn = p && p[0] && p[0].name;
-        render((pn && /[\u0600-\u06FF]/.test(pn)) ? pn : name);
-      }).catch(function () { render(name); });
-      function render(nm) {
-        var g2 = document.getElementById('bnNm');
-        if (!g2 || !nm) return;
-        var html = 'أهلاً <span class="ps-nm">' + esc(nm) + '</span> 👋';
-        if (g2.innerHTML !== html) g2.innerHTML = html;
-      }
+        if (pn && /[\u0600-\u06FF]/.test(pn)) paintGreeting(pn);
+      }).catch(function () { });
     });
   }
   function watchGreeting() {
     try {
       new MutationObserver(function () {
         var g = document.getElementById('bnNm');
-        if (g && !g.querySelector('.ps-nm')) setTimeout(greetName, 250);
+        if (g && !g.querySelector('.ps-nm')) setTimeout(greetName, 40);
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) { }
   }
