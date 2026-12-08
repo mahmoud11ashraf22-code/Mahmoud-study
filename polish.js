@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v17'; } catch (e) { }
+  try { window.__PS_VER = 'v18'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -417,38 +417,39 @@
   }
 
   /* card media: a real thumbnail for videos, a clean placeholder for exams */
+  function cleanEmpty(e) {
+    e.style.setProperty('border', '0', 'important');
+    e.style.setProperty('background', 'transparent', 'important');
+    e.style.setProperty('box-shadow', 'none', 'important');
+    var kids = e.querySelectorAll('*');
+    for (var r = 0; r < kids.length; r++) {
+      try {
+        var bg = getComputedStyle(kids[r]).backgroundColor || '';
+        var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (m && +m[1] > 150 && +m[2] < 90 && +m[3] < 90) kids[r].style.setProperty('display', 'none', 'important');
+      } catch (x) { }
+    }
+    var svg = e.querySelector('svg');
+    if (svg) { svg.style.setProperty('color', '#5B2BD6', 'important'); svg.style.setProperty('stroke', 'currentColor', 'important'); }
+  }
   function mediaFix() {
-    var items = document.querySelectorAll('.item');
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var ph = it.querySelector('.empty');
-      if (!ph || ph.getAttribute('data-ps-ph')) continue;
-      ph.setAttribute('data-ps-ph', '1');
-      ph.style.setProperty('border', '0', 'important');
-      ph.style.setProperty('background', 'transparent', 'important');
-      var reds = ph.querySelectorAll('*');
-      for (var r = 0; r < reds.length; r++) {
-        try {
-          var bg = getComputedStyle(reds[r]).backgroundColor || '';
-          var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-          if (m && +m[1] > 150 && +m[2] < 90 && +m[3] < 90) reds[r].style.setProperty('display', 'none', 'important');
-        } catch (e) { }
-      }
-      var svg = ph.querySelector('svg');
-      if (svg) { svg.style.setProperty('color', '#5B2BD6', 'important'); svg.style.setProperty('stroke', 'currentColor', 'important'); }
-      var a = it.querySelector('a[href*="youtube"], a[href*="youtu.be"]');
-      if (a) {
-        var mm = (a.href || '').match(/[?&]v=([\w-]{6,})/) || (a.href || '').match(/youtu\.be\/([\w-]{6,})/);
-        if (mm) {
-          var img = document.createElement('img');
-          img.src = 'https://i.ytimg.com/vi/' + mm[1] + '/hqdefault.jpg';
-          img.loading = 'lazy';
-          img.alt = '';
-          img.setAttribute('data-ps-thumb', '1');
-          img.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 10px;background:rgba(0,0,0,.06)';
-          ph.replaceWith(img);
-        }
-      }
+    var es = document.querySelectorAll('.empty');
+    for (var i = 0; i < es.length; i++) cleanEmpty(es[i]);
+    var links = document.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"]');
+    for (var j = 0; j < links.length; j++) {
+      var a = links[j];
+      var mm = (a.href || '').match(/[?&]v=([\w-]{6,})/) || (a.href || '').match(/youtu\.be\/([\w-]{6,})/);
+      if (!mm) continue;
+      var host = a.closest ? (a.closest('.item') || a.parentElement) : a.parentElement;
+      if (!host || host.querySelector('img[data-ps-thumb]')) continue;
+      var ph = host.querySelector('.empty');
+      var img = document.createElement('img');
+      img.src = 'https://i.ytimg.com/vi/' + mm[1] + '/hqdefault.jpg';
+      img.loading = 'lazy';
+      img.alt = '';
+      img.setAttribute('data-ps-thumb', '1');
+      img.style.cssText = 'display:block;width:100%;max-width:320px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 10px;background:rgba(0,0,0,.06)';
+      if (ph) { ph.replaceWith(img); } else { host.insertBefore(img, host.firstChild); }
     }
   }
 
