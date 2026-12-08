@@ -270,7 +270,7 @@
     if (!pl) { return; }
     var items = [].slice.call(pl.querySelectorAll('.item'));
     if (items.length < 2) { return; }
-    if (pl.getAttribute('data-mslabel') === '1') { return; }
+    if (items[0] && items[0].querySelector('.ms-subj')) { return; }
     busy = true;
     var map = await load();
     if (!map) { busy = false; return; }
@@ -299,7 +299,7 @@
       return num(a.getAttribute('data-ms-num')) - num(b.getAttribute('data-ms-num'));
     });
     items.forEach(function (it) { pl.appendChild(it); });
-    pl.setAttribute('data-mslabel', '1');
+    
     busy = false;
   }
   var t = null;
