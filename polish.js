@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v23'; } catch (e) { }
+  try { window.__PS_VER = 'v24'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -414,6 +414,58 @@
     }
   }
 
+  /* exam-center subject chips: same treatment, detected by the app's own filled background */
+  function chipFix2() {
+    var day = document.body.classList.contains('day-theme');
+    var rows = document.querySelectorAll('#msChips, [id$="Chips"], [id$="chips"]');
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var kids = [].filter.call(row.children, function (e) {
+        return /^(BUTTON|DIV|A)$/.test(e.tagName) && (e.textContent || '').trim().length > 0;
+      });
+      if (kids.length < 2) continue;
+      var activeIdx = -1;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].getAttribute('data-ps-on') === '1') { activeIdx = i; break; }
+      }
+      if (activeIdx < 0) {
+        for (var j = 0; j < kids.length; j++) {
+          var bg = '';
+          try { bg = getComputedStyle(kids[j]).backgroundColor || ''; } catch (e) { }
+          var m = bg.match(/rgba?\(([^)]+)\)/);
+          if (!m) continue;
+          var p = m[1].split(',').map(function (s) { return parseFloat(s); });
+          var alpha = p.length > 3 ? p[3] : 1;
+          if (alpha > 0.15) { activeIdx = j; break; }
+        }
+      }
+      if (activeIdx < 0) activeIdx = 0;
+      for (var k = 0; k < kids.length; k++) {
+        var b = kids[k], on = k === activeIdx;
+        b.setAttribute('data-ps-on', on ? '1' : '0');
+        b.style.setProperty('box-shadow', 'none', 'important');
+        if (on) {
+          b.style.setProperty('background', '#5B2BD6', 'important');
+          b.style.setProperty('border', '1px solid #5B2BD6', 'important');
+          b.style.setProperty('color', '#FFFFFF', 'important');
+          b.style.setProperty('font-weight', '800', 'important');
+        } else {
+          b.style.setProperty('background', day ? '#FFFFFF' : '#1B1233', 'important');
+          b.style.setProperty('color', day ? '#3B2A63' : '#D7CCF5', 'important');
+          b.style.setProperty('border', '1px solid ' + (day ? 'rgba(91,43,214,.28)' : 'rgba(169,139,255,.34)'), 'important');
+          b.style.setProperty('font-weight', '600', 'important');
+        }
+      }
+      try {
+        if (/auto|scroll/.test(getComputedStyle(row).overflowX)) {
+          row.style.setProperty('padding-inline-end', '20px', 'important');
+          row.style.setProperty('-webkit-mask-image', 'linear-gradient(to right, transparent 0, #000 18px)', 'important');
+          row.style.setProperty('mask-image', 'linear-gradient(to right, transparent 0, #000 18px)', 'important');
+        }
+      } catch (e) { }
+    }
+  }
+
   /* card actions: keep the delete button off the watch link */
   function cardActions() {
     var links = document.querySelectorAll('.item a[href*="youtube"], .item a[href*="youtu.be"]');
@@ -509,7 +561,7 @@
     }
   }
 
-  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
+  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -527,12 +579,12 @@
   var _psTicks = 0;
   var _psIv = setInterval(function () {
     try { navFix(); } catch (e) { }
-    try { chipFix(); } catch (e) { }
+    try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { }
     try { cardActions(); } catch (e) { }
     try { mediaFix(); } catch (e) { }
     if (++_psTicks > 90) clearInterval(_psIv);
   }, 1500);
-  try { window.__psFix = function () { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
+  try { window.__psFix = function () { chrome(); navFix(); chipFix(); chipFix2(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
   try { watchGreeting(); } catch (e) { }
   try { watchChrome(); } catch (e) { }
 
