@@ -106,6 +106,10 @@
         var st = JSON.parse(localStorage.getItem(key) || 'null');
         if (st && st.profile && badName(st.profile.name)) { st.profile.name = name; localStorage.setItem(key, JSON.stringify(st)); }
       } catch (e) { }
+      try {
+        var mu = JSON.parse(localStorage.getItem('ms_user') || 'null');
+        if (mu && badName(mu.name)) { mu.name = name; localStorage.setItem('ms_user', JSON.stringify(mu)); }
+      } catch (e) { }
       var g = document.getElementById('bnNm');
       if (g) {
         var shown = String(g.textContent || '').replace(/أهلاً/g, '').replace(/👋/g, '').trim();
@@ -118,6 +122,15 @@
   else window.addEventListener('load', function () { setTimeout(later, 600); });
   setTimeout(later, 2500);
   var tries = 0;
+  try {
+    var watch = function () {
+      var g = document.getElementById('bnNm');
+      if (!g) return;
+      var shown = String(g.textContent || '').replace(/أهلاً/g, '').replace(/👋/g, '').trim();
+      if (shown === 'يا بطل' || badName(shown)) { later(); }
+    };
+    new MutationObserver(function () { setTimeout(watch, 120); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (e) { }
   var iv = setInterval(function () { later(); if (++tries > 12) clearInterval(iv); }, 1800);
   document.addEventListener('click', function () { setTimeout(later, 500); }, true);
 
