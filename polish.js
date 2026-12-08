@@ -321,12 +321,25 @@
   }
 
   function injectCss() {
-    if (document.getElementById('ps-extra')) return;
-    var s = document.createElement('style');
-    s.id = 'ps-extra';
-    s.textContent = '#bnNm{display:block !important;flex-wrap:wrap;white-space:normal !important;line-height:1.35 !important}' +
+    var s = document.getElementById('ps-extra');
+    if (!s) { s = document.createElement('style'); s.id = 'ps-extra'; }
+    s.textContent = '#bnNm{display:block !important;flex-wrap:wrap;white-space:normal !important;line-height:1.4 !important}' +
       '#bnNm .ps-nm{display:inline !important;font-size:.72em !important;font-weight:800 !important;' +
-      'color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px;direction:ltr;unicode-bidi:isolate}';
+      'color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px;direction:ltr;unicode-bidi:isolate}' +
+      'html body .tabs{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;' +
+      'border-top:1px solid rgba(120,110,255,.22) !important;box-shadow:0 -8px 22px rgba(20,12,60,.10) !important}' +
+      'html body .tabs .tab,html body .tabs .tab span,html body .tabs .tab small,html body .tabs .tab b{color:#3B2A63 !important}' +
+      'html body .tabs .tab svg{color:#3B2A63 !important;stroke:#3B2A63 !important;opacity:1 !important}' +
+      'html body .tabs .tab svg *{stroke:#3B2A63 !important}' +
+      'html body .tabs .tab.active,html body .tabs .tab.active span{color:#5B2BD6 !important}' +
+      'html body .tabs .tab.active svg,html body .tabs .tab.active svg *{color:#5B2BD6 !important;stroke:#5B2BD6 !important}' +
+      'html body:not(.day-theme) .tabs{background:#1B1233 !important;border-top:1px solid rgba(169,139,255,.28) !important;' +
+      'box-shadow:0 -8px 22px rgba(0,0,0,.45) !important}' +
+      'html body:not(.day-theme) .tabs .tab,html body:not(.day-theme) .tabs .tab span{color:#D7CCF5 !important}' +
+      'html body:not(.day-theme) .tabs .tab svg{color:#D7CCF5 !important;stroke:#D7CCF5 !important}' +
+      'html body:not(.day-theme) .tabs .tab svg *{stroke:#D7CCF5 !important}' +
+      'html body:not(.day-theme) .tabs .tab.active,html body:not(.day-theme) .tabs .tab.active span{color:#C7ABFF !important}' +
+      'html body:not(.day-theme) .tabs .tab.active svg,html body:not(.day-theme) .tabs .tab.active svg *{color:#C7ABFF !important;stroke:#C7ABFF !important}';
     document.head.appendChild(s);
   }
   function chrome() { try { injectCss(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
