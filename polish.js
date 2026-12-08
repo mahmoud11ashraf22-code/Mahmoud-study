@@ -1,0 +1,199 @@
+/* MAHMOUD STUDY - home + competition layer (v1)
+   Adds: live product numbers, a weekly competition panel, a dismissible
+   "new exam" notice. Reads only existing collections, writes nothing. */
+(function () {
+  'use strict';
+  var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
+  var SEEN = 'ps_exam_seen_v1';
+  var DISMISS = 'ps_newx_dismiss_v1';
+
+  function sess() { try { return JSON.parse(localStorage.getItem('ms_sess') || 'null'); } catch (e) { return null; } }
+  function token() { var s = sess(); return s && s.a ? s.a : null; }
+  function jwt() {
+    var t = token(); if (!t) return null;
+    try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return null; }
+  }
+  function myUid() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('mahmoud_study_v2_') === 0) return k.slice('mahmoud_study_v2_'.length);
+      }
+    } catch (e) { }
+    var p = jwt();
+    return p ? p.sub : null;
+  }
+  function hdr(extra) {
+    var t = token(); if (!t) return null;
+    var h = { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function api(q, extra) {
+    var h = hdr(extra); if (!h) return Promise.resolve(null);
+    return fetch(URL_ + '/rest/v1/docs?' + q, { headers: h }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function countOf(coll) {
+    var h = hdr({ Prefer: 'count=exact', Range: '0-0' }); if (!h) return Promise.resolve(null);
+    return fetch(URL_ + '/rest/v1/docs?coll=eq.' + coll + '&select=id', { method: 'HEAD', headers: h })
+      .then(function (r) {
+        var cr = r.headers.get('content-range') || '';
+        var n = parseInt((cr.split('/')[1] || ''), 10);
+        return isNaN(n) ? null : n;
+      }).catch(function () { return null; });
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function num(n) { return (n == null) ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function ar(n) { return (n == null) ? '—' : n.toLocaleString('ar-EG'); }
+
+  function countUp(node, target) {
+    if (target == null) { node.textContent = '—'; return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { node.textContent = num(target); return; }
+    var start = 0, dur = 650, t0 = performance.now();
+    function step(t) {
+      var p = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = num(Math.round(start + (target - start) * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- 1. live numbers inside the hero ---------- */
+  function buildLive() {
+    var hero = document.querySelector('#msBento .bn-hero');
+    if (!hero || hero.querySelector('.ps-live')) return;
+    var box = el('div', 'ps-live');
+    box.innerHTML =
+      '<div><b data-k="students">—</b><span>طالب مسجّل</span></div>' +
+      '<div><b data-k="exams">—</b><span>امتحان متاح</span></div>' +
+      '<div><b data-k="videos">—</b><span>فيديو في المكتبة</span></div>';
+    var cta = hero.querySelector('.bn-cta');
+    if (cta && cta.parentNode === hero) hero.insertBefore(box, cta); else hero.appendChild(box);
+    Promise.all([countOf('publicScores'), countOf('publicExams'), countOf('publicHtmlExams'), countOf('publicVideos')])
+      .then(function (r) {
+        var students = r[0];
+        var exams = (r[1] == null && r[2] == null) ? null : (r[1] || 0) + (r[2] || 0);
+        countUp(box.querySelector('[data-k="students"]'), students);
+        countUp(box.querySelector('[data-k="exams"]'), exams);
+        countUp(box.querySelector('[data-k="videos"]'), r[3]);
+      });
+  }
+
+  /* ---------- 2. weekly competition panel ---------- */
+  function buildComp() {
+    var hero = document.querySelector('#msBento .bn-hero');
+    if (!hero || !hero.parentNode) return;
+    if (document.querySelector('.ps-comp')) return;
+    var panel = el('section', 'ps-comp');
+    panel.innerHTML = '<div class="ps-comp-h"><h3>🏆 منافسة الأسبوع</h3><span class="ps-chip">يتحدّث تلقائيًا</span></div>' +
+      '<div class="ps-podium"><div class="ps-skel"></div></div>';
+    hero.parentNode.insertBefore(panel, hero.nextSibling);
+
+    api('coll=eq.publicScores&select=id,name:data->>name,wk:data->>weekPoints,pts:data->>points,ex:data->>exams,st:data->>streak&order=data->>weekPoints.desc&limit=60')
+      .then(function (rows) {
+        if (!rows || !rows.length) { panel.querySelector('.ps-podium').innerHTML = '<div class="ps-empty">المنافسة لسه بتفتح، حلّ امتحان وابدأ اجمع نقاط.</div>'; return; }
+        var list = rows.map(function (r) {
+          return { id: r.id, name: (r.name || 'طالب'), wk: parseInt(r.wk || 0, 10) || 0, pts: parseInt(r.pts || 0, 10) || 0, ex: parseInt(r.ex || 0, 10) || 0, st: parseInt(r.st || 0, 10) || 0 };
+        }).filter(function (r) { return r.wk > 0; });
+        var me = myUid();
+        var myIdx = -1;
+        for (var i = 0; i < list.length; i++) { if (list[i].id === me) { myIdx = i; break; } }
+        var top = list.slice(0, 3);
+        var medals = ['🥇', '🥈', '🥉'];
+        var pod = top.map(function (r, i) {
+          return '<div class="ps-pod"><div class="ps-rk">' + medals[i] + '</div><div class="ps-nm">' + esc(r.name) + '</div><div class="ps-pt">' + num(r.wk) + ' نقطة</div></div>';
+        }).join('');
+        var mine = myIdx >= 0 ? list[myIdx] : null;
+        var meRow;
+        if (mine) {
+          meRow = '<div class="ps-me"><div class="ps-rk">#' + (myIdx + 1) + '</div><div class="ps-nm">' + esc(mine.name) + ' (انت)</div><div class="ps-pt">' + num(mine.wk) + '</div></div>';
+        } else {
+          meRow = '<div class="ps-me"><div class="ps-rk">—</div><div class="ps-nm">لسه مفيش نقاط الأسبوع ده</div><div class="ps-pt">0</div></div>';
+        }
+        var nextTxt = '';
+        if (mine && myIdx > 0) {
+          var ahead = list[myIdx - 1];
+          var gap = Math.max(0, ahead.wk - mine.wk + 1);
+          nextTxt = 'فاضل لك <b>' + ar(gap) + '</b> نقطة تسبق <b>' + esc(ahead.name) + '</b> وتطلع المركز ' + ar(myIdx) + '.';
+        } else if (mine) {
+          nextTxt = 'انت رقم <b>1</b> الأسبوع ده 🔥 حافظ على الصدارة.';
+        } else {
+          nextTxt = 'حلّ امتحان واحد وادخل الترتيب. كل إجابة صح = نقاط.';
+        }
+        var streakTxt = mine ? ('🔥 سلسلتك: <b>' + ar(mine.st) + '</b> يوم متواصل · امتحاناتك: <b>' + ar(mine.ex) + '</b>') : '';
+        panel.querySelector('.ps-podium').outerHTML =
+          '<div class="ps-podium">' + pod + '</div>' + meRow +
+          '<div class="ps-next">' + nextTxt + (streakTxt ? '<br>' + streakTxt : '') + '</div>' +
+          '<button class="ps-comp-cta" type="button">حلّ امتحان واطلع في الترتيب</button>';
+        var cta = panel.querySelector('.ps-comp-cta');
+        if (cta) cta.addEventListener('click', goExams);
+        panel.style.animation = 'psIn .3s ease both';
+      });
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  function goExams() {
+    var b = [].slice.call(document.querySelectorAll('button,a')).filter(function (x) {
+      return x.offsetParent !== null && /^(الامتحانات|مركز الامتحانات)$/.test(x.textContent.trim());
+    })[0];
+    if (b) { b.click(); return; }
+    var c = [].slice.call(document.querySelectorAll('button,a')).filter(function (x) { return /ابدأ امتحان/.test(x.textContent); })[0];
+    if (c) c.click();
+  }
+
+  /* ---------- 3. new exam notice ---------- */
+  function buildNewExam() {
+    var host = document.getElementById('msBento');
+    if (!host || host.querySelector('.ps-newx')) return;
+    api('coll=eq.publicExams&select=id,title:data->>title,subject:data->>subject,created:data->createdAt->>__ts&limit=400')
+      .then(function (rows) {
+        if (!rows || !rows.length) return;
+        var seen = null;
+        try { seen = JSON.parse(localStorage.getItem(SEEN) || 'null'); } catch (e) { }
+        var ids = rows.map(function (r) { return r.id; });
+        if (!seen) { localStorage.setItem(SEEN, JSON.stringify(ids)); return; }
+        var fresh = rows.filter(function (r) { return seen.indexOf(r.id) === -1; });
+        if (!fresh.length) { localStorage.setItem(SEEN, JSON.stringify(ids.concat(seen).slice(0, 800))); return; }
+        var dismissed = '';
+        try { dismissed = localStorage.getItem(DISMISS) || ''; } catch (e) { }
+        if (dismissed === fresh[0].id) return;
+        var one = fresh.slice().sort(function (a, b) { return String(b.created || '').localeCompare(String(a.created || '')); })[0];
+        var bar = el('div', 'ps-newx');
+        bar.innerHTML = '<span aria-hidden="true">🔔</span><b>نزل امتحان جديد' + (one.subject ? ' في ' + esc(one.subject) : '') + ': ' + esc(one.title || '') + '</b>' +
+          '<button class="ps-newx-go" type="button">شوفه</button>' +
+          '<button class="ps-x" type="button" aria-label="إغلاق">×</button>';
+        host.insertBefore(bar, host.firstChild);
+        bar.querySelector('.ps-newx-go').addEventListener('click', function () {
+          localStorage.setItem(SEEN, JSON.stringify(ids.concat(seen).slice(0, 800)));
+          goExams();
+        });
+        bar.querySelector('.ps-x').addEventListener('click', function () {
+          localStorage.setItem(SEEN, JSON.stringify(ids.concat(seen).slice(0, 800)));
+          try { localStorage.setItem(DISMISS, one.id); } catch (e) { }
+          bar.remove();
+        });
+      });
+  }
+
+  function boot() {
+    if (!token()) return;
+    buildLive();
+    buildComp();
+    buildNewExam();
+  }
+  function later(fn) { setTimeout(function () { try { fn(); } catch (e) { } }, 900); }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') later(boot);
+  else document.addEventListener('DOMContentLoaded', function () { later(boot); });
+
+  /* the app swaps pages without reloading: top up when home comes back */
+  document.addEventListener('click', function () { setTimeout(function () { try { buildLive(); buildComp(); buildNewExam(); } catch (e) { } }, 700); }, true);
+})();
