@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v29'; } catch (e) { }
+  try { window.__PS_VER = 'v30'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -674,6 +674,10 @@
         'body.day-theme #arena .ar-hero{background:#F3EEFF!important;border-color:#D9C9FF!important}',
         '@media (max-width:430px){#backlogDays,#dailyCapacity,#backlogInput{display:block!important;width:100%!important;box-sizing:border-box!important;margin-top:6px!important}',
         '@media (max-width:430px){#backlog .formgrid{grid-template-columns:1fr!important;gap:10px!important}}',
+        'header{background:#100D1C!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
+        'body.day-theme header{background:#ffffff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}',
+        'body:not(.day-theme) .modebtn{background:#2A1B45!important;border-color:#5B2BD6!important;color:#E9DEFF!important}',
+        'body.day-theme .modebtn{background:#F1EAFF!important;border-color:#D9C9FF!important;color:#5B2BD6!important}',
         '#v3top{background:#5B2BD6!important;color:#fff!important;border:1px solid #5B2BD6!important;box-shadow:0 10px 24px rgba(91,43,214,.35)!important;font-weight:800!important}',
         '#arena{padding-bottom:8px}'
       ].join('\n');
