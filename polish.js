@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v25'; } catch (e) { }
+  try { window.__PS_VER = 'v26'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -313,6 +313,25 @@
       }).catch(function () { });
     });
   }
+
+  /* the app re-renders the tab bar and rewrites the active tab's own colours, so re-apply on every mutation */
+  var _psObs = null, _psBusy = false, _psTimer = null;
+  function navObserve() {
+    if (_psObs || !window.MutationObserver) return;
+    _psObs = new MutationObserver(function () {
+      if (_psBusy) return;
+      if (_psTimer) clearTimeout(_psTimer);
+      _psTimer = setTimeout(function () {
+        _psBusy = true;
+        try { navFix(); } catch (e) { }
+        try { chipFix(); } catch (e) { }
+        try { chipFix2(); } catch (e) { }
+        _psBusy = false;
+      }, 120);
+    });
+    _psObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+  }
+
   function watchGreeting() {
     try {
       new MutationObserver(function () {
@@ -598,11 +617,12 @@
     try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { }
     try { cardActions(); } catch (e) { }
     try { mediaFix(); } catch (e) { }
-    if (++_psTicks > 90) clearInterval(_psIv);
+    if (++_psTicks > 400) clearInterval(_psIv);
   }, 1500);
   try { window.__psFix = function () { chrome(); navFix(); chipFix(); chipFix2(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
   try { watchGreeting(); } catch (e) { }
   try { watchChrome(); } catch (e) { }
+  try { navObserve(); } catch (e) { }
 
   document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 } catch (_psErr) { try { window.__PS_ERR = String((_psErr && _psErr.message) || _psErr); } catch (x) { } }
