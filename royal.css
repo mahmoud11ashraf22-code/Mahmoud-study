@@ -613,3 +613,8 @@ html body #arena .ar-row.me{background:#EFEAF9!important;border-color:#7C5CD6!im
 html body:not(.day-theme) #arena .ar-row{background:#241640!important;border-color:#3A2B5C!important;color:#F3EEFB!important}
 html body:not(.day-theme) #arena .ar-row .ar-name,html body:not(.day-theme) #arena .ar-row .ar-pts{color:#F3EEFB!important}
 html body:not(.day-theme) #arena .ar-row.me{background:#2E1B52!important;border-color:#8B6BE0!important}
+
+/* v43: arena hero card text readable in day theme */
+html body #arena .ar-hero{background:#1B1330!important;border-color:#3A2B5C!important}
+html body #arena .ar-hero,html body #arena .ar-hero *{color:#F5F1FF!important}
+html body:not(.day-theme) #arena .ar-hero{background:#241640!important}
