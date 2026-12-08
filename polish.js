@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v21'; } catch (e) { }
+  try { window.__PS_VER = 'v22'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -403,6 +403,8 @@
         try {
           if (/auto|scroll/.test(getComputedStyle(el).overflowX)) {
             el.style.setProperty('padding-inline-end', '20px', 'important');
+            el.style.setProperty('-webkit-mask-image', 'linear-gradient(to right, transparent 0, #000 18px)', 'important');
+            el.style.setProperty('mask-image', 'linear-gradient(to right, transparent 0, #000 18px)', 'important');
             break;
           }
         } catch (x) { }
@@ -475,10 +477,11 @@
       for (var k = 0; k < kids.length; k++) {
         var c = kids[k];
         if (c.classList && c.classList.contains('item')) continue;
-        var t = (c.textContent || '').trim();
         var h = 0;
         try { h = c.getBoundingClientRect().height; } catch (x) { }
-        if (t.length === 0 && h > 0 && h < 170) c.style.setProperty('display', 'none', 'important');
+        var t = (c.textContent || '').trim();
+        var deco = !!c.querySelector('svg,img') && !c.querySelector('button,a') && t.length < 3;
+        if (h > 0 && h < 170 && deco) c.style.setProperty('display', 'none', 'important');
       }
     }
   }
