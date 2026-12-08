@@ -250,7 +250,7 @@
       foc.appendChild(t);
     }
     var st = foc.style;
-    st.setProperty('background', 'transparent', 'important');
+    st.setProperty('background', 'var(--ps-surface, #ffffff)', 'important');
     st.setProperty('background-image', 'none', 'important');
     st.setProperty('border', '1.5px solid color-mix(in srgb, var(--ps-accent, #7c5cff) 60%, transparent)', 'important');
     st.setProperty('color', 'var(--ps-accent, #7c5cff)', 'important');
@@ -298,7 +298,15 @@
     } catch (e) { }
   }
 
-  function chrome() { try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
+  function injectCss() {
+    if (document.getElementById('ps-extra')) return;
+    var s = document.createElement('style');
+    s.id = 'ps-extra';
+    s.textContent = '#bnNm .ps-nm{font-size:.8em !important;font-weight:800 !important;color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px}' +
+      '#bnNm{align-items:baseline !important}';
+    document.head.appendChild(s);
+  }
+  function chrome() { try { injectCss(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
     chrome();
