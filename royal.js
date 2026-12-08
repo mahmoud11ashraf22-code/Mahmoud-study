@@ -201,3 +201,43 @@
     init();
   }
 })();
+
+/* ms-orderfix v1: lead with the three new subjects and their platform exams */
+(function () {
+  if (window.__msOrderFix) { return; }
+  window.__msOrderFix = 1;
+  var SUBJ = ['عربي', 'تاريخ', 'إنجليزي'];
+  function chipsFix() {
+    var c = document.getElementById('msChips');
+    if (!c) { return; }
+    var btns = [].slice.call(c.querySelectorAll('button'));
+    if (!btns.length) { return; }
+    btns.forEach(function (b) { if (b.style.order !== '6') { b.style.order = '6'; } });
+    btns.forEach(function (b) {
+      var t = b.textContent.replace(/\s+/g, ' ').trim();
+      if (t.indexOf('كل الامتحانات') === 0) { b.style.order = '0'; return; }
+      for (var i = 0; i < SUBJ.length; i++) {
+        if (t.indexOf(SUBJ[i]) === 0) { b.style.order = String(i + 1); return; }
+      }
+    });
+  }
+  function orderFix() {
+    var sec = document.getElementById('exams');
+    if (!sec) { return; }
+    var pl = document.getElementById('platformExamList');
+    if (!pl || !pl.closest) { return; }
+    var card = pl.closest('.card');
+    if (!card || card.parentElement !== sec) { return; }
+    var chips = document.getElementById('msChips');
+    if (!chips || !chips.parentElement) { return; }
+    var anchor = chips.nextElementSibling;
+    if (card !== anchor) { sec.insertBefore(card, anchor); }
+  }
+  var t = null;
+  function run() { if (t) { return; } t = setTimeout(function () { t = null; try { chipsFix(); orderFix(); } catch (e) {} }, 120); }
+  run();
+  document.addEventListener('DOMContentLoaded', run);
+  window.addEventListener('load', run);
+  setTimeout(run, 1000); setTimeout(run, 2500); setTimeout(run, 5000);
+  try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
