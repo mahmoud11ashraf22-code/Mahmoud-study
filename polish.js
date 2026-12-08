@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v22'; } catch (e) { }
+  try { window.__PS_VER = 'v23'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -328,6 +328,7 @@
     s.textContent = '#bnNm{display:block !important;flex-wrap:wrap;white-space:normal !important;line-height:1.4 !important}' +
       '#bnNm .ps-nm{display:inline !important;font-size:.72em !important;font-weight:800 !important;' +
       'color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px;direction:ltr;unicode-bidi:isolate}' +
+      '.empty[data-ps-list]::before,.empty[data-ps-list]::after{content:none !important;display:none !important;background:none !important}' +
       'html body .tabs{background:#FFFFFF !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;' +
       'border-top:1px solid rgba(120,110,255,.22) !important;box-shadow:0 -8px 22px rgba(20,12,60,.10) !important}' +
       'html body .tabs .tab,html body .tabs .tab span,html body .tabs .tab small,html body .tabs .tab b{color:#3B2A63 !important}' +
@@ -444,6 +445,7 @@
     e.style.setProperty('background', 'transparent', 'important');
     e.style.setProperty('box-shadow', 'none', 'important');
     var hasItems = !!e.querySelector('.item');
+    if (hasItems) e.setAttribute('data-ps-list', '1');
     var kids = e.children;
     for (var i = 0; i < kids.length; i++) {
       var c = kids[i];
