@@ -605,3 +605,11 @@ html body #arena .card{background:#fff!important;backdrop-filter:none!important;
 html body:not(.day-theme) #arena .card{background:#1E1238!important}
 html body #arena .muted,html body #arena .arRankLine{color:#4A4160!important}
 html body:not(.day-theme) #arena .muted,html body:not(.day-theme) #arena .arRankLine{color:#CFC6E6!important}
+
+/* v42: leaderboard rows readable in day theme (ar-row) */
+html body #arena .ar-row{background:#FFFFFF!important;border-color:#E8E2F2!important;color:#2A1B47!important}
+html body #arena .ar-row .ar-name,html body #arena .ar-row .ar-pts{color:#2A1B47!important}
+html body #arena .ar-row.me{background:#EFEAF9!important;border-color:#7C5CD6!important}
+html body:not(.day-theme) #arena .ar-row{background:#241640!important;border-color:#3A2B5C!important;color:#F3EEFB!important}
+html body:not(.day-theme) #arena .ar-row .ar-name,html body:not(.day-theme) #arena .ar-row .ar-pts{color:#F3EEFB!important}
+html body:not(.day-theme) #arena .ar-row.me{background:#2E1B52!important;border-color:#8B6BE0!important}
