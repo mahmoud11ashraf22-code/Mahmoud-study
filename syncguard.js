@@ -87,6 +87,37 @@
     }).catch(function () { return origFetch(url, init); });
   }
 
+  /* the greeting and the local profile follow the record, not the placeholder */
+  function fixProfileName() {
+    var uid = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('mahmoud_study_v2_') === 0) { uid = k.slice('mahmoud_study_v2_'.length); break; }
+      }
+    } catch (e) { }
+    if (!uid) return;
+    getJSON('coll=eq.publicScores&id=eq.' + encodeURIComponent(uid) + '&select=data&limit=1').then(function (r) {
+      var rec = r && r[0] && r[0].data;
+      var name = rec && rec.name;
+      if (!name || badName(name)) return;
+      try {
+        var key = 'mahmoud_study_v2_' + uid;
+        var st = JSON.parse(localStorage.getItem(key) || 'null');
+        if (st && st.profile && badName(st.profile.name)) { st.profile.name = name; localStorage.setItem(key, JSON.stringify(st)); }
+      } catch (e) { }
+      var g = document.getElementById('bnNm');
+      if (g) {
+        var shown = String(g.textContent || '').replace(/أهلاً/g, '').replace(/👋/g, '').trim();
+        if (badName(shown) || shown === 'يا بطل') g.textContent = 'أهلاً ' + name + ' 👋';
+      }
+    });
+  }
+  function later() { try { fixProfileName(); } catch (e) { } }
+  if (document.readyState === 'complete') setTimeout(later, 600);
+  else window.addEventListener('load', function () { setTimeout(later, 600); });
+  setTimeout(later, 2500);
+
   var wrapped = function (input, init) {
     try {
       var url = typeof input === 'string' ? input : (input && input.url) || '';
