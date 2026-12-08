@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v26'; } catch (e) { }
+  try { window.__PS_VER = 'v27'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -314,6 +314,25 @@
     });
   }
 
+
+  /* the exam question builder is an admin tool but the app renders it for everyone; hide it for non-admins */
+  function adminNow() {
+    try {
+      var u = JSON.parse(localStorage.getItem('ms_user') || 'null');
+      var uid = u && (u.uid || u.id);
+      if (window.isAdminUid && uid) return !!window.isAdminUid(uid);
+    } catch (e) { }
+    return false;
+  }
+  function adminGateFix() {
+    var on = adminNow();
+    var box = document.getElementById('questionBuilder');
+    if (box) {
+      if (on) { if (box.getAttribute('data-ps-hid')) { box.style.removeProperty('display'); box.removeAttribute('data-ps-hid'); } }
+      else if (!box.getAttribute('data-ps-hid')) { box.setAttribute('data-ps-hid', '1'); box.style.setProperty('display', 'none', 'important'); }
+    }
+  }
+
   /* the app re-renders the tab bar and rewrites the active tab's own colours, so re-apply on every mutation */
   var _psObs = null, _psBusy = false, _psTimer = null;
   function navObserve() {
@@ -326,6 +345,7 @@
         try { navFix(); } catch (e) { }
         try { chipFix(); } catch (e) { }
         try { chipFix2(); } catch (e) { }
+        try { adminGateFix(); } catch (e) { }
         _psBusy = false;
       }, 120);
     });
@@ -617,12 +637,14 @@
     try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { }
     try { cardActions(); } catch (e) { }
     try { mediaFix(); } catch (e) { }
+    try { adminGateFix(); } catch (e) { }
     if (++_psTicks > 400) clearInterval(_psIv);
   }, 1500);
   try { window.__psFix = function () { chrome(); navFix(); chipFix(); chipFix2(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
   try { watchGreeting(); } catch (e) { }
   try { watchChrome(); } catch (e) { }
   try { navObserve(); } catch (e) { }
+  try { adminGateFix(); } catch (e) { }
 
   document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 } catch (_psErr) { try { window.__PS_ERR = String((_psErr && _psErr.message) || _psErr); } catch (x) { } }
