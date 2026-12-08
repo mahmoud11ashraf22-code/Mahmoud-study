@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v24'; } catch (e) { }
+  try { window.__PS_VER = 'v25'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -360,16 +360,32 @@
     nav.style.setProperty('box-shadow', day ? '0 -8px 22px rgba(20,12,60,.10)' : '0 -8px 22px rgba(0,0,0,.45)', 'important');
     var tabs = nav.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
-      var t = tabs[i], c = t.classList.contains('active') ? act : idle;
+      var on = t.classList.contains('active');
+      var c = on ? '#FFFFFF' : idle;
       t.style.setProperty('color', c, 'important');
-      var kids = t.querySelectorAll('span,small,b');
-      for (var k = 0; k < kids.length; k++) kids[k].style.setProperty('color', c, 'important');
+      if (on) {
+        t.style.setProperty('background', '#5B2BD6', 'important');
+        t.style.setProperty('border-radius', '14px', 'important');
+        t.style.setProperty('box-shadow', 'none', 'important');
+      } else {
+        t.style.setProperty('background', 'transparent', 'important');
+        t.style.setProperty('box-shadow', 'none', 'important');
+      }
+      var kids = t.querySelectorAll('span,small,b,div');
+      for (var k = 0; k < kids.length; k++) {
+        kids[k].style.setProperty('color', c, 'important');
+        if (on) kids[k].style.setProperty('background', 'transparent', 'important');
+      }
       var svgs = t.querySelectorAll('svg');
       for (var s = 0; s < svgs.length; s++) {
         svgs[s].style.setProperty('color', c, 'important');
         svgs[s].style.setProperty('stroke', c, 'important');
+        svgs[s].style.setProperty('fill', on ? '#FFFFFF' : 'none', 'important');
         var parts = svgs[s].querySelectorAll('*');
-        for (var p = 0; p < parts.length; p++) parts[p].style.setProperty('stroke', c, 'important');
+        for (var p = 0; p < parts.length; p++) {
+          parts[p].style.setProperty('stroke', c, 'important');
+          if (on) parts[p].style.setProperty('fill', '#FFFFFF', 'important');
+        }
       }
     }
   }
