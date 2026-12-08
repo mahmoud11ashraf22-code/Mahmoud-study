@@ -214,3 +214,23 @@ th, td{padding:10px 8px; border-bottom:1px solid var(--ps-line); font-size:var(-
   margin-top:var(--ps-s2); width:100%; min-height:40px; border:0; background:transparent;
   color:var(--ps-ink-2); font-weight:700; font-size:var(--ps-fs-sm);
 }
+
+
+/* ---------- secondary focus action + single theme control + greeting fit ---------- */
+.bn-foc{
+  background:transparent !important; background-image:none !important;
+  border:1.5px solid color-mix(in srgb, var(--ps-accent) 55%, transparent) !important;
+  color:var(--ps-accent) !important; box-shadow:none !important;
+  width:auto !important; align-self:center !important; max-width:100%;
+  padding:0 18px !important; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-weight:700; font-size:var(--ps-fs-sm);
+}
+.bn-foc svg{opacity:.95; width:18px; height:18px}
+.ps-foc-t{white-space:nowrap}
+#msTog{display:none !important}
+#bnNm{display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:100%}
+#bnNm .ps-nm{
+  font-size:.86em; font-weight:800; direction:ltr; unicode-bidi:isolate;
+  max-width:46vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
