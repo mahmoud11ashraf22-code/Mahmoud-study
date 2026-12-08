@@ -296,7 +296,7 @@
       var ia = ORDER.indexOf(sa), ib = ORDER.indexOf(sb);
       if (ia < 0) { ia = 90; } if (ib < 0) { ib = 90; }
       if (ia !== ib) { return ia - ib; }
-      return num(a.getAttribute('data-ms-num')) - num(b.getAttribute('data-ms-num'));
+      return (parseInt(a.getAttribute('data-ms-num'), 10) || 99) - (parseInt(b.getAttribute('data-ms-num'), 10) || 99);
     });
     items.forEach(function (it) { pl.appendChild(it); });
     
