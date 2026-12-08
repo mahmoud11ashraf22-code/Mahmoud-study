@@ -342,7 +342,35 @@
       'html body:not(.day-theme) .tabs .tab.active svg,html body:not(.day-theme) .tabs .tab.active svg *{color:#C7ABFF !important;stroke:#C7ABFF !important}';
     document.head.appendChild(s);
   }
-  function chrome() { try { injectCss(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
+  /* bottom nav: force an opaque surface and readable icons in both themes */
+  function navFix() {
+    var nav = document.querySelector('.tabs');
+    if (!nav) return;
+    var day = document.body.classList.contains('day-theme');
+    var bg = day ? '#FFFFFF' : '#1B1233';
+    var idle = day ? '#3B2A63' : '#D7CCF5';
+    var act = day ? '#5B2BD6' : '#C7ABFF';
+    nav.style.setProperty('background', bg, 'important');
+    nav.style.setProperty('backdrop-filter', 'none', 'important');
+    nav.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+    nav.style.setProperty('border-top', '1px solid ' + (day ? 'rgba(120,110,255,.22)' : 'rgba(169,139,255,.28)'), 'important');
+    nav.style.setProperty('box-shadow', day ? '0 -8px 22px rgba(20,12,60,.10)' : '0 -8px 22px rgba(0,0,0,.45)', 'important');
+    var tabs = nav.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i], c = t.classList.contains('active') ? act : idle;
+      t.style.setProperty('color', c, 'important');
+      var kids = t.querySelectorAll('span,small,b');
+      for (var k = 0; k < kids.length; k++) kids[k].style.setProperty('color', c, 'important');
+      var svgs = t.querySelectorAll('svg');
+      for (var s = 0; s < svgs.length; s++) {
+        svgs[s].style.setProperty('color', c, 'important');
+        svgs[s].style.setProperty('stroke', c, 'important');
+        var parts = svgs[s].querySelectorAll('*');
+        for (var p = 0; p < parts.length; p++) parts[p].style.setProperty('stroke', c, 'important');
+      }
+    }
+  }
+  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -360,5 +388,5 @@
   watchGreeting();
 
   /* the app swaps pages without reloading: top up when home comes back */
-  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 })();
