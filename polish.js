@@ -66,16 +66,20 @@
   }
 
   /* ---------- 1. live numbers inside the hero ---------- */
+  var liveLoaded = false, compLoaded = false;
   function buildLive() {
     var hero = document.querySelector('#msBento .bn-hero');
-    if (!hero || hero.querySelector('.ps-live')) return;
-    var box = el('div', 'ps-live');
+    if (!hero || liveLoaded) return;
+    var box = hero.querySelector('.ps-live');
+    if (!box) {
+    box = el('div', 'ps-live');
     box.innerHTML =
       '<div><b data-k="students">—</b><span>طالب مسجّل</span></div>' +
       '<div><b data-k="exams">—</b><span>امتحان متاح</span></div>' +
       '<div><b data-k="videos">—</b><span>فيديو في المكتبة</span></div>';
     var cta = hero.querySelector('.bn-cta');
     if (cta && cta.parentNode === hero) hero.insertBefore(box, cta); else hero.appendChild(box);
+    }
     Promise.all([countOf('publicScores'), countOf('publicExams'), countOf('publicHtmlExams'), countOf('publicVideos')])
       .then(function (r) {
         var students = r[0];
@@ -83,18 +87,21 @@
         countUp(box.querySelector('[data-k="students"]'), students);
         countUp(box.querySelector('[data-k="exams"]'), exams);
         countUp(box.querySelector('[data-k="videos"]'), r[3]);
+        liveLoaded = (r[0] != null || r[1] != null || r[3] != null);
       });
   }
 
   /* ---------- 2. weekly competition panel ---------- */
   function buildComp() {
     var hero = document.querySelector('#msBento .bn-hero');
-    if (!hero || !hero.parentNode) return;
-    if (document.querySelector('.ps-comp')) return;
-    var panel = el('section', 'ps-comp');
+    if (!hero || !hero.parentNode || compLoaded) return;
+    var panel = document.querySelector('.ps-comp');
+    if (!panel) {
+    panel = el('section', 'ps-comp');
     panel.innerHTML = '<div class="ps-comp-h"><h3>🏆 منافسة الأسبوع</h3><span class="ps-chip">يتحدّث تلقائيًا</span></div>' +
       '<div class="ps-podium"><div class="ps-skel"></div></div>';
     hero.parentNode.insertBefore(panel, hero.nextSibling);
+    }
 
     api('coll=eq.publicScores&select=id,name:data->>name,wk:data->>weekPoints,pts:data->>points,ex:data->>exams,st:data->>streak&order=data->>weekPoints.desc&limit=60')
       .then(function (rows) {
@@ -105,6 +112,7 @@
         var me = myUid();
         var myIdx = -1;
         for (var i = 0; i < list.length; i++) { if (list[i].id === me) { myIdx = i; break; } }
+        compLoaded = true;
         var top = list.slice(0, 3);
         var medals = ['🥇', '🥈', '🥉'];
         var pod = top.map(function (r, i) {
