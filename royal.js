@@ -309,3 +309,39 @@
   setTimeout(run, 1200); setTimeout(run, 3000); setTimeout(run, 6000);
   try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
 })();
+
+/* ms-orderfix v3: hide admin delete controls from students, fix the exams header count */
+(function () {
+  if (window.__msExamGuard) { return; }
+  window.__msExamGuard = 1;
+  function isAdmin() { try { return window.adminUnlocked === true; } catch (e) { return false; } }
+  function guard() {
+    var pl = document.getElementById('platformExamList');
+    if (pl && !isAdmin()) {
+      [].slice.call(pl.querySelectorAll('button')).forEach(function (b) {
+        var oc = b.getAttribute('onclick') || '';
+        if (/deletePublicItem/.test(oc)) { b.remove(); }
+      });
+    }
+    if (!isAdmin()) {
+      [].slice.call(document.querySelectorAll('#exams button')).forEach(function (b) {
+        var oc = b.getAttribute('onclick') || '';
+        if (/deletePublicItem|deletePublicVideos/.test(oc)) { b.remove(); }
+      });
+    }
+    var q = document.getElementById('v3q2');
+    var cnt = document.getElementById('v3cnt');
+    if (cnt && (!q || !q.value)) {
+      var want = '44 امتحان جاهز بالإجابات';
+      if (cnt.textContent !== want) { cnt.textContent = want; }
+    }
+  }
+  var t = null;
+  function run() { if (t) { return; } t = setTimeout(function () { t = null; try { guard(); } catch (e) {} }, 150); }
+  run();
+  window.addEventListener('load', run);
+  setTimeout(run, 800); setTimeout(run, 2000); setTimeout(run, 4000); setTimeout(run, 8000);
+  var q = document.getElementById('v3q2');
+  if (q) { q.addEventListener('input', function () { setTimeout(run, 50); }); }
+  try { new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+})();
