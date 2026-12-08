@@ -317,8 +317,9 @@
     if (document.getElementById('ps-extra')) return;
     var s = document.createElement('style');
     s.id = 'ps-extra';
-    s.textContent = '#bnNm .ps-nm{font-size:.8em !important;font-weight:800 !important;color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px}' +
-      '#bnNm{align-items:baseline !important}';
+    s.textContent = '#bnNm{display:block !important;flex-wrap:wrap;white-space:normal !important;line-height:1.35 !important}' +
+      '#bnNm .ps-nm{display:inline !important;font-size:.78em !important;font-weight:800 !important;' +
+      'color:var(--ps-accent,#7C4DFF) !important;letter-spacing:.2px;direction:ltr;unicode-bidi:isolate}';
     document.head.appendChild(s);
   }
   function chrome() { try { injectCss(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
