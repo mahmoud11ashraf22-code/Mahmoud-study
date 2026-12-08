@@ -87,6 +87,20 @@
     }).catch(function () { return origFetch(url, init); });
   }
 
+  /* greeting: Arabic greeting + the name as its own token so a Latin name
+     sits beside it instead of colliding with it at 360px */
+  function escName(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function renderGreeting(nm) {
+    var g = document.getElementById('bnNm');
+    if (!g || !nm || badName(nm)) return;
+    var html = 'أهلاً <span class="ps-nm">' + escName(nm) + '</span> 👋';
+    if (g.innerHTML !== html) g.innerHTML = html;
+  }
+
   /* the greeting and the local profile follow the record, not the placeholder */
   function fixProfileName() {
     var uid = null;
@@ -110,11 +124,13 @@
         var mu = JSON.parse(localStorage.getItem('ms_user') || 'null');
         if (mu && badName(mu.name)) { mu.name = name; localStorage.setItem('ms_user', JSON.stringify(mu)); }
       } catch (e) { }
-      var g = document.getElementById('bnNm');
-      if (g) {
-        var shown = String(g.textContent || '').replace(/أهلاً/g, '').replace(/👋/g, '').trim();
-        if (badName(shown) || shown === 'يا بطل') g.textContent = 'أهلاً ' + name + ' 👋';
-      }
+      renderGreeting(name);
+      try {
+        getJSON('path=eq.' + encodeURIComponent('users/' + uid + '/private profile') + '&select=name:data->>name&limit=1').then(function (p) {
+          var pn = p && p[0] && p[0].name;
+          if (pn && /[\u0600-\u06FF]/.test(String(pn))) renderGreeting(pn);
+        });
+      } catch (e) { }
     });
   }
   function later() { try { fixProfileName(); } catch (e) { } }
