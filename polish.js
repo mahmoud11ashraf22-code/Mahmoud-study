@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v34'; } catch (e) { }
+  try { window.__PS_VER = 'v35'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -786,6 +786,8 @@
       d.style.setProperty('white-space', 'nowrap', 'important');
       var sm = d.querySelector('small');
       if (sm) sm.style.setProperty('display', 'none', 'important');
+      var st = document.querySelectorAll('header .status');
+      for (var j = 0; j < st.length; j++) st[j].style.setProperty('display', 'none', 'important');
     } catch (e) { }
   }
 
