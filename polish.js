@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v32'; } catch (e) { }
+  try { window.__PS_VER = 'v33'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -757,7 +757,26 @@
     } catch (e) { }
   }
 
-  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } try { extraCss(); } catch (e) { } try { adminEntryFix(); } catch (e) { } try { arenaFix(); } catch (e) { } try { examPadFix(); } catch (e) { } try { topBtnFix(); } catch (e) { } try { headerFix(); } catch (e) { } try { toggleFix(); } catch (e) { } }
+
+  function exBarFix() {
+    try {
+      var e = document.querySelector('.exBar');
+      if (!e) return;
+      var day = document.body.classList.contains('day-theme');
+      e.style.setProperty('background', day ? '#ffffff' : '#1B1233', 'important');
+      e.style.setProperty('backdrop-filter', 'none', 'important');
+      var col = day ? '#3B2A63' : '#F3EEFF';
+      e.style.setProperty('color', col, 'important');
+      var kids = e.querySelectorAll('*');
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].classList && (kids[i].classList.contains('exC') || kids[i].classList.contains('exT') || kids[i].classList.contains('exRow'))) {
+          kids[i].style.setProperty('color', col, 'important');
+        }
+      }
+    } catch (e2) { }
+  }
+
+  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } try { extraCss(); } catch (e) { } try { adminEntryFix(); } catch (e) { } try { arenaFix(); } catch (e) { } try { examPadFix(); } catch (e) { } try { topBtnFix(); } catch (e) { } try { headerFix(); } catch (e) { } try { toggleFix(); } catch (e) { } try { exBarFix(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -785,6 +804,7 @@
     try { topBtnFix(); } catch (e) { }
     try { headerFix(); } catch (e) { }
     try { toggleFix(); } catch (e) { }
+    try { exBarFix(); } catch (e) { }
     if (++_psTicks > 400) clearInterval(_psIv);
   }, 1500);
   try { window.__psFix = function () { chrome(); navFix(); chipFix(); chipFix2(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
@@ -799,7 +819,8 @@
   try { topBtnFix(); } catch (e) { }
   try { headerFix(); } catch (e) { }
   try { toggleFix(); } catch (e) { }
+  try { exBarFix(); } catch (e) { }
 
-  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); extraCss(); adminEntryFix(); arenaFix(); examPadFix(); topBtnFix(); headerFix(); toggleFix(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); extraCss(); adminEntryFix(); arenaFix(); examPadFix(); topBtnFix(); headerFix(); toggleFix(); exBarFix(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 } catch (_psErr) { try { window.__PS_ERR = String((_psErr && _psErr.message) || _psErr); } catch (x) { } }
 })();
