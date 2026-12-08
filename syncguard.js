@@ -117,6 +117,9 @@
   if (document.readyState === 'complete') setTimeout(later, 600);
   else window.addEventListener('load', function () { setTimeout(later, 600); });
   setTimeout(later, 2500);
+  var tries = 0;
+  var iv = setInterval(function () { later(); if (++tries > 12) clearInterval(iv); }, 1800);
+  document.addEventListener('click', function () { setTimeout(later, 500); }, true);
 
   var wrapped = function (input, init) {
     try {
