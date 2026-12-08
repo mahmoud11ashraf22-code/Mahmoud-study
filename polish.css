@@ -237,24 +237,26 @@ th, td{padding:10px 8px; border-bottom:1px solid var(--ps-line); font-size:var(-
 
 
 /* ---------- bottom nav: opaque surface + readable labels and icons ---------- */
-.tabs{
+body .tabs{
   background:#FFFFFF !important;
   -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
   border-top:1px solid rgba(120,110,255,.22) !important;
   box-shadow:0 -8px 22px rgba(20,12,60,.10) !important;
 }
-.tabs .tab{color:#3B2A63 !important}
-.tabs .tab span, .tabs .tab small, .tabs .tab b{color:inherit !important}
-.tabs .tab svg{color:#3B2A63 !important; stroke:currentColor !important; opacity:1 !important}
-.tabs .tab svg *{stroke:currentColor !important}
-.tabs .tab.active{color:#5B2BD6 !important}
-.tabs .tab.active svg{color:#5B2BD6 !important}
+body .tabs .tab, body .tabs .tab span, body .tabs .tab small, body .tabs .tab b{color:#3B2A63 !important}
+body .tabs .tab svg{color:#3B2A63 !important; stroke:#3B2A63 !important; opacity:1 !important}
+body .tabs .tab svg *{stroke:#3B2A63 !important}
+body .tabs .tab.active, body .tabs .tab.active span{color:#5B2BD6 !important}
+body .tabs .tab.active svg{color:#5B2BD6 !important; stroke:#5B2BD6 !important}
+body .tabs .tab.active svg *{stroke:#5B2BD6 !important}
 body:not(.day-theme) .tabs{
   background:#1B1233 !important;
   border-top:1px solid rgba(169,139,255,.28) !important;
   box-shadow:0 -8px 22px rgba(0,0,0,.45) !important;
 }
-body:not(.day-theme) .tabs .tab{color:#D7CCF5 !important}
-body:not(.day-theme) .tabs .tab svg{color:#D7CCF5 !important}
-body:not(.day-theme) .tabs .tab.active{color:#C7ABFF !important}
-body:not(.day-theme) .tabs .tab.active svg{color:#C7ABFF !important}
+body:not(.day-theme) .tabs .tab, body:not(.day-theme) .tabs .tab span{color:#D7CCF5 !important}
+body:not(.day-theme) .tabs .tab svg{color:#D7CCF5 !important; stroke:#D7CCF5 !important}
+body:not(.day-theme) .tabs .tab svg *{stroke:#D7CCF5 !important}
+body:not(.day-theme) .tabs .tab.active, body:not(.day-theme) .tabs .tab.active span{color:#C7ABFF !important}
+body:not(.day-theme) .tabs .tab.active svg{color:#C7ABFF !important; stroke:#C7ABFF !important}
+body:not(.day-theme) .tabs .tab.active svg *{stroke:#C7ABFF !important}
