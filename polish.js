@@ -43,6 +43,15 @@
         return isNaN(n) ? null : n;
       }).catch(function () { return null; });
   }
+  function studentCount() {
+    return fetch(URL_ + '/rest/v1/student_count?select=total', { headers: { apikey: KEY } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        var n = rows && rows[0] ? parseInt(rows[0].total, 10) : null;
+        if (n != null && !isNaN(n)) return n;
+        return countOf('publicScores');
+      }).catch(function () { return countOf('publicScores'); });
+  }
   function examCount() {
     try {
       var chip = document.querySelector('#msChips button');
@@ -83,13 +92,13 @@
     if (!box) {
     box = el('div', 'ps-live');
     box.innerHTML =
-      '<div><b data-k="students">—</b><span>طالب على المنصة</span></div>' +
+      '<div><b data-k="students">—</b><span>طالب مسجل</span></div>' +
       '<div><b data-k="exams">—</b><span>امتحان متاح</span></div>' +
       '<div><b data-k="videos">—</b><span>فيديو في المكتبة</span></div>';
     var cta = hero.querySelector('.bn-cta');
     if (cta && cta.parentNode === hero) hero.insertBefore(box, cta); else hero.appendChild(box);
     }
-    Promise.all([countOf('publicScores'), countOf('publicVideos')])
+    Promise.all([studentCount(), countOf('publicVideos')])
       .then(function (r) {
         var students = r[0];
         var exams = examCount();
@@ -230,7 +239,23 @@
     });
   }
 
+  /* the clock-only button under the main CTA: give it a name and a secondary look */
+  function focusLabel() {
+    var foc = document.querySelector('.bn-foc');
+    if (!foc) return;
+    if (!foc.querySelector('.ps-foc-t')) {
+      var t = document.createElement('span');
+      t.className = 'ps-foc-t';
+      t.textContent = 'جلسة تركيز';
+      foc.appendChild(t);
+    }
+    foc.classList.add('ps-ghost');
+    if (!foc.getAttribute('aria-label')) foc.setAttribute('aria-label', 'جلسة تركيز');
+  }
+  function chrome() { try { focusLabel(); } catch (e) { } }
+
   function boot() {
+    chrome();
     if (!token()) return;
     buildLive();
     buildComp();
@@ -241,7 +266,8 @@
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') later(boot);
   else document.addEventListener('DOMContentLoaded', function () { later(boot); });
+  setTimeout(chrome, 1200); setTimeout(chrome, 3000);
 
   /* the app swaps pages without reloading: top up when home comes back */
-  document.addEventListener('click', function () { setTimeout(function () { try { buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 })();
