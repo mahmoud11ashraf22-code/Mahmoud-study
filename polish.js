@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v20'; } catch (e) { }
+  try { window.__PS_VER = 'v21'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -464,7 +464,26 @@
       if (svg) { svg.style.setProperty('color', '#5B2BD6', 'important'); svg.style.setProperty('stroke', 'currentColor', 'important'); }
     }
   }
+  function hideStrayIcons() {
+    var items = document.querySelectorAll('.item');
+    var seen = [];
+    for (var i = 0; i < items.length; i++) {
+      var p = items[i].parentElement;
+      if (!p || seen.indexOf(p) >= 0) continue;
+      seen.push(p);
+      var kids = p.children;
+      for (var k = 0; k < kids.length; k++) {
+        var c = kids[k];
+        if (c.classList && c.classList.contains('item')) continue;
+        var t = (c.textContent || '').trim();
+        var h = 0;
+        try { h = c.getBoundingClientRect().height; } catch (x) { }
+        if (t.length === 0 && h > 0 && h < 170) c.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
   function mediaFix() {
+    try { hideStrayIcons(); } catch (x) { }
     var es = document.querySelectorAll('.empty');
     for (var i = 0; i < es.length; i++) cleanEmpty(es[i]);
     var links = document.querySelectorAll('a[href*="youtube.com/watch"], a[href*="youtu.be/"]');
