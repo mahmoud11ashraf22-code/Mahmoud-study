@@ -3,7 +3,7 @@
    "new exam" notice. Reads only existing collections, writes nothing. */
 (function () {
   'use strict';
-  try { window.__PS_VER = 'v27'; } catch (e) { }
+  try { window.__PS_VER = 'v28'; } catch (e) { }
   try {
   var URL_ = 'https://zxlcseftismsoztaadiw.supabase.co';
   var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
@@ -616,7 +616,70 @@
     }
   }
 
-  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
+
+  function adminEntryFix() {
+    try {
+      var adm = false;
+      try { adm = adminNow(); } catch (e) { }
+      var bs = document.querySelectorAll('button,a,[onclick]');
+      for (var i = 0; i < bs.length; i++) {
+        var b = bs[i], oc = b.getAttribute('onclick') || '';
+        if (oc.indexOf("go('admin')") >= 0 && (b.textContent || '').indexOf('لوحة الإدارة') >= 0) {
+          if (!adm) { b.style.display = 'none'; b.setAttribute('data-ps-admh','1'); }
+          else if (b.getAttribute('data-ps-admh')) { b.style.display = ''; b.removeAttribute('data-ps-admh'); }
+        }
+      }
+    } catch (e) { }
+  }
+
+  var _arWas = false, _fHome = null;
+  function arenaFix() {
+    try {
+      var ar = document.getElementById('arena');
+      if (!ar) return;
+      var vis = getComputedStyle(ar).display !== 'none';
+      var f = document.querySelector('.footer');
+      if (vis) {
+        if (f && !ar.contains(f)) {
+          if (!_fHome) { _fHome = { p: f.parentNode, n: f.nextSibling }; }
+          ar.appendChild(f);
+        }
+        if (!_arWas) {
+          _arWas = true;
+          [600, 1800, 3600, 6000].forEach(function (d) {
+            setTimeout(function () {
+              try { if (typeof window.arenaLoad === 'function') window.arenaLoad(); } catch (e) { }
+            }, d);
+          });
+        }
+      } else {
+        _arWas = false;
+        if (f && _fHome && ar.contains(f)) { try { _fHome.p.insertBefore(f, _fHome.n); } catch (e) { } }
+      }
+    } catch (e) { }
+  }
+
+  function extraCss() {
+    try {
+      if (document.getElementById('ps-extra-css')) return;
+      var st = document.createElement('style');
+      st.id = 'ps-extra-css';
+      st.textContent = [
+        '.footer .dev-link{color:#5B2BD6!important;border-color:#5B2BD6!important;background:transparent!important}',
+        '.footer .dev-link svg{fill:#5B2BD6!important}',
+        'body:not(.day-theme) .footer .dev-link{color:#C9B6FF!important;border-color:#5B2BD6!important}',
+        'body:not(.day-theme) .footer .dev-link svg{fill:#C9B6FF!important}',
+        'body:not(.day-theme) #arena .ar-hero{background:#1B1233!important;border-color:#3B2A63!important}',
+        'body:not(.day-theme) #backlog .card.msv,body:not(.day-theme) #backlog .card{background:#1B1233!important;border-color:#3B2A63!important}',
+        'body.day-theme #arena .ar-hero{background:#F3EEFF!important;border-color:#D9C9FF!important}',
+        '@media (max-width:430px){#backlogDays,#dailyCapacity,#backlogInput{display:block!important;width:100%!important;box-sizing:border-box!important;margin-top:6px!important}',
+        '#arena{padding-bottom:8px}'
+      ].join('\n');
+      document.head.appendChild(st);
+    } catch (e) { }
+  }
+
+  function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { chipFix2(); } catch (e) { } try { cardActions(); } catch (e) { } try { mediaFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } try { extraCss(); } catch (e) { } try { adminEntryFix(); } catch (e) { } try { arenaFix(); } catch (e) { } }
 
   function boot() {
     chrome();
@@ -638,6 +701,8 @@
     try { cardActions(); } catch (e) { }
     try { mediaFix(); } catch (e) { }
     try { adminGateFix(); } catch (e) { }
+    try { adminEntryFix(); } catch (e) { }
+    try { arenaFix(); } catch (e) { }
     if (++_psTicks > 400) clearInterval(_psIv);
   }, 1500);
   try { window.__psFix = function () { chrome(); navFix(); chipFix(); chipFix2(); cardActions(); mediaFix(); return window.__PS_VER; }; } catch (e) { }
@@ -645,7 +710,10 @@
   try { watchChrome(); } catch (e) { }
   try { navObserve(); } catch (e) { }
   try { adminGateFix(); } catch (e) { }
+  try { extraCss(); } catch (e) { }
+  try { adminEntryFix(); } catch (e) { }
+  try { arenaFix(); } catch (e) { }
 
-  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
+  document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); extraCss(); adminEntryFix(); arenaFix(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 } catch (_psErr) { try { window.__PS_ERR = String((_psErr && _psErr.message) || _psErr); } catch (x) { } }
 })();
