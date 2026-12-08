@@ -382,6 +382,15 @@
       b.style.setProperty('color', l < 0.5 ? '#FFFFFF' : '#22143D', 'important');
     }
   }
+  function watchChrome() {
+    var t = null;
+    try {
+      new MutationObserver(function () {
+        if (t) return;
+        t = setTimeout(function () { t = null; try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } }, 150);
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) { }
+  }
   function chrome() { try { injectCss(); } catch (e) { } try { navFix(); } catch (e) { } try { chipFix(); } catch (e) { } try { focusLabel(); } catch (e) { } try { greetName(); } catch (e) { } }
 
   function boot() {
@@ -398,6 +407,7 @@
   else document.addEventListener('DOMContentLoaded', function () { later(boot); });
   setTimeout(chrome, 1200); setTimeout(chrome, 3000); setTimeout(chrome, 6000);
   watchGreeting();
+  watchChrome();
 
   /* the app swaps pages without reloading: top up when home comes back */
   document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); greetName(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
