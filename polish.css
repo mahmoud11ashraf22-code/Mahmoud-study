@@ -190,3 +190,27 @@ th, td{padding:10px 8px; border-bottom:1px solid var(--ps-line); font-size:var(-
   .bn-hero{padding:var(--ps-s4) var(--ps-s3) var(--ps-s3) !important;}
   .ps-live b{font-size:var(--ps-fs-lg);}
 }
+
+/* ---------- inline team picker (replaces the overlay on first visit) ---------- */
+.ps-team{
+  margin-top:var(--ps-s3);
+  border-radius:var(--ps-r);
+  border:1px solid color-mix(in srgb, var(--ps-accent) 30%, var(--ps-line));
+  background:color-mix(in srgb, var(--ps-accent) 8%, var(--ps-surface));
+  padding:var(--ps-s4);
+  box-shadow:var(--ps-shadow-1);
+  animation:psIn .28s ease both;
+}
+.ps-team-t{font-weight:800; font-size:var(--ps-fs-lg);}
+.ps-team-s{font-size:var(--ps-fs-sm); color:var(--ps-ink-2); margin-top:2px;}
+.ps-team-b{display:grid; grid-template-columns:1fr 1fr; gap:var(--ps-s2); margin-top:var(--ps-s3);}
+.ps-team-b button{
+  min-height:48px; border-radius:var(--ps-r-sm); font-weight:800; font-size:var(--ps-fs-sm);
+  border:1px solid color-mix(in srgb, var(--ps-accent) 45%, transparent);
+  background:var(--ps-surface); color:var(--ps-ink);
+}
+.ps-team-b button:active{transform:scale(.98);}
+.ps-team-later{
+  margin-top:var(--ps-s2); width:100%; min-height:40px; border:0; background:transparent;
+  color:var(--ps-ink-2); font-weight:700; font-size:var(--ps-fs-sm);
+}
