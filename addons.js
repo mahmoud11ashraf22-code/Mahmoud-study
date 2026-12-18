@@ -39,7 +39,15 @@
   function uid() {
     var s = sess();
     if (!s) return '';
-    return String(s.uid || s.id || s.user_id || s.phone || s.email || s.name || '');
+    var u = s.u || {};
+    var id = u.id || u.phone || u.email || '';
+    if (!id && s.a) {
+      try {
+        var p = JSON.parse(atob(String(s.a).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        id = p.sub || p.phone || '';
+      } catch (e) { }
+    }
+    return String(id || '');
   }
   function skey() { return 'msx1:' + (uid() || 'anon'); }
   function db() {
@@ -257,12 +265,18 @@
   /* ---------- actions ---------- */
   var MSX = window.MSX = {};
   MSX.ver = V;
+  MSX.uid = uid;
+  var NOTE = '<p class="msx-note" style="margin:14px 0 0;font-size:12px;line-height:1.9;opacity:.72;text-align:center">' +
+    'البيانات دي محفوظة على جهازك أنت بس، ومحدش تاني بيشوفها، ومش بتتبعت لأي سيرفر.</p>';
+  function paint(el, id) {
+    el.innerHTML = SECTIONS[id](db()) + NOTE;
+  }
   MSX.render = function (id) {
     var el = document.getElementById(id);
     if (!el || !SECTIONS[id]) return;
-    el.innerHTML = SECTIONS[id](db());
+    paint(el, id);
   };
-  MSX.__render = function (id, el) { if (SECTIONS[id] && el) el.innerHTML = SECTIONS[id](db()); };
+  MSX.__render = function (id, el) { if (SECTIONS[id] && el) paint(el, id); };
   MSX.togglePrayer = function (p) {
     var d = db(), k = dkey(); d.prayers[k] = d.prayers[k] || {};
     if (d.prayers[k][p]) delete d.prayers[k][p]; else d.prayers[k][p] = 1;
@@ -361,7 +375,21 @@
     if (anchor && anchor.parentNode === more) more.insertBefore(box, anchor);
     else more.appendChild(box);
   }
+  function injectStyle() {
+    if (document.getElementById('msx-style')) return;
+    var st = document.createElement('style');
+    st.id = 'msx-style';
+    st.textContent =
+      'section.page[id^="msx-"]{color:#f3eeff}' +
+      'body.day-theme section.page[id^="msx-"]{color:#1f1a14}' +
+      'body.dark-theme section.page[id^="msx-"]{color:#f3eeff}' +
+      'section.page[id^="msx-"] h1,section.page[id^="msx-"] h2,section.page[id^="msx-"] h3{color:inherit}' +
+      'section.page[id^="msx-"] p,section.page[id^="msx-"] .sub{color:inherit}' +
+      'section.page[id^="msx-"] .card{color:inherit}';
+    (document.head || document.documentElement).appendChild(st);
+  }
   function boot() {
+    injectStyle();
     ensureSections();
     ensureMore();
     var main = document.querySelector('main') || document.body;
