@@ -132,10 +132,10 @@
     return '<div style="height:10px;border-radius:99px;background:rgba(127,127,127,.22);overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#0b6b48,#22c07d)"></div></div>';
   }
   function btn(label, fn, extra) {
-    return '<button type="button" onclick="' + fn + '" style="border:0;border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:#0b6b48;color:#fff;' + (extra || '') + '">' + label + '</button>';
+    return '<button type="button" onclick="' + fn + '" style="border:0;border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:#0b6b48 !important;color:#fff !important;border:0 !important;box-shadow:none !important;' + (extra || '') + '">' + label + '</button>';
   }
   function ghost(label, fn) {
-    return '<button type="button" onclick="' + fn + '" style="border:1px solid rgba(127,127,127,.4);border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:transparent;color:inherit">' + label + '</button>';
+    return '<button type="button" onclick="' + fn + '" style="border:1px solid rgba(127,127,127,.4);border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;background:transparent !important;color:inherit !important;border:1px solid rgba(127,127,127,.45) !important">' + label + '</button>';
   }
   function h1(t, s) { return '<h1>' + t + '</h1><p class="sub">' + s + '</p>'; }
 
@@ -164,10 +164,10 @@
       return '<div class="row" style="align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
         '<div style="flex:1;font-weight:700">' + p[1] + '</div>' +
         '<div style="font-variant-numeric:tabular-nums;opacity:.85">' + times[p[0]] + '</div>' +
-        '<button type="button" onclick="MSX.togglePrayer(\'' + p[0] + '\')" style="border:0;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:' + (on ? '#0b6b48' : 'rgba(127,127,127,.2)') + ';color:' + (on ? '#fff' : 'inherit') + '">' + (on ? 'صلّيت ✓' : 'تسجيل') + '</button></div>';
+        '<button type="button" onclick="MSX.togglePrayer(\'' + p[0] + '\')" style="border:0;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:' + (on ? '#0b6b48' : 'rgba(127,127,127,.18)') + ' !important;color:' + (on ? '#fff' : 'inherit') + ' !important;border:0 !important">' + (on ? 'صلّيت ✓' : 'تسجيل') + '</button></div>';
     }).join('');
     return h1('🕌 الصلوات', 'مواقيت اليوم وصلواتك. المواقيت محسوبة على الجهاز بتقويم الهيئة المصرية العامة للمساحة (فجر ١٨° وعشاء ١٧°)، والفرق دقيقة أو دقيقتين عن المسجد.') +
-      card('<div class="row" style="align-items:center"><div style="flex:1"><b>المدينة</b></div><select onchange="MSX.setCity(this.value)" style="font-family:inherit;padding:8px;border-radius:12px">' +
+      card('<div class="row" style="align-items:center"><div style="flex:1"><b>المدينة</b></div><select onchange="MSX.setCity(this.value)" style="font-family:inherit;padding:8px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
         CITIES.map(function (x) { return '<option' + (x[0] === city ? ' selected' : '') + '>' + x[0] + '</option>'; }).join('') + '</select></div>') +
       card('<div style="display:flex;justify-content:space-between;align-items:baseline"><b>النهاردة</b><span style="opacity:.8">' + done + ' من 5</span></div>' +
         '<div style="margin:8px 0 12px">' + bar(done / 5 * 100) + '</div>' + rows +
@@ -186,7 +186,7 @@
     }
     var adh = [['m1', 'أذكار الصباح'], ['m2', 'أذكار المساء'], ['m3', 'سورة الملك قبل النوم']];
     return h1('📖 الورد اليومي', 'صفحتين قرآن في اليوم أرحم من عشرة كل أسبوع. حدّد هدفك وسجّل اللي خلصته.') +
-      card('<div class="row" style="align-items:center"><b style="flex:1">هدفك في اليوم</b><select onchange="MSX.setGoal(this.value)" style="font-family:inherit;padding:8px;border-radius:12px">' +
+      card('<div class="row" style="align-items:center"><b style="flex:1">هدفك في اليوم</b><select onchange="MSX.setGoal(this.value)" style="font-family:inherit;padding:8px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
         [1, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20].map(function (n) { return '<option value="' + n + '"' + (n === goal ? ' selected' : '') + '>' + n + ' صفحة</option>'; }).join('') + '</select></div>') +
       card('<div style="display:flex;justify-content:space-between"><b>النهاردة</b><span>' + w.pages + ' / ' + goal + '</span></div><div style="margin:8px 0 14px">' + bar(pct) + '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' + btn('+ صفحة', 'MSX.addPage(1)') + ghost('− صفحة', 'MSX.addPage(-1)') + ghost('خلصت الهدف ✓', 'MSX.finishWird()') + '</div>' +
@@ -194,7 +194,7 @@
       card('<b>الأذكار</b>' + adh.map(function (a) {
         var on = !!(w.adh && w.adh[a[0]]);
         return '<div class="row" style="align-items:center;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.18)"><div style="flex:1">' + a[1] + '</div>' +
-          '<button type="button" onclick="MSX.toggleAdh(\'' + a[0] + '\')" style="border:0;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:' + (on ? '#0b6b48' : 'rgba(127,127,127,.2)') + ';color:' + (on ? '#fff' : 'inherit') + '">' + (on ? 'خلص ✓' : 'تسجيل') + '</button></div>';
+          '<button type="button" onclick="MSX.toggleAdh(\'' + a[0] + '\')" style="border:0;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:' + (on ? '#0b6b48' : 'rgba(127,127,127,.18)') + ' !important;color:' + (on ? '#fff' : 'inherit') + ' !important;border:0 !important">' + (on ? 'خلص ✓' : 'تسجيل') + '</button></div>';
       }).join(''));
   };
 
@@ -244,13 +244,13 @@
     var t = d.track || {};
     var specs = PATHS[t.path] || PATHS['الطب وعلوم الحياة'];
     return h1('🎓 بياناتك ومسارك', 'اختار مسارك في البكالوريا والمواد اللي بتدرسها، عشان المنصة تفكر معاك في اللي يهمك.') +
-      card('<label style="font-weight:700;font-size:14px">المسار</label><select onchange="MSX.setTrack(\'path\',this.value)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 14px">' +
+      card('<label style="font-weight:700;font-size:14px">المسار</label><select onchange="MSX.setTrack(\'path\',this.value)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 14px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
         Object.keys(PATHS).map(function (p) { return '<option' + (p === t.path ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select>' +
-        '<label style="font-weight:700;font-size:14px">المادة التخصصية</label><select onchange="MSX.setTrack(\'spec\',this.value)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 14px">' +
+        '<label style="font-weight:700;font-size:14px">المادة التخصصية</label><select onchange="MSX.setTrack(\'spec\',this.value)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 14px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
         specs.map(function (s) { return '<option' + (s === t.spec ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
-        '<label style="font-weight:700;font-size:14px">اللغة الأجنبية التانية</label><select onchange="MSX.setTrack(\'lang\',this.value)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 14px">' +
+        '<label style="font-weight:700;font-size:14px">اللغة الأجنبية التانية</label><select onchange="MSX.setTrack(\'lang\',this.value)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 14px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
         LANGS.map(function (s) { return '<option' + (s === t.lang ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
-        '<label style="font-weight:700;font-size:14px">المدرسة (اختياري)</label><input type="text" value="' + esc(t.school || '') + '" oninput="MSX.setTrack(\'school\',this.value)" placeholder="اسم مدرستك" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 4px;box-sizing:border-box">' +
+        '<label style="font-weight:700;font-size:14px">المدرسة (اختياري)</label><input type="text" value="' + esc(t.school || '') + '" oninput="MSX.setTrack(\'school\',this.value)" placeholder="اسم مدرستك" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:6px 0 4px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
         '<p style="opacity:.75;font-size:13px;margin:10px 0 0">البيانات دي بتتحفظ على جهازك بس، ومش بتتبعت لأي حد.</p>');
   };
 
