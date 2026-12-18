@@ -554,15 +554,19 @@
   }
   function ensureMore() {
     var more = document.getElementById('more');
-    if (!more || more.querySelector('.msx-entry')) return;
-    var box = document.createElement('div');
-    box.className = 'msx-entry';
-    box.innerHTML = PAGES.map(function (p) {
-      return '<div class="card" onclick="MSX.go(\'' + p[0] + '\')" style="cursor:pointer"><div class="row"><h2>' + p[1] + '</h2><b class="gold">›</b></div><p class="sub" style="margin:2px 0 0">' + p[2] + '</p></div>';
-    }).join('');
+    if (!more) return;
+    if (more.querySelector('.msx-card')) return;
     var anchor = more.querySelector('.ar-entry');
-    if (anchor && anchor.parentNode === more) more.insertBefore(box, anchor);
-    else more.appendChild(box);
+    PAGES.forEach(function (p) {
+      var d = document.createElement('div');
+      d.className = 'card ar-entry msx-card';
+      d.style.cursor = 'pointer';
+      d.innerHTML = '<div class="row"><h2>' + p[1] + '</h2><b class="gold">\u203a</b></div>' +
+        '<p class="sub" style="margin:2px 0 0">' + p[2] + '</p>';
+      d.onclick = function () { MSX.go(p[0]); };
+      if (anchor && anchor.parentNode === more) more.insertBefore(d, anchor);
+      else more.appendChild(d);
+    });
   }
   function injectStyle() {
     if (document.getElementById('msx-style')) return;
