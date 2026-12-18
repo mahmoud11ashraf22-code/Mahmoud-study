@@ -569,12 +569,9 @@
     var st = document.createElement('style');
     st.id = 'msx-style';
     st.textContent =
-      'section.page[id^="msx-"]{color:#f3eeff}' +
-      'body.day-theme section.page[id^="msx-"]{color:#1f1a14}' +
-      'body.dark-theme section.page[id^="msx-"]{color:#f3eeff}' +
-      'section.page[id^="msx-"] h1,section.page[id^="msx-"] h2,section.page[id^="msx-"] h3{color:inherit}' +
-      'section.page[id^="msx-"] p,section.page[id^="msx-"] .sub{color:inherit}' +
-      'section.page[id^="msx-"] .card{color:inherit}';
+      'section.page[id^="msx-"]{color:var(--white,#1f1a14)}' +
+      'section.page[id^="msx-"] h1,section.page[id^="msx-"] h2,section.page[id^="msx-"] h3,section.page[id^="msx-"] b,section.page[id^="msx-"] .card{color:var(--white,#1f1a14)}' +
+      'section.page[id^="msx-"] p,section.page[id^="msx-"] .sub,section.page[id^="msx-"] .msx-note{color:var(--muted,#5b5b5b)}';
     (document.head || document.documentElement).appendChild(st);
   }
   function boot() {
