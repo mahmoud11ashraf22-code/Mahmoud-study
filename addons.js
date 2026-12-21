@@ -283,7 +283,7 @@
         return '<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:' + (x.done ? '.5' : '1') + '">• ' + esc(x.t.slice(0, 18)) + '</div>';
       }).join('') + '</div>' : '';
       cells += '<div style="border:1px solid rgba(127,127,127,.22);border-radius:10px;padding:6px;min-height:56px;' + (isToday ? 'border-color:#22c07d;border-width:2px' : '') + '">' +
-        '<div style="font-weight:800;font-size:13px">' + day + '</div>' + dots + '</div>';
+        '<div style="font-weight:800;font-size:13px;color:#f4b942 !important">' + day + '</div>' + dots + '</div>';
     }
     var up = (d.hw || []).filter(function (h) { return !h.done && h.due && h.due >= today; })
       .sort(function (a, b) { return a.due < b.due ? -1 : 1; }).slice(0, 6);
@@ -418,7 +418,7 @@
       '<div style="position:absolute;inset-inline-start:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,66,.35),transparent 70%)"></div>' +
       '<div style="font-size:12px;letter-spacing:.18em;opacity:.8">MAHMOUD STUDY</div>' +
       '<div style="font-size:27px;font-weight:900;margin:6px 0 4px;color:#f4b942 !important">ملحمة الامتحانات</div>' +
-      '<div style="font-size:14px;opacity:.85;line-height:1.9">' + (name ? esc(name) + '، ' : '') + '3 مراحل، و' + (ex.length || '…') + ' امتحان. كل امتحان تخلصه بيقرّبك من المرحلة اللي بعدها.</div>' +
+      '<div style="font-size:14px;line-height:1.9;color:#e9e2ff !important">' + (name ? esc(name) + '، ' : '') + '3 مراحل، و' + (ex.length || '…') + ' امتحان. كل امتحان تخلصه بيقرّبك من المرحلة اللي بعدها.</div>' +
       '<div style="display:flex;gap:10px;margin-top:16px;align-items:center">' +
         '<div style="flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#22c07d,#f4b942)"></div></div>' +
         '<div style="font-weight:800;font-size:13px">' + doneCount + '/' + (ex.length || 0) + '</div>' +
@@ -622,7 +622,10 @@
     d.arena = d.arena || { done: {} };
     d.arena.done[id] = 1;
     save(d);
-    try { if (typeof window.openExam === 'function') window.openExam(id); } catch (e) { }
+    try {
+      if (typeof window.startPlatformExam === 'function') window.startPlatformExam(id);
+      else if (typeof window.openExam === 'function') window.openExam(id);
+    } catch (e) { }
     setTimeout(function () { MSX.render('msx-arena'); }, 400);
   };
   MSX.arenaToggle = function (si) { ARENA.open[si] = !ARENA.open[si]; MSX.render('msx-arena'); };
