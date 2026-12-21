@@ -417,7 +417,7 @@
     var hero = '<div style="position:relative;overflow:hidden;border-radius:22px;padding:22px 18px;margin-bottom:14px;background:radial-gradient(120% 120% at 15% 0%,#2b1a5e 0%,#160d2b 55%,#0b0718 100%);color:#f3eeff;box-shadow:0 18px 40px rgba(20,8,50,.35)">' +
       '<div style="position:absolute;inset-inline-start:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,66,.35),transparent 70%)"></div>' +
       '<div style="font-size:12px;letter-spacing:.18em;opacity:.8">MAHMOUD STUDY</div>' +
-      '<div style="font-size:27px;font-weight:900;margin:6px 0 4px;background:linear-gradient(90deg,#f4b942,#ffe6a3,#f4b942);-webkit-background-clip:text;background-clip:text;color:transparent">ملحمة الامتحانات</div>' +
+      '<div style="font-size:27px;font-weight:900;margin:6px 0 4px;color:#f4b942 !important">ملحمة الامتحانات</div>' +
       '<div style="font-size:14px;opacity:.85;line-height:1.9">' + (name ? esc(name) + '، ' : '') + '3 مراحل، و' + (ex.length || '…') + ' امتحان. كل امتحان تخلصه بيقرّبك من المرحلة اللي بعدها.</div>' +
       '<div style="display:flex;gap:10px;margin-top:16px;align-items:center">' +
         '<div style="flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#22c07d,#f4b942)"></div></div>' +
@@ -701,9 +701,9 @@
         'background:radial-gradient(120% 140% at 10% 0%,#3a2472 0%,#1d1140 55%,#120a26 100%);' +
         'box-shadow:0 12px 26px rgba(24,10,60,.28);display:flex;align-items:center;gap:12px';
       d.innerHTML = '<div style="font-size:26px">\u2694\ufe0f</div>' +
-        '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:16px;background:linear-gradient(90deg,#f4b942,#ffe6a3,#f4b942);-webkit-background-clip:text;background-clip:text;color:transparent">\u0645\u0644\u062d\u0645\u0629 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a</div>' +
-        '<div style="font-size:12.5px;opacity:.85;margin-top:2px">3 \u0645\u0631\u0627\u062d\u0644 \u0648\u062a\u062d\u062f\u064a \u0648\u0627\u062d\u062f \u2014 \u0627\u0628\u062f\u0623 \u0645\u0646 \u0645\u0631\u062d\u0644\u062a\u0643</div></div>' +
-        '<div style="font-size:13px;font-weight:800;background:linear-gradient(90deg,#f4b942,#ffd166);color:#241505;border-radius:12px;padding:8px 12px;white-space:nowrap">' + t[1] + '</div>';
+        '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:16px;color:#f4b942 !important">\u0645\u0644\u062d\u0645\u0629 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a</div>' +
+        '<div style="font-size:12.5px;margin-top:2px;color:#e9e2ff !important">3 \u0645\u0631\u0627\u062d\u0644 \u0648\u062a\u062d\u062f\u064a \u0648\u0627\u062d\u062f \u2014 \u0627\u0628\u062f\u0623 \u0645\u0646 \u0645\u0631\u062d\u0644\u062a\u0643</div></div>' +
+        '<div style="font-size:13px;font-weight:800;background:#f4b942 !important;color:#241505 !important;border-radius:12px;padding:8px 12px;white-space:nowrap">' + t[1] + '</div>';
       d.onclick = function () { MSX.go('msx-arena'); };
       var h = sec.querySelector('h1');
       if (h && h.parentNode === sec && h.nextSibling) sec.insertBefore(d, h.nextSibling);
