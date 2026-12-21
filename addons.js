@@ -369,6 +369,95 @@
       }).join(''));
   };
 
+  var ARENA = { exams: null, err: null, loading: false, open: {} };
+  function arenaKey() {
+    if (window.__msxKey) return Promise.resolve(window.__msxKey);
+    return fetch('/polish.js', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/sb_publishable_[A-Za-z0-9_-]+/);
+      window.__msxKey = m ? m[0] : null;
+      return window.__msxKey;
+    }).catch(function () { return null; });
+  }
+  function arenaToken() {
+    try { var s = JSON.parse(localStorage.getItem('ms_sess') || 'null'); return s && s.a ? s.a : null; } catch (e) { return null; }
+  }
+  function arenaLoad() {
+    if (ARENA.loading || ARENA.exams) return;
+    ARENA.loading = true;
+    arenaKey().then(function (k) {
+      if (!k) { ARENA.err = 'no_key'; ARENA.loading = false; MSX.render('msx-arena'); return; }
+      var tok = arenaToken();
+      var h = { apikey: k };
+      if (tok) h.Authorization = 'Bearer ' + tok;
+      return fetch('https://zxlcseftismsoztaadiw.supabase.co/rest/v1/docs?select=id,data&coll=eq.publicExams&limit=300', { headers: h })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          ARENA.exams = (rows || []).map(function (r) { return { id: r.id, title: (r.data || {}).title || 'امتحان', subject: (r.data || {}).subject || '', q: ((r.data || {}).questions || []).length }; })
+            .filter(function (x) { return x.title; });
+          ARENA.loading = false;
+          MSX.render('msx-arena');
+        });
+    }).catch(function () { ARENA.err = 'net'; ARENA.loading = false; MSX.render('msx-arena'); });
+  }
+  function arenaDone(d) { return (d.arena && d.arena.done) || {}; }
+  function stageOf(i, n) { var s = Math.ceil(n / 3); return Math.min(2, Math.floor(i / s)); }
+  var STAGES = [
+    ['المرحلة الأولى', 'التأسيس', '#22c07d', 'ابني أساسك: امتحانات قصيرة تفتح لك الطريق.'],
+    ['المرحلة الثانية', 'الاحتراف', '#7c5cff', 'ارفع المستوى: امتحانات أطول وأسئلة أعمق.'],
+    ['المرحلة الثالثة', 'الأسطورة', '#f4b942', 'التحدي الأخير: كل الامتحانات اللي فاضلة.']
+  ];
+  SECTIONS['msx-arena'] = function (d) {
+    if (!ARENA.exams && !ARENA.loading) { setTimeout(arenaLoad, 0); }
+    var done = arenaDone(d);
+    var ex = ARENA.exams || [];
+    var doneCount = ex.filter(function (x) { return done[x.id]; }).length;
+    var pct = ex.length ? Math.round(doneCount / ex.length * 100) : 0;
+    var name = '';
+    try { var s = JSON.parse(localStorage.getItem('ms_sess') || 'null'); name = (s && s.u && (s.u.user_metadata && s.u.user_metadata.name)) || (JSON.parse(localStorage.getItem('ms_user') || '{}').name) || ''; } catch (e) { }
+    var hero = '<div style="position:relative;overflow:hidden;border-radius:22px;padding:22px 18px;margin-bottom:14px;background:radial-gradient(120% 120% at 15% 0%,#2b1a5e 0%,#160d2b 55%,#0b0718 100%);color:#f3eeff;box-shadow:0 18px 40px rgba(20,8,50,.35)">' +
+      '<div style="position:absolute;inset-inline-start:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,66,.35),transparent 70%)"></div>' +
+      '<div style="font-size:12px;letter-spacing:.18em;opacity:.8">MAHMOUD STUDY</div>' +
+      '<div style="font-size:27px;font-weight:900;margin:6px 0 4px;background:linear-gradient(90deg,#f4b942,#ffe6a3,#f4b942);-webkit-background-clip:text;background-clip:text;color:transparent">ملحمة الامتحانات</div>' +
+      '<div style="font-size:14px;opacity:.85;line-height:1.9">' + (name ? esc(name) + '، ' : '') + '3 مراحل، و' + (ex.length || '…') + ' امتحان. كل امتحان تخلصه بيقرّبك من المرحلة اللي بعدها.</div>' +
+      '<div style="display:flex;gap:10px;margin-top:16px;align-items:center">' +
+        '<div style="flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#22c07d,#f4b942)"></div></div>' +
+        '<div style="font-weight:800;font-size:13px">' + doneCount + '/' + (ex.length || 0) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">' +
+        '<button type="button" onclick="MSX.arenaStart()" style="border:0 !important;border-radius:14px;padding:12px 18px;font-family:inherit;font-weight:900;background:linear-gradient(90deg,#f4b942,#ffd166) !important;color:#241505 !important;cursor:pointer">ابدأ الملحمة ⚔️</button>' +
+        '<button type="button" onclick="MSX.arenaRandom()" style="border:1px solid rgba(255,255,255,.35) !important;border-radius:14px;padding:12px 16px;font-family:inherit;font-weight:800;background:transparent !important;color:#f3eeff !important;cursor:pointer">تحدي سريع 🎲</button>' +
+      '</div></div>';
+    if (ARENA.err) {
+      return h1('⚔️ ملحمة الامتحانات', 'محتاج تكون مسجل دخول عشان الملحمة تحمّل امتحاناتك.') + hero +
+        card('<div style="opacity:.85;line-height:1.9">سجّل دخولك وبعدين ارجع للصفحة دي، وهتلاقي المراحل والامتحانات جاهزة.</div>');
+    }
+    if (!ex.length) {
+      return h1('⚔️ ملحمة الامتحانات', 'بنجهّز مراحلك…') + hero + card('<div style="opacity:.85">بيحمّل الامتحانات…</div>');
+    }
+    var stagesHtml = STAGES.map(function (st, si) {
+      var list = ex.filter(function (x, i) { return stageOf(i, ex.length) === si; });
+      var dn = list.filter(function (x) { return done[x.id]; }).length;
+      var p = list.length ? Math.round(dn / list.length * 100) : 0;
+      var opened = ARENA.open[si];
+      var rows = (opened ? list : list.slice(0, 4)).map(function (x) {
+        var isDone = !!done[x.id];
+        return '<div class="row" style="align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.16)">' +
+          '<div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.title) + '</b>' +
+          '<div style="font-size:12px;opacity:.75">' + esc(x.subject) + (x.q ? ' · ' + x.q + ' سؤال' : '') + (isDone ? ' · خلصته ✓' : '') + '</div></div>' +
+          '<button type="button" onclick="MSX.arenaPlay(\'' + x.id + '\')" style="border:0 !important;border-radius:12px;padding:8px 12px;font-family:inherit;font-weight:800;cursor:pointer;background:' + (isDone ? 'rgba(127,127,127,.2)' : '#0b6b48') + ' !important;color:' + (isDone ? 'inherit' : '#fff') + ' !important">' + (isDone ? 'تاني' : 'ابدأ') + '</button></div>';
+      }).join('');
+      return card('<div style="display:flex;align-items:center;gap:10px">' +
+        '<div style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#0b0718;background:' + st[2] + '">' + (si + 1) + '</div>' +
+        '<div style="flex:1"><div style="font-size:12px;opacity:.7">' + st[0] + '</div><b style="font-size:17px">' + st[1] + '</b></div>' +
+        '<div style="font-size:12px;opacity:.8">' + dn + '/' + list.length + '</div></div>' +
+        '<div style="margin:10px 0 6px;height:8px;border-radius:99px;background:rgba(127,127,127,.22);overflow:hidden"><div style="height:100%;width:' + p + '%;background:' + st[2] + '"></div></div>' +
+        '<div style="font-size:13px;opacity:.8;margin-bottom:6px">' + st[3] + '</div>' + rows +
+        (list.length > 4 ? '<div style="margin-top:10px"><button type="button" onclick="MSX.arenaToggle(' + si + ')" style="border:0 !important;background:transparent !important;color:inherit !important;font-family:inherit;font-weight:700;cursor:pointer;opacity:.85">' + (opened ? 'أقل' : 'كل امتحانات المرحلة (' + list.length + ')') + '</button></div>' : ''));
+    }).join('');
+    return h1('⚔️ ملحمة الامتحانات', 'اختار مرحلتك، ابدأ امتحان، وارجع تكمل. اللي تخلصه بيتعلم هنا على جهازك.') + hero + stagesHtml +
+      card('<div style="font-size:12px;opacity:.7;line-height:1.9">الملحمة واجهة فوق امتحانات المنصة نفسها. درجاتك ونقاطك بتتسجل في المنصة زي أي امتحان عادي.</div>');
+  };
+
   /* ---------- actions ---------- */
   var MSX = window.MSX = {};
   MSX.ver = V;
@@ -528,6 +617,29 @@
   };
   MSX.endQuiz = function () { var d = db(); d.quiz = null; save(d); MSX.render('msx-words'); };
 
+  MSX.arenaPlay = function (id) {
+    var d = db();
+    d.arena = d.arena || { done: {} };
+    d.arena.done[id] = 1;
+    save(d);
+    try { if (typeof window.openExam === 'function') window.openExam(id); } catch (e) { }
+    setTimeout(function () { MSX.render('msx-arena'); }, 400);
+  };
+  MSX.arenaToggle = function (si) { ARENA.open[si] = !ARENA.open[si]; MSX.render('msx-arena'); };
+  MSX.arenaRandom = function () {
+    var ex = ARENA.exams || [];
+    if (!ex.length) return;
+    var x = ex[Math.floor(Math.random() * ex.length)];
+    MSX.arenaPlay(x.id);
+  };
+  MSX.arenaStart = function () {
+    var ex = ARENA.exams || [], d = db(), done = arenaDone(d);
+    var next = null;
+    for (var i = 0; i < ex.length; i++) { if (!done[ex[i].id]) { next = ex[i]; break; } }
+    if (!next) next = ex[0];
+    if (next) MSX.arenaPlay(next.id);
+  };
+
   MSX.go = function (id) { if (typeof window.go === 'function') window.go(id); else location.hash = '#' + id; };
 
   /* ---------- wiring ---------- */
@@ -540,7 +652,8 @@
     ['msx-track', '🎓 بياناتك ومسارك', 'مسارك وموادك'],
     ['msx-agenda', '🗓 الأجندة', 'واجباتك في تقويم'],
     ['msx-hw', '📝 واجباتي', 'واجب بتاريخ تسليم ومحاضرة'],
-    ['msx-words', '🔤 كلماتي', 'بنك كلماتك واختبار']
+    ['msx-words', '🔤 كلماتي', 'بنك كلماتك واختبار'],
+    ['msx-arena', '⚔️ ملحمة الامتحانات', '3 مراحل وتحدي']
   ];
   function ensureSections() {
     var main = document.querySelector('main') || document.body;
@@ -578,6 +691,26 @@
       'section.page[id^="msx-"] p,section.page[id^="msx-"] .sub,section.page[id^="msx-"] .msx-note{color:var(--muted,#5b5b5b)}';
     (document.head || document.documentElement).appendChild(st);
   }
+  function ensureStrips() {
+    [['home', 'ادخل الملحمة'], ['exams', 'شوف المراحل']].forEach(function (t) {
+      var sec = document.getElementById(t[0]);
+      if (!sec || sec.querySelector('.msx-strip')) return;
+      var d = document.createElement('div');
+      d.className = 'msx-strip';
+      d.style.cssText = 'margin:10px 0 14px;border-radius:18px;padding:14px 16px;cursor:pointer;color:#f3eeff;' +
+        'background:radial-gradient(120% 140% at 10% 0%,#3a2472 0%,#1d1140 55%,#120a26 100%);' +
+        'box-shadow:0 12px 26px rgba(24,10,60,.28);display:flex;align-items:center;gap:12px';
+      d.innerHTML = '<div style="font-size:26px">\u2694\ufe0f</div>' +
+        '<div style="flex:1;min-width:0"><div style="font-weight:900;font-size:16px;background:linear-gradient(90deg,#f4b942,#ffe6a3,#f4b942);-webkit-background-clip:text;background-clip:text;color:transparent">\u0645\u0644\u062d\u0645\u0629 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a</div>' +
+        '<div style="font-size:12.5px;opacity:.85;margin-top:2px">3 \u0645\u0631\u0627\u062d\u0644 \u0648\u062a\u062d\u062f\u064a \u0648\u0627\u062d\u062f \u2014 \u0627\u0628\u062f\u0623 \u0645\u0646 \u0645\u0631\u062d\u0644\u062a\u0643</div></div>' +
+        '<div style="font-size:13px;font-weight:800;background:linear-gradient(90deg,#f4b942,#ffd166);color:#241505;border-radius:12px;padding:8px 12px;white-space:nowrap">' + t[1] + '</div>';
+      d.onclick = function () { MSX.go('msx-arena'); };
+      var h = sec.querySelector('h1');
+      if (h && h.parentNode === sec && h.nextSibling) sec.insertBefore(d, h.nextSibling);
+      else sec.insertBefore(d, sec.firstChild);
+    });
+  }
+
   function boot() {
     injectStyle();
     ensureSections();
@@ -587,7 +720,7 @@
       var mo = new MutationObserver(function () { ensureMore(); });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) { }
-    setInterval(ensureMore, 2500);
+    setInterval(function(){ ensureMore(); ensureStrips(); }, 2500);
     // re-render one of our pages when the app shows it
     var _go = window.go;
     if (typeof _go === 'function' && !_go.__msx) {
