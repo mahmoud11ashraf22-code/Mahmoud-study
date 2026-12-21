@@ -697,7 +697,15 @@
   function ensureStrips() {
     [['home', 'ادخل الملحمة'], ['exams', 'شوف المراحل']].forEach(function (t) {
       var sec = document.getElementById(t[0]);
-      if (!sec || sec.querySelector('.msx-strip')) return;
+      if (!sec) return;
+      var host = sec;
+      if (t[0] === 'home') host = document.getElementById('msBento') || sec;
+      var have = sec.querySelector('.msx-strip');
+      if (have) {
+        if (have.classList.contains('pm-x')) have.classList.remove('pm-x');
+        if (t[0] === 'home' && have.parentNode !== host) host.insertBefore(have, host.firstChild);
+        return;
+      }
       var d = document.createElement('div');
       d.className = 'msx-strip';
       d.style.cssText = 'margin:10px 0 14px;border-radius:18px;padding:14px 16px;cursor:pointer;color:#f3eeff;' +
@@ -708,6 +716,7 @@
         '<div style="font-size:12.5px;margin-top:2px;color:#e9e2ff !important">3 \u0645\u0631\u0627\u062d\u0644 \u0648\u062a\u062d\u062f\u064a \u0648\u0627\u062d\u062f \u2014 \u0627\u0628\u062f\u0623 \u0645\u0646 \u0645\u0631\u062d\u0644\u062a\u0643</div></div>' +
         '<div style="font-size:13px;font-weight:800;background:#f4b942 !important;color:#241505 !important;border-radius:12px;padding:8px 12px;white-space:nowrap">' + t[1] + '</div>';
       d.onclick = function () { MSX.go('msx-arena'); };
+      if (t[0] === 'home') { host.insertBefore(d, host.firstChild); return; }
       var h = sec.querySelector('h1');
       if (h && h.parentNode === sec && h.nextSibling) sec.insertBefore(d, h.nextSibling);
       else sec.insertBefore(d, sec.firstChild);
