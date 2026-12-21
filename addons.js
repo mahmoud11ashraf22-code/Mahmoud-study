@@ -723,8 +723,15 @@
     });
   }
 
+  function setDesign() {
+    try {
+      if (document.documentElement.getAttribute('data-ds') !== 'b') document.documentElement.setAttribute('data-ds', 'b');
+    } catch (e) { }
+  }
+
   function boot() {
     injectStyle();
+    setDesign();
     ensureSections();
     ensureMore();
     var main = document.querySelector('main') || document.body;
@@ -732,7 +739,7 @@
       var mo = new MutationObserver(function () { ensureMore(); });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) { }
-    setInterval(function(){ ensureMore(); ensureStrips(); }, 2500);
+    setInterval(function(){ setDesign(); ensureMore(); ensureStrips(); }, 2500);
     // re-render one of our pages when the app shows it
     var _go = window.go;
     if (typeof _go === 'function' && !_go.__msx) {
