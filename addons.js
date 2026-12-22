@@ -1106,7 +1106,7 @@
       read += ((d.wird[keyOf(dt)] || {}).pages || 0);
     }
     if (read > QP.total) read = QP.total;
-    var expected = Math.floor(day * QP.total / QP.days);
+    var expected = Math.floor((day - 1) * QP.total / QP.days);
     var behind = Math.max(0, expected - read);
     var todayBase = toPage - fromPage + 1;
     return {
