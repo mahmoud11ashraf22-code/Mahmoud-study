@@ -62,6 +62,8 @@
     if (!d.goalPages) d.goalPages = 4;
     if (!d.hw) d.hw = [];
     if (!d.words) d.words = [];
+    if (!d.exams) d.exams = [];
+    if (!d.partner) d.partner = {};
     return d;
   }
   function save(d) { try { localStorage.setItem(skey(), JSON.stringify(d)); } catch (e) { } }
@@ -301,28 +303,50 @@
       card('<div style="display:flex;gap:8px;flex-wrap:wrap">' + btn('ضيف واجب', "MSX.go('msx-hw')") + ghost('عرض الكل', "MSX.go('msx-hw')") + '</div>');
   };
 
+  var HWST = ['لسه', 'شغال', 'سلّمت'];
   SECTIONS['msx-hw'] = function (d) {
     var list = (d.hw || []).slice().sort(function (a, b) { return String(a.due || '').localeCompare(String(b.due || '')); });
-    var open = list.filter(function (h) { return !h.done; });
+    var st = function (h) { return (h.st === 2 || h.done) ? 2 : (h.st || 0); };
+    var open = list.filter(function (h) { return st(h) < 2; });
+    var lateN = list.filter(function (h) { return st(h) < 2 && h.due && h.due < dkey(); }).length;
+    var inp = 'style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit"';
     var rows = list.length ? list.map(function (h) {
-      var late = !h.done && h.due && h.due < dkey();
+      var s2 = st(h);
+      var late = s2 < 2 && h.due && h.due < dkey();
+      var bg = s2 === 2 ? '#0b6b48' : (s2 === 1 ? 'rgba(244,185,66,.28)' : 'rgba(127,127,127,.18)');
       return '<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
         '<div class="row" style="align-items:center;gap:8px">' +
-        '<div style="flex:1"><b style="text-decoration:' + (h.done ? 'line-through' : 'none') + '">' + esc(h.title) + '</b>' +
-        '<div style="font-size:12px;opacity:.75">' + (h.subject ? esc(h.subject) + ' · ' : '') + (h.due ? 'تسليم ' + esc(h.due) : 'من غير تاريخ') + (h.lecture ? ' · من محاضرة: ' + esc(h.lecture) : '') + (late ? ' · متأخر' : '') + '</div></div>' +
-        '<button type="button" onclick="MSX.toggleHw(\'' + h.id + '\')" style="border:0 !important;border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:700;cursor:pointer;background:' + (h.done ? '#0b6b48' : 'rgba(127,127,127,.18)') + ' !important;color:' + (h.done ? '#fff' : 'inherit') + ' !important">' + (h.done ? 'خلص ✓' : 'تم') + '</button>' +
+        '<div style="flex:1;min-width:0"><b style="text-decoration:' + (s2 === 2 ? 'line-through' : 'none') + '">' + esc(h.title) + '</b>' +
+        '<div style="font-size:12px;opacity:.75">' + (h.subject ? esc(h.subject) + ' · ' : '') + (h.teacher ? 'أ. ' + esc(h.teacher) + ' · ' : '') +
+        (h.due ? 'تسليم ' + esc(h.due) : 'من غير تاريخ') + (h.lecture ? ' · من محاضرة: ' + esc(h.lecture) : '') + (late ? ' · متأخر' : '') + '</div></div>' +
+        '<button type="button" onclick="MSX.cycleHw(\'' + h.id + '\')" style="border:0 !important;border-radius:10px;padding:7px 11px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background:' + bg + ' !important;color:' + (s2 === 2 ? '#fff' : 'inherit') + ' !important">' + HWST[s2] + '</button>' +
         '<button type="button" onclick="MSX.delHw(\'' + h.id + '\')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:18px;cursor:pointer">×</button></div></div>';
-    }).join('') : '<p style="opacity:.8;margin:6px 0 0">لسه مفيش واجبات. ضيف أول واحد تحت.</p>';
-    return h1('📝 واجباتي', 'الواجب بتاريخ تسليم، وتقدر تربطه بالمحاضرة اللي جه منها.') +
-      card('<div style="font-size:14px;opacity:.85;margin-bottom:6px">مفتوح: <b>' + open.length + '</b> · الكل: <b>' + list.length + '</b></div>' + rows) +
-      card('<b>ضيف واجب</b>' +
-        '<input id="msxHwT" placeholder="اسم الواجب" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
-        '<input id="msxHwS" placeholder="المادة" style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
-        '<input id="msxHwL" placeholder="من محاضرة (اختياري)" style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
+    }).join('') : '<p style="opacity:.8;margin:6px 0 0">لسه مفيش تكليفات. ضيف أول واحد تحت.</p>';
+    return h1('📝 تكليفات المدرس', 'التكليف بمواعيده وحالته: لسه، شغال عليه، أو سلّمته.') +
+      card('<div style="font-size:14px;opacity:.85;margin-bottom:6px">مفتوح: <b>' + open.length + '</b> · الكل: <b>' + list.length + '</b>' + (lateN ? ' · متأخر: <b>' + lateN + '</b>' : '') + '</div>' + rows) +
+      card('<b>ضيف تكليف</b>' +
+        '<input id="msxHwT" placeholder="اسم التكليف" ' + inp + '>' +
+        '<input id="msxHwS" placeholder="المادة" ' + inp + '>' +
+        '<input id="msxHwTe" placeholder="اسم المدرس (اختياري)" ' + inp + '>' +
+        '<input id="msxHwL" placeholder="من محاضرة (اختياري)" ' + inp + '>' +
         '<label style="font-size:13px;opacity:.85">تاريخ التسليم</label>' +
-        '<input id="msxHwD" type="date" style="width:100%;margin:6px 0 12px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
+        '<input id="msxHwD" type="date" ' + inp + '>' +
         btn('ضيف', 'MSX.addHw()'));
   };
+
+  var WSEARCH = { q: '' };
+  function wrows(ws, q) {
+    q = String(q || '').trim().toLowerCase();
+    var shown = q ? ws.filter(function (w) {
+      return String(w.en).toLowerCase().indexOf(q) >= 0 || String(w.ar).indexOf(q) >= 0;
+    }) : ws;
+    if (!shown.length) return '<p style="opacity:.8;margin:6px 0 0">مفيش كلمة بالبحث ده.</p>';
+    return shown.map(function (w) {
+      return '<div class="row" style="align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.15)"><div style="flex:1;min-width:0"><b style="direction:ltr;display:block;text-align:left">' + esc(w.en) + '</b>' +
+        (w.ex ? '<div style="font-size:12px;opacity:.7;direction:ltr;text-align:left">' + esc(w.ex) + '</div>' : '') + '</div><span style="opacity:.85">' + esc(w.ar) + '</span>' +
+        (w.mine ? '<button type="button" onclick="MSX.delWord(\'' + w.id + '\')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:17px;cursor:pointer;margin-inline-start:8px">×</button>' : '') + '</div>';
+    }).join('');
+  }
 
   var SEED_WORDS = [
     ['achieve', 'يحقق'], ['approach', 'منهج / يقترب'], ['benefit', 'فائدة'], ['cause', 'سبب'],
@@ -361,12 +385,112 @@
         '<div style="margin-top:10px">' + btn('ابدأ اختبار 10 كلمات', 'MSX.startQuiz(10)') + '</div>') +
       card('<b>ضيف كلمة</b>' +
         '<input id="msxWen" placeholder="الكلمة بالإنجليزي" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit;direction:ltr">' +
-        '<input id="msxWar" placeholder="المعنى بالعربي" style="width:100%;margin:0 0 10px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
+        '<input id="msxWar" placeholder="المعنى بالعربي" style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
+        '<input id="msxWex" placeholder="جملة مثال (اختياري)" style="width:100%;margin:0 0 10px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
         btn('ضيف الكلمة', 'MSX.addWord()')) +
-      card('<b>الكلمات</b>' + ws.map(function (w) {
-        return '<div class="row" style="align-items:center;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.15)"><b style="flex:1;direction:ltr;text-align:left">' + esc(w.en) + '</b><span style="opacity:.85">' + esc(w.ar) + '</span>' +
-          (w.mine ? '<button type="button" onclick="MSX.delWord(\'' + w.id + '\')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:17px;cursor:pointer;margin-inline-start:8px">×</button>' : '') + '</div>';
-      }).join(''));
+      card('<b>الكلمات</b>' +
+        '<input id="msxWq" value="' + esc(WSEARCH.q) + '" oninput="MSX.setWordSearch(this.value)" placeholder="دوّر على كلمة…" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit">' +
+        '<div id="msxWlist">' + wrows(ws, WSEARCH.q) + '</div>');
+  };
+
+
+  function daysLeft(dt) {
+    if (!dt) return null;
+    var a = new Date(dt + 'T00:00:00'), b = new Date(dkey() + 'T00:00:00');
+    if (isNaN(a.getTime())) return null;
+    return Math.round((a - b) / 86400000);
+  }
+  function leftChip(n) {
+    if (n === null) return '';
+    var txt, bg;
+    if (n < 0) { txt = 'فات'; bg = 'rgba(255,107,129,.16)'; }
+    else if (n === 0) { txt = 'النهاردة'; bg = 'rgba(244,185,66,.22)'; }
+    else if (n === 1) { txt = 'باقي يوم'; bg = 'rgba(244,185,66,.18)'; }
+    else { txt = 'باقي ' + n + ' يوم'; bg = 'rgba(108,59,219,.14)'; }
+    return '<span style="font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:' + bg + ' !important;white-space:nowrap">' + txt + '</span>';
+  }
+
+  SECTIONS['msx-exdate'] = function (d) {
+    var list = (d.exams || []).slice().sort(function (a, b) {
+      return String(a.date || '9999').localeCompare(String(b.date || '9999'));
+    });
+    var upcoming = list.filter(function (x) { return (daysLeft(x.date) === null || daysLeft(x.date) >= 0); });
+    var next = upcoming[0] || null;
+    var head = next ? card(
+      '<div style="font-size:13px;opacity:.8;margin-bottom:6px">أقرب امتحان</div>' +
+      '<div class="row" style="align-items:center;gap:10px"><div style="flex:1">' +
+      '<div style="font-size:20px;font-weight:800">' + esc(next.subject) + '</div>' +
+      '<div style="font-size:13px;opacity:.8;margin-top:2px">' + esc(next.date) + (next.time ? ' · ' + esc(next.time) : '') + (next.note ? ' · ' + esc(next.note) : '') + '</div>' +
+      '</div>' + leftChip(daysLeft(next.date)) + '</div>') : '';
+
+    var rows = list.length ? list.map(function (x) {
+      var n = daysLeft(x.date);
+      return '<div class="row" style="align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
+        '<div style="flex:1;min-width:0"><b>' + esc(x.subject) + '</b>' +
+        '<div style="font-size:12px;opacity:.75">' + esc(x.date || 'من غير تاريخ') + (x.time ? ' · ' + esc(x.time) : '') + (x.note ? ' · ' + esc(x.note) : '') + '</div></div>' +
+        leftChip(n) +
+        '<button type="button" onclick="MSX.delExam(\'' + x.id + '\')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:18px;cursor:pointer">×</button></div>';
+    }).join('') : '<p style="opacity:.8;margin:6px 0 0">لسه مفيش امتحانات مسجلة. ضيف أول امتحان تحت.</p>';
+
+    var inp = 'style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit"';
+    return h1('🗓️ أجندة الامتحانات', 'سجّل مواعيد امتحاناتك، والمنصة تحسبلك كام يوم باقي لكل واحد.') +
+      head +
+      card('<b>امتحاناتك</b><div style="margin-top:6px">' + rows + '</div>') +
+      card('<b>ضيف امتحان</b>' +
+        '<input id="msxExS" placeholder="المادة (مثال: فيزياء)" ' + inp + '>' +
+        '<label style="font-size:13px;opacity:.85">تاريخ الامتحان</label>' +
+        '<input id="msxExD" type="date" ' + inp + '>' +
+        '<input id="msxExT" placeholder="الساعة (اختياري، مثال: 9:00)" ' + inp + '>' +
+        '<input id="msxExN" placeholder="ملاحظة (اختياري، مثال: لجنة 4)" ' + inp + '>' +
+        btn('ضيف الامتحان', 'MSX.addExam()'));
+  };
+
+  SECTIONS['msx-partner'] = function (d) {
+    var p = d.partner || {}, steps = p.steps || [], sess = p.sessions || [];
+    var done = steps.filter(function (s) { return s.done; }).length;
+    var total = sess.reduce(function (a, s) { return a + (parseInt(s.min, 10) || 0); }, 0);
+    var last7 = sess.slice(-7).reverse();
+    var inp = 'style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit"';
+
+    var head = p.name ? card(
+      '<div class="row" style="align-items:center;gap:10px"><div style="flex:1">' +
+      '<div style="font-size:18px;font-weight:800">' + esc(p.name) + '</div>' +
+      '<div style="font-size:13px;opacity:.8">' + (p.subject ? esc(p.subject) + ' · ' : '') + 'جلسات: ' + sess.length + ' · ' + total + ' دقيقة</div>' +
+      '</div><button type="button" onclick="MSX.clearPartner()" style="border:1px solid rgba(127,127,127,.45) !important;background:transparent !important;color:inherit !important;border-radius:12px;padding:7px 10px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px">تغيير</button></div>') : '';
+
+    var plan = steps.length ? steps.map(function (s, i) {
+      return '<div class="row" style="align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
+        '<button type="button" onclick="MSX.togglePStep(' + i + ')" style="width:26px;height:26px;border-radius:9px;border:1px solid rgba(127,127,127,.45) !important;background:' + (s.done ? '#0b6b48' : 'transparent') + ' !important;color:#fff !important;font-weight:800;cursor:pointer">' + (s.done ? '✓' : '') + '</button>' +
+        '<div style="flex:1;text-decoration:' + (s.done ? 'line-through' : 'none') + '">' + esc(s.t) + '</div>' +
+        '<button type="button" onclick="MSX.delPStep(' + i + ')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:17px;cursor:pointer">×</button></div>';
+    }).join('') : '<p style="opacity:.8;margin:6px 0 0">لسه مفيش خطوات. اكتب أول خطوة في الخطة.</p>';
+
+    var sessRows = last7.length ? last7.map(function (s) {
+      return '<div class="row" style="align-items:center;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.15)"><div style="flex:1">' + esc(s.date) + (s.note ? ' · ' + esc(s.note) : '') + '</div><b>' + (parseInt(s.min, 10) || 0) + ' د</b></div>';
+    }).join('') : '<p style="opacity:.8;margin:6px 0 0">مفيش جلسات مسجلة لسه.</p>';
+
+    var share = '';
+    try {
+      var txt = 'خطة مذاكرتنا: ' + (p.name || '') + (p.subject ? ' — ' + p.subject : '') + '\n' +
+        steps.map(function (s, i) { return (i + 1) + ') ' + s.t; }).join('\n');
+      share = '<a href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;border:1px solid rgba(127,127,127,.45) !important;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;color:inherit !important">ابعت الخطة على واتساب</a>';
+    } catch (e) { }
+
+    return h1('🤝 شريك مذاكرة', 'اتفقوا على خطة أسبوع، سجّلوا الجلسات، وشوفوا التزامكم مع بعض.') +
+      head +
+      (p.name ? '' : card('<b>مين شريكك؟</b>' +
+        '<input id="msxPaN" placeholder="اسم شريك المذاكرة" ' + inp + '>' +
+        '<input id="msxPaS" placeholder="المادة اللي بتذاكروها (اختياري)" ' + inp + '>' +
+        btn('حفظ', 'MSX.setPartner()'))) +
+      card('<div class="row" style="align-items:center"><b style="flex:1">خطة الأسبوع</b><span style="font-size:13px;opacity:.8">' + done + ' من ' + steps.length + '</span></div>' +
+        '<div style="margin:10px 0 4px">' + bar(steps.length ? Math.round(done / steps.length * 100) : 0) + '</div>' + plan +
+        '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="msxPsT" placeholder="خطوة جديدة (مثال: نحل امتحان 3 سوا)" style="flex:1;min-width:180px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font-family:inherit;box-sizing:border-box">' + btn('ضيف', 'MSX.addPStep()') + '</div>') +
+      card('<b>سجّل جلسة</b>' +
+        '<input id="msxPsm" type="number" min="5" step="5" placeholder="دقايق المذاكرة (مثال: 45)" ' + inp + '>' +
+        '<input id="msxPsn" placeholder="ملاحظة (اختياري)" ' + inp + '>' +
+        btn('سجّل الجلسة', 'MSX.addPSession()')) +
+      card('<b>آخر الجلسات</b>' + sessRows) +
+      (share ? card('<b>شارك الخطة</b><p style="opacity:.8;font-size:13px;margin:6px 0 10px">الخطة بتتحفظ على جهازك، ولو بعتها لشريكك يقدر يقراها ويبدأ من عندها.</p>' + share) : '');
   };
 
   var ARENA = { exams: null, err: null, loading: false, open: {} };
@@ -547,6 +671,7 @@
     d.hw.push({
       id: nid2(), title: t.trim(),
       subject: ((document.getElementById('msxHwS') || {}).value || '').trim(),
+      teacher: ((document.getElementById('msxHwTe') || {}).value || '').trim(),
       lecture: ((document.getElementById('msxHwL') || {}).value || '').trim(),
       due: ((document.getElementById('msxHwD') || {}).value || ''),
       done: 0, at: Date.now()
@@ -562,13 +687,96 @@
     var d = db(); d.hw = (d.hw || []).filter(function (h) { return h.id !== id; });
     save(d); MSX.render('msx-hw');
   };
+  MSX.cycleHw = function (id) {
+    var d = db(); d.hw = d.hw || [];
+    d.hw.forEach(function (h) {
+      if (h.id !== id) return;
+      var cur = (h.st === 2 || h.done) ? 2 : (h.st || 0);
+      var nx = (cur + 1) % 3;
+      h.st = nx; h.done = nx === 2 ? 1 : 0;
+    });
+    save(d); MSX.render('msx-hw');
+  };
+  MSX.setWordSearch = function (q) {
+    WSEARCH.q = q || '';
+    var el = document.getElementById('msxWlist');
+    if (el) el.innerHTML = wrows(wordsOf(db()), WSEARCH.q);
+  };
+  MSX.addExam = function () {
+    var subj = ((document.getElementById('msxExS') || {}).value || '').trim();
+    var dt = ((document.getElementById('msxExD') || {}).value || '').trim();
+    if (!subj || !dt) { if (window.toast) { try { toast('اكتب المادة والتاريخ'); } catch (e) { } } return; }
+    var d = db();
+    d.exams = d.exams || [];
+    d.exams.push({
+      id: nid2(), subject: subj, date: dt,
+      time: ((document.getElementById('msxExT') || {}).value || '').trim(),
+      note: ((document.getElementById('msxExN') || {}).value || '').trim()
+    });
+    save(d);
+    if (window.toast) { try { toast('اتضاف: ' + subj); } catch (e) { } }
+    MSX.render('msx-exdate');
+  };
+  MSX.delExam = function (id) {
+    var d = db(); d.exams = (d.exams || []).filter(function (x) { return x.id !== id; });
+    save(d); MSX.render('msx-exdate');
+  };
+  MSX.setPartner = function () {
+    var n = ((document.getElementById('msxPaN') || {}).value || '').trim();
+    if (!n) { if (window.toast) { try { toast('اكتب اسم الشريك'); } catch (e) { } } return; }
+    var d = db();
+    d.partner = d.partner || {};
+    d.partner.name = n;
+    d.partner.subject = ((document.getElementById('msxPaS') || {}).value || '').trim();
+    d.partner.steps = d.partner.steps || [];
+    d.partner.sessions = d.partner.sessions || [];
+    save(d); MSX.render('msx-partner');
+  };
+  MSX.clearPartner = function () {
+    var d = db();
+    d.partner = { steps: (d.partner || {}).steps || [], sessions: (d.partner || {}).sessions || [] };
+    save(d); MSX.render('msx-partner');
+  };
+  MSX.addPStep = function () {
+    var v = ((document.getElementById('msxPsT') || {}).value || '').trim();
+    if (!v) return;
+    var d = db(); d.partner = d.partner || {};
+    d.partner.steps = d.partner.steps || [];
+    d.partner.steps.push({ t: v, done: 0 });
+    save(d); MSX.render('msx-partner');
+  };
+  MSX.togglePStep = function (i) {
+    var d = db(); d.partner = d.partner || {};
+    var st = d.partner.steps || [];
+    if (st[i]) st[i].done = st[i].done ? 0 : 1;
+    save(d); MSX.render('msx-partner');
+  };
+  MSX.delPStep = function (i) {
+    var d = db(); d.partner = d.partner || {};
+    d.partner.steps = (d.partner.steps || []).filter(function (x, k) { return k !== i; });
+    save(d); MSX.render('msx-partner');
+  };
+  MSX.addPSession = function () {
+    var m = parseInt(((document.getElementById('msxPsm') || {}).value || ''), 10);
+    if (!m || m < 1) { if (window.toast) { try { toast('اكتب عدد الدقايق'); } catch (e) { } } return; }
+    var d = db(); d.partner = d.partner || {};
+    d.partner.sessions = d.partner.sessions || [];
+    d.partner.sessions.push({
+      date: dkey(), min: m,
+      note: ((document.getElementById('msxPsn') || {}).value || '').trim()
+    });
+    save(d);
+    if (window.toast) { try { toast('اتسجلت جلسة ' + m + ' دقيقة'); } catch (e) { } }
+    MSX.render('msx-partner');
+  };
   MSX.addWord = function () {
     var en = ((document.getElementById('msxWen') || {}).value || '').trim();
     var ar = ((document.getElementById('msxWar') || {}).value || '').trim();
     if (!en || !ar) { if (window.toast) { try { toast('اكتب الكلمة والمعنى'); } catch (e) { } } return; }
     var d = db(), ws = wordsOf(d);
     if (d.words === undefined || !d.words || !d.words.length) d.words = ws.slice();
-    d.words.push({ id: 'u' + Date.now().toString(36), en: en, ar: ar, mine: 1 });
+    var ex = ((document.getElementById('msxWex') || {}).value || '').trim();
+    d.words.push({ id: 'u' + Date.now().toString(36), en: en, ar: ar, ex: ex, mine: 1 });
     save(d); MSX.render('msx-words');
   };
   MSX.delWord = function (id) {
@@ -654,7 +862,9 @@
     ['msx-report', '📊 تقريرك الأسبوعي', 'آخر ٧ أيام في شاشة'],
     ['msx-track', '🎓 بياناتك ومسارك', 'مسارك وموادك'],
     ['msx-agenda', '🗓 الأجندة', 'واجباتك في تقويم'],
-    ['msx-hw', '📝 واجباتي', 'واجب بتاريخ تسليم ومحاضرة'],
+    ['msx-exdate', '🗓️ أجندة الامتحانات', 'مواعيد امتحاناتك والعدّاد'],
+    ['msx-hw', '📝 تكليفات المدرس', 'تكليف بتاريخ تسليم وحالة'],
+    ['msx-partner', '🤝 شريك مذاكرة', 'خطة مشتركة وسجل جلسات'],
     ['msx-words', '🔤 كلماتي', 'بنك كلماتك واختبار'],
     ['msx-arena', '⚔️ ملحمة الامتحانات', '3 مراحل وتحدي']
   ];
