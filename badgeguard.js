@@ -1,19 +1,25 @@
-/* MAHMOUD STUDY: badge celebration guard. Never over the login screen, and each badge celebrates once per student. */
+/* MAHMOUD STUDY - in-platform Qur'an reader loader (added Dec 23 2026)
+   Runs first so nothing later in this file can stop it. Loads quran-v2.js,
+   which shows the daily wird's mushaf pages inside the app. */
 (function () {
- function gateVisible() {
- var g = document.getElementById('authGate');
- if (!g) return false;
- var cs = getComputedStyle(g);
- return cs.display !== 'none' && cs.visibility !== 'hidden' && g.getClientRects().length > 0;
- }
- function uid() {
- try { var a = window.arenaGet && window.arenaGet(); return a && a.uid ? String(a.uid) : ''; } catch (e) { return ''; }
- }
- function check(pop) {
- try {
- var u = uid();
- if (!u || gateVisible()) { pop.remove(); return; }
- var key = 'ms_bd_seen_' + u, seen = [];
+  try {
+    if (window.__MSQ_VER) return;
+    var add = function () {
+      try {
+        if (window.__MSQ_VER || document.getElementById('msqLoader')) return;
+        var s = document.createElement('script');
+        s.id = 'msqLoader';
+        s.src = 'quran-v2.js?v=1';
+        s.defer = true;
+        (document.head || document.documentElement).appendChild(s);
+      } catch (e) { }
+    };
+    add();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
+  } catch (e) { }
+})();
+
+/* MAHMOUD STUDY: badge celebration guard. Never over the login screen, and each badge celebrates once per student. */
 (function () {
  function gateVisible() {
  var g = document.getElementById('authGate');
@@ -54,18 +60,4 @@
  }, 500);
  }
  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
-})();
-
-/* MAHMOUD STUDY - in-platform Qur'an reader loader (added Dec 23 2026)
-   Loads quran.js, which shows the daily wird's mushaf pages inside the app.
-   Kept here so index.html stays byte-for-byte as it is. */
-(function () {
-  try {
-    if (window.__MSQ_VER) return;
-    var s = document.createElement('script');
-    s.src = 'quran-v2.js?v=1';
-    s.defer = true;
-    s.onerror = function () { };
-    (document.head || document.documentElement).appendChild(s);
-  } catch (e) { }
 })();
