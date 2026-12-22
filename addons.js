@@ -571,7 +571,8 @@
       '<div id="msxP2live">' + p2liveHtml() + '</div>';
   };
 
-  MSX.p2Create = function () {
+  var P2H = {};
+  P2H.p2Create = function () {
     var t = ((document.getElementById('msxP2title') || {}).value || '').trim();
     if (P2.busy) return;
     P2.busy = true;
@@ -587,7 +588,7 @@
       });
     });
   };
-  MSX.p2Join = function () {
+  P2H.p2Join = function () {
     var c = ((document.getElementById('msxP2code') || {}).value || '').trim();
     if (!c) { if (window.toast) { try { toast('اكتب الكود'); } catch (e) { } } return; }
     if (P2.busy) return;
@@ -600,28 +601,28 @@
       p2load(function () { MSX.render('msx-partner'); });
     });
   };
-  MSX.p2Forget = function () {
+  P2H.p2Forget = function () {
     P2.room = null; P2.code = null; P2.data = null; P2.last = ''; P2.err = null;
     p2save({});
     p2Stop();
     MSX.render('msx-partner');
   };
-  MSX.p2Add = function () {
+  P2H.p2Add = function () {
     var v = ((document.getElementById('msxP2t') || {}).value || '').trim();
     if (!v || !P2.room) return;
     var name = '';
     try { name = (P2.data && P2.data.members || []).filter(function (m) { return m.uid === uid(); })[0].name || ''; } catch (e) { }
     sbRpc('msx_add_item', { p_room: P2.room, p_text: v }).then(function () { p2load(); });
   };
-  MSX.p2Toggle = function (id, done) {
+  P2H.p2Toggle = function (id, done) {
     if (!P2.room) return;
     sbRpc('msx_toggle_item', { p_id: id, p_done: !!done }).then(function () { p2load(); });
   };
-  MSX.p2Del = function (id) {
+  P2H.p2Del = function (id) {
     if (!P2.room) return;
     sbRpc('msx_del_item', { p_id: id }).then(function () { p2load(); });
   };
-  MSX.p2Log = function () {
+  P2H.p2Log = function () {
     var m = parseInt(((document.getElementById('msxP2m') || {}).value || ''), 10);
     if (!m || m < 1 || !P2.room) { if (window.toast) { try { toast('اكتب عدد الدقايق'); } catch (e) { } } return; }
     sbRpc('msx_log_session', { p_room: P2.room, p_minutes: m }).then(function () {
@@ -629,14 +630,14 @@
       p2load();
     });
   };
-  MSX.p2Study = function (min) {
+  P2H.p2Study = function (min) {
     if (!P2.room) return;
     sbRpc('msx_set_studying', { p_room: P2.room, p_minutes: min }).then(function () {
       if (window.toggleFocus) { try { toggleFocus(); } catch (e) { } }
       p2load();
     });
   };
-  MSX.p2Ping = function (kind) {
+  P2H.p2Ping = function (kind) {
     if (!P2.room) return;
     sbRpc('msx_ping', { p_room: P2.room, p_kind: kind }).then(function () { p2load(); });
   };
@@ -732,6 +733,7 @@
 
   /* ---------- actions ---------- */
   var MSX = window.MSX = {};
+  for (var _pk in P2H) MSX[_pk] = P2H[_pk];
   MSX.ver = V;
   MSX.uid = uid;
   var NOTE = '<p class="msx-note" style="margin:14px 0 0;font-size:12px;line-height:1.9;opacity:.72;text-align:center">' +
