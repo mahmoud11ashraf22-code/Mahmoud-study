@@ -9,7 +9,7 @@
         if (window.__MSQ_VER || document.getElementById('msqLoader')) return;
         var s = document.createElement('script');
         s.id = 'msqLoader';
-        s.src = 'quran-v7.js?v=1';
+        s.src = 'quran-v8.js?v=1';
         s.defer = true;
         (document.head || document.documentElement).appendChild(s);
       } catch (e) { }
