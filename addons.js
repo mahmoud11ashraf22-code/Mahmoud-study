@@ -1004,6 +1004,513 @@
 
   MSX.go = function (id) { if (typeof window.go === 'function') window.go(id); else location.hash = '#' + id; };
 
+  /* ---------- batch 2: elite certificate, achievements, friend duel, level test,
+     rescue plan, mistakes bank, daily surprise, shareable profile, Qur'an 90-day plan ---------- */
+
+  var QP = { total: 604, juz: 30, days: 90 };
+
+  function keyOf(dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); }
+  function dateOfKey(k) { var p = String(k || '').split('-'); return new Date(+p[0], (+p[1]) - 1, +p[2]); }
+  function daysBetween(a, b) { return Math.round((dateOfKey(b) - dateOfKey(a)) / 86400000); }
+
+  function statsOf(d) {
+    var s = { pages: 0, minutes: 0, prayerDays: 0, focusDays: 0, hwDone: 0, words: 0, examsDone: 0, mistakes: 0, reviews: 0, streak: 0, best: 0 };
+    var ks = Object.keys(d.wird || {});
+    for (var i = 0; i < ks.length; i++) s.pages += ((d.wird[ks[i]] || {}).pages || 0);
+    var fk = Object.keys(d.focus || {});
+    for (var j = 0; j < fk.length; j++) { var m = d.focus[fk[j]] || 0; s.minutes += m; if (m > 0) s.focusDays++; }
+    var pk = Object.keys(d.prayers || {});
+    for (var p = 0; p < pk.length; p++) {
+      var row = d.prayers[pk[p]] || {}, n = 0;
+      for (var q = 0; q < PRAYERS.length; q++) if (row[PRAYERS[q][0]]) n++;
+      if (n >= 5) s.prayerDays++;
+    }
+    (d.hw || []).forEach(function (h) { if (h.done || h.st === 2) s.hwDone++; });
+    s.words = (d.words || []).length;
+    s.examsDone = Object.keys(arenaDone(d)).length;
+    s.mistakes = (d.mistakes || []).length;
+    (d.mistakes || []).forEach(function (x) { if (x.ok > 0) s.reviews++; });
+    var cur = 0;
+    for (var k = 0; k < 400; k++) {
+      var kk = dkey(shift(-k));
+      var act = (((d.wird[kk] || {}).pages) || 0) > 0 || ((d.focus[kk] || 0) > 0);
+      if (act) { cur++; if (cur > s.best) s.best = cur; } else if (k > 0) break;
+    }
+    s.streak = cur;
+    return s;
+  }
+
+  function scoreOf(d) {
+    var s = statsOf(d);
+    return Math.round(s.pages * 2 + s.minutes * 1 + s.prayerDays * 3 + s.examsDone * 12 + s.words * 2 + s.hwDone * 3 + s.reviews * 4 + badgeCount(d) * 15);
+  }
+  function levelOf(score) {
+    if (score >= 1500) return { n: 'ماسي', c: '#3fd0f5', i: '💎', need: 0 };
+    if (score >= 700) return { n: 'ذهبي', c: '#f4b942', i: '🥇', need: 700 - score };
+    if (score >= 300) return { n: 'فضي', c: '#c9d3dd', i: '🥈', need: 700 - score };
+    return { n: 'برونزي', c: '#c88a4a', i: '🥉', need: 300 - score };
+  }
+
+  var BADGES = [
+    { id: 'b1', t: 'أول خطوة', s: 'سجّلت أول صفحة ورد', goal: 1, v: function (d, s) { return s.pages; } },
+    { id: 'b2', t: 'سبعة على التوالي', s: '٧ أيام مذاكرة ورا بعض', goal: 7, v: function (d, s) { return s.best; } },
+    { id: 'b3', t: 'مئة صفحة', s: '١٠٠ صفحة قرآن', goal: 100, v: function (d, s) { return s.pages; } },
+    { id: 'b4', t: 'ختمة كاملة', s: '٦٠٤ صفحة — ختمت المصحف', goal: 604, v: function (d, s) { return s.pages; } },
+    { id: 'b5', t: 'ساعة تركيز', s: '٦٠ دقيقة تركيز في يوم واحد', goal: 60, v: function (d, s) { var mx = 0; var k = Object.keys(d.focus || {}); for (var i = 0; i < k.length; i++) if ((d.focus[k[i]] || 0) > mx) mx = d.focus[k[i]]; return mx; } },
+    { id: 'b6', t: 'مئة دقيقة تركيز', s: '١٥٠ دقيقة تركيز في المجموع', goal: 150, v: function (d, s) { return s.minutes; } },
+    { id: 'b7', t: 'صاحب الصلوات', s: '١٠ أيام صلّيت الخمس كاملين', goal: 10, v: function (d, s) { return s.prayerDays; } },
+    { id: 'b8', t: 'بطل الملحمة', s: 'خلصت أول مرحلة في الملحمة', goal: 1, v: function (d, s) { return s.examsDone; } },
+    { id: 'b9', t: 'فاتح الغرف', s: 'دخلت غرفة شريك مذاكرة', goal: 1, v: function () { var p = p2saved(); return (p && p.room) ? 1 : 0; } },
+    { id: 'b10', t: 'بنك أخطائي', s: '٢٠ خطأ في البنك', goal: 20, v: function (d, s) { return s.mistakes; } },
+    { id: 'b11', t: 'مراجع شاطر', s: 'راجعت ١٠ أخطاء صح', goal: 10, v: function (d, s) { return s.reviews; } },
+    { id: 'b12', t: 'خمسين كلمة', s: '٥٠ كلمة في بنك الكلمات', goal: 50, v: function (d, s) { return s.words; } },
+    { id: 'b13', t: 'منظّم', s: '١٠ واجبات خلصتها', goal: 10, v: function (d, s) { return s.hwDone; } },
+    { id: 'b14', t: 'شهر كامل', s: '٣٠ يوم مذاكرة متواصلين', goal: 30, v: function (d, s) { return s.best; } },
+    { id: 'b15', t: 'النخبة', s: '٧٠٠ نقطة من مجهودك', goal: 1, v: function (d, s) { return (s.pages * 2 + s.minutes + s.prayerDays * 3 + s.examsDone * 12 + s.words * 2 + s.hwDone * 3 + s.reviews * 4) >= 700 ? 1 : 0; } }
+  ];
+  function badgeState(d) {
+    d.badges = d.badges || {};
+    var s = statsOf(d), out = [];
+    BADGES.forEach(function (b) {
+      var v = 0;
+      try { v = Math.max(0, b.v(d, s) || 0); } catch (e) { v = 0; }
+      var on = v >= b.goal;
+      if (on && !d.badges[b.id]) d.badges[b.id] = Date.now();
+      out.push({ b: b, v: v, on: on, at: d.badges[b.id] || 0 });
+    });
+    return out;
+  }
+  function badgeCount(d) { return badgeState(d).filter(function (x) { return x.on; }).length; }
+
+  function nameOf(d) {
+    var u = (sess() || {}).u || {};
+    return (d.track && d.track.name) || u.name || u.displayName || 'طالب';
+  }
+
+  /* ---------- Qur'an 90-day plan (overrides the simple wird page) ---------- */
+  function qStats(d) {
+    d.qplan = d.qplan || {};
+    if (!d.qplan.start) d.qplan.start = dkey();
+    var start = d.qplan.start;
+    var raw = daysBetween(start, dkey()) + 1;
+    if (raw < 1) raw = 1;
+    var day = Math.min(raw, QP.days);
+    var fromPage = Math.floor((day - 1) * QP.total / QP.days) + 1;
+    var toPage = Math.floor(day * QP.total / QP.days);
+    var juz = Math.min(QP.juz, Math.floor((day - 1) * QP.juz / QP.days) + 1);
+    var jFrom = Math.floor((juz - 1) * QP.total / QP.juz) + 1;
+    var jTo = Math.floor(juz * QP.total / QP.juz);
+    var read = 0;
+    for (var i = 0; i < day; i++) {
+      var dt = dateOfKey(start); dt.setDate(dt.getDate() + i);
+      read += ((d.wird[keyOf(dt)] || {}).pages || 0);
+    }
+    if (read > QP.total) read = QP.total;
+    var expected = Math.floor(day * QP.total / QP.days);
+    var behind = Math.max(0, expected - read);
+    var todayBase = toPage - fromPage + 1;
+    return {
+      start: start, day: day, rawDay: raw, juz: juz, jFrom: jFrom, jTo: jTo,
+      fromPage: fromPage, toPage: toPage, todayBase: todayBase,
+      read: read, expected: expected, behind: behind,
+      todayTarget: todayBase + behind, left: QP.total - read,
+      pct: Math.round(read / QP.total * 100), daysLeft: Math.max(0, QP.days - raw),
+      finished: read >= QP.total
+    };
+  }
+
+  SECTIONS['msx-wird'] = function (d) {
+    var k = dkey(), w = d.wird[k] || { pages: 0, adh: {} };
+    var q = qStats(d);
+    var adh = [['m1', 'أذكار الصباح'], ['m2', 'أذكار المساء'], ['m3', 'سورة الملك قبل النوم']];
+    var head = card('<div style="display:flex;justify-content:space-between;align-items:baseline"><b>خطة الـ٩٠ يوم</b><span style="font-size:13px;opacity:.8">يوم ' + q.day + ' من ' + QP.days + '</span></div>' +
+      '<div style="margin:10px 0 6px;font-size:14px;line-height:2">' +
+      'النهاردة: <b>الجزء ' + q.juz + '</b> (صفحة ' + q.jFrom + ' لـ ' + q.jTo + ')<br>' +
+      'وردك: <b>' + q.todayTarget + ' صفحة</b>' + (q.behind > 0 ? ' <span style="color:#e0562f">(منهم ' + q.behind + ' متأخرين)</span>' : '') + '<br>' +
+      'خلّصت من الخطة: <b>' + q.read + '</b> من ' + QP.total + ' صفحة</div>' +
+      '<div style="margin:8px 0 10px">' + bar(q.pct) + '</div>' +
+      '<div style="font-size:13px;opacity:.85">فاضل <b>' + q.left + '</b> صفحة و<b>' + q.daysLeft + '</b> يوم — يعني ' + (q.daysLeft ? Math.ceil(q.left / q.daysLeft) : 0) + ' صفحة في اليوم لو مشيت على الخطة.</div>' +
+      (q.behind > 0 ? '<div style="margin-top:8px;font-size:13px;background:rgba(224,86,47,.12);border-radius:12px;padding:10px">متأخر ' + q.behind + ' صفحة. خدها على ٣ أيام: ' + Math.ceil(q.behind / 3) + ' صفحة زيادة كل يوم وهتلحق.</div>' : '') +
+      '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + btn('خلصت ورد النهاردة (' + q.todayTarget + ')', 'MSX.wirdDone(' + q.todayTarget + ')') + ghost('+ صفحة', 'MSX.addPage(1)') + '</div>' +
+      '<div style="margin-top:10px;font-size:12.5px;opacity:.7">بدأت الخطة: ' + q.start + ' — تقدر تغيّر البداية من تحت.</div>');
+    var settings = card('<div class="row" style="align-items:center;gap:10px"><b style="flex:1">تاريخ بداية الخطة</b>' +
+      '<input type="date" value="' + q.start + '" onchange="MSX.setPlanStart(this.value)" style="font-family:inherit;padding:8px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit"></div>' +
+      '<div style="margin-top:8px;font-size:12.5px;opacity:.7">الحساب: ٦٠٤ صفحة على ٩٠ يوم = ' + (QP.total / QP.days).toFixed(2) + ' صفحة في اليوم، و٣٠ جزء على ٩٠ يوم = جزء كل ٣ أيام.</div>');
+    return h1('📖 الورد اليومي', 'خطة تخليك تخلص المصحف في ٩٠ يوم، والجزء اللي بتقراه النهاردة قدامك.') + head + settings +
+      card('<div style="display:flex;justify-content:space-between"><b>النهاردة سجّلت</b><span>' + w.pages + ' صفحة</span></div><div style="margin:8px 0 12px">' + bar(Math.min(100, w.pages / Math.max(1, q.todayTarget) * 100)) + '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + ghost('− صفحة', 'MSX.addPage(-1)') + ghost('صفّر النهاردة', 'MSX.wirdReset()') + '</div>' +
+        (statsOf(d).streak > 0 ? '<div style="margin-top:10px;font-size:14px">سلسلة الورد: <b>' + statsOf(d).streak + '</b> يوم</div>' : '')) +
+      card('<b>الأذكار</b>' + adh.map(function (a) {
+        var on = !!(w.adh && w.adh[a[0]]);
+        return '<div class="row" style="align-items:center;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.18)"><div style="flex:1">' + a[1] + '</div>' +
+          '<button type="button" onclick="MSX.toggleAdh(\'' + a[0] + '\')" style="border:0;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer;background:' + (on ? '#0b6b48' : 'rgba(127,127,127,.18)') + ' !important;color:' + (on ? '#fff' : 'inherit') + ' !important;border:0 !important">' + (on ? 'خلص ✓' : 'تسجيل') + '</button></div>';
+      }).join(''));
+  };
+
+  MSX.setPlanStart = function (v) {
+    var d = db();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))) return;
+    d.qplan = d.qplan || {}; d.qplan.start = v;
+    save(d); MSX.render('msx-wird');
+  };
+  MSX.wirdDone = function (n) {
+    var d = db(), k = dkey();
+    d.wird[k] = d.wird[k] || { pages: 0, adh: {} };
+    var q = qStats(d);
+    var cur = d.wird[k].pages || 0;
+    if (cur < q.todayTarget) d.wird[k].pages = q.todayTarget;
+    save(d); MSX.render('msx-wird');
+    if (window.toast) { try { toast('تمام، ورد النهاردة خلص 📖'); } catch (e) { } }
+  };
+  MSX.wirdReset = function () {
+    var d = db(), k = dkey();
+    d.wird[k] = { pages: 0, adh: (d.wird[k] || {}).adh || {} };
+    save(d); MSX.render('msx-wird');
+  };
+
+  /* ---------- elite certificate ---------- */
+  SECTIONS['msx-cert'] = function (d) {
+    var s = statsOf(d), sc = scoreOf(d), lv = levelOf(sc), nm = nameOf(d);
+    var next = lv.need > 0 ? ('فاضل <b>' + lv.need + '</b> نقطة على المستوى الأعلى') : 'أنت في أعلى مستوى 🎉';
+    return h1('🏅 شهادة النخبة', 'شهادة بتتجدد مع مجهودك: الورد، التركيز، الصلوات، الامتحانات والأوسمة.') +
+      card('<div style="text-align:center;padding:16px 10px;border:2px solid ' + lv.c + ';border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.06))">' +
+        '<div style="font-size:34px">' + lv.i + '</div>' +
+        '<div style="font-size:13px;opacity:.75;margin-top:4px">شهادة النخبة — مستوى ' + lv.n + '</div>' +
+        '<div style="font-size:24px;font-weight:900;margin:8px 0">' + esc(nm) + '</div>' +
+        '<div style="font-size:14px;opacity:.85">مجموع النقاط: <b>' + sc + '</b></div>' +
+        '<div style="font-size:12.5px;opacity:.7;margin-top:6px">' + dkey() + '</div>' +
+        '</div>') +
+      card('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center">' +
+        '<div><div style="font-size:20px;font-weight:800">' + s.pages + '</div><div style="font-size:12px;opacity:.75">صفحة قرآن</div></div>' +
+        '<div><div style="font-size:20px;font-weight:800">' + s.minutes + '</div><div style="font-size:12px;opacity:.75">دقيقة تركيز</div></div>' +
+        '<div><div style="font-size:20px;font-weight:800">' + badgeCount(d) + '/' + BADGES.length + '</div><div style="font-size:12px;opacity:.75">أوسمة</div></div>' +
+        '<div><div style="font-size:20px;font-weight:800">' + s.streak + '</div><div style="font-size:12px;opacity:.75">يوم متواصل</div></div>' +
+        '</div>') +
+      card('<b>اللي جاي</b><p style="margin:6px 0 0;opacity:.85;line-height:1.9">' + next + '</p>' +
+        '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + btn('شارك شهادتك', 'MSX.shareCert()') + ghost('كل الأوسمة', "MSX.go('msx-badges')") + '</div>');
+  };
+  MSX.certText = function () {
+    var d = db(), s = statsOf(d), sc = scoreOf(d), lv = levelOf(sc);
+    return 'شهادة النخبة في MAHMOUD STUDY\n' + nameOf(d) + ' — مستوى ' + lv.n + ' (' + sc + ' نقطة)\n' +
+      s.pages + ' صفحة قرآن · ' + s.minutes + ' دقيقة تركيز · ' + badgeCount(d) + ' وسام · ' + s.streak + ' يوم متواصل';
+  };
+  MSX.shareCert = function () {
+    var txt = MSX.certText();
+    if (navigator.share) { navigator.share({ title: 'شهادة النخبة', text: txt }).catch(function () { }); return; }
+    try { navigator.clipboard.writeText(txt); if (window.toast) toast('اتنسخت الشهادة'); } catch (e) { }
+  };
+
+  /* ---------- achievements log ---------- */
+  SECTIONS['msx-badges'] = function (d) {
+    var list = badgeState(d), on = list.filter(function (x) { return x.on; }).length;
+    save(d);
+    var rows = list.map(function (x) {
+      var pct = Math.min(100, Math.round(x.v / x.b.goal * 100));
+      return '<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">' + (x.on ? '🏆 ' : '🔒 ') + x.b.t + '</b><span style="font-size:12px;opacity:.75">' + (x.on ? 'مفتوح' : x.v + '/' + x.b.goal) + '</span></div>' +
+        '<div style="font-size:12.5px;opacity:.7;margin:2px 0 6px">' + x.b.s + '</div>' +
+        (x.on ? '' : bar(pct)) + '</div>';
+    }).join('');
+    return h1('🏆 سجل الإنجازات', 'كل وسام ليه شرط واضح، والتقدم بيظهر أول بأول.') +
+      card('<div style="display:flex;justify-content:space-between"><b>فتحت ' + on + ' من ' + BADGES.length + '</b><span>' + Math.round(on / BADGES.length * 100) + '%</span></div><div style="margin:8px 0 0">' + bar(on / BADGES.length * 100) + '</div>') +
+      card(rows);
+  };
+
+  /* ---------- friends duel ---------- */
+  function weekOf(d) {
+    var min = 0, pages = 0;
+    for (var i = 0; i < 7; i++) { min += (d.focus[dkey(shift(-i))] || 0); pages += (((d.wird[dkey(shift(-i))]) || {}).pages || 0); }
+    return { min: min, pages: pages };
+  }
+  SECTIONS['msx-duel'] = function (d) {
+    var p = p2saved() || {}, w = weekOf(d);
+    var goal = d.duelGoal || 300;
+    if (!p.room) {
+      return h1('⚔️ تحدي الأصدقاء', 'التحدي بيشتغل جوه غرفة شريك مذاكرة — لأن ده المكان الوحيد اللي بيشوف فيه الطرفين أرقام بعض.') +
+        card('<p style="margin:0 0 12px;opacity:.85;line-height:1.9">اعمل غرفة أو ادخل بكود صاحبك، وبعدين ابعتله تحدي الأسبوع من هنا.</p>' + btn('افتح شريك مذاكرة', "MSX.go('msx-partner')"));
+    }
+    var pct = Math.min(100, Math.round(w.min / Math.max(1, goal) * 100));
+    return h1('⚔️ تحدي الأصدقاء', 'تحدي أسبوعي على دقايق المذاكرة — اللي يوصل الأول يكسب.') +
+      card('<div style="display:flex;justify-content:space-between"><b>دقايقك آخر ٧ أيام</b><span>' + w.min + ' / ' + goal + '</span></div><div style="margin:8px 0 12px">' + bar(pct) + '</div>' +
+        '<div style="font-size:14px;opacity:.85">صفحات الورد: <b>' + w.pages + '</b> · الغرفة: <b>' + esc(p.code || p.room) + '</b></div>' +
+        '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + btn('ابعت التحدي لشريكك', 'MSX.duelPing()') + ghost('شوف الغرفة', "MSX.go('msx-partner')") + '</div>') +
+      card('<b>هدفك الأسبوعي</b>' + [150, 300, 450, 600].map(function (n) {
+        return '<button type="button" onclick="MSX.setDuelGoal(' + n + ')" style="margin:8px 6px 0 0;border:1px solid rgba(127,127,127,.4);border-radius:12px;padding:8px 12px;font-family:inherit;font-weight:700;background:' + (n === goal ? '#0b6b48' : 'transparent') + ' !important;color:' + (n === goal ? '#fff' : 'inherit') + ' !important;cursor:pointer">' + n + ' دقيقة</button>';
+      }).join(''));
+  };
+  MSX.setDuelGoal = function (n) { var d = db(); d.duelGoal = n; save(d); MSX.render('msx-duel'); };
+  MSX.duelPing = function () {
+    var p = p2saved() || {};
+    if (!p.room) { MSX.go('msx-partner'); return; }
+    var d = db(), w = weekOf(d);
+    sbRpc('msx_ping', { p_room: p.room, p_kind: 'duel' }).then(function () {
+      if (window.toast) { try { toast('اتبعت التحدي (' + w.min + ' دقيقة)'); } catch (e) { } }
+    }).catch(function () {
+      if (window.toast) { try { toast('مقدرناش نبعت، جرّب تاني'); } catch (e) { } }
+    });
+  };
+
+  /* ---------- level test ---------- */
+  var LEVEL_Q = [
+    { q: '٣/٤ + ١/٢ = كام؟', o: ['٥/٤', '٤/٦', '١', '٤/٥'], a: 0 },
+    { q: 'لو ٢س + ٦ = ٢٠، يبقى س = ؟', o: ['٥', '٧', '١٠', '١٤'], a: 1 },
+    { q: 'مساحة مستطيل طوله ٨ وعرضه ٥ = ؟', o: ['١٣', '٢٦', '٤٠', '٨٠'], a: 2 },
+    { q: '٢٠٪ من ١٥٠ = ؟', o: ['٢٠', '٣٠', '٤٥', '٧٥'], a: 1 },
+    { q: 'كمّل المتتابعة: ٣، ٦، ١٢، ٢٤، …', o: ['٣٦', '٤٨', '٣٠', '٤٢'], a: 1 },
+    { q: 'متوسط ٤، ٦، ٨، ١٠ = ؟', o: ['٦', '٧', '٨', '٩'], a: 1 },
+    { q: '٥! (خمسة فاكتوريل) = ؟', o: ['٢٥', '٦٠', '١٢٠', '٧٢٠'], a: 2 },
+    { q: 'جذر ١٤٤ = ؟', o: ['١٠', '١٢', '١٤', '١٦'], a: 1 },
+    { q: 'لو س² = ٤٩ وس عدد موجب، س = ؟', o: ['٧', '−٧', '٢٤.٥', '١٤'], a: 0 },
+    { q: '١٥ من ٦٠ = كام في المية؟', o: ['١٥٪', '٢٠٪', '٢٥٪', '٤٠٪'], a: 2 }
+  ];
+  SECTIONS['msx-level'] = function (d) {
+    var t = d.levelTest;
+    if (!t || !t.on) {
+      var res = d.levelResult;
+      return h1('🎚️ امتحان تحديد المستوى', '١٠ أسئلة سريعة في الحساب والتفكير — بتحدد مستواك وخطة يومك.') +
+        (res ? card('<b>نتيجتك السابقة</b><p style="margin:6px 0 0;opacity:.85;line-height:1.9">' + res.score + ' من ١٠ — مستوى <b>' + res.level + '</b> (' + res.at + ')</p>') : '') +
+        card('<div style="line-height:1.9;opacity:.85">١٠ أسئلة · من غير وقت · تقدر تعيده في أي وقت.<br>النتيجة بتظبطلك هدف الورد وجلسات التركيز تلقائيًا.</div><div style="margin-top:12px">' + btn('ابدأ الامتحان', 'MSX.levelStart()') + '</div>');
+    }
+    var q = LEVEL_Q[t.i];
+    if (!q) { return h1('🎚️ امتحان تحديد المستوى', 'خلاص خلصت.') + card(btn('شوف النتيجة', 'MSX.levelFinish()')); }
+    return h1('🎚️ امتحان تحديد المستوى', 'سؤال ' + (t.i + 1) + ' من ' + LEVEL_Q.length) +
+      card('<div style="font-size:17px;font-weight:800;line-height:1.9;margin-bottom:12px">' + q.q + '</div>' +
+        q.o.map(function (o, k) {
+          return '<button type="button" onclick="MSX.levelAnswer(' + k + ')" style="display:block;width:100%;text-align:right;margin:8px 0;border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:12px 14px;font-family:inherit;font-weight:700;font-size:15px;background:transparent !important;color:inherit !important;cursor:pointer">' + o + '</button>';
+        }).join(''));
+  };
+  MSX.levelStart = function () { var d = db(); d.levelTest = { on: 1, i: 0, score: 0 }; save(d); MSX.render('msx-level'); };
+  MSX.levelAnswer = function (k) {
+    var d = db(), t = d.levelTest;
+    if (!t || !t.on) return;
+    var q = LEVEL_Q[t.i];
+    if (q && k === q.a) t.score++;
+    t.i++;
+    save(d);
+    if (t.i >= LEVEL_Q.length) { MSX.levelFinish(); return; }
+    MSX.render('msx-level');
+  };
+  MSX.levelFinish = function () {
+    var d = db(), t = d.levelTest || { score: 0 };
+    var sc = t.score || 0;
+    var lvl = sc <= 3 ? 'مبتدئ' : (sc <= 7 ? 'متوسط' : 'متقدم');
+    d.levelResult = { score: sc, level: lvl, at: dkey() };
+    d.levelTest = { on: 0, i: 0, score: 0 };
+    if (lvl === 'مبتدئ') { d.goalPages = 3; }
+    else if (lvl === 'متوسط') { d.goalPages = 5; }
+    else { d.goalPages = 7; }
+    save(d); MSX.render('msx-level');
+    if (window.toast) { try { toast('مستواك: ' + lvl); } catch (e) { } }
+  };
+
+  /* ---------- rescue plan for those behind ---------- */
+  SECTIONS['msx-rescue'] = function (d) {
+    var items = [];
+    (d.exams || []).forEach(function (x) {
+      var dl = daysBetween(dkey(), x.date);
+      if (dl >= 0) items.push({ t: 'امتحان ' + x.subject, dl: dl, kind: 'امتحان' });
+    });
+    (d.hw || []).forEach(function (h) {
+      if (h.done || h.st === 2) return;
+      var dl = h.due ? daysBetween(dkey(), h.due) : 7;
+      items.push({ t: h.title, dl: dl, kind: dl < 0 ? 'متأخر' : 'واجب' });
+    });
+    items.sort(function (a, b) { return a.dl - b.dl; });
+    var late = items.filter(function (x) { return x.dl < 0; });
+    var soon = items.filter(function (x) { return x.dl >= 0; });
+    var span = soon.length ? soon[soon.length - 1].dl : 0;
+    var perDay = soon.length ? Math.max(1, Math.ceil(soon.length / Math.max(1, span || 1))) : 0;
+    var todayList = soon.slice(0, perDay);
+    var rows = items.slice(0, 12).map(function (x) {
+      var col = x.dl < 0 ? '#e0562f' : (x.dl <= 2 ? '#e0a02f' : 'inherit');
+      return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.18)"><div style="flex:1;font-weight:700;font-size:14px">' + esc(x.t) + '</div><div style="font-size:13px;color:' + col + '">' + (x.dl < 0 ? ('متأخر ' + Math.abs(x.dl) + ' يوم') : ('باقي ' + x.dl + ' يوم')) + '</div></div>';
+    }).join('');
+    if (!items.length) {
+      return h1('🛟 خطة الإنقاذ', 'مفيش حاجة متأخرة عليك.') +
+        card('<p style="margin:0 0 12px;opacity:.85;line-height:1.9">ضيف امتحاناتك وواجباتك وأنا أقسّمها عليك يوم بيوم.</p>' + btn('ضيف امتحان', "MSX.go('msx-exdate')") + ' ' + ghost('ضيف واجب', "MSX.go('msx-hw')"));
+    }
+    return h1('🛟 خطة الإنقاذ', 'لو الدنيا بقت وراك، دي أسرع طريقة تلحق: اللي فاضل مقسوم على الأيام.') +
+      card('<div style="display:flex;justify-content:space-between;text-align:center;gap:10px">' +
+        '<div style="flex:1"><div style="font-size:22px;font-weight:800">' + items.length + '</div><div style="font-size:12px;opacity:.75">حاجة فاضلة</div></div>' +
+        '<div style="flex:1"><div style="font-size:22px;font-weight:800;color:#e0562f">' + late.length + '</div><div style="font-size:12px;opacity:.75">متأخرة</div></div>' +
+        '<div style="flex:1"><div style="font-size:22px;font-weight:800">' + perDay + '</div><div style="font-size:12px;opacity:.75">في اليوم</div></div>' +
+        '</div>') +
+      card('<b>ابدأ باللي دلوقتي</b>' + (todayList.length ? todayList.map(function (x) {
+        return '<div style="padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18)">• ' + esc(x.t) + ' <span style="opacity:.7;font-size:12.5px">(' + (x.dl === 0 ? 'النهاردة' : 'باقي ' + x.dl + ' يوم') + ')</span></div>';
+      }).join('') : '<p style="margin:6px 0 0;opacity:.8">كل حاجة في ميعادها 👌</p>')) +
+      card('<b>كل اللي فاضل</b>' + rows) +
+      card('<div style="font-size:13px;opacity:.85;line-height:1.9">قاعدة الإنقاذ: ابدأ بالأقرب والأصعب، وكل حاجة تخلصها علّم عليها. لو حسّيت إنك مش هتلحق، اختار حاجة واحدة وشيل الباقي بدل ما تسيب كله.</div>');
+  };
+
+  /* ---------- mistakes bank ---------- */
+  var BOXES = [1, 3, 7, 14, 30];
+  SECTIONS['msx-mistakes'] = function (d) {
+    d.mistakes = d.mistakes || [];
+    var now = Date.now();
+    var due = d.mistakes.filter(function (x) { return !x.next || x.next <= now; });
+    var rows = d.mistakes.slice().sort(function (a, b) { return (a.next || 0) - (b.next || 0); }).map(function (x) {
+      var dd = x.next ? Math.ceil((x.next - now) / 86400000) : 0;
+      return '<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px;flex:1">' + esc(x.q) + '</b>' +
+        '<button type="button" onclick="MSX.delMistake(\'' + x.id + '\')" style="border:0;background:transparent !important;color:#e0562f !important;font-family:inherit;cursor:pointer;font-size:13px">حذف</button></div>' +
+        (x.why ? '<div style="font-size:12.5px;opacity:.75;margin-top:3px">' + esc(x.why) + '</div>' : '') +
+        '<div style="font-size:12px;opacity:.7;margin-top:4px">' + (x.sub ? esc(x.sub) + ' · ' : '') + 'مراجعة ' + (x.box || 0) + ' · ' + (dd <= 0 ? 'مستنية تراجعها' : ('بعد ' + dd + ' يوم')) + '</div></div>';
+    }).join('');
+    return h1('🧾 بنك الأخطاء', 'كل غلطة بتتسجل هنا وبترجعلك في ميعادها لحد ما تثبت.') +
+      card('<div style="display:flex;justify-content:space-between"><b>مستني مراجعة: ' + due.length + '</b><span style="opacity:.8;font-size:13px">الكل: ' + d.mistakes.length + '</span></div>' +
+        (due.length ? '<div style="margin-top:10px">' + btn('راجع اللي مستني (' + due.length + ')', 'MSX.reviewNext()') + '</div>' : '<div style="margin-top:8px;font-size:13px;opacity:.8">مفيش حاجة مستنية 👌</div>')) +
+      (d.review ? card('<b>مراجعة</b><div style="font-size:15px;font-weight:800;margin:8px 0 12px;line-height:1.9">' + esc(((d.mistakes || []).filter(function (x) { return x.id === d.review.id; })[0] || {}).q || '') + '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + btn('عرفتها ✓', 'MSX.reviewResult(true)') + ghost('لسه غلط', 'MSX.reviewResult(false)') + '</div>') : '') +
+      card('<b>ضيف غلطة</b>' +
+        '<input id="msxMq" placeholder="السؤال أو الغلطة" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:8px 0;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
+        '<input id="msxMs" placeholder="المادة (اختياري)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:0 0 8px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
+        '<input id="msxMw" placeholder="غلطت ليه؟ (اختياري)" style="width:100%;font-family:inherit;padding:10px;border-radius:12px;margin:0 0 10px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit">' +
+        btn('ضيف للبنك', 'MSX.addMistake()')) +
+      (d.mistakes.length ? card('<b>البنك</b>' + rows) : '');
+  };
+  MSX.addMistake = function () {
+    var q = ((document.getElementById('msxMq') || {}).value || '').trim();
+    if (!q) { if (window.toast) { try { toast('اكتب الغلطة الأول'); } catch (e) { } } return; }
+    var d = db();
+    d.mistakes = d.mistakes || [];
+    d.mistakes.push({
+      id: nid2(), q: q,
+      sub: ((document.getElementById('msxMs') || {}).value || '').trim(),
+      why: ((document.getElementById('msxMw') || {}).value || '').trim(),
+      box: 0, ok: 0, at: Date.now(), next: Date.now() + BOXES[0] * 86400000
+    });
+    save(d); MSX.render('msx-mistakes');
+    if (window.toast) { try { toast('اتضافت للبنك'); } catch (e) { } }
+  };
+  MSX.delMistake = function (id) {
+    var d = db(); d.mistakes = (d.mistakes || []).filter(function (x) { return x.id !== id; });
+    save(d); MSX.render('msx-mistakes');
+  };
+  MSX.reviewNext = function () {
+    var d = db(), now = Date.now();
+    d.mistakes = d.mistakes || [];
+    var nx = d.mistakes.filter(function (x) { return !x.next || x.next <= now; })[0];
+    if (!nx) return;
+    d.review = { id: nx.id, at: now };
+    save(d);
+    MSX.render('msx-mistakes');
+    if (window.toast) { try { toast('راجع: ' + nx.q); } catch (e) { } }
+  };
+  MSX.reviewResult = function (ok) {
+    var d = db(), r = d.review;
+    if (!r) return;
+    d.mistakes = d.mistakes || [];
+    d.mistakes.forEach(function (x) {
+      if (x.id !== r.id) return;
+      if (ok) { x.box = Math.min(BOXES.length, (x.box || 0) + 1); x.ok = (x.ok || 0) + 1; }
+      else { x.box = 0; }
+      x.next = Date.now() + BOXES[Math.min(BOXES.length - 1, x.box || 0)] * 86400000;
+    });
+    d.review = null;
+    save(d); MSX.render('msx-mistakes');
+  };
+
+  /* ---------- daily surprise ---------- */
+  var TIPS = [
+    'ذاكر ٢٥ دقيقة وبعدها ٥ دقايق راحة — المخ بيحفظ أحسن على جرعات.',
+    'اكتب اللي فهمته بكلامك من غير ما تبص. اللي مش هتعرف تكتبه، ده اللي محتاج مراجعة.',
+    'ابدأ بأصعب مادة وأنت فايق، وسيب السهل لآخر اليوم.',
+    'راجع امبارح ١٠ دقايق قبل ما تبدأ النهاردة — المراجعة القصيرة بتثبت أكتر من القراءة الطويلة.',
+    'حل امتحان قديم قبل ما تحس إنك جاهز. الامتحان نفسه أقوى مراجعة.',
+    'قسم المادة الكبيرة لأجزاء صغيرة وعلّم على كل جزء تخلصه — الشوفان بيقلل الإحباط.',
+    'نام ٧ ساعات. اللي بيسهر بيخسر أكتر مما بياخد.',
+    'سيب الموبايل في أوضة تانية وقت التركيز. مش هتحتاج قوة إرادة لو مش قدامك.'
+  ];
+  SECTIONS['msx-surprise'] = function (d) {
+    var k = dkey();
+    d.surprise = d.surprise || {};
+    if (d.surprise.day !== k) {
+      var seed = 0;
+      for (var i = 0; i < k.length; i++) seed = (seed * 31 + k.charCodeAt(i)) % 100000;
+      d.surprise = { day: k, tip: TIPS[seed % TIPS.length], n: seed };
+      save(d);
+    }
+    var s = d.surprise, w = weekOf(d);
+    return h1('🎁 مفاجأة اليوم', 'حاجة صغيرة كل يوم — نصيحة، تحدٍّ سريع، أو بونص.' ) +
+      card('<div style="font-size:15px;line-height:2;font-weight:700">' + esc(s.tip) + '</div>') +
+      card('<b>تحدي النهاردة</b><p style="margin:6px 0 0;line-height:1.9;opacity:.88">خلّص ٣ جلسات تركيز النهاردة (٧٥ دقيقة). عملت لحد دلوقتي: <b>' + (d.focus[k] || 0) + '</b> دقيقة.</p>' +
+        '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + btn('ابدأ جلسة ٢٥ د', 'MSX.startFocus(25)') + ghost('وضع التركيز', "MSX.go('msx-focus')") + '</div>') +
+      card('<b>أرقامك الأسبوع ده</b><p style="margin:6px 0 0;line-height:1.9;opacity:.88">' + w.min + ' دقيقة تركيز · ' + w.pages + ' صفحة ورد · ' + statsOf(d).streak + ' يوم متواصل</p>');
+  };
+
+  /* ---------- shareable profile ---------- */
+  function encProfile(o) {
+    var b = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decProfile(t) {
+    try {
+      var b = String(t).replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      return JSON.parse(decodeURIComponent(escape(atob(b))));
+    } catch (e) { return null; }
+  }
+  function profileOf(d) {
+    var s = statsOf(d), sc = scoreOf(d), lv = levelOf(sc);
+    return {
+      n: nameOf(d), lv: lv.n, sc: sc, p: s.pages, m: s.minutes,
+      b: badgeCount(d), st: s.streak, d: dkey(), v: 1
+    };
+  }
+  function profileUrl(d) {
+    var base = location.origin + location.pathname;
+    return base + '#msxp=' + encProfile(profileOf(d));
+  }
+  SECTIONS['msx-share'] = function (d) {
+    var p = profileOf(d), url = profileUrl(d);
+    return h1('🔗 ملف إنجازاتي', 'لينك واحد يفتح صفحة بسيطة فيها مستواك وأرقامك — تقدر تبعته لأي حد.') +
+      card('<div style="text-align:center"><div style="font-size:28px">' + levelOf(p.sc).i + '</div>' +
+        '<div style="font-size:20px;font-weight:900;margin:6px 0">' + esc(p.n) + '</div>' +
+        '<div style="font-size:14px;opacity:.85">مستوى ' + p.lv + ' · ' + p.sc + ' نقطة</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center">' +
+        '<div><div style="font-size:18px;font-weight:800">' + p.p + '</div><div style="font-size:11.5px;opacity:.75">صفحة</div></div>' +
+        '<div><div style="font-size:18px;font-weight:800">' + p.m + '</div><div style="font-size:11.5px;opacity:.75">دقيقة</div></div>' +
+        '<div><div style="font-size:18px;font-weight:800">' + p.b + '</div><div style="font-size:11.5px;opacity:.75">وسام</div></div>' +
+        '</div></div>') +
+      card('<b>اللينك</b><div style="direction:ltr;font-size:11.5px;word-break:break-all;opacity:.8;margin:8px 0;line-height:1.7">' + esc(url) + '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + btn('انسخ اللينك', 'MSX.copyProfile()') + ghost('شوف شكله', 'MSX.previewProfile()') + '</div>' +
+        '<div style="margin-top:10px;font-size:12.5px;opacity:.7">اللينك بيحتوي على أرقامك بس (اسم، مستوى، صفحات، دقايق، أوسمة) — مفيش رقم موبايل ولا إيميل ولا أي بيانات تانية.</div>');
+  };
+  MSX.copyProfile = function () {
+    var d = db(), url = profileUrl(d);
+    try { navigator.clipboard.writeText(url); if (window.toast) toast('اتنسخ اللينك'); }
+    catch (e) { if (window.toast) toast('مقدرناش ننسخ، اختار اللينك بإيدك'); }
+  };
+  MSX.previewProfile = function () { location.hash = '#msxp=' + encProfile(profileOf(db())); };
+  function showPublicProfile() {
+    var m = String(location.hash || '').match(/msxp=([^&]+)/);
+    var ov = document.getElementById('msxPubOv');
+    if (!m) { if (ov) ov.remove(); return; }
+    if (ov) return;
+    var p = decProfile(m[1]);
+    if (!p || !p.n) return;
+    var lv = levelOf(p.sc || 0);
+    ov = document.createElement('div');
+    ov.id = 'msxPubOv';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(8,10,14,.72);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit';
+    ov.innerHTML = '<div style="background:#141821;color:#f2f4f8;border-radius:22px;max-width:420px;width:100%;padding:22px;border:2px solid ' + lv.c + '">' +
+      '<div style="text-align:center"><div style="font-size:30px">' + lv.i + '</div>' +
+      '<div style="font-size:12px;opacity:.7;margin-top:4px">ملف إنجازات — MAHMOUD STUDY</div>' +
+      '<div style="font-size:22px;font-weight:900;margin:8px 0">' + esc(p.n) + '</div>' +
+      '<div style="font-size:14px;opacity:.85">مستوى ' + esc(p.lv) + ' · ' + (p.sc || 0) + ' نقطة</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0 6px">' +
+      '<div><div style="font-size:18px;font-weight:800">' + (p.p || 0) + '</div><div style="font-size:11px;opacity:.7">صفحة</div></div>' +
+      '<div><div style="font-size:18px;font-weight:800">' + (p.m || 0) + '</div><div style="font-size:11px;opacity:.7">دقيقة</div></div>' +
+      '<div><div style="font-size:18px;font-weight:800">' + (p.b || 0) + '</div><div style="font-size:11px;opacity:.7">وسام</div></div>' +
+      '</div><div style="font-size:11.5px;opacity:.6">آخر تحديث: ' + esc(p.d || '') + '</div>' +
+      '<button type="button" onclick="location.hash=\'\';document.getElementById(\'msxPubOv\').remove()" style="margin-top:16px;width:100%;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;font-family:inherit;font-weight:800;background:transparent;color:#f2f4f8;cursor:pointer">اقفل</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+  }
+  setInterval(function () { try { showPublicProfile(); } catch (e) { } }, 1500);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showPublicProfile);
+  else setTimeout(showPublicProfile, 400);
+
   /* ---------- wiring ---------- */
   var PAGES = [
     ['msx-prayers', '🕌 الصلوات', 'مواقيت الصلاة وتسجيلها'],
@@ -1017,7 +1524,15 @@
     ['msx-hw', '📝 تكليفات المدرس', 'تكليف بتاريخ تسليم وحالة'],
     ['msx-partner', '🤝 شريك مذاكرة', 'خطة مشتركة وسجل جلسات'],
     ['msx-words', '🔤 كلماتي', 'بنك كلماتك واختبار'],
-    ['msx-arena', '⚔️ ملحمة الامتحانات', '3 مراحل وتحدي']
+    ['msx-arena', '⚔️ ملحمة الامتحانات', '3 مراحل وتحدي'],
+    ['msx-cert', '🏅 شهادة النخبة', 'مستواك وشهادتك'],
+    ['msx-badges', '🏆 سجل الإنجازات', 'الأوسمة اللي فتحتها'],
+    ['msx-duel', '⚔️ تحدي الأصدقاء', 'سباق أسبوعي مع شريكك'],
+    ['msx-level', '🎚️ امتحان تحديد المستوى', '١٠ أسئلة تحدد مستواك'],
+    ['msx-rescue', '🛟 خطة الإنقاذ', 'اللي فاضل مقسوم على الأيام'],
+    ['msx-mistakes', '🧾 بنك الأخطاء', 'أخطاءك بترجعلك في ميعادها'],
+    ['msx-surprise', '🎁 مفاجأة اليوم', 'حاجة جديدة كل يوم'],
+    ['msx-share', '🔗 ملف إنجازاتي', 'لينك تشاركه مع أي حد']
   ];
   function ensureSections() {
     var main = document.querySelector('main') || document.body;
