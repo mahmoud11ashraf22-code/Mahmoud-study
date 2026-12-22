@@ -14,6 +14,21 @@
  var u = uid();
  if (!u || gateVisible()) { pop.remove(); return; }
  var key = 'ms_bd_seen_' + u, seen = [];
+(function () {
+ function gateVisible() {
+ var g = document.getElementById('authGate');
+ if (!g) return false;
+ var cs = getComputedStyle(g);
+ return cs.display !== 'none' && cs.visibility !== 'hidden' && g.getClientRects().length > 0;
+ }
+ function uid() {
+ try { var a = window.arenaGet && window.arenaGet(); return a && a.uid ? String(a.uid) : ''; } catch (e) { return ''; }
+ }
+ function check(pop) {
+ try {
+ var u = uid();
+ if (!u || gateVisible()) { pop.remove(); return; }
+ var key = 'ms_bd_seen_' + u, seen = [];
  try { seen = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { seen = []; }
  var nm = pop.querySelector('.bdname');
  var names = nm ? nm.textContent.split(' \u2022 ').map(function (s) { return s.trim(); }).filter(Boolean) : [];
@@ -48,7 +63,7 @@
   try {
     if (window.__MSQ_VER) return;
     var s = document.createElement('script');
-    s.src = 'quran.js?v=1';
+    s.src = 'quran-v2.js?v=1';
     s.defer = true;
     s.onerror = function () { };
     (document.head || document.documentElement).appendChild(s);
