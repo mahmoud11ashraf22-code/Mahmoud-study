@@ -445,52 +445,200 @@
         btn('ضيف الامتحان', 'MSX.addExam()'));
   };
 
+  /* ---------- شريك مذاكرة (مزامنة حقيقية) ---------- */
+  var P2 = { room: null, code: null, data: null, err: null, busy: false, timer: null, last: '' };
+  function p2key() { return 'msx1:' + (uid() || 'anon') + '.p2'; }
+  function p2saved() {
+    try { return JSON.parse(localStorage.getItem(p2key()) || 'null') || {}; } catch (e) { return {}; }
+  }
+  function p2save(o) { try { localStorage.setItem(p2key(), JSON.stringify(o || {})); } catch (e) { } }
+  function p2init() {
+    if (P2.room) return;
+    var s = p2saved();
+    P2.room = s.room || null;
+    P2.code = s.code || null;
+  }
+  function sbRpc(fn, body) {
+    return arenaKey().then(function (k) {
+      var tok = arenaToken();
+      var h = { apikey: k, 'Content-Type': 'application/json' };
+      if (tok) h.Authorization = 'Bearer ' + tok;
+      return fetch('https://zxlcseftismsoztaadiw.supabase.co/rest/v1/rpc/' + fn, {
+        method: 'POST', headers: h, body: JSON.stringify(body || {})
+      }).then(function (r) { return r.text(); }).then(function (t) {
+        try { return JSON.parse(t); } catch (e) { return null; }
+      });
+    }).catch(function () { return null; });
+  }
+  function p2load(cb) {
+    p2init();
+    if (!P2.room) { if (cb) cb(); return; }
+    sbRpc('msx_state', { p_room: P2.room }).then(function (st) {
+      if (st && st.room) { P2.data = st; P2.err = null; }
+      else { P2.err = 'gone'; P2.data = null; }
+      if (cb) cb();
+      p2paint();
+    });
+  }
+  function p2paint() {
+    var box = document.getElementById('msxP2live');
+    if (!box) return;
+    var html = p2liveHtml();
+    if (html === P2.last) return;
+    P2.last = html;
+    box.innerHTML = html;
+  }
+  function p2Start() {
+    p2init();
+    p2load();
+    if (P2.timer) return;
+    P2.timer = setInterval(function () {
+      var el = document.getElementById('msx-partner');
+      if (!el || !el.classList.contains('active')) { p2Stop(); return; }
+      p2load();
+    }, 12000);
+  }
+  function p2Stop() { if (P2.timer) { clearInterval(P2.timer); P2.timer = null; } }
+
+  function p2liveHtml() {
+    var d = P2.data;
+    if (!d || !d.room) {
+      if (P2.err === 'gone') return '<div class="card" style="margin-bottom:12px"><b>الغرفة مش موجودة</b><p class="sub" style="margin:6px 0 10px">يمكن الشريك مسحها. اعمل غرفة جديدة أو ادخل بكود تاني.</p>' + ghost('ابدأ من جديد', 'MSX.p2Forget()') + '</div>';
+      return '<div class="card" style="margin-bottom:12px"><p class="sub" style="margin:0">بجيب بيانات الغرفة…</p></div>';
+    }
+    var me = uid();
+    var mem = d.members || [], items = d.items || [], sess = d.sessions || [];
+    var now = Date.now();
+    var membersHtml = mem.map(function (m) {
+      var studying = m.studying_until && new Date(m.studying_until).getTime() > now;
+      var mine = m.uid === me;
+      return '<div class="row" style="align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.16)">' +
+        '<div style="flex:1"><b>' + esc(m.name || 'طالب') + (mine ? ' (أنت)' : '') + '</b>' +
+        '<div style="font-size:12px;opacity:.75">' + (studying ? '🟢 بذاكر دلوقتي' : '⚪ مش في جلسة') + '</div></div>' +
+        (mine ? '' : '<button type="button" onclick="MSX.p2Ping(\'cheer\')" style="border:0 !important;border-radius:12px;padding:8px 12px;font-family:inherit;font-weight:800;cursor:pointer;background:rgba(108,59,219,.14) !important;color:inherit !important">شجّعه 💪</button>') +
+        '</div>';
+    }).join('') || '<p class="sub" style="margin:6px 0 0">لسه مفيش حد تاني في الغرفة. ابعت الكود لشريكك.</p>';
+
+    var doneN = items.filter(function (x) { return x.done; }).length;
+    var itemsHtml = items.length ? items.map(function (x) {
+      return '<div class="row" style="align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.16)">' +
+        '<button type="button" onclick="MSX.p2Toggle(\'' + x.id + '\',' + (x.done ? 'false' : 'true') + ')" style="width:26px;height:26px;border-radius:9px;border:1px solid rgba(127,127,127,.45) !important;background:' + (x.done ? '#0b6b48' : 'transparent') + ' !important;color:#fff !important;font-weight:800;cursor:pointer">' + (x.done ? '✓' : '') + '</button>' +
+        '<div style="flex:1;min-width:0;text-decoration:' + (x.done ? 'line-through' : 'none') + '">' + esc(x.text) +
+        (x.by_name ? '<div style="font-size:11px;opacity:.65">' + esc(x.by_name) + '</div>' : '') + '</div>' +
+        '<button type="button" onclick="MSX.p2Del(\'' + x.id + '\')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:17px;cursor:pointer">×</button></div>';
+    }).join('') : '<p class="sub" style="margin:6px 0 0">مفيش خطوات لسه. ضيف أول خطوة.</p>';
+
+    var weekStart = Date.now() - 7 * 86400000;
+    var totals = {};
+    sess.forEach(function (x) {
+      if (new Date(x.at).getTime() < weekStart) return;
+      var k = x.uid || 'x';
+      totals[k] = (totals[k] || 0) + (parseInt(x.minutes, 10) || 0);
+    });
+    var cmp = mem.map(function (m) {
+      return '<div class="row" style="align-items:center;padding:7px 0"><div style="flex:1">' + esc(m.name || 'طالب') + (m.uid === me ? ' (أنت)' : '') + '</div><b>' + (totals[m.uid] || 0) + ' د</b></div>';
+    }).join('');
+
+    var lastPing = (d.pings || [])[0];
+    var pingHtml = (lastPing && (now - new Date(lastPing.at).getTime()) < 600000 && lastPing.from_name !== (mem.filter(function (m) { return m.uid === me; })[0] || {}).name)
+      ? '<div class="card" style="margin-bottom:12px;border:1px solid rgba(108,59,219,.35)"><b>' + esc(lastPing.from_name || 'شريكك') + ' بيقولك: ' + (lastPing.kind === 'cheer' ? 'كمّل، إنت قريب 💪' : 'يلا نبدأ 🚀') + '</b></div>'
+      : '';
+
+    return pingHtml +
+      '<div class="card" style="margin-bottom:12px"><div class="row" style="align-items:center"><b style="flex:1">' + esc((d.room.title || 'غرفة الشريك')) + '</b><span style="font-size:13px;opacity:.8">كود: <b style="direction:ltr;display:inline-block">' + esc(d.room.code) + '</b></span></div>' +
+      '<div style="margin-top:8px">' + membersHtml + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' + btn('بذاكر دلوقتي (٣٠ د)', "MSX.p2Study(30)") + ghost('سيب الغرفة', 'MSX.p2Forget()') + '</div></div>' +
+      '<div class="card" style="margin-bottom:12px"><div class="row" style="align-items:center"><b style="flex:1">الخطة المشتركة</b><span style="font-size:13px;opacity:.8">' + doneN + ' من ' + items.length + '</span></div>' +
+      '<div style="margin:10px 0 4px">' + bar(items.length ? Math.round(doneN / items.length * 100) : 0) + '</div>' + itemsHtml +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="msxP2t" placeholder="خطوة جديدة…" style="flex:1;min-width:170px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font-family:inherit;box-sizing:border-box">' + btn('ضيف', 'MSX.p2Add()') + '</div></div>' +
+      '<div class="card" style="margin-bottom:12px"><b>جلسات آخر ٧ أيام</b>' + (cmp || '<p class="sub" style="margin:6px 0 0">مفيش جلسات لسه.</p>') +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="msxP2m" type="number" min="5" step="5" placeholder="دقايق" style="width:110px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font-family:inherit;box-sizing:border-box">' + btn('سجّل جلسة', 'MSX.p2Log()') + '</div></div>' +
+      '<div class="card" style="margin-bottom:12px"><b>تشجيع سريع</b><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' + ghost('يلا نبدأ 🚀', "MSX.p2Ping('go')") + ghost('كمّل 💪', "MSX.p2Ping('cheer')") + '</div></div>';
+  }
+
   SECTIONS['msx-partner'] = function (d) {
-    var p = d.partner || {}, steps = p.steps || [], sess = p.sessions || [];
-    var done = steps.filter(function (s) { return s.done; }).length;
-    var total = sess.reduce(function (a, s) { return a + (parseInt(s.min, 10) || 0); }, 0);
-    var last7 = sess.slice(-7).reverse();
+    p2init();
+    var has = !!P2.room;
     var inp = 'style="width:100%;margin:0 0 8px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit"';
+    var setup = has ? '' :
+      card('<b>اعمل غرفة</b><p class="sub" style="margin:6px 0 10px">هتطلعلك غرفة بكود، تبعت الكود لشريكك ويدخل بيه.</p>' +
+        '<input id="msxP2title" placeholder="اسم الغرفة (اختياري، مثال: فيزياء بكرة)" ' + inp + '>' +
+        btn('اعمل غرفة', 'MSX.p2Create()')) +
+      card('<b>عندك كود؟</b>' +
+        '<input id="msxP2code" placeholder="اكتب الكود (٦ حروف)" style="width:100%;margin:8px 0 10px;padding:12px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;box-sizing:border-box;font-family:inherit;text-align:center;letter-spacing:4px;text-transform:uppercase;direction:ltr" maxlength="6">' +
+        btn('ادخل الغرفة', 'MSX.p2Join()'));
+    return h1('🤝 شريك مذاكرة', 'خطة واحدة بينك وبين شريكك، بتتزامن بين الجهازين في نفس اللحظة.') + setup +
+      '<div id="msxP2live">' + p2liveHtml() + '</div>';
+  };
 
-    var head = p.name ? card(
-      '<div class="row" style="align-items:center;gap:10px"><div style="flex:1">' +
-      '<div style="font-size:18px;font-weight:800">' + esc(p.name) + '</div>' +
-      '<div style="font-size:13px;opacity:.8">' + (p.subject ? esc(p.subject) + ' · ' : '') + 'جلسات: ' + sess.length + ' · ' + total + ' دقيقة</div>' +
-      '</div><button type="button" onclick="MSX.clearPartner()" style="border:1px solid rgba(127,127,127,.45) !important;background:transparent !important;color:inherit !important;border-radius:12px;padding:7px 10px;font-family:inherit;font-weight:700;cursor:pointer;font-size:13px">تغيير</button></div>') : '';
-
-    var plan = steps.length ? steps.map(function (s, i) {
-      return '<div class="row" style="align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.18)">' +
-        '<button type="button" onclick="MSX.togglePStep(' + i + ')" style="width:26px;height:26px;border-radius:9px;border:1px solid rgba(127,127,127,.45) !important;background:' + (s.done ? '#0b6b48' : 'transparent') + ' !important;color:#fff !important;font-weight:800;cursor:pointer">' + (s.done ? '✓' : '') + '</button>' +
-        '<div style="flex:1;text-decoration:' + (s.done ? 'line-through' : 'none') + '">' + esc(s.t) + '</div>' +
-        '<button type="button" onclick="MSX.delPStep(' + i + ')" style="border:0 !important;background:transparent !important;color:inherit !important;font-size:17px;cursor:pointer">×</button></div>';
-    }).join('') : '<p style="opacity:.8;margin:6px 0 0">لسه مفيش خطوات. اكتب أول خطوة في الخطة.</p>';
-
-    var sessRows = last7.length ? last7.map(function (s) {
-      return '<div class="row" style="align-items:center;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.15)"><div style="flex:1">' + esc(s.date) + (s.note ? ' · ' + esc(s.note) : '') + '</div><b>' + (parseInt(s.min, 10) || 0) + ' د</b></div>';
-    }).join('') : '<p style="opacity:.8;margin:6px 0 0">مفيش جلسات مسجلة لسه.</p>';
-
-    var share = '';
-    try {
-      var txt = 'خطة مذاكرتنا: ' + (p.name || '') + (p.subject ? ' — ' + p.subject : '') + '\n' +
-        steps.map(function (s, i) { return (i + 1) + ') ' + s.t; }).join('\n');
-      share = '<a href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;border:1px solid rgba(127,127,127,.45) !important;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;color:inherit !important">ابعت الخطة على واتساب</a>';
-    } catch (e) { }
-
-    return h1('🤝 شريك مذاكرة', 'اتفقوا على خطة أسبوع، سجّلوا الجلسات، وشوفوا التزامكم مع بعض.') +
-      head +
-      (p.name ? '' : card('<b>مين شريكك؟</b>' +
-        '<input id="msxPaN" placeholder="اسم شريك المذاكرة" ' + inp + '>' +
-        '<input id="msxPaS" placeholder="المادة اللي بتذاكروها (اختياري)" ' + inp + '>' +
-        btn('حفظ', 'MSX.setPartner()'))) +
-      card('<div class="row" style="align-items:center"><b style="flex:1">خطة الأسبوع</b><span style="font-size:13px;opacity:.8">' + done + ' من ' + steps.length + '</span></div>' +
-        '<div style="margin:10px 0 4px">' + bar(steps.length ? Math.round(done / steps.length * 100) : 0) + '</div>' + plan +
-        '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="msxPsT" placeholder="خطوة جديدة (مثال: نحل امتحان 3 سوا)" style="flex:1;min-width:180px;padding:10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font-family:inherit;box-sizing:border-box">' + btn('ضيف', 'MSX.addPStep()') + '</div>') +
-      card('<b>سجّل جلسة</b>' +
-        '<input id="msxPsm" type="number" min="5" step="5" placeholder="دقايق المذاكرة (مثال: 45)" ' + inp + '>' +
-        '<input id="msxPsn" placeholder="ملاحظة (اختياري)" ' + inp + '>' +
-        btn('سجّل الجلسة', 'MSX.addPSession()')) +
-      card('<b>آخر الجلسات</b>' + sessRows) +
-      (share ? card('<b>شارك الخطة</b><p style="opacity:.8;font-size:13px;margin:6px 0 10px">الخطة بتتحفظ على جهازك، ولو بعتها لشريكك يقدر يقراها ويبدأ من عندها.</p>' + share) : '');
+  MSX.p2Create = function () {
+    var t = ((document.getElementById('msxP2title') || {}).value || '').trim();
+    if (P2.busy) return;
+    P2.busy = true;
+    sbRpc('msx_new_room', { p_title: t }).then(function (code) {
+      P2.busy = false;
+      if (!code || typeof code !== 'string') { if (window.toast) { try { toast('مقدرتش أعمل الغرفة، جرّب تاني'); } catch (e) { } } return; }
+      P2.code = code; P2.room = null;
+      sbRpc('msx_join', { p_code: code }).then(function (rid) {
+        if (!rid) { if (window.toast) { try { toast('الغرفة اتعملت بس الدخول فشل'); } catch (e) { } } return; }
+        P2.room = rid; P2.data = null; P2.last = '';
+        p2save({ room: rid, code: code });
+        p2load(function () { MSX.render('msx-partner'); });
+      });
+    });
+  };
+  MSX.p2Join = function () {
+    var c = ((document.getElementById('msxP2code') || {}).value || '').trim();
+    if (!c) { if (window.toast) { try { toast('اكتب الكود'); } catch (e) { } } return; }
+    if (P2.busy) return;
+    P2.busy = true;
+    sbRpc('msx_join', { p_code: c }).then(function (rid) {
+      P2.busy = false;
+      if (!rid) { if (window.toast) { try { toast('الكود غلط أو الغرفة اتشالت'); } catch (e) { } } return; }
+      P2.room = rid; P2.code = c.toUpperCase(); P2.data = null; P2.last = '';
+      p2save({ room: rid, code: P2.code });
+      p2load(function () { MSX.render('msx-partner'); });
+    });
+  };
+  MSX.p2Forget = function () {
+    P2.room = null; P2.code = null; P2.data = null; P2.last = ''; P2.err = null;
+    p2save({});
+    p2Stop();
+    MSX.render('msx-partner');
+  };
+  MSX.p2Add = function () {
+    var v = ((document.getElementById('msxP2t') || {}).value || '').trim();
+    if (!v || !P2.room) return;
+    var name = '';
+    try { name = (P2.data && P2.data.members || []).filter(function (m) { return m.uid === uid(); })[0].name || ''; } catch (e) { }
+    sbRpc('msx_add_item', { p_room: P2.room, p_text: v }).then(function () { p2load(); });
+  };
+  MSX.p2Toggle = function (id, done) {
+    if (!P2.room) return;
+    sbRpc('msx_toggle_item', { p_id: id, p_done: !!done }).then(function () { p2load(); });
+  };
+  MSX.p2Del = function (id) {
+    if (!P2.room) return;
+    sbRpc('msx_del_item', { p_id: id }).then(function () { p2load(); });
+  };
+  MSX.p2Log = function () {
+    var m = parseInt(((document.getElementById('msxP2m') || {}).value || ''), 10);
+    if (!m || m < 1 || !P2.room) { if (window.toast) { try { toast('اكتب عدد الدقايق'); } catch (e) { } } return; }
+    sbRpc('msx_log_session', { p_room: P2.room, p_minutes: m }).then(function () {
+      if (window.toast) { try { toast('اتسجلت ' + m + ' دقيقة'); } catch (e) { } }
+      p2load();
+    });
+  };
+  MSX.p2Study = function (min) {
+    if (!P2.room) return;
+    sbRpc('msx_set_studying', { p_room: P2.room, p_minutes: min }).then(function () {
+      if (window.toggleFocus) { try { toggleFocus(); } catch (e) { } }
+      p2load();
+    });
+  };
+  MSX.p2Ping = function (kind) {
+    if (!P2.room) return;
+    sbRpc('msx_ping', { p_room: P2.room, p_kind: kind }).then(function () { p2load(); });
   };
 
   var ARENA = { exams: null, err: null, loading: false, open: {} };
@@ -595,6 +743,7 @@
     var el = document.getElementById(id);
     if (!el || !SECTIONS[id]) return;
     paint(el, id);
+    if (id === 'msx-partner') { try { p2Start(); } catch (e) { } } else { try { p2Stop(); } catch (e) { } }
   };
   MSX.__render = function (id, el) { if (SECTIONS[id] && el) paint(el, id); };
   MSX.togglePrayer = function (p) {
