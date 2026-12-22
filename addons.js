@@ -1511,6 +1511,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showPublicProfile);
   else setTimeout(showPublicProfile, 400);
 
+  /* ---------- phone-only note: never show email wording to students ---------- */
+  function phoneNote() {
+    var els = document.querySelectorAll('.gate-note');
+    for (var i = 0; i < els.length; i++) {
+      var t = els[i].textContent || '';
+      if (t.indexOf('\u0628\u0631\u064a\u062f') >= 0) {
+        els[i].textContent = '\u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0628\u0633 \u2014 \u0645\u0646 \u063a\u064a\u0631 \u0631\u0633\u0627\u0626\u0644 SMS. \u0627\u0633\u062a\u062e\u062f\u0645 \u0646\u0641\u0633 \u0627\u0644\u0631\u0642\u0645 \u0648\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0641\u064a \u0643\u0644 \u0645\u0631\u0629.';
+      }
+    }
+  }
+  setInterval(function () { try { phoneNote(); } catch (e) { } }, 2000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', phoneNote);
+  else setTimeout(phoneNote, 300);
+
   /* ---------- wiring ---------- */
   var PAGES = [
     ['msx-prayers', '🕌 الصلوات', 'مواقيت الصلاة وتسجيلها'],
