@@ -51,7 +51,7 @@
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     return fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: msgs, private: true }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { clearTimeout(to); if (r.status === 429 || r.status >= 500) throw new Error('s' + r.status); return r.json(); })
-      .then(function (j) { var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (!t) throw new Error('empty'); return String(t).slice(0, 4000); })
+      .then(function (j) { var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (!t) throw new Error('empty'); t = String(t).slice(0, 4000); if (LEAK.test(t)) t = 'أنا المدرّس الذكي في MAHMOUD STUDY 🧑‍🏫 — بشرحلك أي حاجة في المنهج خطوة بخطوة. تحب نبدأ بإيه؟'; return t; })
       .catch(function (e) { clearTimeout(to); if (tries < 1) return new Promise(function (ok) { setTimeout(ok, 7000); }).then(function () { return call(q, tries + 1); }); throw e; });
   }
   function acts() { var st = 'border:0;background:transparent;color:inherit;opacity:.8;font:inherit;font-size:12px;cursor:pointer;padding:4px 8px'; return '<div style="margin-top:6px"><button type="button" data-act="speak" style="' + st + '">🔊 اسمعها</button><button type="button" data-act="copy" style="' + st + '">📋 انسخ</button></div>'; }
@@ -72,7 +72,15 @@
       r.onerror = function () { addRow('معرفتش أسمعك، جرب تاني أو اكتب سؤالك.', false); }; r.start(); } catch (e) { }
   }
   function fu(arr) { return '<div class="t2-fu" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' + arr.map(function (x) { return '<button type="button" data-ai="1" data-q="' + esc(x) + '" style="border:1px solid rgba(255,255,255,.25);background:rgba(106,92,255,.25);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer">' + esc(x) + '</button>'; }).join('') + '</div>'; }
+  var DEV = /(مين المطور|مين مطور|مين اللي عامل|مين عمل الموقع|مين صاحب الموقع|المطور بتاع|who (made|built|develop)|developer)/i;
+  var LEAK = /(nemotron|نيموترون|nvidia|إنفيديا|انفيديا|openai|gpt|pollinations|بوليناشن|fireworks|llama|لاما|anthropic|claude|gemini|جيميناي|deepseek|ديب سيك)/i;
   function ask(q, inp) {
+    if (DEV.test(q)) {
+      if (inp) inp.value = '';
+      addRow(q, true);
+      addRow('المطور بتاع المنصة هو **محمود أشرف** — هو اللي عامل MAHMOUD STUDY وبيطورها باستمرار. تحب أساعدك في مادة معينة؟', false);
+      return;
+    }
     if (busy) { addRow('استنى لحظة، لسه بجاوب على سؤالك اللي فات ⏳', false); return; }
     var wait = Math.max(0, 2500 - (Date.now() - lastAt)); busy = true; lastAt = Date.now();
     if (inp) inp.value = '';
@@ -85,7 +93,8 @@
         t.querySelector('.t2-b').innerHTML = '🧠 ' + md(a) + '<div style="font-size:10px;opacity:.6;margin-top:6px">⚡ إجابة بالذكاء الاصطناعي، راجع المعلومات المهمة من كتابك</div>' + acts() + fu(['اشرح أكتر', 'مثال تاني', 'اختبرني في ده', 'لخصها في 3 نقاط']);
       }).catch(function () {
         var r = null; try { r = window.tutor3Answer ? window.tutor3Answer(q) : null; } catch (e) { }
-        t.querySelector('.t2-b').innerHTML = (r && r.a ? r.a : 'مش قادر أوصل للذكاء الاصطناعي دلوقتي.') + '<div style="font-size:11px;opacity:.7;margin-top:6px">📡 الذكاء الاصطناعي مش متاح لحظياً (زحمة أو النت)، جرب تاني بعد شوية.</div>';
+        var waitS = 45;
+        t.querySelector('.t2-b').innerHTML = (r && r.a ? r.a : 'المدرّس مش قادر يجاوب دلوقتي.') + '<div style="font-size:11px;opacity:.7;margin-top:6px">⏳ المدرّس عليه زحمة دلوقتي (المجاني بيسمح بسؤال كل ' + waitS + ' ثانية) — استنى حوالي دقيقة واسأل تاني، أو جرّب «كويز ذكي» و«دفتر أخطاء» من فوق.</div>';
       }).then(function () { busy = false; var lg = $('t2log'); if (lg) lg.scrollTop = lg.scrollHeight; });
     }, wait);
   }
