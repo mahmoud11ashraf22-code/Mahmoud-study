@@ -46,13 +46,52 @@
       return out ? '\nمعلومة عن الطالب (استخدمها لو مفيدة للنصيحة بس): ' + out : '';
     } catch (e) { return ''; }
   }
+  var WORKER = 'https://mahmoud-study-ai.mahmoud11ashraf2.workers.dev/ask';
+  function tok() {
+    try { var s = JSON.parse(localStorage.getItem('ms_sess') || 'null'); return (s && s.a) ? String(s.a) : ''; } catch (e) { return ''; }
+  }
+  function stageOf() {
+    try {
+      var d = window.loadDB && window.loadDB(); if (!d) return '';
+      var p = (d.profile || {});
+      return String(p.grade || p.year || p.stage || '');
+    } catch (e) { return ''; }
+  }
+  function callWorker(q) {
+    var t = tok();
+    if (!WORKER || !t) return Promise.reject({ code: 'NOWORKER' });
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    return fetch(WORKER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+      body: JSON.stringify({ question: q, stage: stageOf(), history: hist.slice(-6) }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(to);
+      if (r.status === 403) return r.json().catch(function () { return {}; }).then(function (j) { throw { code: 'BANNED', msg: j && j.message }; });
+      if (!r.ok) throw { code: 'W' + r.status };
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.answer) throw { code: 'EMPTY' };
+      var a = String(j.answer);
+      if (LEAK.test(a)) a = 'أنا المدرّس الذكي في MAHMOUD STUDY 🧑‍🏫 — بشرحلك أي حاجة في المنهج خطوة بخطوة. تحب نبدأ بإيه؟';
+      return a;
+    }).catch(function (e) { clearTimeout(to); throw (e && e.code ? e : { code: 'NET' }); });
+  }
   function call(q, tries) {
+    return callWorker(q).catch(function (e) {
+      if (e && e.code === 'BANNED') throw e;
+      return callPoll(q, tries);
+    });
+  }
+  function callPoll(q, tries) {
     var msgs = [{ role: 'system', content: SYS + ctx() }].concat(hist.slice(-6), [{ role: 'user', content: q }]);
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     return fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'openai', messages: msgs, private: true }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { clearTimeout(to); if (r.status === 429 || r.status >= 500) throw new Error('s' + r.status); return r.json(); })
       .then(function (j) { var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (!t) throw new Error('empty'); t = String(t).slice(0, 4000); if (LEAK.test(t)) t = 'أنا المدرّس الذكي في MAHMOUD STUDY 🧑‍🏫 — بشرحلك أي حاجة في المنهج خطوة بخطوة. تحب نبدأ بإيه؟'; return t; })
-      .catch(function (e) { clearTimeout(to); if (tries < 1) return new Promise(function (ok) { setTimeout(ok, 7000); }).then(function () { return call(q, tries + 1); }); throw e; });
+      .catch(function (e) { clearTimeout(to); if (tries < 1) return new Promise(function (ok) { setTimeout(ok, 7000); }).then(function () { return callPoll(q, tries + 1); }); throw e; });
   }
   function acts() { var st = 'border:0;background:transparent;color:inherit;opacity:.8;font:inherit;font-size:12px;cursor:pointer;padding:4px 8px'; return '<div style="margin-top:6px"><button type="button" data-act="speak" style="' + st + '">🔊 اسمعها</button><button type="button" data-act="copy" style="' + st + '">📋 انسخ</button></div>'; }
   function speak(txt, btn) {
@@ -91,7 +130,11 @@
         hist.push({ role: 'user', content: q }, { role: 'assistant', content: a.slice(0, 900) }); try { localStorage.setItem('ai_hist', JSON.stringify(hist.slice(-8))); } catch (e) { }
         t.setAttribute('data-raw', a);
         t.querySelector('.t2-b').innerHTML = '🧠 ' + md(a) + '<div style="font-size:10px;opacity:.6;margin-top:6px">⚡ إجابة بالذكاء الاصطناعي، راجع المعلومات المهمة من كتابك</div>' + acts() + fu(['اشرح أكتر', 'مثال تاني', 'اختبرني في ده', 'لخصها في 3 نقاط']);
-      }).catch(function () {
+      }).catch(function (er) {
+        if (er && er.code === 'BANNED') {
+          t.querySelector('.t2-b').innerHTML = '🚫 حسابك محظور من المنصة، فالمدرّس الذكي مش متاح. كلّم إدارة المنصة لو ده حصل بالغلط.';
+          return;
+        }
         var r = null; try { r = window.tutor3Answer ? window.tutor3Answer(q) : null; } catch (e) { }
         var waitS = 45;
         t.querySelector('.t2-b').innerHTML = (r && r.a ? r.a : 'المدرّس مش قادر يجاوب دلوقتي.') + '<div style="font-size:11px;opacity:.7;margin-top:6px">⏳ المدرّس عليه زحمة دلوقتي (المجاني بيسمح بسؤال كل ' + waitS + ' ثانية) — استنى حوالي دقيقة واسأل تاني، أو جرّب «كويز ذكي» و«دفتر أخطاء» من فوق.</div>';
