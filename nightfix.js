@@ -526,7 +526,29 @@
   function close(){ var ov = document.getElementById('msxTeamsOv'); if (ov) ov.classList.remove('on'); }
   function box(){ return document.getElementById('msxTeams'); }
 
-  function render(html){ box().innerHTML = html; }
+  function imp(el, prop, val){ if (el) el.style.setProperty(prop, val, 'important'); }
+  function paint(){
+    var b = box(); if (!b) return;
+    imp(b,'background','#15183a'); imp(b,'color','#f3f2ff'); imp(b,'border','1px solid #2e3470');
+    imp(b,'border-radius','22px 22px 0 0'); imp(b,'padding','16px 16px 26px'); imp(b,'direction','rtl');
+    Array.prototype.forEach.call(b.querySelectorAll('button'), function(x){
+      if (x.classList.contains('go')) { imp(x,'background','#2ee6a6'); imp(x,'color','#06251c'); }
+      else if (x.classList.contains('gh')) { imp(x,'background','#1c2050'); imp(x,'color','#dfe3ff'); imp(x,'border','1px solid #2e3470'); }
+      else { imp(x,'background','transparent'); imp(x,'color','#aeb4dc'); }
+      imp(x,'border-radius','12px'); imp(x,'padding','11px 14px'); imp(x,'font-weight','800');
+    });
+    Array.prototype.forEach.call(b.querySelectorAll('.card'), function(x){
+      imp(x,'background','#12152f'); imp(x,'border','1px solid #2e3470'); imp(x,'border-radius','16px'); imp(x,'padding','12px'); imp(x,'margin-top','10px');
+    });
+    Array.prototype.forEach.call(b.querySelectorAll('input'), function(x){
+      imp(x,'background','#0f1230'); imp(x,'border','1px solid #2e3470'); imp(x,'color','#f3f2ff'); imp(x,'border-radius','12px'); imp(x,'padding','11px 12px');
+    });
+    Array.prototype.forEach.call(b.querySelectorAll('.sub'), function(x){ imp(x,'color','#aeb4dc'); });
+    Array.prototype.forEach.call(b.querySelectorAll('.code'), function(x){ imp(x,'color','#2ee6a6'); });
+    Array.prototype.forEach.call(b.querySelectorAll('.bar'), function(x){ imp(x,'background','#0f1230'); imp(x,'height','9px'); imp(x,'border-radius','99px'); });
+    Array.prototype.forEach.call(b.querySelectorAll('.bar>i'), function(x){ imp(x,'background','#2ee6a6'); imp(x,'display','block'); imp(x,'height','100%'); });
+  }
+  function render(html){ box().innerHTML = html; paint(); }
 
   function load(){
     var u = me();
