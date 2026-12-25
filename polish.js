@@ -1105,6 +1105,7 @@
     function poll() {
       if (done) return;
       tries++;
+      neutralize(root);   /* كل لفة: امسح أي درجة محسوبة في المتصفح لحد ما الصف يوصل */
       fetchRows(ex, uid, function (rows) {
         if (done) return;
         var maxRow = null, maxMs = -1;
