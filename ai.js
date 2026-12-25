@@ -340,6 +340,7 @@
     ['.msx-strip > div:nth-child(1)', { background: 'transparent' }],
     ['.msx-strip > div:nth-child(2)', { background: 'transparent' }],
     ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }],
+    ['.msx-strip > div:nth-child(2) *', { color: '#12332d' }],
     ['nav.tabs', { background: 'rgba(255,255,255,.96)', 'border-top': '1px solid rgba(20,150,130,.18)', 'box-shadow': '0 -6px 18px rgba(20,40,36,.10)' }],
     ['.modebtn', { background: '#ffffff', color: '#0d3a33', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 4px 12px rgba(20,40,36,.10)' }]
   ];
