@@ -1,7 +1,0 @@
-/*
-  X-Frame-Options: SAMEORIGIN
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Permissions-Policy: geolocation=(self), camera=(), microphone=(self), payment=()
-  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://api.qrserver.com https://zxlcseftismsoztaadiw.supabase.co https://mahmoud11ashraf22-code.github.io; media-src 'self' data: blob: https://cdn.islamic.network https://api.alquran.cloud; connect-src 'self' https://zxlcseftismsoztaadiw.supabase.co wss://zxlcseftismsoztaadiw.supabase.co https://text.pollinations.ai https://mahmoud-study-ai.mahmoud11ashraf2.workers.dev https://ipapi.co https://api.alquran.cloud https://api.quran.com https://cdn.islamic.network https://fonts.googleapis.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://mahmoud11ashraf22-code.github.io; worker-src 'self' blob:; manifest-src 'self'
