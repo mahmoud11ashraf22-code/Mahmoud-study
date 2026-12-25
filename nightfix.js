@@ -166,8 +166,8 @@
   if (window.__msxFsk) return; window.__msxFsk = 1;
   var CSS = `
 #forum.page{padding-bottom:96px!important}
-#forum h1{font-size:clamp(22px,4.6vw,30px)!important;line-height:1.25!important;margin:18px 4px 6px!important;font-weight:900!important}
-#forum p.sub{color:var(--v-mut,#aeb4dc)!important;font-size:14px!important;margin:0 4px 14px!important;line-height:1.7!important}
+#forum h1{font-size:clamp(21px,4.2vw,27px)!important;line-height:1.2!important;margin:10px 4px 4px!important;font-weight:900!important}
+#forum p.sub{color:var(--v-mut,#aeb4dc)!important;font-size:13.5px!important;margin:0 4px 10px!important;line-height:1.6!important}
 #forum .card.chat-card{border-radius:20px!important;border:1px solid var(--v-line,#2e3470)!important;background:var(--v-card,#15183a)!important;overflow:hidden!important;box-shadow:none!important}
 #forum .chat-top{display:flex!important;align-items:center!important;gap:10px!important;padding:13px 14px!important;
   border-bottom:1px solid var(--v-line,#2e3470)!important;background:linear-gradient(180deg,#1a1e46,#15183a)!important}
@@ -188,7 +188,7 @@
 #forum .fx-search{width:100%!important;background:#0f1230!important;border:1px solid var(--v-line,#2e3470)!important;
   border-radius:14px!important;color:var(--v-text,#f3f2ff)!important;padding:11px 14px!important;font-size:14px!important;outline:none!important}
 #forum .chat-messages{padding:14px!important;display:flex!important;flex-direction:column!important;gap:12px!important;
-  max-height:calc(100vh - 450px)!important;min-height:200px!important;overflow:auto!important;background:transparent!important}
+  max-height:calc(100vh - 500px)!important;min-height:180px!important;overflow:auto!important;background:transparent!important}
 #forum .fx-day{display:flex!important;justify-content:center!important;margin:4px 0 2px!important}
 #forum .fx-day span{background:#10132c!important;border:1px solid var(--v-line,#2e3470)!important;color:var(--v-mut,#aeb4dc)!important;
   border-radius:999px!important;padding:4px 12px!important;font-size:11.5px!important;font-weight:700!important}
@@ -224,7 +224,7 @@
 #forum .fx-replybar button{background:transparent!important;border:0!important;color:var(--v-mut,#aeb4dc)!important;
   font-size:14px!important;padding:2px 6px!important;border-radius:8px!important}
 @media (max-width:560px){
-  #forum .chat-messages{max-height:calc(100vh - 430px)!important;min-height:200px!important;padding:12px!important}
+  #forum .chat-messages{max-height:calc(100vh - 480px)!important;min-height:170px!important;padding:12px!important}
   #forum .chat-message{max-width:96%!important}
   #forum .chat-top{padding:11px 12px!important}
   #forum .chat-compose{padding:10px 12px!important}
