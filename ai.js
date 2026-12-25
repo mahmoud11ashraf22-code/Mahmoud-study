@@ -239,3 +239,78 @@
   var sig = '';
   setInterval(render, 2500); setTimeout(render, 900);
 })();
+
+/* ---------- login gate skin (variant A: dark + turquoise, lamp + mascot) ----------
+   شكل بس: مفيش أي لمس لمنطق الدخول أو الحقول أو الاستعلامات. */
+(function () {
+  'use strict';
+  var CSS = ''
+    + '#authGate{background:radial-gradient(120% 90% at 50% -10%,#0e1a1c 0%,#080c10 45%,#04060a 100%) !important;overflow:hidden}'
+    + '#authGate:before{content:"";position:absolute;top:0;left:50%;width:2px;height:12%;transform:translateX(-50%);background:linear-gradient(#1d2429,#2b343b);z-index:0}'
+    + '#authGate:after{content:"";position:absolute;top:11%;left:50%;width:240px;height:420px;transform:translateX(-50%);'
+    + 'background:radial-gradient(60% 45% at 50% 0%,rgba(46,230,200,.30),rgba(46,230,200,.06) 55%,transparent 72%);'
+    + 'clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:0;animation:msxCone 1.6s .35s forwards;pointer-events:none;z-index:0}'
+    + '@keyframes msxCone{to{opacity:1}}'
+    + '#authGate .auth-gate-card{position:relative;z-index:2;background:linear-gradient(160deg,rgba(20,26,31,.97),rgba(11,15,19,.99)) !important;'
+    + 'border:1px solid rgba(126,247,224,.18) !important;border-radius:28px !important;box-shadow:0 30px 70px rgba(0,0,0,.65) !important;'
+    + 'color:#e9eef2 !important;animation:msxCardIn .7s .1s both}'
+    + '@keyframes msxCardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'
+    + '#authGate .auth-gate-card h1{color:#f3fbf9 !important;letter-spacing:.4px}'
+    + '#authGate .gate-sub{color:#8ea3a8 !important}'
+    + '#authGate .auth-gate-card label{color:#9fb3b8 !important;font-size:12px !important}'
+    + '#authGate .auth-gate-card input{background:rgba(8,12,14,.92) !important;border:1px solid rgba(126,247,224,.22) !important;'
+    + 'border-radius:14px !important;color:#eaf6f4 !important;padding:12px 14px !important;font-family:inherit !important}'
+    + '#authGate .auth-gate-card input:focus{border-color:rgba(126,247,224,.6) !important;box-shadow:0 0 0 4px rgba(46,230,200,.12) !important;outline:0 !important}'
+    + '#authSubmit{background:linear-gradient(135deg,rgba(46,230,200,.22),rgba(46,230,200,.08)) !important;'
+    + 'border:1px solid rgba(126,247,224,.65) !important;color:#c9fff5 !important;border-radius:15px !important;'
+    + 'box-shadow:0 0 18px rgba(46,230,200,.25) !important;position:relative;overflow:hidden}'
+    + '#authSubmit:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;'
+    + 'background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:msxShine 3.4s 1.9s infinite}'
+    + '@keyframes msxShine{0%{left:-60%}55%{left:130%}100%{left:130%}}'
+    + '#authGate .gate-tabs .btn{background:rgba(255,255,255,.03) !important;border:1px solid rgba(126,247,224,.16) !important;color:#9fb3b8 !important}'
+    + '#authGate .gate-tabs .btn.active{background:rgba(46,230,200,.16) !important;border-color:rgba(126,247,224,.5) !important;color:#c9fff5 !important}'
+    + '#authGate .btn.ghost{background:transparent !important;border:1px solid rgba(126,247,224,.18) !important;color:#9fb3b8 !important}'
+    + '#authGate .gate-note,#authGate .gate-dev,#authGate .gate-status{color:#6f8388 !important}'
+    + '#authGate .gate-status{background:rgba(46,230,200,.05) !important;border-color:rgba(126,247,224,.12) !important}'
+    + '#authGate .divider{background:rgba(126,247,224,.12) !important}'
+    + '#authGate .sz-chips span{background:rgba(46,230,200,.10) !important;color:#9ff5e5 !important;border:1px solid rgba(126,247,224,.2) !important}'
+    + '#authGate .sz-feats div{color:#9fb3b8 !important}'
+    + '#authGate .sz-feats b{color:#7ef7e0 !important}'
+    + '#msxGateBot{position:absolute;z-index:1;top:50%;left:50%;margin-top:-30px;'
+    + 'transform:translate(-50%,-50%) translateX(-310px);display:flex;flex-direction:column;align-items:center;'
+    + 'opacity:0;animation:msxBotIn .7s .75s forwards;pointer-events:none}'
+    + '@keyframes msxBotIn{to{opacity:1}}'
+    + '#msxGateBot .head{position:relative;width:104px;height:88px;border-radius:26px;'
+    + 'background:linear-gradient(180deg,#1b2a2e,#121a1e);border:1px solid rgba(126,247,224,.3);'
+    + 'box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(46,230,200,.18) inset}'
+    + '#msxGateBot .head:before{content:"";position:absolute;top:32px;left:0;right:0;height:16px;'
+    + 'background:radial-gradient(circle 8px at 34% 50%,#8dffe9 98%,transparent 100%),radial-gradient(circle 8px at 66% 50%,#8dffe9 98%,transparent 100%);'
+    + 'filter:drop-shadow(0 0 10px rgba(141,255,233,.9))}'
+    + '#msxGateBot .head:after{content:"";position:absolute;top:-14px;left:50%;width:2px;height:12px;background:#2b3a3f;transform:translateX(-50%)}'
+    + '#msxGateBot .body{position:relative;width:76px;height:34px;border-radius:0 0 16px 16px;margin-top:-4px;'
+    + 'background:linear-gradient(180deg,#1c2a2e,#0e1417);border:1px solid rgba(126,247,224,.28);border-top:0}'
+    + '#msxGateBot .body:after{content:"";position:absolute;left:50%;top:9px;width:10px;height:10px;border-radius:50%;'
+    + 'background:#7ef7e0;box-shadow:0 0 12px 3px rgba(126,247,224,.65);transform:translateX(-50%)}'
+    + '#msxGateBot small{margin-top:8px;font-size:10.5px;letter-spacing:.5px;color:#7ef7e0;opacity:.85;font-family:inherit}'
+    + '@media (max-width:820px){#msxGateBot{top:10px;margin-top:0;transform:translateX(-50%)}'
+    + '#msxGateBot .head{width:82px;height:70px;border-radius:22px}#msxGateBot .head:before{top:26px}'
+    + '#msxGateBot .body{width:62px;height:28px}#authGate:after{top:7%;height:280px;width:180px}}'
+    + '@media (max-width:820px){#authGate .auth-gate-card{border-radius:24px !important}}';
+  function apply() {
+    if (!document.getElementById('authGate')) return;
+    if (!document.getElementById('msxGateSkin')) {
+      var st = document.createElement('style'); st.id = 'msxGateSkin'; st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    if (!document.getElementById('msxGateBot')) {
+      var b = document.createElement('div');
+      b.id = 'msxGateBot';
+      b.innerHTML = '<div class="head"></div><div class="body"></div><small>ZAKER SA7</small>';
+      var g = document.getElementById('authGate');
+      if (g) g.appendChild(b);
+    }
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  setInterval(apply, 1500);
+})();
