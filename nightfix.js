@@ -1006,8 +1006,8 @@
     if (!ex) {
       var anchor = more.querySelector('[data-msteams]') || more.querySelector('[data-mstools]');
       if (!anchor) {
-        var list = more.querySelectorAll('.ar-entry');
-        for (var i=0;i<list.length;i++) { if (/الصلوات/.test(list[i].textContent||'')) { anchor = list[i]; break; } }
+        var items = more.querySelectorAll('.ar-entry');
+        for (var i=0;i<items.length;i++) { if (/الصلوات/.test(items[i].textContent||'')) { anchor = items[i]; break; } }
       }
       if (!anchor || !anchor.parentNode) return false;
       var d = document.createElement('div');
