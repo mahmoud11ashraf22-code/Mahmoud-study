@@ -243,3 +243,35 @@
   inject();
   setInterval(inject, 1500);
 })();
+
+/* ===== physics exams 11-13 added to the exam catalog (2027) ===== */
+(function(){
+  if (window.__msPhyCards) return; window.__msPhyCards = 1;
+  var CARDS = [
+    {href:'phy11-oscillations-waves-2027.html', title:'⚛️ امتحان الفيزياء (11) — الحركة الاهتزازية والموجات', note:'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.'},
+    {href:'phy12-gases-heat-electrostatics-2027.html', title:'⚛️ امتحان الفيزياء (12) — الغازات والحرارة والكهرباء الساكنة', note:'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.'},
+    {href:'phy13-current-magnetism-quantum-2027.html', title:'⚛️ امتحان الفيزياء (13) — التيار والمغناطيسية والطبيعة الكمية', note:'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.'}
+  ];
+  function add(){
+    var anchor = document.querySelector('a[href="physics-2027.html"]');
+    if (!anchor) return false;
+    var card = anchor.closest ? anchor.closest('.card') : null;
+    if (!card || !card.parentNode) return false;
+    for (var i = 0; i < CARDS.length; i++) {
+      var c = CARDS[i];
+      if (document.querySelector('a[href="' + c.href + '"]')) continue;
+      var d = document.createElement('div');
+      d.className = 'card';
+      d.setAttribute('data-msphy', '1');
+      d.style.borderColor = '#1f6b43';
+      d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
+        '<p class="smallnote">' + c.note + '</p>' +
+        '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
+      card.parentNode.insertBefore(d, card);
+    }
+    return true;
+  }
+  if (!add()) {
+    var n = 0, t = setInterval(function(){ if (add() || ++n > 40) clearInterval(t); }, 500);
+  }
+})();
