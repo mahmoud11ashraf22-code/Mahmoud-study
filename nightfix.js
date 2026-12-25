@@ -695,3 +695,38 @@
   }
   if (!addEntry()) { var t = setInterval(function(){ if (addEntry() || ++tries > 120) clearInterval(t); }, 500); }
 })();
+
+
+
+/* ===== Arabic reading exams 20-22 added to the exam catalog (2027) ===== */
+(function(){
+  if (window.__msArCards) return; window.__msArCards = 1;
+  var CARDS = [
+    {href:'ar20-reading-units1-2-2027.html', title:'📖 امتحان العربي (20): قراءة وتحليل — الوحدة الأولى والثانية'},
+    {href:'ar21-reading-units3-4-2027.html', title:'📖 امتحان العربي (21): قراءة وتحليل — الوحدة الثالثة والرابعة'},
+    {href:'ar22-reading-units5-6-2027.html', title:'📖 امتحان العربي (22): قراءة وتحليل — الوحدة الخامسة والسادسة'}
+  ];
+  var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
+  function add(){
+    var anchor = document.querySelector('a[href="ar4-review-2027.html"]');
+    if (!anchor) return false;
+    var card = anchor.closest ? anchor.closest('.card') : null;
+    if (!card || !card.parentNode) return false;
+    var prev = card;
+    for (var i = 0; i < CARDS.length; i++) {
+      var c = CARDS[i];
+      if (document.querySelector('a[href="' + c.href + '"]')) continue;
+      var d = document.createElement('div');
+      d.className = 'card';
+      d.setAttribute('data-msar', '1');
+      d.style.borderColor = '#1f6b43';
+      d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
+        '<p class="smallnote">' + NOTE + '</p>' +
+        '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
+      prev.parentNode.insertBefore(d, prev.nextSibling);
+      prev = d;
+    }
+    return true;
+  }
+  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
+})();
