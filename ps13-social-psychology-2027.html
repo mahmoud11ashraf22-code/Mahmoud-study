@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان علم النفس (13): الوحدة السادسة — نحن والمجتمع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان علم النفس (13): الوحدة السادسة — نحن والمجتمع (علم النفس الاجتماعي)</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة السادسة: السلوك الاجتماعي وفهم الآخرين، التأثير الاجتماعي والإقناع الرقمي، الهوية والانتماء، السلوك الرقمي وتحدياته</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "مكونات الاتجاه النفسي نحو شخص أو فكرة هي ____.", "opts": ["الحسي والحركي واللغوي", "المعرفي والوجداني والسلوكي", "الوراثي والبيئي", "الشعوري واللاواعي"], "a": 1, "e": "الاتجاه يتكون من مكوّن معرفي (ما تعرفه وتعتقده)، ووجداني (ما تشعر به)، وسلوكي (ما تفعله). المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الأول (ص ⁦95)⁩.", "n": 1}, {"type": "mcq", "q": "الصراخ على شخص يستهدف ____.", "opts": ["تغيير اتجاهه الداخلي", "تقوية العلاقة", "السلوك الظاهر فقط مع بقاء الاتجاه", "إلغاء المشكلة"], "a": 2, "e": "الصراخ يستهدف السلوك وهو المخرَج لا المصدر، فيتوقف السلوك أمام من يصرخ فقط ويبقى الاتجاه الداخلي كما هو. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الأول (ص ⁦95)⁩.", "n": 2}, {"type": "mcq", "q": "الإجبار في التعامل مع الآخرين يؤدي إلى ____.", "opts": ["تقوية المكوّن المعرفي", "انسجام كامل", "تغيير دائم في القناعة", "ربط الاتجاه بمشاعر الإهانة فتقوى مقاومة الآخر"], "a": 3, "e": "الإجبار يضيف مشاعر سلبية فيرتبط الاتجاه بالإهانة، فيقوى المكوّن الوجداني ضدّك بدل أن يتغير. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الأول (ص ⁦95)⁩.", "n": 3}, {"type": "mcq", "q": "الحوار الهادئ المبني على الدليل يؤثر في المكوّن ____.", "opts": ["المعرفي", "السلوكي مباشرة", "الحركي", "الوراثي"], "a": 0, "e": "الحوار بالدليل يبني المكوّن المعرفي، وهو اللبنة الأولى لتغيير الاتجاه، ثم يأتي الأثر الوجداني والسلوكي. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الأول (ص ⁦95)⁩.", "n": 4}, {"type": "mcq", "q": "القدوة الحسنة تصل إلى المكوّن الوجداني لأنها ____.", "opts": ["كلام نظري", "تجربة ميدانية يراها الناس فيتأثرون", "إجبار مباشر", "منشور على الإنترنت"], "a": 1, "e": "القدوة تعمل بلا جدال: يرى الناس السلوك في الواقع فيتأثرون وجدانيًا ويقتنعون، بخلاف الجدل النظري. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الأول (ص ⁦95)⁩.", "n": 5}, {"type": "mcq", "q": "الامتثال ⁦(Conformity)⁩ يعني ____.", "opts": ["الاعتراض العلني", "رفض الجماعة", "تغيير السلوك أو الرأي ليتوافق مع الجماعة", "القيادة"], "a": 2, "e": "الامتثال هو ميل الفرد لتغيير رأيه أو سلوكه ليطابق الجماعة، تحت ضغط حقيقي أو متخيل منها. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثاني (ص ⁦105)⁩.", "n": 6}, {"type": "mcq", "q": "الطاعة ⁦(Obedience)⁩ تختلف عن الامتثال في أنها ____.", "opts": ["نوع من الإقناع", "استجابة لضغط الأقران", "تغيير رأي داخلي", "استجابة لأمر صادر من سلطة"], "a": 3, "e": "الطاعة استجابة لأمر من شخص في موقع سلطة، أما الامتثال فاستجابة لضغط جماعة الأقران أو المعايير الاجتماعية. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثاني (ص ⁦105)⁩.", "n": 7}, {"type": "mcq", "q": "«جماعة الأقران» تؤثر بقوة في المراهق لأن ____.", "opts": ["الحاجة إلى القبول والانتماء قوية في هذه المرحلة", "الأقران يعطون أوامر رسمية", "الأسرة تختفي", "المراهق لا يفكر"], "a": 0, "e": "الحاجة إلى القبول في جماعة الأقران تكون في ذروتها في المراهقة، فيدفع ذلك إلى مطابقة السلوك والرأي. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثاني (ص ⁦105)⁩.", "n": 8}, {"type": "mcq", "q": "من آليات الإقناع الرقمي ____.", "opts": ["تقديم الأدلة الكاملة", "تكرار الرسالة وإظهار تأييد كبير لها", "الهدوء والحياد", "الاعتماد على المصادر الرسمية فقط"], "a": 1, "e": "التكرار وإظهار كثرة المؤيدين (الدليل الاجتماعي) من أقوى آليات الإقناع الرقمي، ولذلك تُستغل في التضليل. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثاني (ص ⁦105)⁩.", "n": 9}, {"type": "mcq", "q": "التصدي للأخبار المزيفة يحتاج ____.", "opts": ["الاعتماد على عدد المشاركات", "سرعة المشاركة", "التفكير النقدي والتحقق من المصدر قبل النشر", "متابعة الحساب الأكثر تفاعلًا"], "a": 2, "e": "التفكير النقدي والتحقق من المصدر هو ما يحمي من التضليل، أما عدد المشاركات فليس دليل صحة. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثاني (ص ⁦105)⁩.", "n": 10}, {"type": "mcq", "q": "التقليد في العالم الرقمي ينتشر أسرع من البناء لأن ____.", "opts": ["البناء لا يحتاج وقتًا", "المهارة أسهل من المظهر", "المظهر يحتاج تدريبًا طويلًا", "اكتساب مهارة يحتاج شهورًا وتقليد مظهر يحتاج يومًا"], "a": 3, "e": "تقليد المظهر سريع ومكافأته فورية، بينما بناء المهارة يحتاج وقتًا وجهدًا، فيبدو التقليد أسهل طريق. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثالث (ص ⁦116)⁩.", "n": 11}, {"type": "mcq", "q": "«المقارنة الصاعدة» في المحتوى الرقمي ____.", "opts": ["تجعل الشاب يرى نمطًا واحدًا ناجحًا فيستنتج أن الواقع غير كافٍ", "تزيد الرضا بالذات", "تعرض صورة متوازنة", "تقلل الطموح"], "a": 0, "e": "المحتوى المُعرض غير متوازن: يعرض نمطًا ناجحًا واحدًا، فيستنتج الشاب أن واقعه ناقص، فتصبح المقارنة صاعدة ومحبطة. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثالث (ص ⁦116)⁩.", "n": 12}, {"type": "mcq", "q": "ضعف الجذور يعني ____.", "opts": ["قلة عدد المتابعين", "عدم معرفة قيمة ما يملك فيظنّه لا شيء", "ضعف الاتصال بالإنترنت", "صغر السن"], "a": 1, "e": "من لا يعرف قيمة ما يملك يظنّه لا شيء، ولهذا يقلّل الشاب من حرفته أو أصله بدل أن يفخر بهما. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثالث (ص ⁦116)⁩.", "n": 13}, {"type": "mcq", "q": "من علاج ضعف الهوية والانتماء الرقمي ____.", "opts": ["متابعة المؤثرين", "زيادة ساعات المشاهدة", "المعرفة بتاريخ الحرفة وقيمتها والتجربة الميدانية", "تغيير الصورة الشخصية"], "a": 2, "e": "العلاج يبدأ بالمعرفة (تاريخ الحرفة وقيمتها فتصير مصدر فخر) والتجربة (عمل ميداني يرى فيه الشاب قيمته). المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثالث (ص ⁦116)⁩.", "n": 14}, {"type": "mcq", "q": "الهوية الرقمية الصحية تعني ____.", "opts": ["عرض صورة مغايرة للحقيقة", "إخفاء الأصل", "جمع أكبر عدد من المتابعين", "التعبير عن الذات بأمانة مع حماية الخصوصية"], "a": 3, "e": "الهوية الصحية تعبير صادق عن الذات مع حماية الخصوصية، لا نسخة مصطنعة تُبنى لإرضاء الآخرين. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الثالث (ص ⁦116)⁩.", "n": 15}, {"type": "mcq", "q": "الضوء الأزرق للشاشات يؤثر في النوم لأنه ____.", "opts": ["يمنع إفراز هرمون النوم فيتأخر النوم ويقلّ", "يزيد عدد ساعات النوم", "يجعل النوم أعمق", "لا يؤثر فيه"], "a": 0, "e": "الضوء الأزرق يمنع إفراز هرمون النوم، فيتأخر النوم ويصير متقطعًا وأقل مدة. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الرابع (ص ⁦126)⁩.", "n": 16}, {"type": "mcq", "q": "قلة النوم تؤثر في ____.", "opts": ["لون العين", "التركيز والذاكرة", "الطول", "الفصيلة الدموية"], "a": 1, "e": "النوم يعيد شحن طاقة الدماغ، ونقصه يضرب التركيز والذاكرة والقدرة على التعلم. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الرابع (ص ⁦126)⁩.", "n": 17}, {"type": "mcq", "q": "استخدام الشاشة في الظلام يضاعف الأثر السلبي لأنه ____.", "opts": ["يقلل الإضاءة", "يحسن الرؤية", "يزيد إجهاد العينين وشدة الانغماس فتطول الجرعة", "يريح العين"], "a": 2, "e": "في الظلام تكون الشاشة وحدها مضيئة، فيزداد إجهاد العين ويشتد الانغماس فتطول مدة الاستخدام. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الرابع (ص ⁦126)⁩.", "n": 18}, {"type": "mcq", "q": "«الحلقة المفرغة» للسلوك الرقمي في الدرس هي ____.", "opts": ["التوتر يقلل الاستخدام", "الشاشة تحسن النوم", "الاستخدام يقلل التوتر دائمًا", "التوتر يدفع للهروب إلى الشاشة وقلة النوم ترفع التوتر"], "a": 3, "e": "الحلقة: قلة النوم ترفع التوتر، والتوتر يدفع للهروب إلى الشاشة، فتزيد الجرعة ويقلّ النوم مرة أخرى. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الرابع (ص ⁦126)⁩.", "n": 19}, {"type": "mcq", "q": "من الحلول العملية لتحديات السلوك الرقمي ____.", "opts": ["تحديد وقت للاستخدام وفصل الشاشة قبل النوم", "إلغاء الهاتف نهائيًا", "زيادة الإشعارات", "استخدام الشاشة في الظلام"], "a": 0, "e": "الحلول الواقعية تعتمد على تنظيم الوقت وتقليل الضوء قبل النوم والفصل عن الشاشة، لا الإلغاء الكامل. المصدر: علم النفس ج2 — الوحدة السادسة، الدرس الرابع (ص ⁦126)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
