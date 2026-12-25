@@ -698,6 +698,9 @@
 
 
 
+
+
+
 /* ===== Arabic reading exams 20-22 added to the exam catalog (2027) ===== */
 (function(){
   if (window.__msArCards) return; window.__msArCards = 1;
@@ -728,10 +731,8 @@
     }
     return true;
   }
-  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
+  setInterval(add, 1500); if (!add()) setTimeout(add, 800);
 })();
-
-
 
 /* ===== English exams 20-22 added to the exam catalog (2027) ===== */
 (function(){
@@ -763,5 +764,5 @@
     }
     return true;
   }
-  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
+  setInterval(add, 1500); if (!add()) setTimeout(add, 800);
 })();
