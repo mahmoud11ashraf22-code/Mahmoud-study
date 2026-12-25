@@ -877,3 +877,219 @@
     } catch (e) { return p; }
   };
 })();
+
+/* ===== رسايل الإدارة: صندوق لكل طالب (مقروء/جديد) + إرسال من لوحة الإدارة ===== */
+(function(){
+  if (window.__msAdminMsgs) return; window.__msAdminMsgs = 1;
+  var SB = 'https://zxlcseftismsoztaadiw.supabase.co';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
+  var tries = 0, MSGS = [], READS = {};
+
+  function tok(){ try { var o = JSON.parse(localStorage.getItem('ms_sess')||'{}'); return o.a || ''; } catch(e){ return ''; } }
+  function me(){ try { return JSON.parse(localStorage.getItem('ms_user')||'{}'); } catch(e){ return {}; } }
+  function hdr(){ var t = tok(); return { apikey: KEY, Authorization: 'Bearer ' + (t || KEY), 'content-type': 'application/json', Prefer: 'return=representation' }; }
+  function api(path, opts){ return fetch(SB + '/rest/v1/' + path, Object.assign({ headers: hdr() }, opts||{})); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function dt(iso){ try { var d=new Date(iso); return d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'}) + ' • ' + d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } }
+
+  /* ---------- styles ---------- */
+  var css = '#msxMsgOv{position:fixed;inset:0;z-index:99999;background:rgba(5,6,20,.72);display:none;align-items:flex-end;justify-content:center}' +
+    '#msxMsgOv.on{display:flex}' +
+    '#msxMsg{width:100%;max-width:520px;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#15183a;border:1px solid #2e3470;border-radius:22px 22px 0 0;padding:16px 16px 108px;color:#f3f2ff;font-family:inherit;direction:rtl}' +
+    '#msxMsg h3{margin:0 0 4px;font-size:17px;color:#f3f2ff}' +
+    '#msxMsg .sub{color:#aeb4dc;font-size:12.5px;margin:0 0 12px}' +
+    '#msxMsg .card{background:#12152f;border:1px solid #2e3470;border-radius:16px;padding:12px;margin-top:10px}' +
+    '#msxMsg button{border:none;border-radius:12px;padding:11px 14px;font-weight:800;font-family:inherit;font-size:13.5px;cursor:pointer}' +
+    '#msxMsg .go{background:#2ee6a6;color:#06251c}' +
+    '#msxMsg .x{background:transparent;color:#aeb4dc;font-size:20px;padding:0 6px}' +
+    '#msxMsg .m{display:block;width:100%;text-align:right;background:#12152f;border:1px solid #2e3470;border-radius:16px;padding:12px;margin-top:10px;color:#f3f2ff}' +
+    '#msxMsg .m b{font-size:14px}' +
+    '#msxMsg .m .t{color:#aeb4dc;font-size:11.5px;margin-top:4px}' +
+    '#msxMsg .dot{display:inline-block;width:9px;height:9px;border-radius:99px;background:#2ee6a6;margin-left:6px}' +
+    '#msxMsg .body{color:#f3f2ff;font-size:14px;line-height:1.95;white-space:pre-wrap;margin-top:8px}' +
+    '#msxMsg .back{background:#1c2050;color:#dfe3ff;border:1px solid #2e3470}' +
+    '#msxMsg .err{color:#ffb4b4;font-size:12.5px;margin-top:8px}';
+  if (!document.getElementById('msxMsgCss')) { var st = document.createElement('style'); st.id='msxMsgCss'; st.textContent=css; document.head.appendChild(st); }
+
+  function imp(el,p,v){ if(el) el.style.setProperty(p,v,'important'); }
+  function paint(){
+    var b = document.getElementById('msxMsg'); if(!b) return;
+    imp(b,'background','#15183a'); imp(b,'color','#f3f2ff'); imp(b,'border','1px solid #2e3470');
+    imp(b,'border-radius','22px 22px 0 0'); imp(b,'padding','16px 16px 108px'); imp(b,'direction','rtl');
+    Array.prototype.forEach.call(b.querySelectorAll('.m'), function(x){ imp(x,'background','#12152f'); imp(x,'border','1px solid #2e3470'); imp(x,'color','#f3f2ff'); imp(x,'border-radius','16px'); });
+    Array.prototype.forEach.call(b.querySelectorAll('.card'), function(x){ imp(x,'background','#12152f'); imp(x,'border','1px solid #2e3470'); imp(x,'border-radius','16px'); });
+    Array.prototype.forEach.call(b.querySelectorAll('button.go'), function(x){ imp(x,'background','#2ee6a6'); imp(x,'color','#06251c'); imp(x,'border-radius','12px'); });
+    Array.prototype.forEach.call(b.querySelectorAll('button.back'), function(x){ imp(x,'background','#1c2050'); imp(x,'color','#dfe3ff'); imp(x,'border','1px solid #2e3470'); imp(x,'border-radius','12px'); });
+    Array.prototype.forEach.call(b.querySelectorAll('.sub,.t'), function(x){ imp(x,'color','#aeb4dc'); });
+    Array.prototype.forEach.call(b.querySelectorAll('.dot'), function(x){ imp(x,'background','#2ee6a6'); });
+  }
+  function ov(){
+    var o = document.getElementById('msxMsgOv');
+    if (o) return o;
+    o = document.createElement('div'); o.id='msxMsgOv'; o.innerHTML='<div id="msxMsg"></div>';
+    o.addEventListener('click', function(e){ if (e.target === o) close(); });
+    document.body.appendChild(o); return o;
+  }
+  function close(){ var o=document.getElementById('msxMsgOv'); if(o) o.classList.remove('on'); }
+  function render(html){ var b=document.getElementById('msxMsg'); if(b){ b.innerHTML=html; paint(); } }
+
+  function load(){
+    var u = me();
+    if (!u.uid) return Promise.resolve();
+    return Promise.all([
+      api('msx_admin_msgs?select=id,title,body,created_at,target_uid&order=created_at.desc&limit=100').then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; }),
+      api('msx_admin_msg_reads?select=msg_id&uid=eq.' + encodeURIComponent(u.uid)).then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; })
+    ]).then(function(res){
+      MSGS = (res[0]||[]).filter(function(m){ return !m.target_uid || m.target_uid === u.uid; });
+      READS = {};
+      (res[1]||[]).forEach(function(x){ READS[x.msg_id] = 1; });
+    });
+  }
+  function unread(){ var u=me(); return MSGS.filter(function(m){ return !READS[m.id] && (!m.target_uid || m.target_uid===u.uid); }).length; }
+
+  function markRead(id){
+    var u = me(); if (!u.uid || READS[id]) return;
+    READS[id] = 1;
+    api('msx_admin_msg_reads', { method:'POST', body: JSON.stringify([{ msg_id:id, uid:u.uid }]) }).catch(function(){});
+    badge();
+  }
+
+  function list(){
+    ov().classList.add('on');
+    render('<div class="row" style="display:flex;justify-content:space-between;align-items:center"><h3>📨 رسايل الإدارة</h3><button class="x" id="msxMsgX">✕</button></div>' +
+      '<p class="sub">رسايل من إدارة المنصة. الجديد عليه نقطة خضرا.</p>' +
+      '<div id="msxMsgList"><p class="sub">بتحميل…</p></div>');
+    var x = document.getElementById('msxMsgX'); if (x) x.onclick = close;
+    load().then(function(){
+      var box = document.getElementById('msxMsgList'); if (!box) return;
+      if (!MSGS.length) { box.innerHTML = '<div class="card"><b>مفيش رسايل لحد دلوقتي</b><p class="sub" style="margin:6px 0 0">أول ما الإدارة تبعت رسالة هتلاقيها هنا.</p></div>'; paint(); return; }
+      var h = '';
+      MSGS.forEach(function(m){
+        h += '<button class="m" data-id="' + esc(m.id) + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+          '<b>' + (READS[m.id] ? '' : '<span class="dot"></span>') + esc(m.title || 'رسالة من الإدارة') + '</b>' +
+          '<span class="t">' + esc(dt(m.created_at)) + '</span></div>' +
+          '<div class="t" style="margin-top:6px">' + esc(String(m.body||'').slice(0,70)) + (String(m.body||'').length>70?'…':'') + '</div></button>';
+      });
+      box.innerHTML = h; paint();
+      Array.prototype.forEach.call(box.querySelectorAll('.m'), function(el){
+        el.onclick = function(){ detail(el.getAttribute('data-id')); };
+      });
+    });
+  }
+  function detail(id){
+    var m = null;
+    for (var i=0;i<MSGS.length;i++) if (MSGS[i].id===id) m=MSGS[i];
+    if (!m) return;
+    render('<div style="display:flex;justify-content:space-between;align-items:center"><h3>' + esc(m.title || 'رسالة من الإدارة') + '</h3><button class="x" id="msxMsgX">✕</button></div>' +
+      '<p class="sub">' + esc(dt(m.created_at)) + '</p>' +
+      '<div class="card"><div class="body">' + esc(m.body||'') + '</div></div>' +
+      '<div style="margin-top:12px"><button class="back" id="msxMsgBack">‹ كل الرسايل</button></div>');
+    var x = document.getElementById('msxMsgX'); if (x) x.onclick = close;
+    var b = document.getElementById('msxMsgBack'); if (b) b.onclick = list;
+    markRead(id);
+  }
+
+  /* ---------- entry card in «المزيد» ---------- */
+  function badge(){
+    var e = document.querySelector('[data-msmsgs]'); if (!e) return;
+    var n = unread();
+    var tag = e.querySelector('.msxmsg-badge');
+    if (n > 0) {
+      if (!tag) { tag = document.createElement('b'); tag.className='msxmsg-badge gold'; tag.style.marginInlineStart='6px'; var h=e.querySelector('h2'); if(h) h.appendChild(tag); }
+      tag.textContent = ' (' + n + ')';
+    } else if (tag) { tag.remove(); }
+  }
+  function entry(){
+    var more = document.getElementById('more');
+    if (!more) return false;
+    var ex = more.querySelector('[data-msmsgs]');
+    if (!ex) {
+      var anchor = more.querySelector('[data-msteams]') || more.querySelector('[data-mstools]');
+      if (!anchor) {
+        var list = more.querySelectorAll('.ar-entry');
+        for (var i=0;i<list.length;i++) { if (/الصلوات/.test(list[i].textContent||'')) { anchor = list[i]; break; } }
+      }
+      if (!anchor || !anchor.parentNode) return false;
+      var d = document.createElement('div');
+      d.className = 'card ar-entry msx-card msv';
+      d.setAttribute('data-msmsgs','1');
+      d.style.cursor = 'pointer';
+      d.innerHTML = '<div class="row"><h2>📨 رسايل الإدارة</h2><b class="gold">›</b></div>' +
+        '<p class="sub" style="margin:2px 0 0">رسايل وملاحظات من إدارة المنصة</p>';
+      d.addEventListener('click', function(){ list(); });
+      anchor.parentNode.insertBefore(d, anchor.nextSibling);
+    }
+    load().then(badge);
+    return true;
+  }
+
+  /* ---------- admin composer (inside لوحة الإدارة) ---------- */
+  function composer(){
+    var admin = document.getElementById('admin');
+    if (!admin || admin.querySelector('[data-msmsgcompose]')) return !!admin;
+    var anchorCard = null;
+    var ta = document.getElementById('announcementText');
+    if (ta) anchorCard = ta.closest('.card');
+    if (!anchorCard) return false;
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.setAttribute('data-msmsgcompose','1');
+    d.innerHTML = '<h2>📨 رسالة لصندوق الطالب</h2>' +
+      '<p class="smallnote">بتوصل في «رسايل الإدارة» جوه «المزيد»، وبتتعلّم مقروءة لما الطالب يفتحها.</p>' +
+      '<label>العنوان</label><input id="msxMsgTitle" placeholder="مثال: موعد امتحان الشهر" style="width:100%">' +
+      '<label>نص الرسالة</label><textarea id="msxMsgBody" rows="3" placeholder="اكتب الرسالة…" style="width:100%"></textarea>' +
+      '<label>لطالب معيّن؟ (سيبه فاضي = كل الطلاب)</label>' +
+      '<div style="display:flex;gap:8px;margin-top:6px"><input id="msxMsgWho" placeholder="اسم الطالب" style="flex:1"><button class="btn ghost" id="msxMsgFind" type="button">ابحث</button></div>' +
+      '<div id="msxMsgWhoList"></div>' +
+      '<div style="margin-top:10px"><button class="btn full greenbtn" id="msxMsgSend" type="button">ابعت الرسالة</button></div>' +
+      '<div id="msxMsgOut" class="smallnote" style="margin-top:8px"></div>';
+    anchorCard.parentNode.insertBefore(d, anchorCard.nextSibling);
+
+    var chosen = null;
+    var out = function(t, ok){ var o=document.getElementById('msxMsgOut'); if(o){ o.textContent=t; o.style.color = ok? '#2ee6a6':'#ffb4b4'; } };
+
+    document.getElementById('msxMsgFind').onclick = function(){
+      var q = String(document.getElementById('msxMsgWho').value||'').trim();
+      var box = document.getElementById('msxMsgWhoList');
+      if (!q) { box.innerHTML=''; chosen=null; return; }
+      box.innerHTML = '<p class="smallnote">بيدوّر…</p>';
+      api('docs?select=id,data&coll=eq.publicScores&data->>name=ilike.*' + encodeURIComponent(q) + '*&limit=8')
+        .then(function(r){ return r.ok?r.json():[]; })
+        .then(function(rows){
+          if (!rows.length) { box.innerHTML = '<p class="smallnote">مفيش طالب بالاسم ده.</p>'; return; }
+          box.innerHTML = rows.map(function(r){
+            var d2 = r.data||{}; var uid = d2.uid || r.id;
+            return '<button type="button" class="btn ghost small msxpick" data-uid="' + esc(uid) + '" data-name="' + esc(d2.name||'') + '" style="margin-top:6px">' + esc(d2.name||uid) + '</button>';
+          }).join(' ');
+          Array.prototype.forEach.call(box.querySelectorAll('.msxpick'), function(b){
+            b.onclick = function(){ chosen = { uid:b.getAttribute('data-uid'), name:b.getAttribute('data-name') }; out('هتتبعت لـ ' + chosen.name, true); };
+          });
+        }).catch(function(){ box.innerHTML = '<p class="smallnote">تعذر البحث.</p>'; });
+    };
+
+    document.getElementById('msxMsgSend').onclick = function(){
+      var title = String(document.getElementById('msxMsgTitle').value||'').trim();
+      var body = String(document.getElementById('msxMsgBody').value||'').trim();
+      if (!title && !body) return out('اكتب عنوان أو نص الأول.');
+      var u = me();
+      out('بيبعت…', true);
+      api('msx_admin_msgs', { method:'POST', body: JSON.stringify([{ title: title || 'رسالة من الإدارة', body: body, target_uid: chosen? chosen.uid : null, author_uid: u.uid || null }]) })
+        .then(function(r){ if (!r.ok) return r.text().then(function(t){ throw new Error(t.slice(0,140)); }); return r.json(); })
+        .then(function(){
+          document.getElementById('msxMsgTitle').value=''; document.getElementById('msxMsgBody').value=''; document.getElementById('msxMsgWho').value='';
+          document.getElementById('msxMsgWhoList').innerHTML=''; chosen=null;
+          out('اتبعتت ✓', true);
+        }).catch(function(e){ out('تعذر الإرسال: ' + (e && e.message ? e.message : e)); });
+    };
+    return true;
+  }
+
+  function tick(){
+    var ok1 = entry();
+    var ok2 = composer();
+    if (ok1 && ok2 && ++tries > 3) { /* keep interval for admin panel lazily rendered */ }
+    if (++tries > 400) clearInterval(iv);
+  }
+  var iv = setInterval(tick, 1500);
+  tick();
+})();
