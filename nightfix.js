@@ -44,3 +44,49 @@
   document.addEventListener("DOMContentLoaded", function () { setTimeout(ready, 800); });
   window.addEventListener("load", function () { setTimeout(ready, 300); });
 })();
+/* --- MSX GATE GUARD (password rule + temporary lock) --- */
+(function () {
+  'use strict';
+  var LK = 'msx_lock_v1', MAX = 5, MS = 5 * 60 * 1000, tries = {};
+  try { tries = JSON.parse(localStorage.getItem(LK) || '{}') || {}; } catch (e) { tries = {}; }
+  function save() { try { localStorage.setItem(LK, JSON.stringify(tries)); } catch (e) { } }
+  function phone() { var p = document.getElementById('authPhone'); return p ? String(p.value || '').trim() : ''; }
+  function isReg() { var r = document.getElementById('authRegisterTab'); return !!(r && /active/.test(r.className)); }
+  function msg(t) { var s = document.getElementById('authStatus'); if (s) s.textContent = t; }
+  function left(k) { var e = tries[k]; if (!e || !e.until) return 0; var d = e.until - Date.now(); return d > 0 ? Math.ceil(d / 60000) : 0; }
+  function good(pw) { return pw.length >= 8 && /[A-Za-z\u0621-\u064A]/.test(pw) && /[0-9]/.test(pw); }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('#authSubmit') : null;
+    if (!t) return;
+    var k = phone();
+    if (!k) return;
+    var m = left(k);
+    if (m) { e.preventDefault(); e.stopPropagation(); msg('الحساب مقفول مؤقتًا — جرّب تاني بعد ' + m + ' دقيقة.'); return; }
+    if (isReg()) {
+      var p = document.getElementById('authPassword');
+      if (p && !good(String(p.value || ''))) {
+        e.preventDefault(); e.stopPropagation();
+        msg('كلمة السر لازم ٨ حروف على الأقل وفيها حرف ورقم.');
+      }
+    }
+  }, true);
+  function watch() {
+    var s = document.getElementById('authStatus');
+    if (!s || s.__msxW) return;
+    s.__msxW = 1;
+    new MutationObserver(function () {
+      var txt = s.textContent || '', k = phone();
+      if (!k) return;
+      if (/غير صحيحة|غير صحيح|مش موجود/.test(txt)) {
+        var e = tries[k] || { n: 0, until: 0 };
+        e.n = (e.n || 0) + 1;
+        if (e.n >= MAX) { e.until = Date.now() + MS; e.n = 0; }
+        tries[k] = e; save();
+        if (e.until && left(k)) { s.textContent = 'محاولات كتير غلط — الحساب مقفول ٥ دقايق.'; }
+      } else if (/تم تسجيل الدخول|تم إنشاء الحساب/.test(txt)) {
+        delete tries[k]; save();
+      }
+    }).observe(s, { childList: true, characterData: true, subtree: true });
+  }
+  setInterval(watch, 800);
+})();
