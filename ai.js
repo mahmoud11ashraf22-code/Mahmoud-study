@@ -295,6 +295,8 @@
     + '@media (max-width:820px){#msxGateBot{top:10px;margin-top:0;transform:translateX(-50%)}'
     + '#msxGateBot .head{width:82px;height:70px;border-radius:22px}#msxGateBot .head:before{top:26px}'
     + '#msxGateBot .body{width:62px;height:28px}#authGate:after{top:7%;height:280px;width:180px}}'
+    + '#authGate{overflow-y:auto !important;align-items:flex-start !important;padding-top:16px !important;padding-bottom:16px !important}'
+    + '#authGate .auth-gate-card{margin:auto !important}'
     + '@media (max-width:820px){#authGate .auth-gate-card{border-radius:24px !important}}';
   function apply() {
     if (!document.getElementById('authGate')) return;
