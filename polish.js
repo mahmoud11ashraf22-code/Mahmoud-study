@@ -1032,6 +1032,7 @@
     var pct = Number(d.percent);
     if (!isFinite(pct)) pct = total > 0 ? Math.round(earned * 100 / total) : Math.round(correct * 100 / n);
     var t = tier(pct);
+    var rb = root.querySelector('[data-msx-refresh]'); if (rb) rb.remove();
     var sum = root.querySelector('.rv-sum'); if (sum) sum.className = t[0];
     setText(root.querySelector('.rv-verdict'), t[1]);
     setText(root.querySelector('#rvPct'), pct + '%');
@@ -1099,7 +1100,8 @@
     if (!ex || !uid) return;
     seen.set(wrap, 'pending');
     root.setAttribute('data-msx-graded', 'pending');
-    var tries = 0, done = false, baseline = -1, deadline = Date.now() + 22000;
+    neutralize(root);   /* من الأول: مفيش درجة غلط قدام الطالب وهو مستني */
+    var tries = 0, done = false, baseline = -1, deadline = Date.now() + 45000;
     function poll() {
       if (done) return;
       tries++;
