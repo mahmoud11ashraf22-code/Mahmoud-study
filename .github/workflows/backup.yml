@@ -1,0 +1,41 @@
+name: supabase-backup
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Export tables
+        env:
+          SUPABASE_URL: https://zxlcseftismsoztaadiw.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_SERVICE_KEY:-}" ]; then echo "SUPABASE_SERVICE_KEY secret is missing"; exit 1; fi
+          mkdir -p backup
+          for t in docs admins guard_rate score_gain msx_partner_items msx_partner_members msx_partner_pings msx_partner_rooms msx_partner_sessions; do
+            echo "== $t"
+            curl -sS -f --retry 3 -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
+              "$SUPABASE_URL/rest/v1/$t?select=*" -o "backup/$t.json"
+            wc -c "backup/$t.json"
+          done
+          : > backup/auth_users.ndjson
+          page=1
+          while true; do
+            curl -sS -f --retry 3 -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
+              "$SUPABASE_URL/auth/v1/admin/users?page=$page&per_page=1000" -o /tmp/u.json
+            cnt=$(jq '(.users // .) | length' /tmp/u.json)
+            jq -c '(.users // .)[] | {id, email, created_at, last_sign_in_at}' /tmp/u.json >> backup/auth_users.ndjson
+            echo "page $page users $cnt"
+            if [ "$cnt" -lt 1000 ]; then break; fi
+            page=$((page+1))
+          done
+          wc -l backup/auth_users.ndjson
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-${{ github.run_id }}
+          path: backup
+          retention-days: 30
