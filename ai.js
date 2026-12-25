@@ -330,7 +330,10 @@
     ['nav.tabs', { background: 'linear-gradient(180deg,rgba(10,15,18,.94),rgba(8,12,14,.99))', 'border-top': '1px solid rgba(126,247,224,.16)', 'box-shadow': '0 -10px 26px rgba(0,0,0,.5)' }],
     ['.modebtn', { background: 'rgba(20,28,33,.92)', color: '#eafaf7', border: '1px solid rgba(126,247,224,.28)', 'box-shadow': '0 6px 18px rgba(0,0,0,.35)' }],
     ['.bn-stats > div', { background: 'rgba(17,24,28,.9)', border: '1px solid rgba(126,247,224,.13)', 'box-shadow': '0 6px 16px rgba(0,0,0,.3)' }],
-    ['#msBento .msx-strip > div', { background: G, border: B, 'box-shadow': SH }]
+    ['.msx-strip', { background: G, border: B, 'box-shadow': SH }],
+    ['.msx-strip > div:nth-child(1)', { background: 'transparent' }],
+    ['.msx-strip > div:nth-child(2)', { background: 'transparent' }],
+    ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }]
   ];
   var CSS = [
     ':root{--bg:#080c0e;--panel:#101619;--panel2:#161f23;--line:#22333a;--line2:#2b4249;',
