@@ -727,6 +727,11 @@
       {href:'acc11-trial-balance-statements-2027.html', title:'📊 امتحان المحاسبة (11): ميزان المراجعة والقوائم المالية'},
       {href:'acc12-incomplete-records-depreciation-2027.html', title:'📊 امتحان المحاسبة (12): الدفاتر الناقصة والإهلاك'},
       {href:'acc13-partnerships-companies-analysis-2027.html', title:'📊 امتحان المحاسبة (13): الشركات والأوراق المالية'}
+    ]},
+    { after:'acc13-partnerships-companies-analysis-2027.html', fallback:'chem4-review-2027.html', attr:'data-msbiz', list:[
+      {href:'biz11-intro-environment-2027.html', title:'💼 امتحان إدارة الأعمال (11): مقدمة وبيئة الأعمال'},
+      {href:'biz12-management-marketing-operations-2027.html', title:'💼 امتحان إدارة الأعمال (12): الإدارة والتسويق والعمليات'},
+      {href:'biz13-hr-finance-strategy-2027.html', title:'💼 امتحان إدارة الأعمال (13): الموارد البشرية والتمويل والاستراتيجية'}
     ]}
   ];
   var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
