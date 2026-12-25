@@ -461,6 +461,9 @@
 
 
 
+
+
+
 /* ===== فرق المذاكرة: فريق بكود + هدف أسبوعي + ترتيب الفرق ===== */
 (function(){
   if (window.__msTeams) return; window.__msTeams = 1;
@@ -473,16 +476,17 @@
   function hdr(){ var t = tok(); return { apikey: KEY, Authorization: 'Bearer ' + (t || KEY), 'content-type': 'application/json', Prefer: 'return=representation' }; }
   function api(path, opts){ return fetch(SB + '/rest/v1/' + path, Object.assign({ headers: hdr() }, opts||{})); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-  function myPoints(){
-    try {
-      var u = me();
-      var raw = localStorage.getItem('mahmoud_study_v2_' + (u.uid||''));
-      if (!raw) return 0;
-      var o = JSON.parse(raw);
-      var cands = [o.points, o.stat && o.stat.points, o.profile && o.profile.points, o.state && o.state.points];
-      for (var i=0;i<cands.length;i++) if (typeof cands[i] === 'number') return cands[i];
-      return 0;
-    } catch(e){ return 0; }
+  var PTS = 0;
+  function loadPoints(){
+    var u = me();
+    if (!u.uid) return Promise.resolve(0);
+    return fetch(SB + '/rest/v1/docs?select=data&coll=eq.publicScores&data->>uid=eq.' + u.uid, { headers: hdr() })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){
+        var v = 0;
+        (rows||[]).forEach(function(row){ var d = row.data || {}; if (typeof d.points === 'number') v = d.points; });
+        PTS = v; return v;
+      }).catch(function(){ return PTS; });
   }
 
   /* ---------- styles ---------- */
@@ -526,11 +530,15 @@
 
   function load(){
     var u = me();
-    if (!u.uid) { render('<div class="row"><h3>فرق المذاكرة</h3><button class="x" onclick="document.getElementById(\'msxTeamsOv\').classList.remove(\'on\')">✕</button></div><p class="sub">سجّل دخولك الأول.</p>'); return; }
+    if (!u.uid) { render('<h3>فرق المذاكرة</h3><p class="sub">سجّل دخولك الأول.</p>'); return; }
     render('<h3>فرق المذاكرة</h3><p class="sub">بتحميل بياناتك…</p>');
-    api('msx_team_members?select=team_id,points,name&uid=eq.' + u.uid).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
-      if (rows && rows.length) return showTeam(rows[0].team_id);
-      return showJoin();
+    loadPoints().then(function(){
+      return api('msx_team_members?select=team_id,points,name&uid=eq.' + u.uid)
+        .then(function(r){ return r.ok ? r.json() : []; })
+        .then(function(rows){
+          if (rows && rows.length) return showTeam(rows[0].team_id);
+          return showJoin();
+        });
     }).catch(function(){ showJoin(); });
   }
 
@@ -569,7 +577,7 @@
     api('msx_teams?select=id,name,goal,code&code=eq.' + encodeURIComponent(code)).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
       if (!rows || !rows.length) return showJoin('مفيش فريق بالكود ده.');
       var t = rows[0];
-      api('msx_team_members', { method: 'POST', body: JSON.stringify({ team_id: t.id, uid: u.uid, name: u.name || '', points: myPoints() }) })
+      api('msx_team_members', { method: 'POST', body: JSON.stringify({ team_id: t.id, uid: u.uid, name: u.name || '', points: PTS }) })
         .then(function(r){ if (r.ok || r.status === 409) return showTeam(t.id); return showJoin('مش قادر أنضم دلوقتي.'); })
         .catch(function(){ showJoin('مشكلة في الاتصال.'); });
     }).catch(function(){ showJoin('مشكلة في الاتصال.'); });
@@ -583,7 +591,7 @@
       .then(function(rows){
         if (!rows || !rows.length) return showJoin('مش قادر أعمل الفريق.');
         var t = rows[0];
-        api('msx_team_members', { method: 'POST', body: JSON.stringify({ team_id: t.id, uid: u.uid, name: u.name || '', points: myPoints() }) })
+        api('msx_team_members', { method: 'POST', body: JSON.stringify({ team_id: t.id, uid: u.uid, name: u.name || '', points: PTS }) })
           .then(function(){ showTeam(t.id); });
       }).catch(function(){ showJoin('مشكلة في الاتصال.'); });
   }
@@ -610,7 +618,7 @@
         render(html);
         document.getElementById('msxX').onclick = close;
         document.getElementById('msxSync').onclick = function(){
-          api('msx_team_members?team_id=eq.' + teamId + '&uid=eq.' + u.uid, { method: 'PATCH', body: JSON.stringify({ points: myPoints(), name: u.name || '' }) })
+          api('msx_team_members?team_id=eq.' + teamId + '&uid=eq.' + u.uid, { method: 'PATCH', body: JSON.stringify({ points: PTS, name: u.name || '' }) })
             .then(function(){ showTeam(teamId); });
         };
         document.getElementById('msxLeave').onclick = function(){
