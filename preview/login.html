@@ -36,7 +36,7 @@
   @keyframes cardIn{to{opacity:1;transform:none}}
 
   /* mascot */
-  .bot{width:150px;flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+  .bot{width:150px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;
     opacity:0;transform:translateY(10px) scale(.94);animation:botIn .7s .75s forwards}
   @keyframes botIn{to{opacity:1;transform:none}}
   .bot .head{position:relative;width:104px;height:88px;border-radius:26px;
@@ -50,8 +50,8 @@
   @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
   .bot .antenna{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:2px;height:12px;background:#2b3a3f}
   .bot .antenna:after{content:"";position:absolute;top:-6px;left:-4px;width:10px;height:10px;border-radius:50%;background:#7ef7e0;box-shadow:0 0 14px 4px rgba(126,247,224,.6)}
-  .bot .body{width:74px;height:44px;border-radius:16px;background:linear-gradient(180deg,#182328,#101619);border:1px solid rgba(126,247,224,.2)}
-  .bot small{font-size:11px;letter-spacing:.5px;color:#7ef7e0;opacity:.85}
+  .bot .body{width:88px;height:40px;border-radius:0 0 18px 18px;margin-top:-6px;background:linear-gradient(180deg,#182328,#101619);border:1px solid rgba(126,247,224,.2)}
+  .bot small{font-size:11px;letter-spacing:.5px;color:#7ef7e0;opacity:.85;margin-top:8px}
 
   /* form */
   .form{width:330px;flex:none;opacity:0;animation:formIn .6s 1.05s forwards}
@@ -117,7 +117,6 @@
 <div class="wrap"><div class="stage" id="stage">
   <div class="lamp"></div><div class="bulb"></div><div class="cone"></div><div class="glow"></div>
   <div class="card">
-    <div class="bot"><div class="head"><div class="antenna"></div><div class="eyes"><i class="eye"></i><i class="eye"></i></div></div><div class="body"></div><small>ZAKER SA7</small></div>
     <form class="form" onsubmit="return false">
       <h1 id="h1">Welcome Back</h1>
       <p class="sub" id="sub">سجّل دخولك وكمّل مذاكرتك من المكان اللي وقفت فيه</p>
@@ -126,6 +125,7 @@
       <button class="go" type="button" id="go">دخول</button>
       <div class="note">معاينة تصميم — مفيش تسجيل دخول حقيقي هنا</div>
     </form>
+    <div class="bot"><div class="head"><div class="antenna"></div><div class="eyes"><i class="eye"></i><i class="eye"></i></div></div><div class="body"></div><small>ZAKER SA7</small></div>
   </div>
 </div></div>
 <script>
