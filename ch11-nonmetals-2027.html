@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الكيمياء (11): الفصل الثالث — اللافلزات ومركباتها - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الكيمياء (11): الفصل الثالث — الهيدروجين والغازات النبيلة والهالوجينات والأكسجين والنيتروجين والكربون</h1>
+<p class="sub">تانية بكالوريا 2027 | الجزء الثاني — الفصل الثالث: الدروس 3-1 إلى 3-5 (الهيدروجين، الهالوجينات، الأكسجين والكبريت، النيتروجين والفوسفور، الكربون والسيليكون)</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "يُحضَّر غاز الهيدروجين في المعمل بإضافة حمض الكبريتيك المخفف إلى ____.", "opts": ["النحاس", "الحديد", "الفضة", "الذهب"], "a": 1, "e": "الحديد يتفاعل مع الحمض المخفف: ⁦Fe + H₂SO₄⁩ ⟶ ⁦FeSO₄ + H₂⁩، أما النحاس والفضة فلا يحلان محل الهيدروجين لكونهما أقل نشاطًا. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-1⁩ (ص ⁦1)⁩.", "n": 1}, {"type": "mcq", "q": "يُستخدم الهيدروجين في اختزال أكسيد النحاس ⁦II⁩ حسب المعادلة ⁦CuO + H₂⁩ ⟶⁦(Δ) Cu + H₂O⁩، وهذا يدل على أن الهيدروجين ____.", "opts": ["عامل مؤكسد", "عامل حفاز", "عامل مختزل", "حمض قوي"], "a": 2, "e": "الهيدروجين ينتزع الأكسجين من ⁦CuO⁩ فيختزل الأكسيد إلى نحاس، ومن ثم فهو عامل مختزل. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-1⁩ (ص ⁦1)⁩.", "n": 2}, {"type": "mcq", "q": "الغازات النبيلة خاملة كيميائيًا لأن ____.", "opts": ["عددها الذري صغير", "لها إلكترون تكافؤ واحد", "كتلتها الذرية كبيرة", "مستوى طاقتها الخارجي ممتلئ بالإلكترونات"], "a": 3, "e": "امتلاء المستوى الخارجي يجعل الغازات النبيلة مستقرة ولا تميل إلى التفاعل، ويُستخدم بعضها في الإضاءة واللحام. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-1⁩ (ص ⁦1)⁩.", "n": 3}, {"type": "mcq", "q": "الغاز النبيل المستخدم في لافتات الإعلانات المضيئة هو ____.", "opts": ["النيون", "الهيليوم", "الرادون", "الأرجون"], "a": 0, "e": "النيون يُستخدم في لافتات الإعلانات المضيئة، والأرجون في ملء المصابيح واللحام. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-1⁩ (ص ⁦1)⁩.", "n": 4}, {"type": "mcq", "q": "الترتيب الصحيح للهالوجينات حسب قوتها كعوامل مؤكسدة هو ____.", "opts": ["⁦I₂ > Br₂ > Cl₂ > F₂⁩", "⁦F₂ > Cl₂ > Br₂ > I₂⁩", "⁦Cl₂ > F₂ > I₂ > Br₂⁩", "⁦Br₂ > F₂ > Cl₂ > I₂⁩"], "a": 1, "e": "قوة الأكسدة تقل بالنزول في المجموعة: ⁦F₂ > Cl₂ > Br₂ > I₂⁩، لأن قابلية اكتساب الإلكترون تقل بزيادة الحجم الذري. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-2⁩ (ص ⁦6)⁩.", "n": 5}, {"type": "mcq", "q": "يُحضَّر غاز الكلور في المعمل بأكسدة حمض الهيدروكلوريك المركز بـ ____.", "opts": ["هيدروكسيد الصوديوم", "كلوريد الصوديوم", "ثاني أكسيد المنجنيز", "كبريتات النحاس"], "a": 2, "e": "ثاني أكسيد المنجنيز ⁦(MnO₂)⁩ يؤكسد ⁦HCl⁩ المركز فيتصاعد غاز الكلور، ويُجمع بإزاحة الهواء لثقله. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-2⁩ (ص ⁦6)⁩.", "n": 6}, {"type": "mcq", "q": "حمض الهيدروفلوريك ⁦HF⁩ أضعف من بقية أحماض الهالوجينات لأن ____.", "opts": ["الفلور أقل نشاطًا", "الفلور غاز نبيل", "⁦HF⁩ لا يذوب في الماء", "الرابطة بين H وF قوية جدًا ويصعب تفكيكها"], "a": 3, "e": "قوة الرابطة H–F تجعل تفكك الحمض في الماء ضعيفًا، فيكون ⁦HF⁩ حمضًا ضعيفًا بينما ⁦HCl⁩ و⁦HBr⁩ و⁦HI⁩ أحماض قوية. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-2⁩ (ص ⁦6)⁩.", "n": 7}, {"type": "mcq", "q": "يُستخدم محلول النشا في الكشف عن ____.", "opts": ["اليود", "الكلور", "الفلور", "البروم"], "a": 0, "e": "اليود يعطي مع النشا لونًا أزرق مميزًا، وهو من أشهر اختبارات الهالوجينات. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-2⁩ (ص ⁦6)⁩.", "n": 8}, {"type": "mcq", "q": "التآصل في الأكسجين يعني وجود صورتين من العنصر نفسه هما ____.", "opts": ["⁦O₂⁩ و⁦O₃⁩", "⁦O₂⁩ و⁦H₂O⁩", "⁦O₃⁩ و⁦CO₂⁩", "⁦O₂⁩ و⁦CO⁩"], "a": 0, "e": "التآصل هو وجود العنصر في أكثر من صورة تركيبية مختلفة، والأكسجين له صورتان: الأكسجين ⁦O₂⁩ والأوزون ⁦O₃⁩. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-3⁩ (ص ⁦11)⁩.", "n": 9}, {"type": "mcq", "q": "يُحضَّر الأكسجين في المعمل بتفكك فوق أكسيد الهيدروجين بوجود ____.", "opts": ["هيدروكسيد الصوديوم", "حمض الكبريتيك", "ثاني أكسيد المنجنيز كعامل حفاز", "كلوريد الصوديوم"], "a": 2, "e": "المعادلة: ⁦2H₂O₂⁩ ⟶⁦(MnO₂) 2H₂O + O₂⁩↑، وثاني أكسيد المنجنيز يعمل عاملًا حفازًا يسرّع التفكك. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-3⁩ (ص ⁦11)⁩.", "n": 10}, {"type": "mcq", "q": "في طريقة التلامس لصناعة حمض الكبريتيك تُؤكسد ⁦SO₂⁩ إلى ⁦SO₃⁩ بوجود ____.", "opts": ["الحديد", "الفحص الجيري", "النحاس", "خامس أكسيد الفاناديوم"], "a": 3, "e": "طريقة التلامس تعتمد على أكسدة ثاني أكسيد الكبريت إلى ثالث أكسيد الكبريت بوجود خامس أكسيد الفاناديوم ⁦V₂O₅⁩ كعامل حفاز. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-3⁩ (ص ⁦11)⁩.", "n": 11}, {"type": "mcq", "q": "يُحضَّر غاز كبريتيد الهيدروجين ⁦H₂S⁩ بإضافة حمض مخفف إلى ____.", "opts": ["كبريتات النحاس", "كبريتيد الحديد ⁦II⁩", "كربونات الكالسيوم", "كلوريد الصوديوم"], "a": 1, "e": "المعادلة: ⁦FeS + 2HCl⁩ ⟶ ⁦FeCl₂ + H₂S⁩↑ (أو مع ⁦H₂SO₄⁩ المخفف)، وهو غاز سام له رائحة البيض الفاسد. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-3⁩ (ص ⁦11)⁩.", "n": 12}, {"type": "mcq", "q": "عملية هابر-بوش تُستخدم في تصنيع ____.", "opts": ["حمض النيتريك", "الأمونيا", "حمض الكبريتيك", "الأوزون"], "a": 1, "e": "هابر-بوش تُنتج الأمونيا من النيتروجين والهيدروجين: ⁦N₂ + 3H₂⁩ ⇌ ⁦2NH₃⁩ تحت ضغط عالٍ وحرارة مناسبة وبوجود حفاز. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-4⁩ (ص ⁦17)⁩.", "n": 13}, {"type": "mcq", "q": "عملية أستفالد تُستخدم في تصنيع ____.", "opts": ["الكبريت من ⁦H₂S⁩", "الأمونيا من النيتروجين", "حمض النيتريك من الأمونيا", "الفوسفور الأبيض"], "a": 2, "e": "أستفالد تحوّل الأمونيا إلى أكسيد نيتريك ثم ثاني أكسيد النيتروجين ثم حمض النيتريك. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-4⁩ (ص ⁦17)⁩.", "n": 14}, {"type": "mcq", "q": "يُعطي النحاس غازًا مختلفًا عند تفاعله مع حمض النيتريك حسب ____.", "opts": ["لون الحمض", "حجم الإناء", "درجة نقاء النحاس", "تركيز الحمض"], "a": 3, "e": "الحمض المخفف يعطي أكسيد النيتريك ⁦NO⁩، والمركز يعطي ثاني أكسيد النيتروجين ⁦NO₂⁩، والفرق ناتج عن تركيز الحمض وقوة أكسدته. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-4⁩ (ص ⁦17)⁩.", "n": 15}, {"type": "mcq", "q": "الصورة الأكثر نشاطًا كيميائيًا من صور الفوسفور هي ____.", "opts": ["الفوسفور الأبيض", "الفوسفور الأحمر", "الفوسفور الأسود", "الفوسفات"], "a": 0, "e": "الفوسفور الأبيض أكثر صور الفوسفور نشاطًا ويشتعل في الهواء، بينما الأحمر أكثر استقرارًا. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-4⁩ (ص ⁦17)⁩.", "n": 16}, {"type": "mcq", "q": "يُستخدم أول أكسيد الكربون في استخلاص الحديد من أكسيده حسب ⁦Fe₂O₃ + 3CO⁩ ⟶⁦(Δ) 2Fe + 3CO₂⁩، لأنه ____.", "opts": ["عامل مؤكسد", "عامل مختزل", "عامل حفاز", "حمض"], "a": 1, "e": "⁦CO⁩ ينتزع الأكسجين من أكسيد الحديد فيختزله إلى حديد، فهو عامل مختزل قوي. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-5⁩ (ص ⁦22)⁩.", "n": 17}, {"type": "mcq", "q": "الفرق بين ⁦CO⁩ و⁦CO₂⁩ أن ⁦CO₂ ____⁩.", "opts": ["أشد سمية من ⁦CO⁩", "قابل للاحتراق", "لا يشتعل ولا يساعد على الاحتراق", "عامل مختزل أقوى"], "a": 2, "e": "⁦CO₂⁩ لا يشتعل ولا يساعد على الاحتراق ويُستخدم في إطفاء الحرائق، أما ⁦CO⁩ فقابل للاحتراق وشديد السمية لأنه يرتبط بالهيموجلوبين. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-5⁩ (ص ⁦22)⁩.", "n": 18}, {"type": "mcq", "q": "ثاني أكسيد السيليكون ⁦SiO₂⁩ يتفاعل مع هيدروكسيد الصوديوم لأنه ____.", "opts": ["أكسيد قاعدي", "غاز نبيل", "فلز", "أكسيد حمضي"], "a": 3, "e": "⁦SiO₂⁩ أكسيد حمضي يتفاعل مع القواعد مثل ⁦NaOH⁩ مكوّنًا سيليكات الصوديوم، ولذلك لا يُستخدم معه زجاج عادي في ظروف معينة. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-5⁩ (ص ⁦22)⁩.", "n": 19}, {"type": "mcq", "q": "أي العبارات الآتية صحيح عن السيليكون؟", "opts": ["شبه موصل يُستخدم في الخلايا الشمسية", "فلز قلوي نشط", "غاز نبيل", "هالوجين"], "a": 0, "e": "السيليكون شبه موصل، وهو أساس صناعة الخلايا الشمسية والدوائر الإلكترونية. المصدر: الكيمياء ج2 — الفصل الثالث، الدرس ⁦3-5⁩ (ص ⁦22)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
