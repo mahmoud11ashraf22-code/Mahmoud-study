@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الإنجليزي (22): الوحدة العاشرة ومراجعة الوحدات 6-10 - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الإنجليزي (22): الوحدة العاشرة ومراجعة الوحدات 6-10</h1>
+<p class="sub">تانية بكالوريا 2027 | <span dir="ltr">Unit 10 Behind the Buy</span> — hidden cost of a click, chasing validation, stative verbs, quantifiers · <span dir="ltr">Review: Reported Speech, used to / would, causative, so / such</span></p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">\"⁦Convenience⁩\" ⁦in online shopping means ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦the lowest possible price⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the quality of being easy and quick to use⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the size of the parcel⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the number of shops in a city⁩</span>"], "a": 1, "e": "⁦Convenience = the quality of being easy, quick or effortless to use⁩ (اليُسر). المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.1⁩ (ص ⁦133)⁩.", "n": 1}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">A \"⁦fulfillment center⁩\" ⁦is ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦an office that answers complaints⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a shop that repairs returned goods⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a large warehouse where online orders are prepared for delivery⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a bank that processes payments⁩</span>"], "a": 2, "e": "⁦A fulfillment center is a large warehouse where online orders are prepared for delivery⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.1⁩ (ص ⁦133)⁩.", "n": 2}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">\"⁦Emissions⁩\" ⁦are ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦packages lost in delivery⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦products returned to the seller⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦discounts offered online⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦gases or substances released into the air, often linked to pollution⁩</span>"], "a": 3, "e": "⁦Emissions = the release of gases or substances into the air, often linked to pollution⁩ (انبعاثات). المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.1⁩ (ص ⁦133)⁩.", "n": 3}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">A \"⁦landfill⁩\" ⁦is ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦a site where waste is buried or dumped⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a factory that recycles paper⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a field used for farming⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a store that sells second-hand clothes⁩</span>"], "a": 0, "e": "⁦Landfill = a site where waste is buried or dumped⁩ (مقلب نفايات). المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.1⁩ (ص ⁦133)⁩.", "n": 4}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">\"⁦Validation-driven buying⁩\" ⁦means spending shaped mainly by ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦the product⁩'⁦s real usefulness⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the expected reaction of people watching online⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the price compared with other shops⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the delivery time⁩</span>"], "a": 1, "e": "⁦Validation-driven buying is spending shaped less by usefulness than by the anticipated reaction of others online⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.2⁩ (ص ⁦138)⁩.", "n": 5}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">\"⁦Dopamine⁩\" ⁦is ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦a tax added to online orders⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a material used in packaging⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a chemical in the brain linked to pleasure and reward⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a type of delivery service⁩</span>"], "a": 2, "e": "⁦Dopamine = a chemical in the brain linked to pleasure and reward⁩ (الدوبامين). المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.2⁩ (ص ⁦138)⁩.", "n": 6}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦If something is⁩ \"⁦disguised⁩\", ⁦it is ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦cheaper than usual⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦clearly explained⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦openly advertised⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦hidden or made to look like something else⁩</span>"], "a": 3, "e": "⁦Disguised = hidden or made to look like something else⁩ (متنكّر). المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.2⁩ (ص ⁦138)⁩.", "n": 7}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">\"⁦Anxiety⁩\" ⁦is closest in meaning to ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦a feeling of worry or unease⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a feeling of complete calm⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a strong desire to travel⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a type of reward⁩</span>"], "a": 0, "e": "⁦Anxiety = a feeling of worry, nervousness or unease⁩ (قلق). المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.2⁩ (ص ⁦138)⁩.", "n": 8}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦I ____ the answer, so I didn⁩'⁦t ask the teacher⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦was knowing⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦knew⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦am knowing⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦have been knowing⁩</span>"], "a": 1, "e": "⁦Know is a stative verb and is not normally used in the continuous form: I knew the answer⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (قواعد: الأفعال الساكنة والحركية).", "n": 9}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦Which sentence is correct⁩?</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦She is preferring tea to coffee⁩.</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦She has been preferring tea all week⁩.</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦She prefers tea to coffee⁩.</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦She was preferring tea yesterday⁩.</span>"], "a": 2, "e": "⁦Prefer is stative, so it takes the simple form: she prefers tea⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (قواعد: الأفعال الساكنة والحركية).", "n": 10}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦There is ____ information about the real cost of fast fashion⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦few⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦a few⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦many⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦little⁩</span>"], "a": 3, "e": "⁦Information is uncountable, so it takes little (not few)⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (قواعد: أدوات الكمّية ⁦Quantifiers⁩، ص ⁦142)⁩.", "n": 11}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦____ of the students in the class joined the recycling club⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦Most⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦A little⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦Much⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦Any⁩</span>"], "a": 0, "e": "⁦With a plural countable noun we use most of the students; much and a little go with uncountable nouns⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (قواعد: أدوات الكمّية ⁦Quantifiers⁩، ص ⁦142)⁩.", "n": 12}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦He said he ____ finish the project the following week⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦will⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦would⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦is going to⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦has⁩</span>"], "a": 1, "e": "⁦Will changes to would in reported speech⁩. المصدر: الإنجليزي ج2 — مراجعة الوحدات ⁦6-10 (Reported Speech⁩ — ⁦Unit 6)⁩.", "n": 13}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦My father ____ work in a small workshop when he was young⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦uses to⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦is used to⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦used to⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦use to⁩</span>"], "a": 2, "e": "⁦Past habits take used to + infinitive: used to work⁩. المصدر: الإنجليزي ج2 — مراجعة الوحدات ⁦6-10 (used to / would⁩ — ⁦Unit 7)⁩.", "n": 14}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦They are ____ their house painted this week⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦making⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦taking⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦doing⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦getting⁩</span>"], "a": 3, "e": "⁦The causative is get something done: getting their house painted⁩. المصدر: الإنجليزي ج2 — مراجعة الوحدات ⁦6-10⁩ (الصيغة السببية — ⁦Unit 9)⁩.", "n": 15}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦It was ____ a difficult question that nobody answered it⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦such⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦so⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦too⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦very⁩</span>"], "a": 0, "e": "⁦such + a + adjective + noun: such a difficult question⁩. المصدر: الإنجليزي ج2 — مراجعة الوحدات ⁦6-10 (so / such⁩ — ⁦Unit 9)⁩.", "n": 16}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦The title⁩ \"⁦Behind the Buy⁩\" ⁦points to ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦the history of shopping malls⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the hidden costs that come with what we buy⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the design of online stores⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the salaries of delivery drivers⁩</span>"], "a": 1, "e": "⁦Unit 10 looks at what we don⁩'⁦t see behind a purchase: hidden costs, chasing validation and the price we don⁩'⁦t count⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (ص ⁦128)⁩.", "n": 17}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦The⁩ \"⁦five layers of consumption⁩\" ⁦in Unit 10 help students ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦learn how to open a shop⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦memorise prices of products⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦see the full chain behind a single purchase⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦compare brands only⁩</span>"], "a": 2, "e": "⁦The unit builds consumption in five layers so learners can see the full chain behind one click or one purchase⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (ص ⁦128)⁩.", "n": 18}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">⁦According to Unit 10, the true price of fast fashion includes ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦the cost of advertising only⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦only the money paid at the checkout⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦the delivery fee alone⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦environmental and human costs that are not on the label⁩</span>"], "a": 3, "e": "⁦The section⁩ \"⁦The Price We Don⁩'⁦t Count⁩\" ⁦links fast fashion to hidden environmental and human costs⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩، بند ⁦10.3⁩ (ص ⁦142)⁩.", "n": 19}, {"type": "mcq", "q": "<span dir=\"ltr\" style=\"display:inline-block\">\"⁦Chasing validation⁩\" ⁦online can lead to ____⁩.</span>", "opts": ["<span dir=\"ltr\" style=\"display:inline-block\">⁦buying things to impress an online audience⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦spending less time online⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦ignoring other people⁩'⁦s opinions⁩</span>", "<span dir=\"ltr\" style=\"display:inline-block\">⁦choosing products by usefulness only⁩</span>"], "a": 0, "e": "⁦The unit shows how the wish for approval shapes buying and can create anxiety instead of satisfaction⁩. المصدر: الإنجليزي ج2 — ⁦Unit 10⁩ (ص ⁦136)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
