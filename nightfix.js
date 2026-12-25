@@ -378,3 +378,83 @@
   }
   if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
 })();
+
+
+
+/* ===== المدرّس: رد AI من الـWorker، والرد المحلي بيفضل شغال زي ما هو ===== */
+(function(){
+  if (window.__msTutorAI) return; window.__msTutorAI = 1;
+  var ENDPOINT = 'https://mahmoud-study-ai.mahmoud11ashraf2.workers.dev/';
+  var tries = 0;
+  function token(){
+    try {
+      var o = JSON.parse(localStorage.getItem('ms_sess') || '{}');
+      return o.a || (o.session && o.session.access_token) || '';
+    } catch (e) { return ''; }
+  }
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
+  function box(){
+    var host = document.querySelector('#t5 .t5-card');
+    var ask = document.querySelector('#t5 .t5-ask');
+    if (!ask) return null;
+    var card = document.getElementById('t5ai');
+    if (!card) {
+      card = document.createElement('div');
+      card.className = 't5-card';
+      card.id = 't5ai';
+      card.style.cssText = 'margin-top:10px;background:#15183a;border:1px solid #235a4a;border-radius:20px;padding:12px 14px';
+      var anchor = ask.closest('.t5-card');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor.nextSibling);
+      else if (host && host.parentNode) host.parentNode.appendChild(card);
+      else return null;
+    }
+    return card;
+  }
+  function ask(q){
+    var card = box();
+    if (!card) return;
+    var tk = token();
+    card.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
+      '<div style="color:#aeb4dc;font-size:13px">بيفكر…</div>';
+    if (!tk) {
+      card.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
+        '<div style="color:#aeb4dc;font-size:13px">سجّل دخولك الأول عشان أقدر أرد عليك.</div>';
+      return;
+    }
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message: String(q).slice(0, 2000), token: tk })
+    }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        var j = res.j || {};
+        if (res.ok && j.reply) {
+          card.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
+            '<div style="color:#f3f2ff;font-size:14px;line-height:1.95;white-space:pre-wrap">' + esc(j.reply) + '</div>' +
+            (typeof j.left === 'number' ? '<div style="color:#8b91bd;font-size:11px;margin-top:8px">فاضل ' + j.left + ' رسالة النهارده</div>' : '');
+        } else if (j.error === 'daily_limit') {
+          card.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
+            '<div style="color:#f3f2ff;font-size:13px">وصلت لحد رسايل النهارده — نكمّل بكرة بإذن الله.</div>';
+        } else {
+          card.remove();
+        }
+      })
+      .catch(function(){ card.remove(); });
+  }
+  function wire(){
+    var send = document.getElementById('t5send');
+    var input = document.getElementById('t5q');
+    if (!send || !input) return false;
+    if (send.dataset.msai) return true;
+    send.dataset.msai = '1';
+    send.addEventListener('click', function(){
+      var q = String(input.value || '').trim();
+      if (q) ask(q);
+    }, true);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { var q = String(input.value || '').trim(); if (q) ask(q); }
+    }, true);
+    return true;
+  }
+  if (!wire()) { var t = setInterval(function(){ if (wire() || ++tries > 120) clearInterval(t); }, 500); }
+})();
