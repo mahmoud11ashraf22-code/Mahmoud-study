@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# صفحات تجريبية ومجلدات اختبار داخلية
+Disallow: /preview/
+Disallow: /sbtest/
+
+Sitemap: https://mahmoud-study.pages.dev/sitemap.xml
