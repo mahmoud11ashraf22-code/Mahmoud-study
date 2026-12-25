@@ -1040,14 +1040,24 @@
     if (fg) { var C = 2 * Math.PI * 52; fg.setAttribute('data-pct', pct); fg.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(3); }
     var chips = root.querySelectorAll('.rv-chip'), vals = [correct, wrong, blank, essay];
     chips.forEach(function (c, i) { setText(c.querySelector('b'), vals[i] || 0); });
-    var f = root.querySelectorAll('.rv-f');
-    if (f[0]) setText(f[0], 'الكل (' + n + ')');
-    if (f[1]) setText(f[1], 'الصحيحة (' + correct + ')');
-    if (f[2]) setText(f[2], 'الخاطئة (' + (n - correct) + ')');
+    var fl = root.querySelector('.rv-filters');
+    if (fl) {
+      var onBtn = fl.querySelector('.rv-f.on'), active = onBtn ? onBtn.getAttribute('data-f') : 'all';
+      fl.innerHTML = '';
+      [['all', 'الكل (' + n + ')'], ['ok', 'الصحيحة (' + correct + ')'], ['bad', 'الخاطئة (' + (n - correct) + ')']].forEach(function (p) {
+        var b = document.createElement('button');
+        b.className = 'rv-f' + (p[0] === active ? ' on' : '');
+        b.setAttribute('data-f', p[0]);
+        b.setAttribute('onclick', "UX.filter('" + p[0] + "')");
+        b.textContent = p[1];
+        fl.appendChild(b);
+      });
+    }
     root.querySelectorAll('#rvList .rv-q').forEach(function (card, i) {
       var a = ans[i]; if (!a) return;
       var ok = !!a.isCorrect;
       card.classList.toggle('ok', ok); card.classList.toggle('bad', !ok);
+      card.setAttribute('data-st', ok ? 'ok' : 'bad');
       setText(card.querySelector('.rv-badge'), ok ? 'إجابة صحيحة ✓' : 'إجابة خاطئة ✗');
       setText(card.querySelector('.rv-pts'), Number(a.earned || 0) + '/' + Number(a.points || 0));
     });
