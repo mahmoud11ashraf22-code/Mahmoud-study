@@ -212,40 +212,9 @@
   }
 
   function teamPicker() {
-    var host = document.getElementById('msBento');
-    if (!host) return;
-    var pick = null;
-    var all = document.querySelectorAll('div,section');
-    for (var i = 0; i < all.length; i++) {
-      var e = all[i];
-      if (e.querySelector('button') && /اختار فريقك/.test(e.textContent || '') && /فريق الأولاد/.test(e.textContent || '') && e.textContent.length < 200) { pick = e; break; }
-    }
-    if (!pick) return;
-    var _team = '';
-    try { var _db = window.loadDB && window.loadDB(); _team = (_db && _db.profile && _db.profile.team) || ''; } catch (e) { }
-    if (_team) { pick.style.display = 'none'; var _old = document.querySelector('.ps-team'); if (_old) _old.remove(); return; }
-    var _later = 0;
-    try { _later = parseInt(localStorage.getItem('msxTeamLater') || '0', 10) || 0; } catch (e) { }
-    if (_later && Date.now() - _later < 259200000) { pick.style.display = 'none'; return; }
-    if (document.querySelector('.ps-team') || (window.__msxTeamCard && document.body.contains(window.__msxTeamCard))) { pick.style.display = 'none'; return; }
-    pick.style.display = 'none';
-    var card = el('div', 'ps-team');
-    card.innerHTML = '<div class="ps-team-t">اختار فريقك ⚔️</div><div class="ps-team-s">أولاد × بنات. كل نقطة بتتحسب لفريقك.</div>' +
-      '<div class="ps-team-b"><button type="button" data-team="boys">👦 فريق الأولاد</button><button type="button" data-team="girls">👧 فريق البنات</button></div>' +
-      '<button type="button" class="ps-team-later">بعدين</button>';
-    var _home = document.getElementById('home');
-    if (_home) _home.appendChild(card); else host.appendChild(card);
-    try { window.__msxTeamCard = card; } catch (e) { }
-    card.addEventListener('click', function (ev) {
-      var t = ev.target.closest ? ev.target.closest('button') : null;
-      if (!t) return;
-      if (t.className === 'ps-team-later') { try { localStorage.setItem('msxTeamLater', String(Date.now())); window.__msxTeamCard = null; } catch (e) { } card.remove(); return; }
-      var want = t.getAttribute('data-team');
-      var src = [].slice.call(pick.querySelectorAll('button')).filter(function (b) {
-        return want === 'boys' ? /الأولاد/.test(b.textContent) : /البنات/.test(b.textContent);
-      })[0];
-      if (src) { try { localStorage.setItem('msxTeamLater', String(Date.now() + 315360000000)); window.__msxTeamCard = null; } catch (e) { } src.click(); card.remove(); }
-    });
+    /* النسخة الأصلية بتاعة التطبيق (#tmPop) هي المودال الصح: بتتحفظ في قاعدة البيانات
+       وبتظهر مرة واحدة بس. بلاش نستبدلها بنسخة مؤقتة بتضيع مع كل إعادة رسم. */
+    return;
   }
 
   /* the clock-only button under the main CTA: give it a name and a secondary look */
