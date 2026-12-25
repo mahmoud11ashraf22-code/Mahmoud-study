@@ -50,7 +50,8 @@
   @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
   .bot .antenna{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:2px;height:12px;background:#2b3a3f}
   .bot .antenna:after{content:"";position:absolute;top:-6px;left:-4px;width:10px;height:10px;border-radius:50%;background:#7ef7e0;box-shadow:0 0 14px 4px rgba(126,247,224,.6)}
-  .bot .body{width:88px;height:40px;border-radius:0 0 18px 18px;margin-top:-6px;background:linear-gradient(180deg,#182328,#101619);border:1px solid rgba(126,247,224,.2)}
+  .bot .body{position:relative;width:76px;height:34px;border-radius:0 0 16px 16px;margin-top:-4px;background:linear-gradient(180deg,#1c2a2e,#0e1417);border:1px solid rgba(126,247,224,.28);border-top:0;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .bot .body:after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#7ef7e0;box-shadow:0 0 12px 3px rgba(126,247,224,.65)}
   .bot small{font-size:11px;letter-spacing:.5px;color:#7ef7e0;opacity:.85;margin-top:8px}
 
   /* form */
@@ -84,7 +85,8 @@
   .stage.b .bot .eye{box-shadow:0 0 0 2px rgba(244,185,66,.35) inset}
   .stage.b .bot .eye:after{background:#ffd479;box-shadow:0 0 12px 3px rgba(255,212,121,.8)}
   .stage.b .bot .antenna:after{background:#ffd479;box-shadow:0 0 14px 4px rgba(255,212,121,.6)}
-  .stage.b .bot .body{background:linear-gradient(180deg,#241b47,#151030);border-color:rgba(244,185,66,.22)}
+  .stage.b .bot .body{background:linear-gradient(180deg,#2b2154,#140f2c);border-color:rgba(244,185,66,.3)}
+  .stage.b .bot .body:after{background:#ffd479;box-shadow:0 0 12px 3px rgba(255,212,121,.65)}
   .stage.b .bot small{color:#ffd479}
   .stage.b .form h1{color:#fff7e6}
   .stage.b .form p.sub{color:#b7a9d9}
