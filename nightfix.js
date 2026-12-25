@@ -159,3 +159,77 @@
   document.addEventListener('DOMContentLoaded', fixPass);
   setInterval(fixPass, 1500);
 })();
+
+
+/* MAHMOUD STUDY — forum skin (shape only: no logic, no DOM structure changes) */
+(function () {
+  if (window.__msxFsk) return; window.__msxFsk = 1;
+  var CSS = `
+#forum.page{padding-bottom:96px!important}
+#forum h1{font-size:clamp(22px,4.6vw,30px)!important;line-height:1.25!important;margin:18px 4px 6px!important;font-weight:900!important}
+#forum p.sub{color:var(--v-mut,#aeb4dc)!important;font-size:14px!important;margin:0 4px 14px!important;line-height:1.7!important}
+#forum .card.chat-card{border-radius:20px!important;border:1px solid var(--v-line,#2e3470)!important;background:var(--v-card,#15183a)!important;overflow:hidden!important;box-shadow:none!important}
+#forum .chat-top{display:flex!important;align-items:center!important;gap:10px!important;padding:13px 14px!important;
+  border-bottom:1px solid var(--v-line,#2e3470)!important;background:linear-gradient(180deg,#1a1e46,#15183a)!important}
+#forum .chat-top>div:first-child{flex:1!important;min-width:0!important}
+#forum .chat-top b{display:block!important;font-size:14.5px!important;font-weight:900!important;color:var(--v-text,#f3f2ff)!important}
+#forum .chat-top small{display:block!important;color:var(--v-mut,#aeb4dc)!important;font-size:12px!important;margin-top:2px!important;line-height:1.5!important}
+#forumState.tag{background:var(--v-card2,#1c2050)!important;border:1px solid var(--v-line,#2e3470)!important;
+  color:#2ee6a6!important;border-radius:999px!important;padding:5px 11px!important;font-size:12px!important;font-weight:800!important}
+#forum .fx-bar{display:flex!important;align-items:center!important;gap:8px!important;padding:10px 14px!important;
+  border-bottom:1px solid var(--v-line,#2e3470)!important}
+#forum .fx-count{background:var(--v-card2,#1c2050)!important;border:1px solid var(--v-line,#2e3470)!important;
+  color:var(--v-mut,#aeb4dc)!important;border-radius:999px!important;padding:5px 11px!important;font-size:12px!important;font-weight:700!important}
+#forum .fx-icobtn{width:34px!important;height:34px!important;border-radius:12px!important;background:var(--v-card2,#1c2050)!important;
+  border:1px solid var(--v-line,#2e3470)!important;color:var(--v-text,#f3f2ff)!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;padding:0!important}
+#forum .fx-icobtn svg{width:17px!important;height:17px!important;stroke:var(--v-text,#f3f2ff)!important;fill:none!important}
+#forum .fx-searchwrap{padding:0 14px 10px!important}
+#forum .fx-search{width:100%!important;background:#0f1230!important;border:1px solid var(--v-line,#2e3470)!important;
+  border-radius:14px!important;color:var(--v-text,#f3f2ff)!important;padding:11px 14px!important;font-size:14px!important;outline:none!important}
+#forum .chat-messages{padding:14px!important;display:flex!important;flex-direction:column!important;gap:12px!important;
+  max-height:52vh!important;overflow:auto!important;background:transparent!important}
+#forum .fx-day{display:flex!important;justify-content:center!important;margin:4px 0 2px!important}
+#forum .fx-day span{background:#10132c!important;border:1px solid var(--v-line,#2e3470)!important;color:var(--v-mut,#aeb4dc)!important;
+  border-radius:999px!important;padding:4px 12px!important;font-size:11.5px!important;font-weight:700!important}
+#forum .chat-message{display:flex!important;align-items:flex-start!important;gap:9px!important;max-width:92%!important;margin:0!important}
+#forum .chat-message .v3-av{width:30px!important;height:30px!important;min-width:30px!important;border-radius:10px!important;
+  background:#252a5e!important;border:0!important;color:var(--v-text,#f3f2ff)!important;font-size:12.5px!important;font-weight:900!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#forum .fx-bubble{background:var(--v-card2,#1c2050)!important;border:1px solid var(--v-line,#2e3470)!important;
+  border-radius:16px!important;padding:9px 12px!important;min-width:0!important}
+#forum .chat-message-head{display:flex!important;gap:8px!important;align-items:baseline!important;margin-bottom:3px!important}
+#forum .chat-message-title{font-size:12.5px!important;font-weight:900!important;color:var(--v-text,#f3f2ff)!important}
+#forum .chat-message-head,.chat-message-title span{font-size:12px!important;color:var(--v-mut,#aeb4dc)!important}
+#forum .chat-message-body{font-size:14px!important;line-height:1.65!important;color:var(--v-text,#f3f2ff)!important;word-break:break-word!important}
+#forum .chat-message-tools{margin-top:4px!important;display:flex!important;gap:6px!important}
+#forum .fx-rep{background:transparent!important;border:1px solid var(--v-line,#2e3470)!important;color:var(--v-mut,#aeb4dc)!important;
+  border-radius:999px!important;padding:3px 10px!important;font-size:11.5px!important;font-weight:700!important}
+#forum .chat-compose{display:flex!important;gap:8px!important;align-items:flex-end!important;padding:11px 14px!important;
+  border-top:1px solid var(--v-line,#2e3470)!important;background:#141735!important}
+#forum .fx-ta{flex:1!important;min-width:0!important}
+#forum #forumBody{width:100%!important;background:#0f1230!important;border:1px solid var(--v-line,#2e3470)!important;
+  border-radius:14px!important;color:var(--v-text,#f3f2ff)!important;padding:12px 14px!important;font-size:14px!important;
+  line-height:1.6!important;outline:none!important;resize:none!important;min-height:46px!important}
+#forum #forumBody::placeholder{color:#8b91bd!important}
+#forum #forumSendBtn{border:0!important;border-radius:14px!important;padding:12px 18px!important;font-size:14px!important;
+  font-weight:900!important;color:#fff!important;background:linear-gradient(135deg,#6a5cff 0%,#4a42e0 60%,#2f3aa8 120%)!important}
+#forum #forumHint{color:var(--v-mut,#aeb4dc)!important;font-size:12px!important;padding:0 14px 12px!important;margin:0!important}
+@media (max-width:560px){
+  #forum .chat-messages{max-height:56vh!important;padding:12px!important}
+  #forum .chat-message{max-width:96%!important}
+  #forum .chat-top{padding:11px 12px!important}
+  #forum .chat-compose{padding:10px 12px!important}
+  #forum #forumSendBtn{padding:12px 14px!important}
+}`;
+  function inject() {
+    var s = document.getElementById('msxForumSkin');
+    if (s) { if (s.textContent !== CSS) s.textContent = CSS; return; }
+    s = document.createElement('style');
+    s.id = 'msxForumSkin';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  inject();
+  setInterval(inject, 1500);
+})();
