@@ -1099,28 +1099,43 @@
     if (!ex || !uid) return;
     seen.set(wrap, 'pending');
     root.setAttribute('data-msx-graded', 'pending');
-    var tries = 0, done = false;
+    var tries = 0, done = false, baseline = -1, deadline = Date.now() + 22000;
     function poll() {
       if (done) return;
       tries++;
       fetchRows(ex, uid, function (rows) {
         if (done) return;
+        var maxRow = null, maxMs = -1;
         if (rows) {
-          /* بس الصفوف اللي الـtrigger ختمها بـgradedAtMs = كتابة جديدة فعلًا */
-          var c = rows.filter(function (r) { return Number((r.data || {}).gradedAtMs || 0) > 0; });
-          if (c.length) {
-            c.sort(function (a, b) { return Number(b.data.gradedAtMs) - Number(a.data.gradedAtMs); });
-            var row = c[0];
-            done = true;
-            applyRow(root, row);
+          rows.forEach(function (r) {
+            var ms = Number((r.data || {}).gradedAtMs || 0);
+            if (ms > maxMs) { maxMs = ms; maxRow = r; }
+          });
+        }
+        if (baseline < 0) baseline = maxMs;                 /* اللي موجود قبل التسليم */
+        if (maxRow && maxMs > baseline) {                   /* صف جديد = تسليم الطالب ده */
+          done = true;
+          applyRow(root, maxRow);
+          seen.set(wrap, 'server');
+          root.setAttribute('data-msx-graded', 'server');
+          var n = 0, iv = setInterval(function () { applyRow(root, maxRow); if (++n > 14) clearInterval(iv); }, 800);
+          return;
+        }
+        if (Date.now() > deadline) {
+          done = true;
+          /* لو الصف الأحدث اتكتب في آخر دقيقة يبقى هو بتاعنا (الحالة اللي الكتابة بتسبق الفحص) */
+          if (maxRow && maxMs > 0 && (Date.now() - maxMs) < 60000) {
+            applyRow(root, maxRow);
             seen.set(wrap, 'server');
             root.setAttribute('data-msx-graded', 'server');
-            var n = 0, iv = setInterval(function () { applyRow(root, row); if (++n > 12) clearInterval(iv); }, 800);
-            return;
+          } else {
+            neutralize(root);
+            seen.set(wrap, 'fallback');
+            root.setAttribute('data-msx-graded', 'fallback');
           }
+          return;
         }
-        if (tries > 20) { done = true; neutralize(root); seen.set(wrap, 'fallback'); root.setAttribute('data-msx-graded', 'fallback'); return; }
-        setTimeout(poll, 900);
+        setTimeout(poll, 800);
       });
     }
     poll();
