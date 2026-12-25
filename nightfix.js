@@ -730,3 +730,38 @@
   }
   if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
 })();
+
+
+
+/* ===== English exams 20-22 added to the exam catalog (2027) ===== */
+(function(){
+  if (window.__msEnCards) return; window.__msEnCards = 1;
+  var CARDS = [
+    {href:'en20-units6-7-2027.html', title:'🇬🇧 امتحان الإنجليزي (20): الوحدة السادسة والسابعة'},
+    {href:'en21-units8-9-2027.html', title:'🇬🇧 امتحان الإنجليزي (21): الوحدة الثامنة والتاسعة'},
+    {href:'en22-unit10-review-2027.html', title:'🇬🇧 امتحان الإنجليزي (22): الوحدة العاشرة ومراجعة 6-10'}
+  ];
+  var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
+  function add(){
+    var anchor = document.querySelector('a[href="ar22-reading-units5-6-2027.html"]') || document.querySelector('a[href="ar4-review-2027.html"]');
+    if (!anchor) return false;
+    var card = anchor.closest ? anchor.closest('.card') : null;
+    if (!card || !card.parentNode) return false;
+    var prev = card;
+    for (var i = 0; i < CARDS.length; i++) {
+      var c = CARDS[i];
+      if (document.querySelector('a[href="' + c.href + '"]')) continue;
+      var d = document.createElement('div');
+      d.className = 'card';
+      d.setAttribute('data-msen', '1');
+      d.style.borderColor = '#1f6b43';
+      d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
+        '<p class="smallnote">' + NOTE + '</p>' +
+        '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
+      prev.parentNode.insertBefore(d, prev.nextSibling);
+      prev = d;
+    }
+    return true;
+  }
+  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
+})();
