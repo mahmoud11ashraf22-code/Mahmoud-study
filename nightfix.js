@@ -348,3 +348,33 @@
   ].join('\n');
   document.head.appendChild(st);
 })();
+
+
+
+/* ===== entry point for the tools page inside «المزيد» ===== */
+(function(){
+  if (window.__msToolsEntry) return; window.__msToolsEntry = 1;
+  function add(){
+    var more = document.getElementById('more');
+    if (!more) return false;
+    if (more.querySelector('[data-mstools]')) return true;
+    var anchor = null, list = more.querySelectorAll('.ar-entry');
+    for (var i = 0; i < list.length; i++) {
+      if (/الصلوات/.test(list[i].textContent || '')) { anchor = list[i]; break; }
+    }
+    if (!anchor || !anchor.parentNode) return false;
+    var d = document.createElement('div');
+    d.className = 'card ar-entry msx-card msv';
+    d.setAttribute('data-mstools', '1');
+    d.style.cursor = 'pointer';
+    d.innerHTML = '<div class="row"><h2>🧮 أدواتي</h2><b class="gold">›</b></div>' +
+      '<p class="sub" style="margin:2px 0 0">حاسبة وملاحظات ومهام النهارده</p>';
+    d.addEventListener('click', function(){
+      if (typeof window.go === 'function') window.go('tools');
+      else if (window._go) window._go('tools');
+    });
+    anchor.parentNode.insertBefore(d, anchor.nextSibling);
+    return true;
+  }
+  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 60) clearInterval(t); }, 500); }
+})();
