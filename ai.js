@@ -343,8 +343,6 @@
     ['.msx-strip > div:nth-child(2)', { color: '#eafaf7' }],
     ['.msx-strip > div:nth-child(2) *', { color: '#eafaf7' }],
     ['.bn-stats small', { color: '#d9e8e5' }],
-    ['.bn-foc', { background: 'rgba(18,26,30,.94)', 'background-image': 'none', border: '1.5px solid rgba(126,247,224,.45)', color: '#eafaf7' }],
-    ['.bn-foc *', { color: '#eafaf7' }],
     ['#exams .item p', { color: '#d9e8e5' }],
     ['#exams .item small', { color: '#d9e8e5' }]
   ];
@@ -364,8 +362,6 @@
     ['.modebtn', { background: '#ffffff', color: '#0d3a33', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 4px 12px rgba(20,40,36,.10)' }],
     ['.msnavbar', { background: 'linear-gradient(90deg,#12a894,#2ee6c8,#7ef7e0,#2ee6c8)' }],
     ['.bn-stats small', { color: '#3f544f' }],
-    ['.bn-foc', { background: '#ffffff', 'background-image': 'none', border: '1.5px solid rgba(20,150,130,.45)', color: '#0d3a33' }],
-    ['.bn-foc *', { color: '#0d3a33' }],
     ['#exams .item p', { color: '#3f544f' }],
     ['#exams .item small', { color: '#3f544f' }]
   ];
