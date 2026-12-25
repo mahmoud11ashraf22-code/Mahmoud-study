@@ -492,7 +492,7 @@
   /* ---------- styles ---------- */
   var css = '#msxTeamsOv{position:fixed;inset:0;z-index:99999;background:rgba(5,6,20,.72);display:none;align-items:flex-end;justify-content:center}' +
     '#msxTeamsOv.on{display:flex}' +
-    '#msxTeams{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#15183a;border:1px solid #2e3470;border-radius:22px 22px 0 0;padding:16px 16px 26px;color:#f3f2ff;font-family:inherit;direction:rtl}' +
+    '#msxTeams{width:100%;max-width:520px;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#15183a;border:1px solid #2e3470;border-radius:22px 22px 0 0;padding:16px 16px 26px;color:#f3f2ff;font-family:inherit;direction:rtl}' +
     '#msxTeams h3{margin:0 0 4px;font-size:17px;color:#f3f2ff}' +
     '#msxTeams .sub{color:#aeb4dc;font-size:12.5px;margin:0 0 12px}' +
     '#msxTeams .row{display:flex;gap:8px;align-items:center}' +
@@ -530,7 +530,7 @@
   function paint(){
     var b = box(); if (!b) return;
     imp(b,'background','#15183a'); imp(b,'color','#f3f2ff'); imp(b,'border','1px solid #2e3470');
-    imp(b,'border-radius','22px 22px 0 0'); imp(b,'padding','16px 16px 26px'); imp(b,'direction','rtl');
+    imp(b,'border-radius','22px 22px 0 0'); imp(b,'padding','16px 16px 108px'); imp(b,'direction','rtl');
     Array.prototype.forEach.call(b.querySelectorAll('button'), function(x){
       if (x.classList.contains('go')) { imp(x,'background','#2ee6a6'); imp(x,'color','#06251c'); }
       else if (x.classList.contains('gh')) { imp(x,'background','#1c2050'); imp(x,'color','#dfe3ff'); imp(x,'border','1px solid #2e3470'); }
