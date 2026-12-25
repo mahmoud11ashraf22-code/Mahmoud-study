@@ -317,11 +317,10 @@
 
 /* ---------- app skin (variant A: dark + turquoise, glass) — شكل بس ---------- */
 (function () {
-  try { if (localStorage.getItem('mahmoud_day_theme') !== 'night') localStorage.setItem('mahmoud_day_theme', 'night'); } catch (e) {}
   var G = 'linear-gradient(160deg,rgba(22,31,35,.97),rgba(11,16,19,.99))';
   var B = '1px solid rgba(126,247,224,.17)';
   var SH = '0 10px 26px rgba(0,0,0,.42),0 0 22px rgba(46,230,200,.07)';
-  var RULES = [
+  var RULES_DARK = [
     ['.bn-hero', { background: 'linear-gradient(155deg,rgba(21,29,34,.97),rgba(11,16,19,.99))', border: '1px solid rgba(126,247,224,.20)', 'box-shadow': '0 18px 44px rgba(0,0,0,.45),0 0 26px rgba(46,230,200,.10)' }],
     ['.bn-ex', { background: G, border: B, 'box-shadow': SH }],
     ['.bn-t', { background: G, border: B, 'box-shadow': SH }],
@@ -335,20 +334,37 @@
     ['.msx-strip > div:nth-child(2)', { background: 'transparent' }],
     ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }]
   ];
+  var RULES_LIGHT = [
+    ['.bn-hero', { background: 'linear-gradient(155deg,rgba(21,29,34,.97),rgba(11,16,19,.99))', border: '1px solid rgba(20,150,130,.35)', 'box-shadow': '0 16px 34px rgba(20,40,36,.18)' }],
+    ['.msx-strip', { background: 'linear-gradient(160deg,rgba(21,29,34,.97),rgba(11,16,19,.99))', border: '1px solid rgba(20,150,130,.30)', 'box-shadow': '0 10px 24px rgba(20,40,36,.15)' }],
+    ['.msx-strip > div:nth-child(1)', { background: 'transparent' }],
+    ['.msx-strip > div:nth-child(2)', { background: 'transparent' }],
+    ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }],
+    ['nav.tabs', { background: 'rgba(255,255,255,.96)', 'border-top': '1px solid rgba(20,150,130,.18)', 'box-shadow': '0 -6px 18px rgba(20,40,36,.10)' }],
+    ['.modebtn', { background: '#ffffff', color: '#0d3a33', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 4px 12px rgba(20,40,36,.10)' }]
+  ];
   var CSS = [
     ':root{--bg:#080c0e;--panel:#101619;--panel2:#161f23;--line:#22333a;--line2:#2b4249;',
     '--white:#f1fbf8;--muted:#a7bfc4;--primary:#2ee6c8;--primary2:#7ef7e0;--green:#34d995;--violet:#7ef7e0;--cyan:#7ef7e0}',
     'html{background:#080c0e !important}',
-    'body{background-color:#080c0e !important;background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.10),transparent 62%),radial-gradient(620px 420px at 6% 2%,rgba(46,230,200,.07),transparent 60%) !important;color:#f1fbf8}',
+    'html.msxday{background:#f4f8f6 !important}',
+    'html:not(.msxday) body{background-color:#080c0e !important;background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.10),transparent 62%),radial-gradient(620px 420px at 6% 2%,rgba(46,230,200,.07),transparent 60%) !important;color:#f1fbf8}',
+    'html.msxday body{background-color:#f4f8f6 !important;background-image:radial-gradient(700px 420px at 88% -8%,rgba(20,150,130,.08),transparent 62%) !important}',
     '#authGate{background:radial-gradient(700px 420px at 50% 0%,rgba(46,230,200,.10),transparent 60%),#080c0e !important}',
     'html body .bn-hero .bn-orb{background:radial-gradient(circle,rgba(46,230,200,.42),transparent 70%) !important;opacity:.5 !important}',
     'html body .bn-ex::after{background:radial-gradient(circle,rgba(46,230,200,.20),transparent 70%) !important}',
     'html body .bn-sh h3{color:#eaf9f6 !important}',
     'html body .bn-sh button{color:#7ef7e0 !important}',
     'html body nav.tabs .tab{color:#9db4b8 !important}',
+    '#msxHdrBot{display:inline-flex;flex-direction:column;align-items:center;width:30px;margin:0 4px;pointer-events:none;flex:0 0 auto}',
+    '#msxHdrBot .h{width:26px;height:22px;border-radius:8px;background:linear-gradient(180deg,#1b2a2e,#121a1e);border:1px solid rgba(126,247,224,.45);position:relative;display:block}',
+    '#msxHdrBot .h:before{content:"";position:absolute;top:7px;left:0;right:0;height:6px;background:radial-gradient(circle 2.6px at 32% 50%,#8dffe9 98%,transparent),radial-gradient(circle 2.6px at 68% 50%,#8dffe9 98%,transparent)}',
+    '#msxHdrBot .b{width:18px;height:7px;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#1c2a2e,#0e1417);border:1px solid rgba(126,247,224,.35);border-top:0;margin-top:-1px;display:block}',
     'html body:before,html body:after{background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.12),transparent 62%) !important}'
   ].join('');
+  function isDay() { return !!(document.body && document.body.classList.contains('day-theme')); }
   function paint() {
+    var RULES = isDay() ? RULES_LIGHT : RULES_DARK;
     for (var i = 0; i < RULES.length; i++) {
       var els = document.querySelectorAll(RULES[i][0]);
       for (var j = 0; j < els.length; j++) {
@@ -364,7 +380,7 @@
         el.style.setProperty('background', 'linear-gradient(160deg,#7ef7e0,#2ee6c8)', 'important');
         el.style.setProperty('box-shadow', '0 6px 18px rgba(46,230,200,.35)', 'important');
       } else {
-        el.style.setProperty('color', '#9db4b8', 'important');
+        el.style.setProperty('color', isDay() ? '#5b6f6b' : '#9db4b8', 'important');
         el.style.setProperty('background', 'transparent', 'important');
         el.style.setProperty('box-shadow', 'none', 'important');
       }
@@ -372,7 +388,18 @@
   }
   function apply() {
     try {
-      if (document.body && document.body.classList.contains('day-theme')) document.body.classList.remove('day-theme');
+      var d = isDay();
+      document.documentElement.classList.toggle('msxday', d);
+      if (!document.getElementById('msxHdrBot')) {
+        var mb = document.querySelector('.modebtn');
+        var row = mb && mb.parentElement ? mb.parentElement.parentElement : null;
+        if (row) {
+          var bot = document.createElement('span');
+          bot.id = 'msxHdrBot';
+          bot.innerHTML = '<span class="h"></span><span class="b"></span>';
+          row.insertBefore(bot, row.firstChild);
+        }
+      }
       var st = document.getElementById('msxAppSkin');
       if (!st) { st = document.createElement('style'); st.id = 'msxAppSkin'; st.textContent = CSS; document.head.appendChild(st); }
       else if (st !== document.head.lastElementChild) document.head.appendChild(st);
