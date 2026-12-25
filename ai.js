@@ -412,20 +412,11 @@
     try {
       var d = isDay();
       document.documentElement.classList.toggle('msxday', d);
-      if (!document.getElementById('msxHdrBot')) {
-        var mb = document.querySelector('.modebtn');
-        var row = mb && mb.parentElement ? mb.parentElement.parentElement : null;
-        if (row) {
-          var bot = document.createElement('span');
-          bot.id = 'msxHdrBot';
-          bot.innerHTML = '<span class="h"></span><span class="b"></span>';
-          row.insertBefore(bot, row.firstChild);
-        }
-      }
       var st = document.getElementById('msxAppSkin');
       if (!st) { st = document.createElement('style'); st.id = 'msxAppSkin'; st.textContent = CSS; document.head.appendChild(st); }
       else if (st !== document.head.lastElementChild) document.head.appendChild(st);
       paint();
+      if (document.body) document.body.classList.add('msxready');
     } catch (e) {}
   }
   apply();
