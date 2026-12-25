@@ -224,7 +224,9 @@
 #forum .fx-replybar button{background:transparent!important;border:0!important;color:var(--v-mut,#aeb4dc)!important;
   font-size:14px!important;padding:2px 6px!important;border-radius:8px!important}
 @media (max-width:560px){
-  #forum .chat-messages{max-height:calc(100vh - 620px)!important;min-height:150px!important;padding:12px!important}
+  #forum .v3-emo{flex-wrap:nowrap!important;overflow-x:auto!important;height:auto!important;padding-bottom:4px!important}
+  #forum .v3-emo button{flex:none!important}
+  #forum .chat-messages{max-height:calc(100vh - 660px)!important;min-height:140px!important;padding:12px!important}
   #forum .chat-message{max-width:96%!important}
   #forum .chat-top{padding:11px 12px!important}
   #forum .chat-compose{padding:10px 12px!important}
