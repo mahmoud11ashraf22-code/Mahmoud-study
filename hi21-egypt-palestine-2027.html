@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان التاريخ (21): الوحدة الخامسة — مصر والقضية الفلسطينية - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان التاريخ (21): الوحدة الخامسة — مصر والقضية الفلسطينية</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الخامسة: القضية حتى 1948، مصر والصراع العربي الإسرائيلي، حرب أكتوبر 1973، مصر والقضية بعد أكتوبر</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "الفكرة الرئيسة لدرس القضية الفلسطينية حتى ⁦1948⁩ أن القضية تحولت من ____.", "opts": ["قضية دينية إلى قضية اقتصادية", "قضية محلية إلى قضية دولية معقدة بسبب تداخل الفكر الصهيوني والانتداب والمصالح الدولية", "نزاع حدودي إلى تحالف", "قضية عربية إلى قضية أوروبية فقط"], "a": 1, "e": "تداخل الفكر الصهيوني مع الانتداب البريطاني والمصالح الدولية حوّل القضية من قضية شعب يحافظ على أرضه إلى قضية دولية معقدة. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الأول (ص ⁦45)⁩.", "n": 1}, {"type": "mcq", "q": "أعلنت بريطانيا وعد بلفور عام ____.", "opts": ["⁦1947⁩", "⁦1936⁩", "⁦1922⁩", "⁦1917⁩"], "a": 3, "e": "وعد بلفور صدر عام ⁦1917⁩م وتعهدت فيه بريطانيا بإنشاء وطن قومي لليهود في فلسطين. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الأول (ص ⁦45)⁩.", "n": 2}, {"type": "mcq", "q": "صدر قرار تقسيم فلسطين عام ____.", "opts": ["⁦1939⁩", "⁦1945⁩", "⁦1947⁩", "⁦1956⁩"], "a": 2, "e": "قرار التقسيم صدر عام ⁦1947⁩م، وبلغت به القضية ذروة تحولها إلى قضية دولية. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الأول (ص ⁦45)⁩.", "n": 3}, {"type": "mcq", "q": "الأهمية الإستراتيجية لفلسطين أنها ____.", "opts": ["تقع على مفترق طرق يربط آسيا وإفريقيا وأوروبا", "أصغر دول المنطقة مساحة", "لا تطل على أي بحر", "تقع في أقصى شمال إفريقيا"], "a": 0, "e": "موقع فلسطين جعلها جسرًا بين القارات الثلاث، ولهذا كانت محط أطماع استعمارية، إضافة إلى أهميتها الدينية. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الأول (ص ⁦45)⁩.", "n": 4}, {"type": "mcq", "q": "ارتبطت أهداف الحركة الصهيونية بالمصالح الاستعمارية الأوروبية لأنها ____.", "opts": ["كانت تعارض النفوذ الأوروبي في المنطقة", "قدمت للاستعمار قاعدة نفوذ في قلب الوطن العربي", "دعت إلى استقلال فلسطين", "رفضت الهجرة إلى فلسطين"], "a": 1, "e": "المشروع الصهيوني خدم مصالح بريطانيا وغيرها بإقامة قاعدة نفوذ موالية في قلب المنطقة على حساب شعب فلسطين. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الأول (ص ⁦45)⁩.", "n": 5}, {"type": "mcq", "q": "كشفت حرب ⁦1948⁩م ____.", "opts": ["قوة النظام الملكي في مصر", "تخلي مصر عن القضية", "ضعف النظام الملكي وعدم استعداده لمواجهة الأحداث", "انتهاء القضية الفلسطينية"], "a": 2, "e": "الحرب كشفت ضعف النظام الملكي وعجزه عن إدارة الصراع، وهو ما ساهم في تصاعد الغضب الشعبي في مصر. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثاني (ص ⁦54)⁩.", "n": 6}, {"type": "mcq", "q": "ارتبط العدوان الثلاثي عام ⁦1956⁩م مباشرة بـ ____.", "opts": ["إعلان قيام إسرائيل", "معاهدة السلام ⁦1979⁩م", "حرب أكتوبر ⁦1973⁩م", "تأميم مصر لقناة السويس"], "a": 3, "e": "تأميم مصر لقناة السويس عام ⁦1956⁩م أثار بريطانيا وفرنسا وإسرائيل، فشنّوا العدوان الثلاثي على مصر. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثاني (ص ⁦54)⁩.", "n": 7}, {"type": "mcq", "q": "أهم درس أكده العدوان الثلاثي ⁦1956⁩م هو ____.", "opts": ["التمسك بالسيادة الوطنية واستقلال القرار الوطني", "الاعتماد الكامل على التحالفات الأجنبية", "التخلي عن القناة", "الانسحاب من الأمم المتحدة"], "a": 0, "e": "العدوان أكد أهمية التمسك بالسيادة الوطنية واستقلال القرار، وأن مصر قادرة على الدفاع عن حقها في إدارة مواردها. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثاني (ص ⁦54)⁩.", "n": 8}, {"type": "mcq", "q": "أظهرت حرب ⁦1967⁩م خطورة ____.", "opts": ["الاستعداد العسكري الزائد", "سوء التقدير وضعف الاستعداد العسكري", "الاعتماد على الدبلوماسية وحدها", "التنسيق العربي الكامل"], "a": 1, "e": "حرب ⁦1967⁩م كشفت خطورة سوء التقدير وضعف الاستعداد العسكري في مواجهة العدو. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثاني (ص ⁦54)⁩.", "n": 9}, {"type": "mcq", "q": "جاءت حرب الاستنزاف بعد ⁦1967⁩م لـ ____.", "opts": ["التخلي عن سيناء", "إنهاء الصراع نهائيًا", "إعادة بناء قدرات القوات المسلحة واستنزاف العدو", "إلغاء الجيش المصري"], "a": 2, "e": "مرحلة الصمود والتصدي وحرب الاستنزاف ⁦(1969⁩–⁦1970)⁩ أعادت بناء قدرات القوات المسلحة وأرهقت العدو، ومهّدت للعبور. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثاني (ص ⁦54)⁩.", "n": 10}, {"type": "mcq", "q": "الفكرة الرئيسة لدرس حرب أكتوبر ⁦1973⁩م أن مصر ____.", "opts": ["لم تحقق أي هدف سياسي", "اعتمدت على الدبلوماسية وحدها دون قوة", "خاضت الحرب بلا تخطيط", "استخدمت القوة العسكرية لتغيير الواقع ثم الدبلوماسية لاستكمال استرداد الأرض"], "a": 3, "e": "الكتاب يصف الحرب بأنها نموذج في إدارة الصراع: القوة العسكرية لتغيير الواقع، ثم الدبلوماسية والقانون لاستكمال استرداد الأرض. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثالث (ص ⁦63)⁩.", "n": 11}, {"type": "mcq", "q": "سبق حرب أكتوبر ⁦1973⁩م إعداد مصري شمل ____.", "opts": ["التخطيط العسكري والتنسيق العربي والدبلوماسية قبل الحرب", "الاعتماد على المفاجأة وحدها", "إهمال التسليح", "إلغاء التنسيق مع الدول العربية"], "a": 0, "e": "الدرس يبين التخطيط والإعداد العسكري ودور الدبلوماسية قبل الحرب ومظاهر التنسيق العربي قبلها وأثناءها. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثالث (ص ⁦63)⁩.", "n": 12}, {"type": "mcq", "q": "معنى «إدارة الصراع» في درس أكتوبر أن مصر ____.", "opts": ["اعتمدت على أداة واحدة", "استخدمت أدوات عسكرية وسياسية ودبلوماسية في توقيت مناسب لكل أداة", "انتظرت تدخل الدول الكبرى", "رفضت أي تسوية"], "a": 1, "e": "إدارة الصراع تعني الانتقال المدروس من العمل العسكري إلى المسار السياسي والدبلوماسي لتحقيق الهدف. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثالث (ص ⁦63)⁩.", "n": 13}, {"type": "mcq", "q": "نتيجة حرب أكتوبر ⁦1973⁩م على المستوى العربي أنها ____.", "opts": ["أنهت القضية الفلسطينية", "أضعفت التضامن العربي", "أعادت الثقة بالقدرة العربية على المواجهة وحرّكت التضامن العربي", "لم يكن لها أثر"], "a": 2, "e": "الحرب أعادت الثقة بالقدرة العسكرية العربية وأظهرت فاعلية التنسيق والتضامن، وغيّرت نظرة العالم إلى الصراع. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الثالث (ص ⁦63)⁩.", "n": 14}, {"type": "mcq", "q": "بعد حرب أكتوبر انتقل الدور المصري تجاه القضية إلى ____.", "opts": ["المواجهة العسكرية المباشرة فقط", "التحالف مع إسرائيل ضد العرب", "الانسحاب من القضية", "المسار السياسي والدبلوماسي والوساطة"], "a": 3, "e": "بعد ⁦1973⁩م انتقل الدور المصري من ميدان المواجهة المباشرة إلى السياسة والدبلوماسية والوساطة ودعم الحقوق الفلسطينية. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الرابع (ص ⁦74)⁩.", "n": 15}, {"type": "mcq", "q": "عُقدت معاهدة السلام المصرية الإسرائيلية عام ____.", "opts": ["⁦1991⁩", "⁦1979⁩", "⁦1975⁩", "⁦1973⁩"], "a": 1, "e": "معاهدة السلام عام ⁦1979⁩م، وبها بدأ استرداد سيناء بالمراحل حتى ⁦1982⁩م. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الرابع (ص ⁦74)⁩.", "n": 16}, {"type": "mcq", "q": "الانتفاضة الفلسطينية الأولى اندلعت عام ____.", "opts": ["⁦2000⁩", "⁦1993⁩", "⁦1987⁩", "⁦1979⁩"], "a": 2, "e": "الانتفاضة الأولى ⁦1987⁩م، والثانية ⁦2000⁩م، وكان لكل منهما أسبابها ونتائجها التي يعرضها الدرس. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الرابع (ص ⁦74)⁩.", "n": 17}, {"type": "mcq", "q": "مؤتمر مدريد عُقد عام ____ واتفاقية أوسلو عام ____.", "opts": ["⁦1979⁩ و⁦1991⁩", "⁦1993⁩ و⁦2000⁩", "⁦1991⁩ و⁦1993⁩", "⁦1987⁩ و⁦1991⁩"], "a": 2, "e": "مؤتمر مدريد ⁦1991⁩م، واتفاقية أوسلو ⁦1993⁩م، والدرس يقارن بينهما في الأهداف والنتائج. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الرابع (ص ⁦74)⁩.", "n": 18}, {"type": "mcq", "q": "استمرار دور مصر في القضية بعد ⁦1979⁩م تركز في ____.", "opts": ["دعم الحقوق الفلسطينية والمشاركة في جهود التسوية ووقف التصعيد", "الوساطة بين إسرائيل وأوروبا فقط", "الانسحاب من أي دور إقليمي", "الاكتفاء بالدعم الإعلامي"], "a": 0, "e": "النص يقرر أن مصر واصلت دعم الحقوق الفلسطينية والمشاركة في جهود التسوية ووقف التصعيد في غزة. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الرابع (ص ⁦74)⁩.", "n": 19}, {"type": "mcq", "q": "مقارنة مدريد ⁦1991⁩م بأوسلو ⁦1993⁩م تظهر أن أوسلو ____.", "opts": ["اتفاق ثنائي بينما مدريد مؤتمر دولي شامل", "مؤتمر دولي شامل، ومدريد اتفاق ثنائي", "نسخة مكررة من مدريد", "لم يعقدا في التسعينيات"], "a": 0, "e": "مدريد كان مؤتمرًا دوليًا شاملًا، أما أوسلو فاتفاق ثنائي بين منظمة التحرير وإسرائيل برعاية خارجية. المصدر: التاريخ ج2 — الوحدة الخامسة، الدرس الرابع (ص ⁦74)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
