@@ -327,7 +327,10 @@
     ['.bn-t', { background: G, border: B, 'box-shadow': SH }],
     ['.ps-comp', { background: G, border: B, 'box-shadow': SH }],
     ['.v3-cc', { background: G, border: B }],
-    ['nav.tabs', { background: 'linear-gradient(180deg,rgba(10,15,18,.94),rgba(8,12,14,.99))', 'border-top': '1px solid rgba(126,247,224,.16)', 'box-shadow': '0 -10px 26px rgba(0,0,0,.5)' }]
+    ['nav.tabs', { background: 'linear-gradient(180deg,rgba(10,15,18,.94),rgba(8,12,14,.99))', 'border-top': '1px solid rgba(126,247,224,.16)', 'box-shadow': '0 -10px 26px rgba(0,0,0,.5)' }],
+    ['.modebtn', { background: 'rgba(20,28,33,.92)', color: '#eafaf7', border: '1px solid rgba(126,247,224,.28)', 'box-shadow': '0 6px 18px rgba(0,0,0,.35)' }],
+    ['.bn-stats > div', { background: 'rgba(17,24,28,.9)', border: '1px solid rgba(126,247,224,.13)', 'box-shadow': '0 6px 16px rgba(0,0,0,.3)' }],
+    ['#msBento .msx-strip > div', { background: G, border: B, 'box-shadow': SH }]
   ];
   var CSS = [
     ':root{--bg:#080c0e;--panel:#101619;--panel2:#161f23;--line:#22333a;--line2:#2b4249;',
@@ -339,7 +342,8 @@
     'html body .bn-ex::after{background:radial-gradient(circle,rgba(46,230,200,.20),transparent 70%) !important}',
     'html body .bn-sh h3{color:#eaf9f6 !important}',
     'html body .bn-sh button{color:#7ef7e0 !important}',
-    'html body nav.tabs .tab{color:#9db4b8 !important}'
+    'html body nav.tabs .tab{color:#9db4b8 !important}',
+    'html body:before,html body:after{background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.12),transparent 62%) !important}'
   ].join('');
   function paint() {
     for (var i = 0; i < RULES.length; i++) {
@@ -375,4 +379,10 @@
   apply();
   document.addEventListener('DOMContentLoaded', apply);
   setInterval(apply, 1200);
+  try {
+    var mo = new MutationObserver(function () { paint(); });
+    document.addEventListener('DOMContentLoaded', function () {
+      mo.observe(document.body, { attributes: true, attributeFilter: ['style', 'class'], subtree: true });
+    });
+  } catch (e) {}
 })();
