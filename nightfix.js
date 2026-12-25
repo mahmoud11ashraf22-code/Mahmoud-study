@@ -843,6 +843,18 @@
   if (window.__msTutorBudgetMsg) return; window.__msTutorBudgetMsg = 1;
   var of = window.fetch;
   if (typeof of !== 'function') return;
+  function paint(why){
+    var n = 0;
+    var t = setInterval(function(){
+      var c = document.getElementById('t5ai');
+      if (c) {
+        c.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
+          '<div style="color:#f3f2ff;font-size:13.5px;line-height:1.9">' + why + ' جرّب تاني بكرة بإذن الله.</div>' +
+          '<div style="color:#aeb4dc;font-size:12px;margin-top:6px">المدرّس العادي والامتحانات شغالين عادي.</div>';
+      }
+      if (++n > 25) clearInterval(t);
+    }, 120);
+  }
   window.fetch = function(u, o){
     var p = of.apply(this, arguments);
     try {
@@ -857,13 +869,7 @@
             var why = err === 'daily_limit'
               ? 'وصلت لحد رسايلك النهاردة (' + ((j && j.limit) || 20) + ' رسالة).'
               : 'الخدمة وصلت حدها النهاردة.';
-            setTimeout(function(){
-              var c = document.getElementById('t5ai');
-              if (!c) return;
-              c.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
-                '<div style="color:#f3f2ff;font-size:13.5px;line-height:1.9">' + why + ' جرّب تاني بكرة بإذن الله.</div>' +
-                '<div style="color:#aeb4dc;font-size:12px;margin-top:6px">المدرّس العادي والامتحانات شغالين عادي.</div>';
-            }, 40);
+            paint(why);
           }).catch(function(){});
         } catch (e) {}
         return r;
