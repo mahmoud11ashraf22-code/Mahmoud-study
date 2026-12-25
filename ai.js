@@ -391,6 +391,10 @@
     '#msxHdrBot .h:before{content:"";position:absolute;top:7px;left:0;right:0;height:6px;background:radial-gradient(circle 2.6px at 32% 50%,#8dffe9 98%,transparent),radial-gradient(circle 2.6px at 68% 50%,#8dffe9 98%,transparent)}',
     '#msxHdrBot .b{width:18px;height:7px;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#1c2a2e,#0e1417);border:1px solid rgba(126,247,224,.35);border-top:0;margin-top:-1px;display:block}',
     'html body:before,html body:after{background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.12),transparent 62%) !important}',
+    'html body .page.active,html body .page.active>*,html body .bn-hero,html body .bn-hero *,html body .msx-strip,html body .ps-comp,html body .bn-sh,html body .bn-row,html body .bn-mission,html body .bn-orb,html body .bn-orb *,html body .ps-team{animation:none !important}',
+    'html body .bn-orb{transition:none !important}',
+    'html body .app{animation:msxOnce .3s ease-out 1 both}',
+    '@keyframes msxOnce{from{opacity:.55}to{opacity:1}}',
     '@media (max-width:520px){.msq-fab{width:46px !important;height:46px !important;padding:0 !important;border-radius:50% !important;bottom:84px !important;left:8px !important;font-size:0 !important;line-height:0 !important;overflow:hidden !important}.msq-fab>*{display:none !important}.msq-fab:before{content:"📖";font-size:20px !important;line-height:46px !important;display:block}}'
   ].join('');
   function isDay() { return !!(document.body && document.body.classList.contains('day-theme')); }
