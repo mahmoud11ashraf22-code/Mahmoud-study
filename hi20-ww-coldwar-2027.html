@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان التاريخ (20): الوحدة الرابعة — الحروب العالمية والنظام الدولي - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان التاريخ (20): الوحدة الرابعة — الحرب العالمية الأولى والثانية وتحولات النظام الدولي</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الرابعة: مقدمات الحرب الأولى، المعارك الكبرى، مقدمات الحرب الثانية، من الحرب الثانية إلى الحرب الباردة</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "الفكرة الرئيسة لدرس مقدمات الحرب العالمية الأولى أن أوروبا قبل ⁦1914 ____⁩.", "opts": ["كانت تعيش سلامًا دائمًا بفضل التحالفات", "شهدت تقدمًا صناعيًا وعلميًا سريعًا دفعها للتوسع والتنافس والتسلح", "كانت خالية من أي نزعات قومية", "تخلت عن الاحتلال نهائيًا"], "a": 1, "e": "الكتاب يقرر أن التقدم الصناعي والعلمي دفع أوروبا إلى التوسع والاحتلال، فتصاعد التنافس والتحالفات المتصارعة والنزعات القومية وسباق التسلح، فمهّد ذلك للحرب. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الأول (ص ⁦9)⁩.", "n": 1}, {"type": "mcq", "q": "أي العوامل الآتية لم يكن من أسباب الحرب العالمية الأولى غير المباشرة؟", "opts": ["نظام التحالفات العسكرية المتصارعة", "تنامي النزعات القومية", "اغتيال ولي عهد النمسا في سراييفو", "سباق التسلح بين الدول الأوروبية"], "a": 2, "e": "اغتيال ولي عهد النمسا هو السبب المباشر (الشرارة)، أما التحالفات والقومية والتسلح والتنافس الاستعماري فهي أسباب غير مباشرة. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الأول (ص ⁦9)⁩.", "n": 2}, {"type": "mcq", "q": "العلاقة بين التقدم الصناعي في أوروبا واندلاع الحرب العالمية الأولى أن التقدم ____.", "opts": ["ألغى الحاجة إلى الحرب", "أنهى التنافس الاستعماري", "جعل الدول ترفض التسلح", "دفع الدول إلى التوسع والاحتلال بحثًا عن الأسواق والمواد الخام"], "a": 3, "e": "التقدم الصناعي زاد حاجة الدول إلى الأسواق والمواد الخام، فاتجهت إلى التوسع والاحتلال وتصاعد التنافس بينها. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الأول (ص ⁦9)⁩.", "n": 3}, {"type": "mcq", "q": "«سباق التسلح» قبل الحرب العالمية الأولى يعني ____.", "opts": ["تنافس الدول في زيادة قوتها العسكرية استعدادًا للصراع", "اتفاق الدول على تقليل الأسلحة", "بيع الأسلحة للمستعمرات فقط", "تحريم استخدام الأسلحة الثقيلة"], "a": 0, "e": "سباق التسلح هو تنافس متسارع بين الدول في زيادة جيوشها وأسلحتها، وهو من العوامل التي مهّدت للحرب. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الأول (ص ⁦9)⁩.", "n": 4}, {"type": "mcq", "q": "أي الدول الأوروبية كانت تتنافس على المستعمرات قبل الحرب العالمية الأولى؟", "opts": ["الدول حديثة الاستقلال فقط", "الدول الرأسمالية الكبرى", "الدول المحايدة", "الدول غير الأوروبية"], "a": 1, "e": "التنافس الاستعماري كان بين الدول الرأسمالية الأوروبية الكبرى على الأسواق والمواد الخام والمستعمرات. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الأول (ص ⁦9)⁩.", "n": 5}, {"type": "mcq", "q": "الفكرة الرئيسة لدرس المعارك الكبرى أن الحرب العالمية الأولى ____.", "opts": ["بقيت نزاعًا أوروبيًا محدودًا", "انتهت سريعًا دون نتائج", "تحولت من نزاع أوروبي إلى صراع عالمي شامل بسبب تصادم مصالح الدول الرأسمالية", "لم تؤثر في مصر"], "a": 2, "e": "الحرب تحولت إلى صراع عالمي شامل بسبب تصادم مصالح الدول الرأسمالية الكبرى، وامتدت آثارها عالميًا. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثاني (ص ⁦17)⁩.", "n": 6}, {"type": "mcq", "q": "تأثرت مصر بالحرب العالمية الأولى لأنها ____.", "opts": ["كانت دولة مستقلة كاملة السيادة", "لم تكن لها علاقة ببريطانيا", "كانت طرفًا محاربًا مستقلًا", "كانت تحت الاحتلال البريطاني واستُغلت مواردها للمجهود الحربي البريطاني"], "a": 3, "e": "وقوع مصر تحت الاحتلال البريطاني جعل مواردها وإمكاناتها تُستغل لخدمة المجهود الحربي البريطاني، فتأثرت أوضاعها السياسية والاقتصادية والاجتماعية. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثاني (ص ⁦17)⁩.", "n": 7}, {"type": "mcq", "q": "من النتائج السياسية للحرب العالمية الأولى ____.", "opts": ["انهيار إمبراطوريات كبرى وإعادة رسم خريطة أوروبا والشرق الأوسط", "بقاء الإمبراطوريات القديمة كما هي", "انتهاء الاستعمار الأوروبي تمامًا", "قيام الأمم المتحدة"], "a": 0, "e": "الحرب أدت إلى انهيار إمبراطوريات كبرى وإعادة رسم الخريطة السياسية، وظهور نظام الانتداب في المشرق العربي. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثاني (ص ⁦17)⁩.", "n": 8}, {"type": "mcq", "q": "الفرق بين السبب المباشر للحرب العالمية الأولى والسبب غير المباشر أن المباشر ____.", "opts": ["يسبق الحرب بسنوات طويلة", "هو الحدث الذي أشعل الحرب في حينه", "يتعلق بالاقتصاد وحده", "لا علاقة له بالسياسة"], "a": 1, "e": "السبب المباشر هو الحدث اللحظي الذي فجّر الصراع (اغتيال ولي عهد النمسا)، أما الأسباب غير المباشرة فهي العوامل الممتدة: التحالفات والقومية والتسلح والتنافس الاستعماري. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثاني (ص ⁦17)⁩.", "n": 9}, {"type": "mcq", "q": "«خصائص الحرب العالمية الأولى» تشمل أنها ____.", "opts": ["حرب قصيرة محدودة الأسلحة", "حرب بحرية فقط", "حرب شاملة استُخدمت فيها أسلحة جديدة وامتدت لسنوات", "حرب بلا خسائر بشرية"], "a": 2, "e": "الحرب كانت شاملة وطويلة، استُخدمت فيها أسلحة وتقنيات جديدة، وخلّفت خسائر بشرية ومادية ضخمة. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثاني (ص ⁦17)⁩.", "n": 10}, {"type": "mcq", "q": "الفكرة الرئيسة لدرس مقدمات الحرب العالمية الثانية أن معاهدة فرساي ____.", "opts": ["حققت سلامًا دائمًا", "أنهت النزعات القومية", "أعادت لألمانيا قوتها كاملة", "لم تحقق استقرارًا حقيقيًا بسبب شروطها القاسية وضعف عصبة الأمم"], "a": 3, "e": "شروط فرساي القاسية وضعف عصبة الأمم صعّدا الغضب والرغبة في الانتقام خاصة في ألمانيا، فصار السلام هشًا ومهّد لصعود الأنظمة الدكتاتورية. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثالث (ص ⁦25)⁩.", "n": 11}, {"type": "mcq", "q": "العلاقة بين الأزمة الاقتصادية العالمية وصعود الأنظمة الدكتاتورية أن الأزمة ____.", "opts": ["خلقت بطالة وفقرًا دفع الشعوب إلى تأييد أنظمة دكتاتورية تَعِد بالخلاص", "قوّت الديمقراطيات في أوروبا", "منعت قيام أي حكم قوي", "انتهت قبل صعود هذه الأنظمة"], "a": 0, "e": "أزمة ⁦1929⁩ أدت إلى بطالة وفقر وتدهور اقتصادي، فانتعشت الأنظمة الدكتاتورية التي وعدت بحلول سريعة واستعادة المجد. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثالث (ص ⁦25)⁩.", "n": 12}, {"type": "mcq", "q": "سبب فشل عصبة الأمم في حفظ السلام أنها ____.", "opts": ["لم تكن لديها عضوية دولية", "افتقدت سلطة تنفيذية قادرة على ردع الدول الكبرى", "كانت تملك جيشًا كبيرًا", "رفضت كل المعاهدات"], "a": 1, "e": "العصبة افتقدت القوة التنفيذية والقدرة على إلزام الدول الكبرى، فلم تستطع ردع التوسع والعدوان. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثالث (ص ⁦25)⁩.", "n": 13}, {"type": "mcq", "q": "«هشاشة السلام» بين الحربين تعني أن السلام ____.", "opts": ["قائم على قوة عسكرية دائمة", "استمر عشرين عامًا بلا توتر", "سطحيّ فهو عرضة للانهيار السريع بسبب عدم معالجة أسباب الغضب والظلم", "منع قيام أي حرب"], "a": 2, "e": "السلام الهش هو الذي يقوم على معاهدات عقابية دون معالجة جذور الصراع، فينهار مع أول أزمة كبرى. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثالث (ص ⁦25)⁩.", "n": 14}, {"type": "mcq", "q": "أثر معاهدات ما بعد الحرب العالمية الأولى على الشرق الأوسط أنها ____.", "opts": ["أقامت دولًا عربية مستقلة كاملة السيادة", "وحّدت المشرق العربي", "ألغت الحدود السياسية", "قسّمت المنطقة إلى مناطق انتداب خاضعة لدول أوروبية"], "a": 3, "e": "نظام الانتداب قسّم المشرق العربي إلى مناطق تحت إشراف بريطانيا وفرنسا، فرسم حدودًا مصطنعة أثّرت في مستقبل المنطقة. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الثالث (ص ⁦25)⁩.", "n": 15}, {"type": "mcq", "q": "الفكرة الرئيسة لدرس الحرب العالمية الثانية والحرب الباردة أن الحرب الثانية ____.", "opts": ["كانت أشرس وأكثر دمارًا ومهّدت لنظام عالمي جديد ثم للحرب الباردة", "كانت أقل دمارًا من الأولى", "لم تغيّر خريطة العالم", "انتهت دون أي نظام دولي"], "a": 0, "e": "الكتاب يقرر أن الحرب الثانية كانت أشرس وأكثر دمارًا، وارتبط بها تدشين نظام عالمي جديد أدى إلى تغيرات كبيرة في خريطة الصراعات وصولًا إلى الحرب الباردة. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الرابع (ص ⁦32)⁩.", "n": 16}, {"type": "mcq", "q": "تفوّقت دول المحور في المرحلة الأولى من الحرب العالمية الثانية بسبب ____.", "opts": ["تحالفها مع الاتحاد السوفيتي", "استعدادها العسكري وسياسة الاستسلام السريع في الدول المجاورة", "دعم الأمم المتحدة لها", "ضعف ألمانيا نفسها"], "a": 1, "e": "الاستعداد العسكري المتقدم للدول المحورية والتوسع السريع في المرحلة الأولى هما سبب تفوقها المبكر. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الرابع (ص ⁦32)⁩.", "n": 17}, {"type": "mcq", "q": "تحوّل ميزان القوى لصالح الحلفاء بعد عام ⁦1942⁩م بسبب ____.", "opts": ["انسحاب بريطانيا من الحرب", "استسلام الاتحاد السوفيتي", "دخول الولايات المتحدة الحرب وتغيّر طبيعة الصراع والموارد", "انتهاء الحرب الاقتصادية"], "a": 2, "e": "دخول الولايات المتحدة الحرب إلى جانب الحلفاء واتساع الموارد الصناعية والبشرية غيّر ميزان القوى لصالحهم بعد ⁦1942⁩م. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الرابع (ص ⁦32)⁩.", "n": 18}, {"type": "mcq", "q": "«الحرب الباردة» تعني ____.", "opts": ["حربًا عسكرية مباشرة بين الولايات المتحدة والاتحاد السوفيتي", "حربًا بين أوروبا وإفريقيا", "تحالفًا دائمًا بين القطبين", "صراعًا سياسيًا واقتصاديًا وأيديولوجيًا دون مواجهة عسكرية مباشرة بين القطبين"], "a": 3, "e": "الحرب الباردة صراع بين القطبين بعد ⁦1945⁩ استخدم فيه الضغط السياسي والاقتصادي والتسليح والتحالفات دون مواجهة عسكرية مباشرة بينهما. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الرابع (ص ⁦32)⁩.", "n": 19}, {"type": "mcq", "q": "من تأثيرات الحرب العالمية الثانية على مصر أنها ____.", "opts": ["تأثرت اقتصاديًا واجتماعيًا وسياسيًا بسبب الحرب والوجود البريطاني", "بقيت بمنأى عن الحرب", "حصلت على استقلالها الكامل أثناء الحرب", "أصبحت طرفًا في المحور"], "a": 0, "e": "مصر تأثرت بوقوعها في منطقة العمليات وبالوجود البريطاني، فتعرضت لضغوط اقتصادية وسياسية واجتماعية. المصدر: التاريخ ج2 — الوحدة الرابعة، الدرس الرابع (ص ⁦32)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
