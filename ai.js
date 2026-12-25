@@ -335,6 +335,7 @@
     ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }]
   ];
   var RULES_LIGHT = [
+    ['.bn-stats > div', { background: '#ffffff', border: '1px solid rgba(20,150,130,.18)', 'box-shadow': '0 4px 12px rgba(20,40,36,.08)' }],
     ['.bn-hero', { background: 'linear-gradient(155deg,#ffffff,#eef7f4)', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 14px 30px rgba(20,40,36,.10)' }],
     ['.msx-strip', { background: 'linear-gradient(160deg,#ffffff,#eff8f5)', border: '1px solid rgba(20,150,130,.24)', 'box-shadow': '0 8px 20px rgba(20,40,36,.08)' }],
     ['.msx-strip > div:nth-child(1)', { background: 'transparent' }],
