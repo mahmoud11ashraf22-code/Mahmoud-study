@@ -221,6 +221,12 @@
       if (e.querySelector('button') && /اختار فريقك/.test(e.textContent || '') && /فريق الأولاد/.test(e.textContent || '') && e.textContent.length < 200) { pick = e; break; }
     }
     if (!pick) return;
+    var _team = '';
+    try { var _db = window.loadDB && window.loadDB(); _team = (_db && _db.profile && _db.profile.team) || ''; } catch (e) { }
+    if (_team) { pick.style.display = 'none'; var _old = document.querySelector('.ps-team'); if (_old) _old.remove(); return; }
+    var _later = 0;
+    try { _later = parseInt(localStorage.getItem('msxTeamLater') || '0', 10) || 0; } catch (e) { }
+    if (_later && Date.now() - _later < 259200000) { pick.style.display = 'none'; return; }
     if (document.querySelector('.ps-team')) { pick.style.display = 'none'; return; }
     pick.style.display = 'none';
     var card = el('div', 'ps-team');
@@ -232,12 +238,12 @@
     card.addEventListener('click', function (ev) {
       var t = ev.target.closest ? ev.target.closest('button') : null;
       if (!t) return;
-      if (t.className === 'ps-team-later') { card.remove(); return; }
+      if (t.className === 'ps-team-later') { try { localStorage.setItem('msxTeamLater', String(Date.now())); } catch (e) { } card.remove(); return; }
       var want = t.getAttribute('data-team');
       var src = [].slice.call(pick.querySelectorAll('button')).filter(function (b) {
         return want === 'boys' ? /الأولاد/.test(b.textContent) : /البنات/.test(b.textContent);
       })[0];
-      if (src) { src.click(); card.remove(); }
+      if (src) { try { localStorage.setItem('msxTeamLater', String(Date.now() + 315360000000)); } catch (e) { } src.click(); card.remove(); }
     });
   }
 
@@ -252,10 +258,13 @@
       foc.appendChild(t);
     }
     var st = foc.style;
-    st.setProperty('background', 'var(--ps-surface, #ffffff)', 'important');
+    var _day = !!(document.body && document.body.classList.contains('day-theme'));
+    st.setProperty('background', _day ? '#ffffff' : 'rgba(18,26,30,.94)', 'important');
     st.setProperty('background-image', 'none', 'important');
-    st.setProperty('border', '1.5px solid color-mix(in srgb, var(--ps-accent, #7c5cff) 60%, transparent)', 'important');
-    st.setProperty('color', 'var(--ps-accent, #7c5cff)', 'important');
+    st.setProperty('border', _day ? '1.5px solid rgba(20,150,130,.45)' : '1.5px solid rgba(126,247,224,.45)', 'important');
+    st.setProperty('color', _day ? '#0d3a33' : '#eafaf7', 'important');
+    var _ft = foc.querySelector('.ps-foc-t');
+    if (_ft) { _ft.style.setProperty('color', _day ? '#0d3a33' : '#eafaf7', 'important'); _ft.style.setProperty('opacity', '1', 'important'); }
     st.setProperty('width', 'auto', 'important');
     st.setProperty('min-width', '0', 'important');
     st.setProperty('height', '44px', 'important');
