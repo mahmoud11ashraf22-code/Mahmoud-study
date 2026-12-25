@@ -732,6 +732,24 @@
       {href:'biz11-intro-environment-2027.html', title:'💼 امتحان إدارة الأعمال (11): مقدمة وبيئة الأعمال'},
       {href:'biz12-management-marketing-operations-2027.html', title:'💼 امتحان إدارة الأعمال (12): الإدارة والتسويق والعمليات'},
       {href:'biz13-hr-finance-strategy-2027.html', title:'💼 امتحان إدارة الأعمال (13): الموارد البشرية والتمويل والاستراتيجية'}
+    ]},
+    { after:'math4-review-2027.html', fallback:'math-2027.html', attr:'data-msmath2', list:[
+      {href:'math11-algebra-2027.html', title:'📐 امتحان الرياضيات (11): الجبر'},
+      {href:'math12-analytic-geometry-2027.html', title:'📐 امتحان الرياضيات (12): الهندسة التحليلية'},
+      {href:'math13-exponents-logarithms-2027.html', title:'📐 امتحان الرياضيات (13): الأسس واللوغاريتمات'},
+      {href:'math14-trigonometry-2027.html', title:'📐 امتحان الرياضيات (14): الدوال المثلثية'},
+      {href:'math15-calculus-2027.html', title:'📐 امتحان الرياضيات (15): التفاضل والتكامل'},
+      {href:'math16-random-variables-2027.html', title:'📐 امتحان الرياضيات (16): المتغيرات العشوائية والتوزيعات'}
+    ]},
+    { after:'fr4-review-2027.html', attr:'data-msfr2', list:[
+      {href:'fr11-repas-2027.html', title:'🇫🇷 امتحان الفرنسية (11): Unité 1 — Les repas'},
+      {href:'fr12-loisirs-saisons-2027.html', title:'🇫🇷 امتحان الفرنسية (12): Unité 3 + 5 — Loisirs et saisons'},
+      {href:'fr13-pays-technologie-2027.html', title:'🇫🇷 امتحان الفرنسية (13): Unité 4 + 6 — Pays et technologie'}
+    ]},
+    { after:'fr13-pays-technologie-2027.html', fallback:'fr4-review-2027.html', attr:'data-msprg', list:[
+      {href:'prg11-it-ai-ethics-2027.html', title:'💻 امتحان البرمجة والذكاء الاصطناعي (11): الفصل الأول والرابع'},
+      {href:'prg12-data-analysis-2027.html', title:'💻 امتحان البرمجة والذكاء الاصطناعي (12): الفصل الخامس والسادس'},
+      {href:'prg13-machine-learning-2027.html', title:'💻 امتحان البرمجة والذكاء الاصطناعي (13): الفصل السابع'}
     ]}
   ];
   var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
