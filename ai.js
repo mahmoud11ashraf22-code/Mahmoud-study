@@ -395,7 +395,7 @@
     'html body .bn-orb{transition:none !important}',
     'html body .app{animation:msxOnce .3s ease-out 1 both}',
     '@keyframes msxOnce{from{opacity:.55}to{opacity:1}}',
-    '@media (max-width:520px){.msq-fab{width:46px !important;height:46px !important;padding:0 !important;border-radius:50% !important;bottom:84px !important;left:8px !important;font-size:0 !important;line-height:0 !important;overflow:hidden !important}.msq-fab>*{display:none !important}.msq-fab:before{content:"📖";font-size:20px !important;line-height:46px !important;display:block}}'
+    '@media (max-width:520px){.msq-fab{width:44px !important;height:44px !important;padding:0 !important;border-radius:50% !important;bottom:82px !important;left:10px !important;font-size:0 !important;line-height:0 !important;overflow:hidden !important;background:#1faa55 !important;color:#fff !important;box-shadow:0 6px 14px rgba(0,0,0,.35) !important}.msq-fab>*{display:none !important}.msq-fab:before{content:"📖";font-size:20px !important;line-height:46px !important;display:block}}'
   ].join('');
   function isDay() { return !!(document.body && document.body.classList.contains('day-theme')); }
   function paint() {
