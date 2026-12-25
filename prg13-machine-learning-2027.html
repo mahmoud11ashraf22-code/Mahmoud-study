@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان البرمجة والذكاء الاصطناعي (13): الفصل السابع - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان البرمجة والذكاء الاصطناعي (13): التعلم الآلي والشبكات العصبية ونماذج اللغة الكبيرة</h1>
+<p class="sub">تانية بكالوريا 2027 | الفصل السابع: أساسيات التعلم الآلي (خاضع/غير خاضع/معزز)، الشبكات العصبية والتعلم العميق، نماذج اللغة الكبيرة والذكاء التوليدي والهلوسة وRLHF</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "التعلّم الخاضع للإشراف يعتمد على ____.", "opts": ["بيانات بلا تسميات", "بيانات مُعلَّمة تحتوي المدخلات والمخرجات الصحيحة", "المكافآت والتجربة", "قواعد مكتوبة يدويًا"], "a": 1, "e": "التعلم الخاضع للإشراف يتدرب على أمثلة معلَّمة (مدخل ← مخرج صحيح)، ومنه التصنيف والانحدار. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 1}, {"type": "mcq", "q": "التجميع ⁦(Clustering)⁩ من أمثلة ____.", "opts": ["التعلّم المعزّز", "التعلّم الخاضع للإشراف", "التعلّم غير الخاضع للإشراف", "البرمجة التقليدية"], "a": 2, "e": "التجميع يكتشف مجموعات متشابهة داخل بيانات بلا تسميات، وهو تعلّم غير خاضع للإشراف. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 2}, {"type": "mcq", "q": "التعلّم المعزّز يعتمد على ____.", "opts": ["قاعدة بيانات ثابتة", "بيانات معلَّمة فقط", "قواعد صريحة", "وكيل يتعلم بالمكافأة والعقاب من التفاعل مع بيئته"], "a": 3, "e": "في التعلم المعزز يتخذ الوكيل قرارات في بيئة ويتعلم من المكافآت، ومن تطبيقاته الألعاب والروبوتات والقيادة الذاتية. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 3}, {"type": "mcq", "q": "التصنيف ⁦(Classification)⁩ يختلف عن التجميع في أن التصنيف ____.", "opts": ["يتنبأ بفئة معروفة مسبقًا", "يكتشف مجموعات بلا تسميات", "لا يحتاج بيانات", "يستخدم المكافآت"], "a": 0, "e": "التصنيف تعلّم خاضع للإشراف يتنبأ بفئة من فئات معروفة، أما التجميع فيكتشف بنية خفية في بيانات بلا تسميات. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 4}, {"type": "mcq", "q": "تحيّز البيانات في التعلّم الآلي يؤدي إلى ____.", "opts": ["نموذج مثالي دائمًا", "نموذج يعمل بعدل مع فئة ويخطئ في أخرى", "زيادة سرعة التدريب", "قلة البيانات"], "a": 1, "e": "إذا كانت بيانات التدريب منحازة، تعلّم النموذج التحيّز نفسه وكرّره في قراراته، ولذلك تُفحص البيانات قبل التدريب. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 5}, {"type": "mcq", "q": "من الحدود العملية للتعلّم الآلي ____.", "opts": ["أنه يعمل بلا حاسوب", "أنه لا يحتاج بيانات", "الحاجة إلى بيانات كافية وجودة عالية", "أنه لا يخطئ أبدًا"], "a": 2, "e": "جودة النموذج مرتبطة بكمية البيانات وجودتها وتمثيلها للمجتمع، وبنقصها يضعف الأداء أو يصبح منحازًا. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 6}, {"type": "mcq", "q": "النيورون الواحد في الشبكة العصبية يقوم بـ ____.", "opts": ["ترتيب البيانات", "تخزين الملفات", "ضغط الصور", "جمع مدخلات موزونة وتطبيق دالة تنشيط لإنتاج مخرج"], "a": 3, "e": "النيورون يحسب مجموع (المدخلات × الأوزان) ثم يمرره على دالة تنشيط، ويتعلم بتعديل الأوزان. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-2⁩.", "n": 7}, {"type": "mcq", "q": "التعلّم العميق يتميز عن الشبكات البسيطة بـ ____.", "opts": ["وجود طبقات مخفية متعددة تستخلص ملامح أكثر تعقيدًا", "قلة البيانات المطلوبة", "عدم الحاجة إلى تدريب", "استخدامه في الجداول فقط"], "a": 0, "e": "تكديس طبقات مخفية كثيرة يمكّن النموذج من تمثيل أنماط معقدة، وهو ما أحدث النقلة في الصور والصوت واللغة. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-2⁩.", "n": 8}, {"type": "mcq", "q": "الطبقات المخفية في الشبكة العصبية وظيفتها ____.", "opts": ["تخزين النتائج النهائية", "استخلاص ملامح متزايدة التعقيد من المدخلات", "عرض الصور", "حفظ الأوزان فقط"], "a": 1, "e": "الطبقات الأولى تكتشف ملامح بسيطة (حدود)، واللاحقة تركّبها في ملامح أعلى (أشكال، وجوه)، وهذا جوهر التعلم العميق. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-2⁩.", "n": 9}, {"type": "mcq", "q": "من تطبيقات التعلم العميق ____.", "opts": ["تصميم الدوائر الكهربية", "كتابة النصوص يدويًا", "التعرف على الوجوه وتحليل الصور الطبية", "حفظ الملفات"], "a": 2, "e": "التعرف على الوجوه ودعم تشخيص الصور الطبية واكتشاف الأجسام من تطبيقات التعلم العميق الشائعة. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-2⁩.", "n": 10}, {"type": "mcq", "q": "نموذج اللغة الكبير يولّد النص عن طريق ____.", "opts": ["توليد كلمات عشوائية", "البحث في محرك بحث", "نسخ نص محفوظ", "التنبؤ بالكلمة (أو الرمز) التالية الأكثر احتمالًا"], "a": 3, "e": "النموذج يتنبأ بالكلمة التالية احتمالًا تلو الآخر، ولهذا يبدو نصه سلسًا، ومن هنا تأتي أيضًا إمكانية الهلوسة. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 11}, {"type": "mcq", "q": "«الهلوسة» في نماذج اللغة تعني ____.", "opts": ["إنتاج معلومات تبدو مقنعة لكنها غير صحيحة", "بطء الاستجابة", "توقف النموذج", "رفض الإجابة"], "a": 0, "e": "النموذج يبني نصًا محتملًا لغويًا لا حقيقة موثقة، فقد يخترع معلومة أو مصدرًا، ولذلك يجب التحقق. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 12}, {"type": "mcq", "q": "ما يجعل نموذج اللغة «كبيرًا» هو ____.", "opts": ["حجم الملف النصي فقط", "عدد المعاملات وحجم البيانات المستخدمة في التدريب", "عدد المستخدمين", "سرعة الإنترنت"], "a": 1, "e": "الحجم يُقاس بعدد المعاملات ⁦(Parameters)⁩ وحجم بيانات التدريب، وكلما زادا زادت القدرة مع زيادة التكلفة. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 13}, {"type": "mcq", "q": "دور ⁦RLHF⁩ في تدريب نماذج اللغة هو ____.", "opts": ["ضغط البيانات", "زيادة سرعة الحاسوب", "ضبط سلوك النموذج ليكون أقرب إلى تفضيلات البشر وأكثر أمانًا", "ترجمة الكود"], "a": 2, "e": "⁦RLHF⁩ (التعلم المعزز من التغذية الراجعة البشرية) يُستخدم لضبط أسلوب الردود وملاءمتها وأمانها بعد التدريب الأساسي. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 14}, {"type": "mcq", "q": "«تعدّد الوسائط» في الذكاء الاصطناعي التوليدي يعني قدرته على ____.", "opts": ["حفظ الصور", "العمل بلا إنترنت", "توليد نص فقط", "التعامل مع أكثر من نوع من البيانات (نص، صورة، صوت)"], "a": 3, "e": "النماذج متعددة الوسائط تتعامل مع النص والصورة والصوت معًا، فتستطيع وصف صورة أو توليد صورة من نص. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 15}, {"type": "mcq", "q": "أفضل ممارسة عند الاعتماد على مخرجات نموذج لغوي في الدراسة ____.", "opts": ["التحقق من المعلومات من مصدر موثوق", "نسخ الإجابة كما هي", "الاعتماد على طول الإجابة", "تصديق أي مصدر يذكره"], "a": 0, "e": "لأن النموذج قد يهلوس، تُستخدم مخرجاته كمساعدة تُراجع، لا كحقيقة نهائية، ويُتحقق من المصادر بنفسك. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 16}, {"type": "mcq", "q": "في التعلّم الخاضع للإشراف، مجموعة الاختبار تُستخدم لـ ____.", "opts": ["تدريب النموذج", "تقييم أداء النموذج على بيانات لم يرها", "تخزين النتائج", "تنسيق البيانات"], "a": 1, "e": "تقسيم البيانات إلى تدريب واختبار يمنع تضخيم الأداء، لأن التقييم يجب أن يكون على بيانات جديدة لم يتدرب عليها النموذج. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-1⁩ (ص ⁦51)⁩.", "n": 17}, {"type": "mcq", "q": "زيادة عدد الطبقات في الشبكة العصبية بلا بيانات كافية تؤدي إلى ____.", "opts": ["قلة الأوزان", "تحسن دائم", "الإفراط في التخصيص ⁦(Overfitting)⁩ و ضعف الأداء على بيانات جديدة", "توقف التعلم"], "a": 2, "e": "الإفراط في التخصيص يعني حفظ بيانات التدريب دون تعميم، فيبدو النموذج ممتازًا على التدريب وضعيفًا على بيانات جديدة. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-2⁩.", "n": 18}, {"type": "mcq", "q": "أي العبارات الآتية صحيح عن الذكاء الاصطناعي التوليدي؟", "opts": ["يُستخدم في الحسابات البسيطة فقط", "مخرجاته صحيحة دائمًا", "لا يحتاج بيانات تدريب", "ينتج محتوى جديدًا لكنه يحتاج مراجعة بشرية في الاستخدامات المهمة"], "a": 3, "e": "المحتوى المولَّد مفيد كبداية أو مساعدة، لكنه يحتاج مراجعة بشرية في القرارات والمعلومات المهمة. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 19}, {"type": "mcq", "q": "أي الأسئلة الآتية يحسن طرحه على نموذج لغوي قبل الاعتماد على إجابته؟", "opts": ["من أين جاءت هذه المعلومة وكيف أتحقق منها؟", "هل الإجابة طويلة؟", "هل كتبها حاسوب؟", "هل تبدو واثقة؟"], "a": 0, "e": "السؤال الصحيح يتعلق بالمصدر وإمكان التحقق، لأن ثقة النموذج وطول إجابته ليستا دليلًا على صحتها. المصدر: البرمجة والذكاء الاصطناعي ج2 — الفصل السابع، الدرس ⁦7-3⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
