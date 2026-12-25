@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان المحاسبة (11): الوحدة الرابعة والخامسة — ميزان المراجعة والقوائم المالية - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان المحاسبة (11): ميزان المراجعة وتصحيح الأخطاء والقوائم المالية للمنشأة الفردية</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة الرابعة: ميزان المراجعة وتصحيح الأخطاء والحساب المعلّق · الوحدة الخامسة: حساب المتاجرة والأرباح والخسائر والمركز المالي</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "ميزان المراجعة يؤكد ____.", "opts": ["صحة القيود المحاسبية", "توازن مجموع الأرصدة المدينة والدائنة فقط", "ربحية المنشأة", "دقة الجرد الفعلي"], "a": 1, "e": "الفكرة الكبرى للوحدة: النظام المتوازن ليس بالضرورة صحيحًا؛ ميزان المراجعة يؤكد التوازن لا الصحة، فقد يتوازن الميزان وفيه أخطاء. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 1}, {"type": "mcq", "q": "أي الأخطاء الآتية يؤثر على توازن ميزان المراجعة؟", "opts": ["ترحيل مبلغ إلى حساب خاطئ في الطرفين", "تسجيل قيد بمبلغ خاطئ في الطرفين", "إغفال ترحيل طرف واحد من القيد", "إثبات قيد في يومية مختلفة"], "a": 2, "e": "الخطأ في طرف واحد يجعل مجموع الطرفين مختلفًا فيختل التوازن، أما الأخطاء المتماثلة في الطرفين فلا تؤثر على التوازن. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 2}, {"type": "mcq", "q": "«الحساب المعلّق» يُستخدم عندما ____.", "opts": ["يتوازن الميزان", "يُعد الجرد", "تُغلق الحسابات", "يختلف مجموع الطرفين ولا يُعرف سبب الفرق"], "a": 3, "e": "عند اختلاف طرفي الميزان دون معرفة السبب يوضع الفرق في حساب معلق مؤقتًا حتى يُكتشف الخطأ ويُصحح. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 3}, {"type": "mcq", "q": "تصحيح خطأ عدم ترحيل طرف من القيد يتم بـ ____.", "opts": ["قيد تصحيحي يُثبت الطرف الناقص", "إلغاء القيد كله", "تعديل ميزان المراجعة فقط", "فتح حساب جديد"], "a": 0, "e": "الخطأ في طرف واحد يُصحح بقيد يثبت الطرف الناقص حتى يتساوى الطرفان، ثم يعود الميزان متوازنًا. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 4}, {"type": "mcq", "q": "قيد بمبلغ ⁦500⁩ بدلًا من ⁦5,000⁩ في الطرفين معًا ____.", "opts": ["يخل بتوازن الميزان", "لا يخل بالتوازن لكنه يؤثر في صحة الأرصدة", "يوقف الدفاتر", "يلغي القيد"], "a": 1, "e": "الخطأ المتماثل في الطرفين يحفظ التوازن لأن الطرفين نقصا بالقدر نفسه، لكنه يُفسد صحة الأرصدة ويحتاج تصحيحًا. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 5}, {"type": "mcq", "q": "مجمل الربح = ____.", "opts": ["الأصول − الخصوم", "المبيعات − المصروفات الإدارية", "المبيعات − تكلفة المبيعات", "المشتريات − المبيعات"], "a": 2, "e": "حساب المتاجرة ينتهي بمجمل الربح = صافي المبيعات − تكلفة المبيعات، ثم تُخصم منه المصروفات في حساب الأرباح والخسائر. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 6}, {"type": "mcq", "q": "إذا كانت المبيعات ⁦200,000⁩ وتكلفة المبيعات ⁦120,000⁩ فإن مجمل الربح ____.", "opts": ["⁦320,000⁩", "⁦120,000⁩", "⁦80,000⁩", "⁦60,000⁩"], "a": 2, "e": "مجمل الربح ⁦= 200,000 − 120,000 = 80,000⁩، وهو الربح قبل خصم المصروفات التشغيلية. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 7}, {"type": "mcq", "q": "تكلفة المبيعات تُحسب بـ ____.", "opts": ["بضاعة أول المدة + المشتريات − بضاعة آخر المدة", "المبيعات − المصروفات", "رأس المال + الأرباح", "الأصول المتداولة − الخصوم"], "a": 0, "e": "تكلفة المتاح للبيع = بضاعة أول المدة + المشتريات (بعد المردودات)، وتكلفة المبيعات = المتاح − بضاعة آخر المدة. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 8}, {"type": "mcq", "q": "مصروف مستحق لم يُدفع بعد في نهاية الفترة ____.", "opts": ["يُضاف إلى رأس المال", "يُلغى من الحسابات", "يُعالج كإيراد", "يُضاف إلى المصروف ويُثبت خصمًا"], "a": 3, "e": "تسوية نهاية الفترة تقتضي إثبات المصروف المستحق ضمن مصروفات الفترة وإثباته خصمًا (التزامًا) في المركز المالي. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 9}, {"type": "mcq", "q": "قائمة المركز المالي تعرض ____.", "opts": ["الإيرادات والمصروفات", "الأصول والخصوم وحقوق الملكية في تاريخ معين", "التدفقات النقدية", "المبيعات الشهرية"], "a": 1, "e": "المركز المالي صورة لحظية في تاريخ محدد: الأصول مقابل الخصوم وحقوق الملكية، بخلاف قائمتي المتاجرة والأرباح والخسائر اللتين تغطيان فترة. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 10}, {"type": "mcq", "q": "إيراد مقدم حُصّل في الفترة الحالية ويخص الفترة القادمة ____.", "opts": ["يُضاف إلى المصروفات", "يُؤجل جزء منه إلى الفترة التالية كالتزام", "يُلغى", "يُثبت إيرادًا كاملًا"], "a": 3, "e": "تسوية الإيراد المقدم تقتضي تأجيل الجزء الذي يخص الفترة القادمة واعتباره التزامًا، وإثبات الجزء المستحق فقط إيرادًا. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 11}, {"type": "mcq", "q": "أي العبارات الآتية صحيح عن وظيفة القوائم المالية؟", "opts": ["تحوّل البيانات المحاسبية إلى معلومات ملائمة لاتخاذ القرار", "تُعد لخدمة مصلحة الضرائب فقط", "تُغني عن الدفاتر", "تُعد مرة واحدة في عمر المنشأة"], "a": 0, "e": "الفكرة الكبرى للوحدة: القوائم المالية تحوّل بيانات السجلات إلى معلومات ملائمة لمستخدميها في اتخاذ القرار. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 12}, {"type": "mcq", "q": "إذا زادت بضاعة آخر المدة مع ثبات المشتريات والمبيعات فإن ____.", "opts": ["مجمل الربح يقل", "مجمل الربح يزيد", "مجمل الربح لا يتغير", "تكلفة المبيعات تزيد"], "a": 1, "e": "زيادة بضاعة آخر المدة تقلّل تكلفة المبيعات، وبتقليل التكلفة يزيد مجمل الربح. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 13}, {"type": "mcq", "q": "«الأخطاء غير المؤثرة على التوازن» تشمل ____.", "opts": ["إغفال طرف من القيد", "خطأ في جمع أحد الطرفين", "تسجيل عملية في حساب خاطئ مع صحة الطرفين", "ترحيل مبلغ من طرف واحد"], "a": 2, "e": "الخطأ في الحساب مع صحة الطرفين يحفظ التوازن لأن كل طرف أُثبت بالمبلغ الصحيح وإنما في حساب غير مناسب. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 14}, {"type": "mcq", "q": "يُعد ميزان المراجعة عادةً ____.", "opts": ["في نهاية السنة فقط", "بعد إعداد قائمة المركز المالي", "بدلًا من دفتر اليومية", "قبل إعداد القوائم المالية للتحقق من التوازن"], "a": 3, "e": "الميزان يُعد من أرصدة الحسابات للتحقق من توازن الطرفين قبل الانتقال إلى التسويات والقوائم المالية. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 15}, {"type": "mcq", "q": "مصروف الإيجار السنوي ⁦24,000⁩ دُفع كاملًا في أول السنة في 1 يناير. مصروف السنة المالية المنتهية في ⁦31⁩ ديسمبر يساوي ____.", "opts": ["⁦24,000⁩", "⁦12,000⁩", "⁦2,000⁩", "صفر"], "a": 0, "e": "المبلغ يخص السنة كلها، فيُحمَّل كاملًا على مصروفاتها، ولا يوجد جزء مؤجل. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 16}, {"type": "mcq", "q": "في قائمة المركز المالي، حقوق الملكية = ____.", "opts": ["الأصول + الخصوم", "الأصول − الخصوم", "الخصوم − الأصول", "المبيعات − المصروفات"], "a": 1, "e": "من معادلة الميزانية: الأصول = الخصوم + حقوق الملكية، إذن حقوق الملكية = الأصول − الخصوم. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 17}, {"type": "mcq", "q": "من ثمرات إعداد ميزان المراجعة ____.", "opts": ["إثبات صحة كل القيود", "إلغاء الحاجة إلى الجرد", "اكتشاف بعض الأخطاء وكشف اختلال التوازن", "تحديد الربح مباشرة"], "a": 2, "e": "الميزان يكشف الأخطاء التي تخل بالتوازن، لكنه لا يكشف الأخطاء المتماثلة أو الخطأ في اختيار الحساب. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 18}, {"type": "mcq", "q": "صافي الربح يُنقل بعد إعداد حساب الأرباح والخسائر إلى ____.", "opts": ["ميزان المراجعة فقط", "حساب المتاجرة", "دفتر اليومية المساعدة", "حساب رأس المال"], "a": 3, "e": "صافي الربح (أو الخسارة) يُضاف إلى رأس المال أو يُخصم منه، ثم يظهر في المركز المالي ضمن حقوق الملكية. المصدر: المحاسبة ج1 — الوحدة الخامسة (ص ⁦111)⁩.", "n": 19}, {"type": "mcq", "q": "إذا كان مجموع الأرصدة المدينة ⁦85,000⁩ والدائنة ⁦82,000⁩ فإن الفرق ⁦3,000 ____⁩.", "opts": ["يوضع في حساب معلق حتى يُكتشف الخطأ", "يُقفل في حساب الأرباح والخسائر", "يُضاف إلى رأس المال", "يُلغى"], "a": 0, "e": "الفرق غير المفسَّر يُعالج مؤقتًا في حساب معلق، ثم يُبحث عن سببه (طرف ناقص أو خطأ جمع) ويُصحح. المصدر: المحاسبة ج1 — الوحدة الرابعة (ص ⁦89)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
