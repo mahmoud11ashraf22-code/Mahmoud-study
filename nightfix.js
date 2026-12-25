@@ -761,3 +761,51 @@
   }
   setInterval(add, 1500); add(); setTimeout(add, 900);
 })();
+
+/* ===== chemistry 11-13 + psychology 11-13 cards ===== */
+(function(){
+  if (window.__msExamCards2) return; window.__msExamCards2 = 1;
+  var GROUPS = [
+    { after:'chem4-review-2027.html', attr:'data-msch', list:[
+      {href:'ch11-nonmetals-2027.html', title:'⚗️ امتحان الكيمياء (11): الفصل الثالث — اللافلزات ومركباتها'},
+      {href:'ch12-metals-2027.html', title:'⚗️ امتحان الكيمياء (12): الفصل الثالث — الفلزات ومركباتها'},
+      {href:'ch13-organic-2027.html', title:'⚗️ امتحان الكيمياء (13): الفصل الرابع — المركبات العضوية'}
+    ]},
+    { after:'ch13-organic-2027.html', fallback:'chem4-review-2027.html', attr:'data-msps', list:[
+      {href:'ps11-individual-differences-2027.html', title:'🧠 امتحان علم النفس (11): الفروق الفردية والذكاءات'},
+      {href:'ps12-mental-health-2027.html', title:'🧠 امتحان علم النفس (12): الصحة النفسية وجودة الحياة'},
+      {href:'ps13-social-psychology-2027.html', title:'🧠 امتحان علم النفس (13): نحن والمجتمع'}
+    ]}
+  ];
+  var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
+  function cardFor(href){
+    var scope = document.getElementById('exams') || document;
+    var links = scope.querySelectorAll('a[href="' + href + '"]');
+    for (var i = 0; i < links.length; i++) {
+      var c = links[i].closest ? links[i].closest('.card') : null;
+      if (c) return c;
+    }
+    return null;
+  }
+  function add(){
+    for (var g = 0; g < GROUPS.length; g++) {
+      var G = GROUPS[g];
+      var prev = cardFor(G.after) || (G.fallback ? cardFor(G.fallback) : null);
+      if (!prev || !prev.parentNode) continue;
+      for (var i = 0; i < G.list.length; i++) {
+        var c = G.list[i];
+        if (document.querySelector('a[href="' + c.href + '"]')) { prev = cardFor(c.href) || prev; continue; }
+        var d = document.createElement('div');
+        d.className = 'card';
+        d.setAttribute(G.attr, '1');
+        d.style.borderColor = '#1f6b43';
+        d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
+          '<p class="smallnote">' + NOTE + '</p>' +
+          '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
+        prev.parentNode.insertBefore(d, prev.nextSibling);
+        prev = d;
+      }
+    }
+  }
+  setInterval(add, 1500); add(); setTimeout(add, 900);
+})();
