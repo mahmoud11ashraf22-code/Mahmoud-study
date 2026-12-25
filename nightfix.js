@@ -165,7 +165,7 @@
 (function () {
   if (window.__msxFsk) return; window.__msxFsk = 1;
   var CSS = `
-#forum.page{padding-bottom:96px!important}
+#forum.page{padding-bottom:150px!important}
 #forum h1{font-size:clamp(21px,4.2vw,27px)!important;line-height:1.2!important;margin:10px 4px 4px!important;font-weight:900!important}
 #forum p.sub{color:var(--v-mut,#aeb4dc)!important;font-size:13.5px!important;margin:0 4px 10px!important;line-height:1.6!important}
 #forum .card.chat-card{border-radius:20px!important;border:1px solid var(--v-line,#2e3470)!important;background:var(--v-card,#15183a)!important;overflow:hidden!important;box-shadow:none!important}
@@ -224,7 +224,7 @@
 #forum .fx-replybar button{background:transparent!important;border:0!important;color:var(--v-mut,#aeb4dc)!important;
   font-size:14px!important;padding:2px 6px!important;border-radius:8px!important}
 @media (max-width:560px){
-  #forum .chat-messages{max-height:calc(100vh - 480px)!important;min-height:170px!important;padding:12px!important}
+  #forum .chat-messages{max-height:calc(100vh - 620px)!important;min-height:150px!important;padding:12px!important}
   #forum .chat-message{max-width:96%!important}
   #forum .chat-top{padding:11px 12px!important}
   #forum .chat-compose{padding:10px 12px!important}
