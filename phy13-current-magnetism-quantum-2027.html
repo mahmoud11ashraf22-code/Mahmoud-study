@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الفيزياء (13): التيار والمغناطيسية والطبيعة الكمية للضوء والمادة - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان الفيزياء (13): التيار والمغناطيسية والطبيعة الكمية للضوء والمادة</h1>
+<p class="sub">تانية بكالوريا 2027 | الجزء الثاني — الفصل الخامس (التيار والدوائر) والفصل السادس (المغناطيسية والحث) والفصل السابع (الطبيعة الكمية)</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "يُوصَّل الأميتر في الدائرة على التوالي، ولذلك تُصنع مقاومته الداخلية صغيرة جدًا حتى ____.", "opts": ["يزيد فرق الجهد بين طرفي الدائرة", "لا يغيّر شدة التيار المار في الدائرة", "يقلل شدة التيار إلى النصف", "يقيس فرق الجهد بدلًا من التيار"], "a": 1, "e": "الأميتر يقيس التيار المار فيه فيوصل على التوالي، ولو كانت مقاومته كبيرة لتغيّر التيار المار في الدائرة وصار القياس خاطئًا؛ أما الفولتميتر فيوصل على التوازي ومقاومته كبيرة جدًا حتى لا يسحب تيارًا يؤثر على الدائرة. المصدر: الفيزياء ج2 — الدرس ⁦5-1⁩ (ص ⁦85)⁩.", "n": 1}, {"type": "mcq", "q": "جلفانومتر مقاومته ⁦50 Ω⁩ ومقاومة الجزء المتحرك منه تتحمل تيارًا صغيرًا، أردنا زيادة مداه عشر مرات باستخدام مجزيء تيار (مقاومة على التوازي). مقاومة المجزيء اللازمة تساوي تقريبًا ____.", "opts": ["⁦50 Ω⁩", "⁦9.0 Ω⁩", "⁦5.6 Ω⁩", "⁦5.0 Ω⁩"], "a": 2, "e": "من ⁦R_s = R_g/(n − 1)⁩ حيث ⁦n = 10: R_s = 50/9⁩ ≈ ⁦5.6 Ω⁩، وتوصل على التوازي مع الجلفانومتر لأن الجزء الأكبر من التيار يمر بها. المصدر: الفيزياء ج2 — الدرس ⁦5-1⁩ (ص ⁦85)⁩.", "n": 2}, {"type": "mcq", "q": "في نقطة تفرّع (عقدة) يصلها تياران شدتهما ⁦3 A⁩ و ⁦2 A⁩، فإذا لم تكن هناك أي فروع أخرى، فإن شدة التيار الخارج من العقدة تساوي ____.", "opts": ["⁦1 A⁩", "⁦2 A⁩", "لا يمكن تحديدها", "⁦5 A⁩"], "a": 3, "e": "قانون كيرشوف الأول (معادلة العقدة): مجموع التيارات الداخلة يساوي مجموع التيارات الخارجة، إذن التيار الخارج ⁦= 3 + 2 = 5 A⁩، لأن الشحنة محفوظة عند العقدة. المصدر: الفيزياء ج2 — الدرس ⁦5-2⁩ (ص ⁦92)⁩.", "n": 3}, {"type": "mcq", "q": "دائرة مغلقة تحتوي مصدرًا قوته الدافعة ⁦12 V⁩ ومقاومتين ⁦4 Ω⁩ و ⁦2 Ω⁩ موصولتين على التوالي. شدة التيار المار في الدائرة تساوي ____.", "opts": ["⁦0.5 A⁩", "⁦2 A⁩", "⁦3 A⁩", "⁦6 A⁩"], "a": 1, "e": "من قانون كيرشوف الثاني Σε = Σ⁦IR: 12 = I (4 + 2) = 6I⁩، إذن ⁦I = 2 A⁩، والمصدر يرفع الجهد بمقدار ε بينما كل مقاومة تُحدث انخفاضًا بمقدار ⁦IR⁩. المصدر: الفيزياء ج2 — الدرس ⁦5-2⁩ (ص ⁦92)⁩.", "n": 4}, {"type": "mcq", "q": "سلك طويل مستقيم يمر به تيار ⁦6.0 A⁩. شدة المجال المغناطيسي عند نقطة تبعد ⁦0.50 m⁩ عن السلك تساوي تقريبًا ⁦____ (π = 3.14)⁩.", "opts": ["⁦19 A/m⁩", "⁦3.8 A/m⁩", "⁦1.9 A/m⁩", "⁦0.95 A/m⁩"], "a": 2, "e": "⁦H = I/(2πr) = 6.0/(2 × 3.14 × 0.50) = 6.0/3.14⁩ ≈ ⁦1.9 A/m⁩، وشدة المجال تقل كلما زادت المسافة عن السلك. المصدر: الفيزياء ج2 — الدرس ⁦6-1⁩ (ص ⁦101)⁩.", "n": 5}, {"type": "mcq", "q": "ملف دائري عدد لفاته ⁦100⁩ لفة ونصف قطره ⁦0.10 m⁩ ويمر به تيار ⁦2.0 A⁩. شدة المجال المغناطيسي عند مركزه تساوي ____.", "opts": ["⁦20000 A/m⁩", "⁦2000 A/m⁩", "⁦1000 A/m⁩", "⁦200 A/m⁩"], "a": 2, "e": "عند مركز الحلقة ⁦H = NI/(2r) = (100 × 2.0)/(2 × 0.10) = 200/0.20 = 1000 A/m⁩، وفي الملف اللولبي تُحسب من عدد اللفات لكل متر ⁦H = nI⁩. المصدر: الفيزياء ج2 — الدرس ⁦6-1⁩ (ص ⁦101)⁩.", "n": 6}, {"type": "mcq", "q": "سلك طوله ⁦0.50 m⁩ يمر به تيار ⁦5.0 A⁩ وموضوع عموديًا على مجال مغناطيسي كثافة فيضه ⁦0.20 T⁩. القوة المؤثرة على السلك تساوي ____.", "opts": ["⁦0.05 N⁩", "⁦0.50 N⁩", "⁦5.0 N⁩", "⁦50 N⁩"], "a": 1, "e": "القوة على سلك عمودي على المجال ⁦F = IBl = 5.0 × 0.20 × 0.50 = 0.50 N⁩، ويُحدَّد اتجاهها بقاعدة اليد اليسرى لفلمنج. المصدر: الفيزياء ج2 — الدرس ⁦6-2⁩ (ص ⁦108)⁩.", "n": 7}, {"type": "mcq", "q": "العلاقة بين كثافة الفيض المغناطيسي B وشدة المجال المغناطيسي H في وسط نفاذيته المغناطيسية μ هي ____.", "opts": ["⁦B = μH⁩", "⁦B = μ/H⁩", "⁦B = H/μ⁩", "⁦B = μ + H⁩"], "a": 0, "e": "كثافة الفيض ⁦B = μH⁩، حيث μ نفاذية الوسط المغناطيسية ووحدتها ⁦N/A²⁩، وبهذه العلاقة تُكتب القوة على السلك بالصورة ⁦F = IBl⁩ بدلًا من ⁦F = μIHl⁩. المصدر: الفيزياء ج2 — الدرس ⁦6-2⁩ (ص ⁦108)⁩.", "n": 8}, {"type": "mcq", "q": "جسيم مشحون بشحنة ⁦1.6 × 10⁻¹⁹ C⁩ يتحرك بسرعة ⁦2.0 × 10⁶ m/s⁩ عموديًا على مجال مغناطيسي كثافة فيضه ⁦0.50 T⁩. قوة لورنتس المؤثرة عليه تساوي ____.", "opts": ["⁦1.6 × 10⁻¹³ N⁩", "⁦3.2 × 10⁻¹³ N⁩", "⁦1.6 × 10⁻¹⁹ N⁩", "⁦8.0 × 10⁻¹⁴ N⁩"], "a": 0, "e": "⁦F = qvB = 1.6 × 10⁻¹⁹ × 2.0 × 10⁶ × 0.50 = 1.6 × 10⁻¹³ N⁩، واتجاهها عمودي على كل من السرعة والمجال بقاعدة اليد اليسرى. المصدر: الفيزياء ج2 — الدرس ⁦6-3⁩ (ص ⁦115)⁩.", "n": 9}, {"type": "mcq", "q": "جسيم مشحون يدخل مجالًا مغناطيسيًا منتظمًا عموديًا على سرعته، فتضاعفت سرعته مع ثبات المجال. أي العبارات الآتية صحيح؟", "opts": ["نصف قطر المسار يتضاعف والزمن الدوري يتضاعف", "نصف قطر المسار يقل للنصف والزمن الدوري يتضاعف", "نصف قطر المسار لا يتغير والزمن الدوري يقل للنصف", "نصف قطر المسار يتضاعف والزمن الدوري لا يتغير"], "a": 3, "e": "من ⁦r = mv/(qB)⁩ يتناسب نصف القطر طرديًا مع السرعة فيتضاعف، أما الزمن الدوري ⁦T = 2πm/(qB)⁩ فلا يحتوي على السرعة فيبقى ثابتًا. المصدر: الفيزياء ج2 — الدرس ⁦6-3⁩ (ص ⁦115)⁩.", "n": 10}, {"type": "mcq", "q": "ملف مساحة مقطعه ⁦2.0 × 10⁻² m²⁩ موضوع عموديًا على مجال مغناطيسي كثافة فيضه ⁦0.20 T⁩. الفيض المغناطيسي المار به يساوي ____.", "opts": ["⁦0.40 Wb⁩", "⁦1.0 × 10⁻¹ Wb⁩", "⁦4.0 × 10⁻³ Wb⁩", "⁦4.0 × 10⁻⁴ Wb⁩"], "a": 2, "e": "الفيض المغناطيسي ⁦Φ_B = BA = 0.20 × 2.0 × 10⁻² = 4.0 × 10⁻³ Wb⁩، ويُقاس بالويبر، ويكون أكبر ما يمكن عندما يكون الملف عموديًا على المجال. المصدر: الفيزياء ج2 — الدرس ⁦6-4⁩ (ص ⁦122)⁩.", "n": 11}, {"type": "mcq", "q": "ملف عدد لفاته ⁦200⁩ لفة، تغير الفيض المغناطيسي المار بكل لفة بمقدار ⁦3.0 × 10⁻³ Wb⁩ في زمن ⁦0.10 s⁩. القوة الدافعة الكهربائية المستحثة تساوي ____.", "opts": ["⁦600 V⁩", "⁦6.0 V⁩", "⁦3.0 V⁩", "⁦0.6 V⁩"], "a": 1, "e": "من قانون فاراداي ⁦ε = N ΔΦ_B/Δt = 200 × (3.0 × 10⁻³)/0.10 = 0.60/0.10 = 6.0 V⁩، أي أن القوة الدافعة المستحثة تتناسب مع معدل تغير الفيض وعدد اللفات. المصدر: الفيزياء ج2 — الدرس ⁦6-4⁩ (ص ⁦122)⁩.", "n": 12}, {"type": "mcq", "q": "حسب قاعدة لنز، يكون اتجاه التيار المستحث في ملف بحيث ____.", "opts": ["يعارض التغير الحادث في الفيض المغناطيسي", "يعزز التغير الحادث في الفيض المغناطيسي", "يبقى ثابتًا مهما تغير الفيض", "يتغير عشوائيًا حسب مقاومة الملف"], "a": 0, "e": "قاعدة لنز: المجال المغناطيسي الناتج عن التيار المستحث يعارض التغير الذي أنتجه، وهذا تطبيق لمبدأ حفظ الطاقة؛ فلو عززه لاستمر التيار في توليد طاقة من غير مصدر. المصدر: الفيزياء ج2 — الدرس ⁦6-4⁩ (ص ⁦122)⁩.", "n": 13}, {"type": "mcq", "q": "ملف معامل حثه الذاتي ⁦2.0 H⁩ ويمر به تيار ⁦0.50 A⁩. الطاقة المخزنة في مجاله المغناطيسي تساوي ____.", "opts": ["⁦1.0 J⁩", "⁦0.50 J⁩", "⁦0.25 J⁩", "⁦0.125 J⁩"], "a": 2, "e": "⁦U =⁩ ½ ⁦L I² = 0.5 × 2.0 × (0.50)² = 0.25 J⁩، وهذه الطاقة تُختزن في المجال المغناطيسي للملف وتُعاد إلى الدائرة عند فتحها. المصدر: الفيزياء ج2 — الدرس ⁦6-5⁩ (ص ⁦129)⁩.", "n": 14}, {"type": "mcq", "q": "فوتون تردده ⁦6.0 × 10¹⁴ Hz⁩. طاقته تساوي تقريبًا ⁦____ (h = 6.63 × 10⁻³⁴ J·s)⁩.", "opts": ["⁦1.1 × 10⁻¹⁹ J⁩", "⁦4.0 × 10⁻¹⁹ J⁩", "⁦4.0 × 10⁻¹⁴ J⁩", "⁦6.6 × 10⁻³⁴ J⁩"], "a": 1, "e": "طاقة الفوتون ⁦E = hν = 6.63 × 10⁻³⁴ × 6.0 × 10¹⁴⁩ ≈ ⁦3.98 × 10⁻¹⁹ J⁩ ≈ ⁦4.0 × 10⁻¹⁹ J⁩، ويمكن حسابها من الطول الموجي بـ ⁦E = hc/λ⁩. المصدر: الفيزياء ج2 — الدرس ⁦7-1⁩ (ص ⁦137)⁩.", "n": 15}, {"type": "mcq", "q": "عند تسليط ضوء على سطح معدني، فوتون طاقته ⁦5.0 × 10⁻¹⁹ J⁩، ودالة شغل المعدن ⁦3.0 × 10⁻¹⁹ J⁩. أقصى طاقة حركة للإلكترونات المنبعثة تساوي ____.", "opts": ["⁦1.0 × 10⁻¹⁹ J⁩", "⁦2.0 × 10⁻¹⁹ J⁩", "⁦3.0 × 10⁻¹⁹ J⁩", "⁦8.0 × 10⁻¹⁹ J⁩"], "a": 1, "e": "من معادلة أينشتاين للتأثير الكهروضوئي ⁦K₀ = hν − Φ = 5.0 × 10⁻¹⁹ − 3.0 × 10⁻¹⁹ = 2.0 × 10⁻¹⁹ J⁩؛ وزيادة شدة الضوء تزيد عدد الإلكترونات لا طاقتها القصوى. المصدر: الفيزياء ج2 — الدرس ⁦7-1⁩ (ص ⁦137)⁩.", "n": 16}, {"type": "mcq", "q": "أنبوب أشعة سينية يعمل على فرق جهد ⁦2.0 × 10⁴ V⁩. أقل طول موجي للأشعة السينية المتولدة يساوي تقريبًا ⁦____ (h = 6.63 × 10⁻³⁴ J·s⁩، ⁦c = 3 × 10⁸ m/s⁩، ⁦e = 1.6 × 10⁻¹⁹ C)⁩.", "opts": ["⁦6.2 × 10⁻⁸ m⁩", "⁦1.2 × 10⁻¹⁰ m⁩", "⁦6.2 × 10⁻¹¹ m⁩", "⁦3.1 × 10⁻¹¹ m⁩"], "a": 2, "e": "أقل طول موجي يحدث عندما تتحول طاقة الإلكترون كاملة إلى فوتون: ⁦eV = hc/λ₀⁩، إذن ⁦λ₀ = hc/(eV) = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(1.6 × 10⁻¹⁹ × 2.0 × 10⁴)⁩ ≈ ⁦6.2 × 10⁻¹¹ m⁩. المصدر: الفيزياء ج2 — الدرس ⁦7-2⁩ (ص ⁦144)⁩.", "n": 17}, {"type": "mcq", "q": "فوتون سيني طوله الموجي ⁦5.0 × 10⁻¹¹ m⁩. كمية تحركه تساوي تقريبًا ⁦____ (h = 6.63 × 10⁻³⁴ J·s)⁩.", "opts": ["⁦6.6 × 10⁻³⁴ kg·m/s⁩", "⁦1.5 × 10⁻²² kg·m/s⁩", "⁦3.3 × 10⁻⁴⁵ kg·m/s⁩", "⁦1.3 × 10⁻²³ kg·m/s⁩"], "a": 3, "e": "كمية تحرك الفوتون ⁦p = h/λ = 6.63 × 10⁻³⁴ / 5.0 × 10⁻¹¹⁩ ≈ ⁦1.3 × 10⁻²³ kg·m/s⁩، وللفوتون كمية تحرك رغم أن كتلته السكونية صفر. المصدر: الفيزياء ج2 — الدرس ⁦7-2⁩ (ص ⁦144)⁩.", "n": 18}, {"type": "mcq", "q": "إلكترون كتلته ⁦9.1 × 10⁻³¹ kg⁩ يتحرك بسرعة ⁦1.0 × 10⁷ m/s⁩. طول موجة المادة المصاحبة له يساوي تقريبًا ⁦____ (h = 6.63 × 10⁻³⁴ J·s)⁩.", "opts": ["⁦6.6 × 10⁻³⁴ m⁩", "⁦1.4 × 10⁻¹⁰ m⁩", "⁦7.3 × 10⁻⁸ m⁩", "⁦7.3 × 10⁻¹¹ m⁩"], "a": 3, "e": "⁦λ = h/(mv) = 6.63 × 10⁻³⁴ / (9.1 × 10⁻³¹ × 1.0 × 10⁷)⁩ ≈ ⁦7.3 × 10⁻¹¹ m⁩، وهي قيمة قريبة من أبعاد الذرة ولذلك تُستخدم الإلكترونات في المجاهر الإلكترونية. المصدر: الفيزياء ج2 — الدرس ⁦7-3⁩ (ص ⁦151)⁩.", "n": 19}, {"type": "mcq", "q": "كرة قدم وكرة تنس لهما السرعة نفسها. أي العبارات الآتية صحيح عن طول موجة المادة المصاحبة لكل منهما؟", "opts": ["طول موجة كرة التنس أكبر لأن كتلتها أصغر", "طول موجة كرة القدم أكبر لأن كتلتها أكبر", "الطولان متساويان لأن السرعة واحدة", "لا يمكن أن يكون لجسم له كتلة طول موجي"], "a": 0, "e": "من ⁦λ = h/(mv)⁩ يتناسب طول الموجة عكسيًا مع الكتلة والسرعة، فالجسم الأخف له طول موجي أكبر؛ ومع الكتل الكبيرة يصبح الطول الموجي ضئيلًا جدًا فلا يُلاحظ. المصدر: الفيزياء ج2 — الدرس ⁦7-3⁩ (ص ⁦151)⁩.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
