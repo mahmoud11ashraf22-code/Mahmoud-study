@@ -1016,7 +1016,9 @@
       d.style.cursor = 'pointer';
       d.innerHTML = '<div class="row"><h2>📨 رسايل الإدارة</h2><b class="gold">›</b></div>' +
         '<p class="sub" style="margin:2px 0 0">رسايل وملاحظات من إدارة المنصة</p>';
-      d.addEventListener('click', function(){ list(); });
+      var open_ = function(ev){ try { if (ev) { ev.preventDefault(); ev.stopPropagation(); } } catch(e){} list(); };
+      d.addEventListener('click', open_, true);
+      d.addEventListener('pointerup', open_, true);
       anchor.parentNode.insertBefore(d, anchor.nextSibling);
     }
     load().then(badge);
