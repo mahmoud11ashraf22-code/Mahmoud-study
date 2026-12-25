@@ -341,7 +341,10 @@
     ['#exams .qb-choice', { background: 'rgba(18,26,30,.92)', border: '1px solid rgba(126,247,224,.16)' }],
     ['#exams .exBar', { background: '#0d1417', border: '1px solid rgba(126,247,224,.16)' }],
     ['.msx-strip > div:nth-child(2)', { color: '#eafaf7' }],
-    ['.msx-strip > div:nth-child(2) *', { color: '#eafaf7' }]
+    ['.msx-strip > div:nth-child(2) *', { color: '#eafaf7' }],
+    ['.bn-stats small', { color: '#d9e8e5' }],
+    ['#exams .item p', { color: '#d9e8e5' }],
+    ['#exams .item small', { color: '#d9e8e5' }]
   ];
   var RULES_LIGHT = [
     ['.bn-stats > div', { background: '#ffffff', border: '1px solid rgba(20,150,130,.18)', 'box-shadow': '0 4px 12px rgba(20,40,36,.08)' }],
@@ -357,7 +360,10 @@
     ['#exams .exBar', { background: '#ffffff', border: '1px solid rgba(20,150,130,.18)' }],
     ['nav.tabs', { background: 'rgba(255,255,255,.96)', 'border-top': '1px solid rgba(20,150,130,.18)', 'box-shadow': '0 -6px 18px rgba(20,40,36,.10)' }],
     ['.modebtn', { background: '#ffffff', color: '#0d3a33', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 4px 12px rgba(20,40,36,.10)' }],
-    ['.msnavbar', { background: 'linear-gradient(90deg,#12a894,#2ee6c8,#7ef7e0,#2ee6c8)' }]
+    ['.msnavbar', { background: 'linear-gradient(90deg,#12a894,#2ee6c8,#7ef7e0,#2ee6c8)' }],
+    ['.bn-stats small', { color: '#3f544f' }],
+    ['#exams .item p', { color: '#3f544f' }],
+    ['#exams .item small', { color: '#3f544f' }]
   ];
   var CSS = [
     ':root{--bg:#080c0e;--panel:#101619;--panel2:#161f23;--line:#22333a;--line2:#2b4249;',
@@ -384,7 +390,8 @@
     '#msxHdrBot .h{width:26px;height:22px;border-radius:8px;background:linear-gradient(180deg,#1b2a2e,#121a1e);border:1px solid rgba(126,247,224,.45);position:relative;display:block}',
     '#msxHdrBot .h:before{content:"";position:absolute;top:7px;left:0;right:0;height:6px;background:radial-gradient(circle 2.6px at 32% 50%,#8dffe9 98%,transparent),radial-gradient(circle 2.6px at 68% 50%,#8dffe9 98%,transparent)}',
     '#msxHdrBot .b{width:18px;height:7px;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#1c2a2e,#0e1417);border:1px solid rgba(126,247,224,.35);border-top:0;margin-top:-1px;display:block}',
-    'html body:before,html body:after{background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.12),transparent 62%) !important}'
+    'html body:before,html body:after{background-image:radial-gradient(760px 460px at 88% -8%,rgba(46,230,200,.12),transparent 62%) !important}',
+    '@media (max-width:520px){.msq-fab{width:46px !important;height:46px !important;padding:0 !important;border-radius:50% !important;bottom:84px !important;left:8px !important;font-size:0 !important;line-height:0 !important;overflow:hidden !important}.msq-fab>*{display:none !important}.msq-fab:before{content:"📖";font-size:20px !important;line-height:46px !important;display:block}}'
   ].join('');
   function isDay() { return !!(document.body && document.body.classList.contains('day-theme')); }
   function paint() {
