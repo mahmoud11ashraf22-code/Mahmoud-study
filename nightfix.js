@@ -837,3 +837,37 @@
   }
   setInterval(add, 1500); add(); setTimeout(add, 900);
 })();
+
+/* ===== المدرّس: رسالة نفاد الميزانية بشكل صريح ===== */
+(function(){
+  if (window.__msTutorBudgetMsg) return; window.__msTutorBudgetMsg = 1;
+  var of = window.fetch;
+  if (typeof of !== 'function') return;
+  window.fetch = function(u, o){
+    var p = of.apply(this, arguments);
+    try {
+      var url = String(u && u.url ? u.url : u);
+      if (url.indexOf('mahmoud-study-ai') < 0) return p;
+      return p.then(function(r){
+        if (!r || r.status !== 429) return r;
+        try {
+          r.clone().json().then(function(j){
+            var err = (j && j.error) || '';
+            if (err !== 'daily_limit' && err !== 'busy_today') return;
+            var why = err === 'daily_limit'
+              ? 'وصلت لحد رسايلك النهاردة (' + ((j && j.limit) || 20) + ' رسالة).'
+              : 'الخدمة وصلت حدها النهاردة.';
+            setTimeout(function(){
+              var c = document.getElementById('t5ai');
+              if (!c) return;
+              c.innerHTML = '<div style="color:#2ee6a6;font-weight:800;font-size:13px;margin-bottom:6px">المدرّس الذكي</div>' +
+                '<div style="color:#f3f2ff;font-size:13.5px;line-height:1.9">' + why + ' جرّب تاني بكرة بإذن الله.</div>' +
+                '<div style="color:#aeb4dc;font-size:12px;margin-top:6px">المدرّس العادي والامتحانات شغالين عادي.</div>';
+            }, 40);
+          }).catch(function(){});
+        } catch (e) {}
+        return r;
+      });
+    } catch (e) { return p; }
+  };
+})();
