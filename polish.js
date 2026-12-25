@@ -860,12 +860,15 @@
 
   function token() { try { return JSON.parse(localStorage.getItem('ms_sess') || '{}').a || ''; } catch (e) { return ''; } }
   function findSubmission(node, depth) {
-    if (!node || depth > 4 || typeof node !== 'object') return null;
+    if (!node || depth > 5 || typeof node !== 'object') return null;
     if (Array.isArray(node)) {
       for (var i = 0; i < node.length; i++) { var r = findSubmission(node[i], depth + 1); if (r) return r; }
       return null;
     }
-    if (typeof node.examId === 'string' && Array.isArray(node.answers)) return node;
+    var d = node.data && typeof node.data === 'object' ? node.data : node;
+    if (d && typeof d.examId === 'string' && Array.isArray(d.answers)) {
+      return { row: node, data: d };
+    }
     for (var k in node) { if (Object.prototype.hasOwnProperty.call(node, k)) { var x = findSubmission(node[k], depth + 1); if (x) return x; } }
     return null;
   }
@@ -889,12 +892,14 @@
       var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
       if (/\/rest\/v1\//.test(url) && (method === 'POST' || method === 'PATCH' || method === 'PUT') && init && typeof init.body === 'string') {
         var payload = JSON.parse(init.body);
-        var sub = findSubmission(payload, 0);
+        var found = findSubmission(payload, 0);
+        var sub = found ? found.data : null;
         var t = token();
         if (sub && sub.examId === TARGET && t) {
           var body = {
             examId: sub.examId,
-            answers: sub.answers.map(function (a) { return { questionIndex: Number(a.questionIndex), choice: String(a.studentChoice != null ? a.studentChoice : '') }; })
+            answers: sub.answers.map(function (a) { return { questionIndex: Number(a.questionIndex), choice: String(a.studentChoice != null ? a.studentChoice : '') }; }),
+            doc: { coll: found.row.coll || 'examSubmissions', path: found.row.path || '', id: found.row.id || '', data: sub }
           };
           return orig.call(window, FN, {
             method: 'POST',
@@ -903,6 +908,9 @@
           }).then(function (r) { return r.ok ? r.json() : null; })
             .then(function (res) {
               if (res && typeof res.score === 'number') {
+                if (res.saved === true) {
+                  return new Response(JSON.stringify([{ ok: true, serverGraded: true }]), { status: 201, headers: { 'content-type': 'application/json' } });
+                }
                 apply(sub, res);
                 return orig.call(window, input, { method: init.method, headers: init.headers, body: JSON.stringify(payload) });
               }
