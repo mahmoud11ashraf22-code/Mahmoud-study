@@ -328,6 +328,7 @@
     ['.v3-cc', { background: G, border: B }],
     ['nav.tabs', { background: 'linear-gradient(180deg,rgba(10,15,18,.94),rgba(8,12,14,.99))', 'border-top': '1px solid rgba(126,247,224,.16)', 'box-shadow': '0 -10px 26px rgba(0,0,0,.5)' }],
     ['.modebtn', { background: 'rgba(20,28,33,.92)', color: '#eafaf7', border: '1px solid rgba(126,247,224,.28)', 'box-shadow': '0 6px 18px rgba(0,0,0,.35)' }],
+    ['.msnavbar', { background: 'linear-gradient(90deg,#12a894,#2ee6c8,#7ef7e0,#2ee6c8)' }],
     ['.bn-stats > div', { background: 'rgba(17,24,28,.9)', border: '1px solid rgba(126,247,224,.13)', 'box-shadow': '0 6px 16px rgba(0,0,0,.3)' }],
     ['.msx-strip', { background: G, border: B, 'box-shadow': SH }],
     ['.msx-strip > div:nth-child(1)', { background: 'transparent' }],
@@ -353,7 +354,8 @@
     ['#exams .qb-choice', { background: '#f7fbfa', border: '1px solid rgba(20,150,130,.18)' }],
     ['#exams .exBar', { background: '#ffffff', border: '1px solid rgba(20,150,130,.18)' }],
     ['nav.tabs', { background: 'rgba(255,255,255,.96)', 'border-top': '1px solid rgba(20,150,130,.18)', 'box-shadow': '0 -6px 18px rgba(20,40,36,.10)' }],
-    ['.modebtn', { background: '#ffffff', color: '#0d3a33', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 4px 12px rgba(20,40,36,.10)' }]
+    ['.modebtn', { background: '#ffffff', color: '#0d3a33', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 4px 12px rgba(20,40,36,.10)' }],
+    ['.msnavbar', { background: 'linear-gradient(90deg,#12a894,#2ee6c8,#7ef7e0,#2ee6c8)' }]
   ];
   var CSS = [
     ':root{--bg:#080c0e;--panel:#101619;--panel2:#161f23;--line:#22333a;--line2:#2b4249;',
