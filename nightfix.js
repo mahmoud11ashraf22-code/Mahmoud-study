@@ -458,3 +458,210 @@
   }
   if (!wire()) { var t = setInterval(function(){ if (wire() || ++tries > 120) clearInterval(t); }, 500); }
 })();
+
+
+
+/* ===== فرق المذاكرة: فريق بكود + هدف أسبوعي + ترتيب الفرق ===== */
+(function(){
+  if (window.__msTeams) return; window.__msTeams = 1;
+  var SB = 'https://zxlcseftismsoztaadiw.supabase.co';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
+  var tries = 0;
+
+  function tok(){ try { var o = JSON.parse(localStorage.getItem('ms_sess')||'{}'); return o.a || ''; } catch(e){ return ''; } }
+  function me(){ try { return JSON.parse(localStorage.getItem('ms_user')||'{}'); } catch(e){ return {}; } }
+  function hdr(){ var t = tok(); return { apikey: KEY, Authorization: 'Bearer ' + (t || KEY), 'content-type': 'application/json', Prefer: 'return=representation' }; }
+  function api(path, opts){ return fetch(SB + '/rest/v1/' + path, Object.assign({ headers: hdr() }, opts||{})); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function myPoints(){
+    try {
+      var u = me();
+      var raw = localStorage.getItem('mahmoud_study_v2_' + (u.uid||''));
+      if (!raw) return 0;
+      var o = JSON.parse(raw);
+      var cands = [o.points, o.stat && o.stat.points, o.profile && o.profile.points, o.state && o.state.points];
+      for (var i=0;i<cands.length;i++) if (typeof cands[i] === 'number') return cands[i];
+      return 0;
+    } catch(e){ return 0; }
+  }
+
+  /* ---------- styles ---------- */
+  var css = '#msxTeamsOv{position:fixed;inset:0;z-index:99999;background:rgba(5,6,20,.72);display:none;align-items:flex-end;justify-content:center}' +
+    '#msxTeamsOv.on{display:flex}' +
+    '#msxTeams{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#15183a;border:1px solid #2e3470;border-radius:22px 22px 0 0;padding:16px 16px 26px;color:#f3f2ff;font-family:inherit;direction:rtl}' +
+    '#msxTeams h3{margin:0 0 4px;font-size:17px;color:#f3f2ff}' +
+    '#msxTeams .sub{color:#aeb4dc;font-size:12.5px;margin:0 0 12px}' +
+    '#msxTeams .row{display:flex;gap:8px;align-items:center}' +
+    '#msxTeams input{flex:1;background:#0f1230;border:1px solid #2e3470;border-radius:12px;color:#f3f2ff;padding:11px 12px;font-size:14px;font-family:inherit}' +
+    '#msxTeams input::placeholder{color:#8b91bd}' +
+    '#msxTeams button{border:none;border-radius:12px;padding:11px 14px;font-weight:800;font-family:inherit;font-size:13.5px;cursor:pointer}' +
+    '#msxTeams .go{background:#2ee6a6;color:#06251c}' +
+    '#msxTeams .gh{background:#1c2050;color:#dfe3ff;border:1px solid #2e3470}' +
+    '#msxTeams .card{background:#12152f;border:1px solid #2e3470;border-radius:16px;padding:12px;margin-top:10px}' +
+    '#msxTeams .code{font-family:monospace;font-size:20px;letter-spacing:3px;color:#2ee6a6;font-weight:800}' +
+    '#msxTeams .bar{height:9px;border-radius:99px;background:#0f1230;overflow:hidden;margin:8px 0 4px}' +
+    '#msxTeams .bar>i{display:block;height:100%;background:#2ee6a6}' +
+    '#msxTeams .mem{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #232752;font-size:13.5px}' +
+    '#msxTeams .mem:last-child{border:none}' +
+    '#msxTeams .rk{display:flex;justify-content:space-between;padding:8px 0;font-size:13.5px;border-bottom:1px dashed #232752}' +
+    '#msxTeams .err{color:#ffb4b4;font-size:12.5px;margin-top:8px}' +
+    '#msxTeams .x{background:transparent;color:#aeb4dc;font-size:20px;padding:0 6px}';
+  var st = document.createElement('style'); st.id = 'msxTeamsCss'; st.textContent = css;
+  if (!document.getElementById('msxTeamsCss')) document.head.appendChild(st);
+
+  /* ---------- panel ---------- */
+  function panel(){
+    var ov = document.getElementById('msxTeamsOv');
+    if (ov) return ov;
+    ov = document.createElement('div'); ov.id = 'msxTeamsOv';
+    ov.innerHTML = '<div id="msxTeams"></div>';
+    ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function close(){ var ov = document.getElementById('msxTeamsOv'); if (ov) ov.classList.remove('on'); }
+  function box(){ return document.getElementById('msxTeams'); }
+
+  function render(html){ box().innerHTML = html; }
+
+  function load(){
+    var u = me();
+    if (!u.uid) { render('<div class="row"><h3>فرق المذاكرة</h3><button class="x" onclick="document.getElementById(\'msxTeamsOv\').classList.remove(\'on\')">✕</button></div><p class="sub">سجّل دخولك الأول.</p>'); return; }
+    render('<h3>فرق المذاكرة</h3><p class="sub">بتحميل بياناتك…</p>');
+    api('msx_team_members?select=team_id,points,name&uid=eq.' + u.uid).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+      if (rows && rows.length) return showTeam(rows[0].team_id);
+      return showJoin();
+    }).catch(function(){ showJoin(); });
+  }
+
+  function showJoin(err){
+    var u = me();
+    render('<div class="row" style="justify-content:space-between"><h3>فرق المذاكرة</h3><button class="x" id="msxX">✕</button></div>' +
+      '<p class="sub">فريق بكود، وهدف أسبوعي مشترك، وترتيب بين الفرق.</p>' +
+      '<div class="card"><b>انضم بكود</b><div class="row" style="margin-top:8px"><input id="msxCode" placeholder="اكتب الكود" maxlength="6"><button class="go" id="msxJoin">انضم</button></div></div>' +
+      '<div class="card"><b>اعمل فريق جديد</b><div class="row" style="margin-top:8px"><input id="msxName" placeholder="اسم الفريق" maxlength="24"></div>' +
+      '<div class="row" style="margin-top:8px"><input id="msxGoal" type="number" placeholder="الهدف الأسبوعي (نقطة)" value="300"><button class="go" id="msxCreate">اعمل</button></div></div>' +
+      (err ? '<div class="err">' + esc(err) + '</div>' : '') +
+      '<div class="card"><b>ترتيب الفرق</b><div id="msxRank"><p class="sub" style="margin:6px 0 0">…</p></div></div>');
+    bind();
+    rank();
+  }
+
+  function bind(){
+    var x = document.getElementById('msxX'); if (x) x.onclick = close;
+    var j = document.getElementById('msxJoin');
+    if (j) j.onclick = function(){
+      var c = (document.getElementById('msxCode').value || '').trim().toUpperCase();
+      if (c.length < 4) return showJoin('الكود قصير.');
+      joinByCode(c);
+    };
+    var c = document.getElementById('msxCreate');
+    if (c) c.onclick = function(){
+      var n = (document.getElementById('msxName').value || '').trim();
+      var g = parseInt(document.getElementById('msxGoal').value, 10) || 300;
+      if (n.length < 2) return showJoin('اكتب اسم الفريق.');
+      createTeam(n, g);
+    };
+  }
+
+  function joinByCode(code){
+    var u = me();
+    api('msx_teams?select=id,name,goal,code&code=eq.' + encodeURIComponent(code)).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+      if (!rows || !rows.length) return showJoin('مفيش فريق بالكود ده.');
+      var t = rows[0];
+      api('msx_team_members', { method: 'POST', body: JSON.stringify({ team_id: t.id, uid: u.uid, name: u.name || '', points: myPoints() }) })
+        .then(function(r){ if (r.ok || r.status === 409) return showTeam(t.id); return showJoin('مش قادر أنضم دلوقتي.'); })
+        .catch(function(){ showJoin('مشكلة في الاتصال.'); });
+    }).catch(function(){ showJoin('مشكلة في الاتصال.'); });
+  }
+
+  function createTeam(name, goal){
+    var u = me();
+    var code = Math.random().toString(36).slice(2, 8).toUpperCase();
+    api('msx_teams', { method: 'POST', body: JSON.stringify({ code: code, name: name, goal: goal, owner: u.uid }) })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){
+        if (!rows || !rows.length) return showJoin('مش قادر أعمل الفريق.');
+        var t = rows[0];
+        api('msx_team_members', { method: 'POST', body: JSON.stringify({ team_id: t.id, uid: u.uid, name: u.name || '', points: myPoints() }) })
+          .then(function(){ showTeam(t.id); });
+      }).catch(function(){ showJoin('مشكلة في الاتصال.'); });
+  }
+
+  function showTeam(teamId){
+    var u = me();
+    api('msx_teams?select=id,name,goal,code,owner&id=eq.' + teamId).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+      if (!rows || !rows.length) return showJoin('الفريق مش موجود.');
+      var t = rows[0];
+      api('msx_team_members?select=uid,name,points&team_id=eq.' + teamId + '&order=points.desc').then(function(r){ return r.ok ? r.json() : []; }).then(function(mems){
+        mems = mems || [];
+        var total = mems.reduce(function(a,m){ return a + (m.points||0); }, 0);
+        var pct = Math.min(100, Math.round(total / (t.goal||300) * 100));
+        var mine = mems.filter(function(m){ return m.uid === u.uid; })[0];
+        var html = '<div class="row" style="justify-content:space-between"><h3>👥 ' + esc(t.name) + '</h3><button class="x" id="msxX">✕</button></div>' +
+          '<p class="sub">كود الفريق: <span class="code">' + esc(t.code) + '</span></p>' +
+          '<div class="card"><div class="row" style="justify-content:space-between"><b>هدف الأسبوع</b><span>' + total + ' / ' + (t.goal||300) + '</span></div>' +
+          '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="sub" style="margin:4px 0 0">' + pct + '% من الهدف</p></div>' +
+          '<div class="card"><b>الأعضاء (' + mems.length + ')</b>' +
+          mems.map(function(m){ return '<div class="mem"><span>' + esc(m.name || 'طالب') + (m.uid === u.uid ? ' (انت)' : '') + '</span><b>' + (m.points||0) + '</b></div>'; }).join('') +
+          '</div>' +
+          '<div class="row" style="margin-top:10px"><button class="gh" id="msxSync">حدّث نقاطي</button><button class="gh" id="msxLeave">اسيب الفريق</button></div>' +
+          '<div class="card"><b>ترتيب الفرق</b><div id="msxRank"><p class="sub" style="margin:6px 0 0">…</p></div></div>';
+        render(html);
+        document.getElementById('msxX').onclick = close;
+        document.getElementById('msxSync').onclick = function(){
+          api('msx_team_members?team_id=eq.' + teamId + '&uid=eq.' + u.uid, { method: 'PATCH', body: JSON.stringify({ points: myPoints(), name: u.name || '' }) })
+            .then(function(){ showTeam(teamId); });
+        };
+        document.getElementById('msxLeave').onclick = function(){
+          api('msx_team_members?team_id=eq.' + teamId + '&uid=eq.' + u.uid, { method: 'DELETE' })
+            .then(function(){ load(); });
+        };
+        rank();
+      });
+    }).catch(function(){ showJoin('مشكلة في الاتصال.'); });
+  }
+
+  function rank(){
+    api('msx_teams?select=id,name,goal,code').then(function(r){ return r.ok ? r.json() : []; }).then(function(teams){
+      teams = teams || [];
+      if (!teams.length) { var el0 = document.getElementById('msxRank'); if (el0) el0.innerHTML = '<p class="sub" style="margin:6px 0 0">مفيش فرق لسه.</p>'; return; }
+      api('msx_team_members?select=team_id,points').then(function(r){ return r.ok ? r.json() : []; }).then(function(mems){
+        mems = mems || [];
+        var sums = {};
+        mems.forEach(function(m){ sums[m.team_id] = (sums[m.team_id]||0) + (m.points||0); });
+        var list = teams.map(function(t){ return { name: t.name, total: sums[t.id]||0, goal: t.goal||300 }; })
+          .sort(function(a,b){ return b.total - a.total; }).slice(0, 8);
+        var el = document.getElementById('msxRank');
+        if (!el) return;
+        el.innerHTML = list.map(function(t, i){
+          var medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.';
+          return '<div class="rk"><span>' + medal + ' ' + esc(t.name) + '</span><b>' + t.total + '</b></div>';
+        }).join('');
+      });
+    }).catch(function(){});
+  }
+
+  /* ---------- entry in «المزيد» ---------- */
+  function addEntry(){
+    var more = document.getElementById('more');
+    if (!more) return false;
+    if (more.querySelector('[data-msteams]')) return true;
+    var anchor = null, list = more.querySelectorAll('.ar-entry');
+    for (var i=0;i<list.length;i++){ if (/أدواتي/.test(list[i].textContent||'')) { anchor = list[i]; break; } }
+    if (!anchor) for (var k=0;k<list.length;k++){ if (/الصلوات/.test(list[k].textContent||'')) { anchor = list[k]; break; } }
+    if (!anchor || !anchor.parentNode) return false;
+    var d = document.createElement('div');
+    d.className = 'card ar-entry msx-card msv';
+    d.setAttribute('data-msteams','1');
+    d.style.cursor = 'pointer';
+    d.innerHTML = '<div class="row"><h2>👥 فرق المذاكرة</h2><b class="gold">›</b></div><p class="sub" style="margin:2px 0 0">فريق بكود وهدف أسبوعي وترتيب بين الفرق</p>';
+    d.addEventListener('click', function(){
+      panel().classList.add('on');
+      load();
+    });
+    anchor.parentNode.insertBefore(d, anchor.nextSibling);
+    return true;
+  }
+  if (!addEntry()) { var t = setInterval(function(){ if (addEntry() || ++tries > 120) clearInterval(t); }, 500); }
+})();
