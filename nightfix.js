@@ -701,68 +701,63 @@
 
 
 
-/* ===== Arabic reading exams 20-22 added to the exam catalog (2027) ===== */
-(function(){
-  if (window.__msArCards) return; window.__msArCards = 1;
-  var CARDS = [
-    {href:'ar20-reading-units1-2-2027.html', title:'📖 امتحان العربي (20): قراءة وتحليل — الوحدة الأولى والثانية'},
-    {href:'ar21-reading-units3-4-2027.html', title:'📖 امتحان العربي (21): قراءة وتحليل — الوحدة الثالثة والرابعة'},
-    {href:'ar22-reading-units5-6-2027.html', title:'📖 امتحان العربي (22): قراءة وتحليل — الوحدة الخامسة والسادسة'}
-  ];
-  var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
-  function add(){
-    var anchor = document.querySelector('a[href="ar4-review-2027.html"]');
-    if (!anchor) return false;
-    var card = anchor.closest ? anchor.closest('.card') : null;
-    if (!card || !card.parentNode) return false;
-    var prev = card;
-    for (var i = 0; i < CARDS.length; i++) {
-      var c = CARDS[i];
-      if (document.querySelector('a[href="' + c.href + '"]')) continue;
-      var d = document.createElement('div');
-      d.className = 'card';
-      d.setAttribute('data-msar', '1');
-      d.style.borderColor = '#1f6b43';
-      d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
-        '<p class="smallnote">' + NOTE + '</p>' +
-        '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
-      prev.parentNode.insertBefore(d, prev.nextSibling);
-      prev = d;
-    }
-    return true;
-  }
-  setInterval(add, 1500); if (!add()) setTimeout(add, 800);
-})();
 
-/* ===== English exams 20-22 added to the exam catalog (2027) ===== */
+
+
+/* ===== new exams (arabic/en/history 20-22) added to the exam catalog ===== */
 (function(){
-  if (window.__msEnCards) return; window.__msEnCards = 1;
-  var CARDS = [
-    {href:'en20-units6-7-2027.html', title:'🇬🇧 امتحان الإنجليزي (20): الوحدة السادسة والسابعة'},
-    {href:'en21-units8-9-2027.html', title:'🇬🇧 امتحان الإنجليزي (21): الوحدة الثامنة والتاسعة'},
-    {href:'en22-unit10-review-2027.html', title:'🇬🇧 امتحان الإنجليزي (22): الوحدة العاشرة ومراجعة 6-10'}
+  if (window.__msExamCards) return; window.__msExamCards = 1;
+  var GROUPS = [
+    { after:'ar4-review-2027.html', attr:'data-msar', list:[
+      {href:'ar20-reading-units1-2-2027.html', title:'📖 امتحان العربي (20): قراءة وتحليل — الوحدة الأولى والثانية'},
+      {href:'ar21-reading-units3-4-2027.html', title:'📖 امتحان العربي (21): قراءة وتحليل — الوحدة الثالثة والرابعة'},
+      {href:'ar22-reading-units5-6-2027.html', title:'📖 امتحان العربي (22): قراءة وتحليل — الوحدة الخامسة والسادسة'}
+    ]},
+    { after:'ar22-reading-units5-6-2027.html', fallback:'ar4-review-2027.html', attr:'data-msen', list:[
+      {href:'en20-units6-7-2027.html', title:'🇬🇧 امتحان الإنجليزي (20): الوحدة السادسة والسابعة'},
+      {href:'en21-units8-9-2027.html', title:'🇬🇧 امتحان الإنجليزي (21): الوحدة الثامنة والتاسعة'},
+      {href:'en22-unit10-review-2027.html', title:'🇬🇧 امتحان الإنجليزي (22): الوحدة العاشرة ومراجعة 6-10'}
+    ]},
+    { after:'en22-unit10-review-2027.html', fallback:'ar4-review-2027.html', attr:'data-mshi', list:[
+      {href:'hi20-ww-coldwar-2027.html', title:'📜 امتحان التاريخ (20): الحروب العالمية والنظام الدولي'},
+      {href:'hi21-egypt-palestine-2027.html', title:'📜 امتحان التاريخ (21): مصر والقضية الفلسطينية'},
+      {href:'hi22-world-peace-2027.html', title:'📜 امتحان التاريخ (22): السلام العالمي بين الواقع والمأمول'}
+    ]}
   ];
   var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
-  function add(){
-    var anchor = document.querySelector('a[href="ar22-reading-units5-6-2027.html"]') || document.querySelector('a[href="ar4-review-2027.html"]');
-    if (!anchor) return false;
-    var card = anchor.closest ? anchor.closest('.card') : null;
-    if (!card || !card.parentNode) return false;
-    var prev = card;
-    for (var i = 0; i < CARDS.length; i++) {
-      var c = CARDS[i];
-      if (document.querySelector('a[href="' + c.href + '"]')) continue;
-      var d = document.createElement('div');
-      d.className = 'card';
-      d.setAttribute('data-msen', '1');
-      d.style.borderColor = '#1f6b43';
-      d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
-        '<p class="smallnote">' + NOTE + '</p>' +
-        '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
-      prev.parentNode.insertBefore(d, prev.nextSibling);
-      prev = d;
+
+  function cardFor(href){
+    var scope = document.getElementById('exams') || document;
+    var links = scope.querySelectorAll('a[href="' + href + '"]');
+    for (var i = 0; i < links.length; i++) {
+      var c = links[i].closest ? links[i].closest('.card') : null;
+      if (c) return c;
     }
-    return true;
+    return null;
   }
-  setInterval(add, 1500); if (!add()) setTimeout(add, 800);
+
+  function add(){
+    var any = false;
+    for (var g = 0; g < GROUPS.length; g++) {
+      var G = GROUPS[g];
+      var prev = cardFor(G.after) || (G.fallback ? cardFor(G.fallback) : null);
+      if (!prev || !prev.parentNode) continue;
+      any = true;
+      for (var i = 0; i < G.list.length; i++) {
+        var c = G.list[i];
+        if (document.querySelector('a[href="' + c.href + '"]')) continue;
+        var d = document.createElement('div');
+        d.className = 'card';
+        d.setAttribute(G.attr, '1');
+        d.style.borderColor = '#1f6b43';
+        d.innerHTML = '<div class="row"><h2>' + c.title + '</h2><span class="tag">جديد</span></div>' +
+          '<p class="smallnote">' + NOTE + '</p>' +
+          '<a class="btn greenbtn full" href="' + c.href + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a>';
+        prev.parentNode.insertBefore(d, prev.nextSibling);
+        prev = d;
+      }
+    }
+    return any;
+  }
+  setInterval(add, 1500); add(); setTimeout(add, 900);
 })();
