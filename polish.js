@@ -849,3 +849,71 @@
   document.addEventListener('click', function () { setTimeout(function () { try { chrome(); navFix(); chipFix(); cardActions(); mediaFix(); greetName(); extraCss(); adminEntryFix(); arenaFix(); examPadFix(); topBtnFix(); headerFix(); toggleFix(); exBarFix(); brandFix(); chipsFix(); examMode(); buildLive(); buildComp(); buildNewExam(); teamPicker(); } catch (e) { } }, 700); }, true);
 } catch (_psErr) { try { window.__PS_ERR = String((_psErr && _psErr.message) || _psErr); } catch (x) { } }
 })();
+/* --- MSX SERVER GRADING (phase B1: one exam graded on the server, old grading as fallback) --- */
+(function () {
+  'use strict';
+  var FN = 'https://zxlcseftismsoztaadiw.supabase.co/functions/v1/grade-exam';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
+  var TARGET = 'rb8D07XVEp1yWhRT1Tct';
+  var orig = window.fetch;
+  if (!orig || orig.__msxG) return;
+
+  function token() { try { return JSON.parse(localStorage.getItem('ms_sess') || '{}').a || ''; } catch (e) { return ''; } }
+  function findSubmission(node, depth) {
+    if (!node || depth > 4 || typeof node !== 'object') return null;
+    if (Array.isArray(node)) {
+      for (var i = 0; i < node.length; i++) { var r = findSubmission(node[i], depth + 1); if (r) return r; }
+      return null;
+    }
+    if (typeof node.examId === 'string' && Array.isArray(node.answers)) return node;
+    for (var k in node) { if (Object.prototype.hasOwnProperty.call(node, k)) { var x = findSubmission(node[k], depth + 1); if (x) return x; } }
+    return null;
+  }
+  function apply(sub, res) {
+    var byI = {};
+    (res.perQuestion || []).forEach(function (p) { byI[Number(p.index)] = p; });
+    sub.score = res.score;
+    sub.total = res.total;
+    sub.status = 'تم التصحيح تلقائياً';
+    sub.answers.forEach(function (a) {
+      var p = byI[Number(a.questionIndex)];
+      if (!p) return;
+      a.isCorrect = !!p.isCorrect;
+      a.earned = p.isCorrect ? (Number(p.points) || 0) : 0;
+    });
+    return sub;
+  }
+  var patched = function (input, init) {
+    try {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      if (/\/rest\/v1\//.test(url) && (method === 'POST' || method === 'PATCH' || method === 'PUT') && init && typeof init.body === 'string') {
+        var payload = JSON.parse(init.body);
+        var sub = findSubmission(payload, 0);
+        var t = token();
+        if (sub && sub.examId === TARGET && t) {
+          var body = {
+            examId: sub.examId,
+            answers: sub.answers.map(function (a) { return { questionIndex: Number(a.questionIndex), choice: String(a.studentChoice != null ? a.studentChoice : '') }; })
+          };
+          return orig.call(window, FN, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + t },
+            body: JSON.stringify(body)
+          }).then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (res) {
+              if (res && typeof res.score === 'number') {
+                apply(sub, res);
+                return orig.call(window, input, { method: init.method, headers: init.headers, body: JSON.stringify(payload) });
+              }
+              return orig.call(window, input, init);
+            })
+            .catch(function () { return orig.call(window, input, init); });
+        }
+      }
+    } catch (e) { }
+    return orig.apply(window, arguments);
+  };
+  patched.__msxG = 1;
+  window.fetch = patched;
+})();
