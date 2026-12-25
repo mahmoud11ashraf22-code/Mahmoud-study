@@ -957,3 +957,139 @@
     return OF.apply(this, arguments);
   };
 })();
+
+
+/* msx-resultfix: شاشة نتيجة الامتحان تقرا من الصف المحفوظ (مصحح على السيرفر) */
+(function () {
+  if (window.__msxRF) return; window.__msxRF = 1;
+  var SB = 'https://zxlcseftismsoztaadiw.supabase.co';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';           /* بيتحط من إعداد polish.js */
+  var JWT = null;                /* لو موجود بنستخدمه، وإلا KEY */
+  function sess() { try { return JSON.parse(localStorage.getItem('ms_sess') || '{}'); } catch (e) { return {}; } }
+  function examId() { var m = location.search.match(/[?&]exam=([^&]+)/); return m ? decodeURIComponent(m[1]) : null; }
+  function tier(p) {
+    if (p < 50) return ['rv-sum low', 'محتاج مراجعة أكتر، جرّب تاني وهتتحسن 🌱'];
+    if (p < 75) return ['rv-sum mid', 'جيد، وفي مجال للتحسين 💪'];
+    if (p < 100) return ['rv-sum ', 'جيد جداً، كمّل كده 👏'];
+    return ['rv-sum ', 'ممتاز! أداء رائع 🏆'];
+  }
+  function setText(el, v) { if (el && el.textContent !== String(v)) el.textContent = v; }
+  /* أي طابع زمني: نص ISO، رقم، أو {__ts} */
+  function num(v) {
+    if (v === null || v === undefined) return 0;
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (typeof v === 'string') { var t = Date.parse(v); if (isFinite(t)) return t; var n = Number(v); return isFinite(n) ? n : 0; }
+    if (typeof v === 'object') { if (v.__ts !== undefined) return num(v.__ts); if (v.seconds !== undefined) return num(v.seconds) * 1000; }
+    return 0;
+  }
+  function tsOf(d) {
+    d = d || {};
+    return Math.max(num(d.submittedAt), num(d.createdAt), num(d.updatedAt), num(d.gradedAtMs), num(d.gradedAt));
+  }
+  function newest(rows) {
+    var best = null, bestTs = -1, bestServer = false;
+    rows.forEach(function (r) {
+      var d = r.data || {}, ts = tsOf(d), srv = d.gradedBy === 'server';
+      if (ts > bestTs || (ts === bestTs && srv && !bestServer)) { best = r; bestTs = ts; bestServer = srv; }
+    });
+    return best;
+  }
+  function choices(root) {
+    var names = {};
+    root.querySelectorAll('input[type=radio]').forEach(function (r) { names[r.name] = 1; });
+    return Object.keys(names).sort(function (a, b) {
+      return (Number(String(a).replace(/\D/g, '')) || 0) - (Number(String(b).replace(/\D/g, '')) || 0);
+    }).map(function (n) {
+      var c = root.querySelector('input[name="' + n + '"]:checked');
+      return c ? String(c.value) : null;   /* سؤال فاضي = null مش 0 */
+    });
+  }
+  function seqMatch(rows, ch) {
+    if (!ch.length) return null;
+    for (var i = 0; i < rows.length; i++) {
+      var a = (rows[i].data && rows[i].data.answers) || [];
+      if (a.length !== ch.length) continue;
+      var same = true;
+      for (var j = 0; j < a.length; j++) {
+        var v = (a[j].studentChoice === undefined || a[j].studentChoice === null || a[j].studentChoice === '') ? null : String(a[j].studentChoice);
+        if (v !== ch[j]) { same = false; break; }
+      }
+      if (same) return rows[i];
+    }
+    return null;
+  }
+  function applyRow(root, row) {
+    var d = row.data || {}, ans = Array.isArray(d.answers) ? d.answers : [];
+    var n = ans.length || 20, correct = 0, earned = 0, total = 0, essay = 0, answered = 0;
+    ans.forEach(function (a) {
+      total += Number(a.points || 0); earned += Number(a.earned || 0);
+      if (a.isCorrect) correct++;
+      if ((a.type || 'mcq') !== 'mcq') { essay++; return; }
+      var ch = a.studentChoice;
+      if (ch !== undefined && ch !== null && ch !== '') answered++;
+    });
+    var wrong = Math.max(0, answered - correct), blank = Math.max(0, n - essay - answered);
+    var pct = Number(d.percent);
+    if (!isFinite(pct)) pct = total > 0 ? Math.round(earned * 100 / total) : Math.round(correct * 100 / n);
+    var t = tier(pct);
+    var sum = root.querySelector('.rv-sum'); if (sum) sum.className = t[0];
+    setText(root.querySelector('.rv-verdict'), t[1]);
+    setText(root.querySelector('#rvPct'), pct + '%');
+    setText(root.querySelector('.rv-pct small'), earned + ' من ' + (total || n));
+    var fg = root.querySelector('.rv-ring circle.fg');
+    if (fg) { var C = 2 * Math.PI * 52; fg.setAttribute('data-pct', pct); fg.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(3); }
+    var chips = root.querySelectorAll('.rv-chip'), vals = [correct, wrong, blank, essay];
+    chips.forEach(function (c, i) { setText(c.querySelector('b'), vals[i] || 0); });
+    var f = root.querySelectorAll('.rv-f');
+    if (f[0]) setText(f[0], 'الكل (' + n + ')');
+    if (f[1]) setText(f[1], 'الصحيحة (' + correct + ')');
+    if (f[2]) setText(f[2], 'الخاطئة (' + (n - correct) + ')');
+    root.querySelectorAll('#rvList .rv-q').forEach(function (card, i) {
+      var a = ans[i]; if (!a) return;
+      var ok = !!a.isCorrect;
+      card.classList.toggle('ok', ok); card.classList.toggle('bad', !ok);
+      setText(card.querySelector('.rv-badge'), ok ? 'إجابة صحيحة ✓' : 'إجابة خاطئة ✗');
+      setText(card.querySelector('.rv-pts'), Number(a.earned || 0) + '/' + Number(a.points || 0));
+    });
+  }
+  function neutralize(root) {
+    setText(root.querySelector('#rvPct'), '—');
+    setText(root.querySelector('.rv-pct small'), 'النتيجة هتظهر في صفحتك');
+    setText(root.querySelector('.rv-verdict'), 'تم تسليم إجاباتك، والنتيجة هتظهر في صفحتك.');
+    root.querySelectorAll('.rv-chip b').forEach(function (b) { setText(b, '—'); });
+    root.querySelectorAll('#rvList .rv-q .rv-badge').forEach(function (b) { setText(b, '—'); });
+    root.querySelectorAll('#rvList .rv-q .rv-pts').forEach(function (b) { setText(b, '—'); });
+    var acts = root.querySelector('.rv-actions');
+    if (acts && !acts.querySelector('[data-msx-refresh]')) {
+      var btn = document.createElement('button');
+      btn.className = 'btn greenbtn'; btn.setAttribute('data-msx-refresh', '1');
+      btn.textContent = '🔄 تحديث النتيجة';
+      btn.onclick = function () { location.reload(); };
+      acts.insertBefore(btn, acts.firstChild);
+    }
+  }
+  function run() {
+    var root = document.getElementById('examTaking');
+    if (!root || !root.querySelector('.rv-wrap')) return;
+    var st = root.getAttribute('data-msx-graded');
+    if (st === 'server' || st === 'fallback') return;
+    var ex = examId(), s = sess(), uid = s.u && s.u.id;
+    if (!ex || !uid) return;
+    root.setAttribute('data-msx-graded', 'pending');
+    var ch = choices(root);
+    var url = SB + '/rest/v1/docs?coll=eq.examSubmissions&select=id,data'
+      + '&data->>examId=eq.' + encodeURIComponent(ex)
+      + '&data->>studentUid=eq.' + encodeURIComponent(uid)
+      + '&order=id.desc&limit=40';
+    var hdr = { apikey: KEY };
+    hdr.Authorization = 'Bearer ' + (s.a || JWT || KEY);
+    fetch(url, { headers: hdr }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+      rows = Array.isArray(rows) ? rows : [];
+      var row = newest(rows);
+      if (!row) row = seqMatch(rows, ch);
+      if (row) { applyRow(root, row); root.setAttribute('data-msx-graded', 'server'); }
+      else { neutralize(root); root.setAttribute('data-msx-graded', 'fallback'); }
+    }).catch(function () { neutralize(root); root.setAttribute('data-msx-graded', 'fallback'); });
+  }
+  setInterval(run, 1000);
+})();
