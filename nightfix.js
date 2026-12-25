@@ -55,6 +55,10 @@
   function msg(t) { var s = document.getElementById('authStatus'); if (s) s.textContent = t; }
   function left(k) { var e = tries[k]; if (!e || !e.until) return 0; var d = e.until - Date.now(); return d > 0 ? Math.ceil(d / 60000) : 0; }
   function good(pw) { return pw.length >= 8 && /[A-Za-z\u0621-\u064A]/.test(pw) && /[0-9]/.test(pw); }
+  var RD = 'msx_reg_day_v1';
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function regDay() { try { var o = JSON.parse(localStorage.getItem(RD) || '{}') || {}; if (o.d !== today()) return { d: today(), count: 0 }; return o; } catch (e) { return { d: today(), count: 0 }; } }
+  function bumpReg() { var o = regDay(); o.count = (o.count || 0) + 1; o.d = today(); try { localStorage.setItem(RD, JSON.stringify(o)); } catch (e) { } }
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('#authSubmit') : null;
     if (!t) return;
@@ -67,6 +71,11 @@
       if (p && !good(String(p.value || ''))) {
         e.preventDefault(); e.stopPropagation();
         msg('كلمة السر لازم ٨ حروف على الأقل وفيها حرف ورقم.');
+        return;
+      }
+      if (regDay().count >= 2) {
+        e.preventDefault(); e.stopPropagation();
+        msg('من الجهاز ده اتعمل حسابين النهاردة — جرّب تاني بكرة أو كلّم المطور.');
       }
     }
   }, true);
@@ -83,8 +92,12 @@
         if (e.n >= MAX) { e.until = Date.now() + MS; e.n = 0; }
         tries[k] = e; save();
         if (e.until && left(k)) { s.textContent = 'محاولات كتير غلط — الحساب مقفول ٥ دقايق.'; }
-      } else if (/تم تسجيل الدخول|تم إنشاء الحساب/.test(txt)) {
+      } else if (/تم إنشاء الحساب/.test(txt)) {
+        delete tries[k]; save(); bumpReg();
+      } else if (/تم تسجيل الدخول/.test(txt)) {
         delete tries[k]; save();
+      } else if (/مسجل|موجود بالفعل|already/i.test(txt)) {
+        s.textContent = 'الرقم ده عليه حساب بالفعل — سجّل دخول بدل ما تعمل حساب جديد.';
       }
     }).observe(s, { childList: true, characterData: true, subtree: true });
   }
