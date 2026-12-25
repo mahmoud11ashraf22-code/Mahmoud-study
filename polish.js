@@ -925,3 +925,35 @@
   patched.__msxG = 1;
   window.fetch = patched;
 })();
+/* --- MSX NET LOG (temporary: record how the app really writes submissions) --- */
+(function () {
+  'use strict';
+  if (window.__msxNet) return;
+  var log = window.__msxNet = [];
+  function push(o) { try { log.push(o); if (log.length > 40) log.shift(); } catch (e) { } }
+  function peek(body) {
+    if (typeof body !== 'string') return { type: typeof body, len: 0 };
+    var o = { type: 'string', len: body.length, hasExamSub: body.indexOf('examSubmissions') > -1, hasExamId: body.indexOf('examId') > -1, hasAnswers: body.indexOf('answers') > -1 };
+    try { var j = JSON.parse(body); o.keys = Array.isArray(j) ? 'array[' + j.length + ']' : Object.keys(j).join(','); if (j && j.coll) o.coll = j.coll; if (j && j.data && j.data.examId) o.examId = String(j.data.examId).slice(0, 12); } catch (e) { o.parse = false; }
+    return o;
+  }
+  var XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (m, u) { this.__msx = { m: String(m).toUpperCase(), u: String(u).slice(0, 90) }; return XO.apply(this, arguments); };
+  XMLHttpRequest.prototype.send = function (b) {
+    try { if (this.__msx) { var p = peek(b); if (/rest\/v1|functions\/v1/.test(this.__msx.u)) push({ via: 'xhr', m: this.__msx.m, u: this.__msx.u, body: p }); } } catch (e) { }
+    return XS.apply(this, arguments);
+  };
+  if (navigator.sendBeacon) {
+    var SB = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = function (u, d) { try { push({ via: 'beacon', u: String(u).slice(0, 90), body: peek(d) }); } catch (e) { } return SB(u, d); };
+  }
+  var OF = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      var u = typeof input === 'string' ? input : (input && input.url) || '';
+      var m = String((init && init.method) || 'GET').toUpperCase();
+      if (/rest\/v1|functions\/v1/.test(u) && m !== 'GET') push({ via: 'fetch', m: m, u: u.slice(0, 90), body: peek(init && init.body) });
+    } catch (e) { }
+    return OF.apply(this, arguments);
+  };
+})();
