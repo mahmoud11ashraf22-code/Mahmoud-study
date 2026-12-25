@@ -143,3 +143,19 @@
   patched.__msxSG = 1;
   window.fetch = patched;
 })();
+
+/* msx-passhint: البلاسهولدر القديم كان بيقول 6 — القاعدة ٨ حروف + حرف ورقم */
+(function () {
+  function fixPass() {
+    var p = document.getElementById('authPassword');
+    if (!p) return;
+    var want = '٨ أحرف أو أكثر — حرف ورقم';
+    var hint = 'كلمة السر لازم ٨ حروف على الأقل وفيها حرف ورقم';
+    if (p.getAttribute('placeholder') !== want) p.setAttribute('placeholder', want);
+    if (p.getAttribute('minlength') !== '8') p.setAttribute('minlength', '8');
+    if (p.getAttribute('title') !== hint) p.setAttribute('title', hint);
+  }
+  fixPass();
+  document.addEventListener('DOMContentLoaded', fixPass);
+  setInterval(fixPass, 1500);
+})();
