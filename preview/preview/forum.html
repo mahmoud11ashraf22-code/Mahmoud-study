@@ -1,1 +1,124 @@
-<!-- stub -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنتدى — مرجع تصميم</title>
+<style>
+:root{--a:#5b4bff;--gold:#ffc857;--ok:#2ee6a6;--bg:#0d0f1f;--card:#15183a;--card2:#1c2050;--line:#2e3470;
+--text:#f3f2ff;--mut:#aeb4dc;--r:20px;--grad:linear-gradient(135deg,#6a5cff 0%,#4a42e0 60%,#2f3aa8 120%)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 14px 96px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.3px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(46,230,166,.15)}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.chip.gold{border-color:#4a3f14;background:#241d06;color:var(--gold)}
+.head{margin:18px 4px 14px}
+.head h1{margin:0 0 6px;font-size:clamp(22px,4.6vw,30px);line-height:1.25}
+.head p{margin:0;color:var(--mut);font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px;font-size:12.5px;color:var(--ok);font-weight:800}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:1.6fr .9fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1a1e46,#15183a)}
+.av{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
+.chat-h b{display:block;font-size:14.5px}
+.chat-h span{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.count{margin-inline-start:auto;background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.teams{display:flex;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:8px 12px;font-size:13px;font-weight:800}
+.team.on{border-color:#3a2f8f;background:#221f52}
+.team .pts{color:var(--gold);font-weight:900}
+.msgs{padding:14px;display:flex;flex-direction:column;gap:12px;max-height:52vh;overflow:auto}
+.m{display:flex;gap:9px;max-width:88%}
+.m .bub{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:9px 12px}
+.m .who{font-size:12px;color:var(--mut);margin-bottom:3px;display:flex;gap:8px}
+.m .who b{color:var(--text);font-size:12.5px}
+.m p{margin:0;font-size:14px;line-height:1.6}
+.m.me{align-self:flex-start;flex-direction:row-reverse}
+.m.me .bub{background:#1f2a63;border-color:#38418f}
+.mini{width:30px;height:30px;border-radius:10px;background:#252a5e;display:grid;place-items:center;font-size:12.5px;font-weight:900;flex:none}
+.comp{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--line);background:#141735}
+.comp input{flex:1;background:#0f1230;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:12px 14px;font-size:14px;outline:none}
+.comp input::placeholder{color:#8b91bd}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-size:14px;font-weight:900;color:#fff;background:var(--grad);cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.side-h{padding:13px 14px;border-bottom:1px solid var(--line);font-weight:900;font-size:14.5px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #232859}
+.row:last-child{border-bottom:0}
+.rank{width:26px;height:26px;border-radius:9px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;font-weight:900;color:var(--mut);flex:none}
+.rank.g{background:#241d06;border-color:#4a3f14;color:var(--gold)}
+.row .nm{font-size:13.5px;font-weight:700}
+.row .sub{font-size:12px;color:var(--mut);margin-top:2px}
+.row .sc{margin-inline-start:auto;color:var(--gold);font-weight:900;font-size:13.5px}
+.rules{padding:13px 14px;color:var(--mut);font-size:13px;line-height:1.9}
+.rules b{color:var(--text)}
+.nav{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 10px 12px;background:#111430;border-top:1px solid var(--line)}
+.nav button{background:transparent;border:0;color:var(--mut);font-size:11.5px;font-weight:800;display:grid;gap:3px;justify-items:center;padding:6px 12px;border-radius:14px}
+.nav button.on{color:var(--text);background:#1c2050}
+.nav .ic{font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span> MAHMOUD STUDY</div>
+    <div class="spacer"></div>
+    <span class="chip gold">⚡ ١٢ يوم متواصل</span>
+    <span class="chip">☀️ وضع فاتح</span>
+  </div>
+
+  <div class="head">
+    <h1>الشات الطلابي</h1>
+    <p>محادثة طلابية مباشرة بتتحدد تلقائيًا بين الحسابات، وتحت إشراف الإدارة.<span class="live"><span class="dot"></span> متصل</span></p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="chat-h">
+        <div class="av">م</div>
+        <div><b>غرفة MAHMOUD STUDY</b><span>رسالتك بتظهر لكل الطلاب المستخدمين للمنصة</span></div>
+        <div class="count">٨٦ رسالة</div>
+      </div>
+      <div class="teams">
+        <div class="team on">🥇 فريق الأولاد <span class="pts">١٤٢٠</span></div>
+        <div class="team">🥈 فريق البنات <span class="pts">١١٨٥</span></div>
+      </div>
+      <div class="msgs">
+        <div class="m"><div class="mini">ح</div><div class="bub"><div class="who"><b>Hassan Salah</b><span>١٠:٤٢ ص</span></div><p>لا لسه مش منزّل حاجة، هبدأ فيزياء النهارده إن شاء الله.</p></div></div>
+        <div class="m"><div class="mini">ي</div><div class="bub"><div class="who"><b>Yara</b><span>١٠:٤٥ ص</span></div><p>ذاكرت امتحان الكيمياء امبارح وجبت ١٨ من ٢٠ 🎉</p></div></div>
+        <div class="m me"><div class="mini">أ</div><div class="bub"><div class="who"><b>أنت</b><span>١٠:٤٦ ص</span></div><p>ما شاء الله! عندك نصايح لمسألة الإنثالبي؟</p></div></div>
+      </div>
+      <div class="comp">
+        <button class="btn ghost">😊</button>
+        <input placeholder="اكتب رسالتك…">
+        <button class="btn">إرسال</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="side-h">ترتيب الفرق</div>
+        <div class="row"><div class="rank g">١</div><div><div class="nm">فريق الأولاد</div><div class="sub">٧ أعضاء</div></div><div class="sc">١٤٢٠</div></div>
+        <div class="row"><div class="rank">٢</div><div><div class="nm">فريق البنات</div><div class="sub">٥ أعضاء</div></div><div class="sc">١١٨٥</div></div>
+      </div>
+      <div class="card">
+        <div class="side-h">قواعد الغرفة</div>
+        <div class="rules"><b>احترام متبادل</b> — أي إساءة = إيقاف.<br><b>بلاش إجابات امتحانات</b> — ساعد بشرح مش بنقل.<br><b>الإدارة بتشوف كل الرسائل.</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button><span class="ic">🏠</span>الرئيسية</button>
+  <button><span class="ic">📝</span>الامتحانات</button>
+  <button class="on"><span class="ic">💬</span>المنتدى</button>
+  <button><span class="ic">🎓</span>المدرّس</button>
+  <button><span class="ic">⋯</span>المزيد</button>
+</div>
+</body>
+</html>
