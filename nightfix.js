@@ -722,6 +722,11 @@
       {href:'hi20-ww-coldwar-2027.html', title:'📜 امتحان التاريخ (20): الحروب العالمية والنظام الدولي'},
       {href:'hi21-egypt-palestine-2027.html', title:'📜 امتحان التاريخ (21): مصر والقضية الفلسطينية'},
       {href:'hi22-world-peace-2027.html', title:'📜 امتحان التاريخ (22): السلام العالمي بين الواقع والمأمول'}
+    ]},
+    { after:'ps13-social-psychology-2027.html', fallback:'chem4-review-2027.html', attr:'data-msacc', list:[
+      {href:'acc11-trial-balance-statements-2027.html', title:'📊 امتحان المحاسبة (11): ميزان المراجعة والقوائم المالية'},
+      {href:'acc12-incomplete-records-depreciation-2027.html', title:'📊 امتحان المحاسبة (12): الدفاتر الناقصة والإهلاك'},
+      {href:'acc13-partnerships-companies-analysis-2027.html', title:'📊 امتحان المحاسبة (13): الشركات والأوراق المالية'}
     ]}
   ];
   var NOTE = 'تانية بكالوريا 2027 • اختياري ومقالي • تصحيح فوري مع الإجابات النموذجية.';
