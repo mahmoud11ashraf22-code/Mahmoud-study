@@ -1068,28 +1068,48 @@
       acts.insertBefore(btn, acts.firstChild);
     }
   }
-  function run() {
-    var root = document.getElementById('examTaking');
-    if (!root || !root.querySelector('.rv-wrap')) return;
-    var st = root.getAttribute('data-msx-graded');
-    if (st === 'server' || st === 'fallback') return;
-    var ex = examId(), s = sess(), uid = s.u && s.u.id;
-    if (!ex || !uid) return;
-    root.setAttribute('data-msx-graded', 'pending');
-    var ch = choices(root);
+  function fetchRows(ex, uid, cb) {
     var url = SB + '/rest/v1/docs?coll=eq.examSubmissions&select=id,data'
       + '&data->>examId=eq.' + encodeURIComponent(ex)
       + '&data->>studentUid=eq.' + encodeURIComponent(uid)
-      + '&order=id.desc&limit=40';
-    var hdr = { apikey: KEY };
+      + '&limit=40';
+    var s = sess(), hdr = { apikey: KEY };
     hdr.Authorization = 'Bearer ' + (s.a || JWT || KEY);
-    fetch(url, { headers: hdr }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
-      rows = Array.isArray(rows) ? rows : [];
-      var row = newest(rows);
-      if (!row) row = seqMatch(rows, ch);
-      if (row) { applyRow(root, row); root.setAttribute('data-msx-graded', 'server'); }
-      else { neutralize(root); root.setAttribute('data-msx-graded', 'fallback'); }
-    }).catch(function () { neutralize(root); root.setAttribute('data-msx-graded', 'fallback'); });
+    fetch(url, { headers: hdr }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) { cb(Array.isArray(rows) ? rows : []); })
+      .catch(function () { cb(null); });
+  }
+  function run() {
+    var root = document.getElementById('examTaking');
+    if (!root || !root.querySelector('.rv-wrap')) return;
+    if (root.getAttribute('data-msx-graded')) return;
+    var ex = examId(), s = sess(), uid = s.u && s.u.id;
+    if (!ex || !uid) return;
+    root.setAttribute('data-msx-graded', 'pending');
+    var tries = 0, done = false;
+    function poll() {
+      if (done) return;
+      tries++;
+      fetchRows(ex, uid, function (rows) {
+        if (done) return;
+        if (rows) {
+          /* بس الصفوف اللي الـtrigger ختمها بـgradedAtMs = كتابة جديدة فعلًا */
+          var c = rows.filter(function (r) { return Number((r.data || {}).gradedAtMs || 0) > 0; });
+          if (c.length) {
+            c.sort(function (a, b) { return Number(b.data.gradedAtMs) - Number(a.data.gradedAtMs); });
+            var row = c[0];
+            done = true;
+            applyRow(root, row);
+            root.setAttribute('data-msx-graded', 'server');
+            var n = 0, iv = setInterval(function () { applyRow(root, row); if (++n > 12) clearInterval(iv); }, 800);
+            return;
+          }
+        }
+        if (tries > 20) { done = true; neutralize(root); root.setAttribute('data-msx-graded', 'fallback'); return; }
+        setTimeout(poll, 900);
+      });
+    }
+    poll();
   }
   setInterval(run, 1000);
 })();
