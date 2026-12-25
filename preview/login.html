@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAHMOUD STUDY — معاينة شاشة الدخول</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#05070a;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:#e9eef2}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0}
+  .stage{position:relative;overflow:hidden;width:100%;height:100vh;container-type:inline-size;
+    background:radial-gradient(120% 90% at 50% -10%, #0e1a1c 0%, #080c10 45%, #04060a 100%);
+    display:flex;align-items:center;justify-content:center}
+  .stage.mobile{width:390px;height:844px;border-radius:26px;box-shadow:0 0 0 8px #12161b, 0 24px 60px rgba(0,0,0,.6)}
+
+  /* ---------- lamp ---------- */
+  .lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);width:2px;height:12%;background:linear-gradient(#1d2429,#2b343b)}
+  .bulb{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;
+    background:#0f1518;box-shadow:0 0 0 3px #1b2227 inset;animation:bulbOn 1s .2s forwards}
+  .cone{position:absolute;top:calc(12% + 10px);left:50%;width:0;height:0;transform:translateX(-50%);
+    border-left:120px solid transparent;border-right:120px solid transparent;border-top:420px solid rgba(46,230,200,.055);
+    opacity:0;animation:coneOn 1.6s .35s forwards;pointer-events:none}
+  .glow{position:absolute;top:8%;left:50%;width:520px;height:520px;transform:translate(-50%,-30%);
+    background:radial-gradient(circle,rgba(46,230,200,.34),rgba(46,230,200,.10) 42%,transparent 66%);
+    opacity:0;animation:glowOn 1.8s .3s forwards;pointer-events:none}
+  @keyframes bulbOn{to{background:#7ef7e0;box-shadow:0 0 18px 6px rgba(126,247,224,.75)}}
+  @keyframes coneOn{to{opacity:1}}
+  @keyframes glowOn{to{opacity:1}}
+
+  /* ---------- card ---------- */
+  .card{position:relative;z-index:2;display:flex;gap:26px;align-items:center;
+    background:linear-gradient(160deg,rgba(20,26,31,.96),rgba(11,15,19,.98));
+    border:1px solid rgba(126,247,224,.18);border-radius:28px;padding:30px 34px;
+    box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.03) inset;
+    opacity:0;transform:translateY(14px);animation:cardIn .7s .1s forwards}
+  @keyframes cardIn{to{opacity:1;transform:none}}
+
+  /* mascot */
+  .bot{width:150px;flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+    opacity:0;transform:translateY(10px) scale(.94);animation:botIn .7s .75s forwards}
+  @keyframes botIn{to{opacity:1;transform:none}}
+  .bot .head{position:relative;width:104px;height:88px;border-radius:26px;
+    background:linear-gradient(180deg,#1b2a2e,#121a1e);border:1px solid rgba(126,247,224,.3);
+    box-shadow:0 10px 30px rgba(0,0,0,.5), 0 0 22px rgba(46,230,200,.18) inset}
+  .bot .eyes{position:absolute;top:32px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+  .bot .eye{width:16px;height:16px;border-radius:50%;background:#0a1214;box-shadow:0 0 0 2px rgba(126,247,224,.35) inset;
+    animation:blink 4.5s 1.6s infinite}
+  .bot .eye:after{content:"";display:block;width:8px;height:8px;margin:4px;border-radius:50%;
+    background:#8dffe9;box-shadow:0 0 12px 3px rgba(141,255,233,.8)}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  .bot .antenna{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:2px;height:12px;background:#2b3a3f}
+  .bot .antenna:after{content:"";position:absolute;top:-6px;left:-4px;width:10px;height:10px;border-radius:50%;background:#7ef7e0;box-shadow:0 0 14px 4px rgba(126,247,224,.6)}
+  .bot .body{width:74px;height:44px;border-radius:16px;background:linear-gradient(180deg,#182328,#101619);border:1px solid rgba(126,247,224,.2)}
+  .bot small{font-size:11px;letter-spacing:.5px;color:#7ef7e0;opacity:.85}
+
+  /* form */
+  .form{width:330px;flex:none;opacity:0;animation:formIn .6s 1.05s forwards}
+  @keyframes formIn{to{opacity:1}}
+  .form h1{margin:0 0 4px;font-size:26px;letter-spacing:.4px;color:#f3fbf9}
+  .form p.sub{margin:0 0 18px;font-size:13px;color:#8ea3a8}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;margin-bottom:6px;color:#9fb3b8}
+  .field input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(126,247,224,.22);
+    background:rgba(8,12,14,.9);color:#eaf6f4;font:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+  .field input:focus{border-color:rgba(126,247,224,.6);box-shadow:0 0 0 4px rgba(46,230,200,.12)}
+  .go{margin-top:16px;width:100%;padding:13px;border:1px solid rgba(126,247,224,.65);border-radius:15px;
+    background:linear-gradient(135deg,rgba(46,230,200,.22),rgba(46,230,200,.08));color:#c9fff5;
+    font:inherit;font-weight:800;font-size:15px;cursor:pointer;position:relative;overflow:hidden;
+    box-shadow:0 0 18px rgba(46,230,200,.25), 0 0 0 1px rgba(126,247,224,.2) inset}
+  .go:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);
+    animation:shine 3.2s 1.9s infinite}
+  @keyframes shine{0%{left:-60%}55%{left:130%}100%{left:130%}}
+  .note{margin-top:12px;font-size:11px;color:#6f8388;text-align:center}
+
+  /* ---------- variant B: royal purple + gold ---------- */
+  .stage.b{background:radial-gradient(120% 90% at 50% -10%, #241a4a 0%, #170f33 45%, #0b0720 100%)}
+  .stage.b .bulb{animation:bulbOnB 1s .2s forwards}
+  .stage.b .cone{border-top-color:rgba(244,185,66,.06)}
+  .stage.b .glow{background:radial-gradient(circle,rgba(244,185,66,.30),rgba(106,92,255,.16) 42%,transparent 66%)}
+  @keyframes bulbOnB{to{background:#ffd479;box-shadow:0 0 18px 6px rgba(255,212,121,.7)}}
+  .stage.b .card{background:linear-gradient(160deg,rgba(30,22,60,.96),rgba(15,10,34,.98));border-color:rgba(244,185,66,.25)}
+  .stage.b .bot .head{background:linear-gradient(180deg,#2a2050,#191238);border-color:rgba(244,185,66,.35)}
+  .stage.b .bot .eye{box-shadow:0 0 0 2px rgba(244,185,66,.35) inset}
+  .stage.b .bot .eye:after{background:#ffd479;box-shadow:0 0 12px 3px rgba(255,212,121,.8)}
+  .stage.b .bot .antenna:after{background:#ffd479;box-shadow:0 0 14px 4px rgba(255,212,121,.6)}
+  .stage.b .bot .body{background:linear-gradient(180deg,#241b47,#151030);border-color:rgba(244,185,66,.22)}
+  .stage.b .bot small{color:#ffd479}
+  .stage.b .form h1{color:#fff7e6}
+  .stage.b .form p.sub{color:#b7a9d9}
+  .stage.b .field label{color:#b7a9d9}
+  .stage.b .field input{border-color:rgba(244,185,66,.22);background:rgba(10,7,24,.9);color:#f6f1ff}
+  .stage.b .field input:focus{border-color:rgba(244,185,66,.65);box-shadow:0 0 0 4px rgba(244,185,66,.14)}
+  .stage.b .go{border-color:rgba(244,185,66,.7);background:linear-gradient(135deg,rgba(244,185,66,.26),rgba(106,92,255,.28));
+    color:#fff6df;box-shadow:0 0 20px rgba(244,185,66,.28), 0 0 0 1px rgba(255,255,255,.06) inset}
+  .stage.b .note{color:#8d80b3}
+
+  /* ---------- mobile (container queries, so a 390px frame renders the phone layout) ---------- */
+  @container (max-width: 640px){
+    .card{flex-direction:column;gap:14px;padding:22px 18px;width:min(92cqw,360px);border-radius:24px}
+    .bot{width:auto;transform:scale(.86);animation:botIn .7s .75s forwards}
+    .bot .head{width:86px;height:72px;border-radius:22px}
+    .bot .eyes{top:26px;gap:14px}
+    .bot .eye{width:13px;height:13px}
+    .bot .body{width:62px;height:34px}
+    .form{width:100%}
+    .form h1{font-size:21px;text-align:center}
+    .form p.sub{text-align:center;margin-bottom:14px}
+    .lamp{height:8%}
+    .bulb{top:8%}
+    .cone{top:calc(8% + 10px);border-left-width:90px;border-right-width:90px;border-top-width:300px}
+    .glow{width:340px;height:340px;top:4%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="stage" id="stage">
+  <div class="lamp"></div><div class="bulb"></div><div class="cone"></div><div class="glow"></div>
+  <div class="card">
+    <div class="bot"><div class="head"><div class="antenna"></div><div class="eyes"><i class="eye"></i><i class="eye"></i></div></div><div class="body"></div><small>ZAKER SA7</small></div>
+    <form class="form" onsubmit="return false">
+      <h1 id="h1">Welcome Back</h1>
+      <p class="sub" id="sub">سجّل دخولك وكمّل مذاكرتك من المكان اللي وقفت فيه</p>
+      <div class="field"><label id="l1">Username</label><input id="f1" type="text" autocomplete="off"></div>
+      <div class="field"><label id="l2">Password</label><input id="f2" type="password" autocomplete="off"></div>
+      <button class="go" type="button" id="go">دخول</button>
+      <div class="note">معاينة تصميم — مفيش تسجيل دخول حقيقي هنا</div>
+    </form>
+  </div>
+</div></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var v = p.get('v') === 'b' ? 'b' : 'a';
+  var stage = document.getElementById('stage');
+  if (v === 'b') stage.classList.add('b');
+  if (p.get('w') === '390') stage.classList.add('mobile');
+  if (v === 'b') {
+    document.getElementById('h1').textContent = 'أهلاً بيك تاني';
+    document.getElementById('l1').textContent = 'رقم الموبايل';
+    document.getElementById('l2').textContent = 'كلمة المرور';
+    document.getElementById('go').textContent = 'دخول للمنصة';
+    document.getElementById('f1').placeholder = '01xxxxxxxxx';
+  } else {
+    document.getElementById('go').textContent = 'Sign in';
+  }
+</script>
+</body>
+</html>
