@@ -320,3 +320,31 @@
   ].join('\n');
   document.head.appendChild(st);
 })();
+
+/* ===== أدواتي (#tools) skin — CSS only ===== */
+(function(){
+  if (document.getElementById('msxToolsSkin')) return;
+  var st = document.createElement('style');
+  st.id = 'msxToolsSkin';
+  st.textContent = [
+  '#tools.page{padding-bottom:150px!important}',
+  '#tools h1{color:#f3f2ff!important}',
+  '#tools p.sub{color:#aeb4dc!important}',
+  '#tools .card{background:#15183a!important;border:1px solid #2e3470!important;border-radius:20px!important;box-shadow:none!important}',
+  '#tools .card h2{color:#f3f2ff!important;font-size:16px!important}',
+  '#tools .card .smallnote{color:#aeb4dc!important}',
+  '#pxQuote{background:linear-gradient(120deg,#12233a 0%,#15183a 65%)!important;border-color:#235a4a!important}',
+  '#pxQuote h2{color:#2ee6a6!important}',
+  '#pxQuote p{color:#f3f2ff!important;font-size:15px!important;line-height:1.9!important}',
+  '#pxTasks input{background:#0f1230!important;border:1px solid #2e3470!important;border-radius:14px!important;color:#f3f2ff!important;padding:12px 14px!important}',
+  '#pxTasks input::placeholder{color:#8b91bd!important}',
+  '#pxTasks .btn,#pxTasks button{background:#2ee6a6!important;color:#06251c!important;border:none!important;border-radius:12px!important;font-weight:800!important}',
+  '#pxShare{background:#2ee6a6!important;color:#06251c!important;border:none!important;border-radius:12px!important;font-weight:800!important}',
+  '#pxHeat i{border-radius:3px!important}',
+  '@media (max-width:560px){',
+  '  #tools .card{border-radius:18px!important}',
+  '  #pxTasks input{font-size:14px!important}',
+  '}'
+  ].join('\n');
+  document.head.appendChild(st);
+})();
