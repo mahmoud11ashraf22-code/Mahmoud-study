@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان المحاسبة (12): الوحدة السادسة والسابعة — السجلات غير المكتملة والإهلاك - MAHMOUD STUDY</title>
+<style>
+:root{--blue:#1769aa;--blue2:#eaf4ff;--line:#cfe2f5;--ink:#17324d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:24px auto;padding:18px}
+header,.panel,.question{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(23,105,170,.07)}
+header{text-align:center;padding:24px 18px;margin-bottom:16px}
+.logo{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid var(--blue);padding:3px;background:white}
+h1{font-size:25px;margin:10px 0 2px;color:var(--blue)}.sub{margin:0;color:#52718d}
+.motivation{display:inline-block;margin-top:14px;padding:8px 16px;border:1px dashed var(--blue);border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:bold}
+.panel{padding:16px;margin:14px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox{flex:1;min-width:220px}label{font-weight:bold;display:block;margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.timer{font-size:24px;font-weight:bold;color:var(--blue);background:var(--blue2);padding:8px 18px;border-radius:12px;direction:ltr}
+.instructions{font-size:14px;color:#52718d;margin:0}
+.section-title{color:var(--blue);margin:24px 4px 10px;font-size:20px}
+.question{padding:17px;margin:12px 0}.qhead{font-weight:bold;margin-bottom:10px}.qnum{color:var(--blue)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.option{border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:9px;align-items:center}
+.option:hover{background:var(--blue2)}.option input{accent-color:var(--blue)}
+.feedback{margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blue2);display:none}
+textarea{width:100%;min-height:95px;border:1px solid var(--line);border-radius:10px;padding:12px;font:16px Tahoma,Arial;resize:vertical}
+.model{display:none;margin-top:10px;padding:10px;background:#f0f7ff;border-right:4px solid var(--blue);border-radius:8px}
+button{background:var(--blue);color:white;border:0;border-radius:12px;padding:13px 28px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#10558e}.submitrow{text-align:center;margin:24px 0}
+#result{display:none}.score{font-size:26px;font-weight:bold;color:var(--blue)}
+.resultitem{border-bottom:1px solid var(--line);padding:12px 0}.muted{color:#5e7890;font-size:14px}
+footer{text-align:center;color:#52718d;padding:20px}footer a{color:var(--blue);font-weight:bold}
+@media(max-width:600px){.wrap{padding:10px}.options{grid-template-columns:1fr}h1{font-size:21px}.panel{align-items:stretch}.timer{text-align:center}}
+</style>
+<link rel="stylesheet" href="royal.css?v=13">
+<script defer src="royal.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>امتحان المحاسبة (12): السجلات غير المكتملة وحسابات المراقبة والإهلاك والمخصصات</h1>
+<p class="sub">تانية بكالوريا 2027 | الوحدة السادسة: السجلات غير المكتملة، إعادة تكوين الربح، حسابات المراقبة، تسوية البنك · الوحدة السابعة: الإهلاك بطريقتيه، المخصصات، استبعاد الأصول</p>
+<p class="sub">اختيار من متعدد — الدرجة النهائية: 20 درجة</p>
+<div class="motivation">✦ أنت قدّها! اقرأ بهدوء، ركّز، وثق في نفسك — بالتوفيق! ✦</div>
+</header>
+<div class="panel">
+<div class="namebox"><label for="student">اسم الطالب</label><input id="student" type="text" placeholder="اكتب اسمك هنا"></div>
+<div><label>الوقت المتبقي</label><div class="timer" id="timer">60:00</div></div>
+</div>
+<p class="muted" style="text-align:center">⚠️ امتحان مكتوب بالذكاء الاصطناعي وفق منهج البكالوريا، يُنصح بمراجعته مع المعلم.</p><div class="panel"><p class="instructions">اختر الإجابة لمشاهدة التصحيح الفوري مع الشرح، ثم اضغط «عرض النتيجة» لحساب الدرجة. يبدأ المؤقت تلقائيًا.</p></div>
+<div id="exam"></div>
+<div class="submitrow"><button id="showResult">عرض النتيجة</button></div>
+<section class="panel" id="result"><div style="width:100%">
+<h2 style="color:var(--blue);margin-top:0">نتيجة الامتحان</h2>
+<div id="studentResult"></div><div class="score" id="totalScore"></div>
+<p class="muted">تم احتساب الدرجة تلقائيًا.</p>
+<div id="details"></div>
+</div></section>
+<footer>MAHMOUD STUDY</footer>
+</div>
+<script>/* MAHMOUD STUDY: exam clock keeps true time when tab/app is in background (catch-up per elapsed second) */
+(function(){var rs=window.setInterval,rc=window.clearInterval,alive={};
+window.setInterval=function(f,d){if(d!==1000||typeof f!=='function')return rs.apply(window,arguments);
+var last=Date.now(),id;function w(){var n=Math.round((Date.now()-last)/1000);if(n<1)n=1;last+=n*1000;if(n>7300)n=7300;for(var i=0;i<n&&alive[id];i++)f();}
+id=rs(w,1000);alive[id]=1;return id;};
+window.clearInterval=function(id){alive[id]=0;return rc(id);};})();
+</script>
+<script>
+const questions = [{"type": "mcq", "q": "السجلات غير المكتملة تعني ____.", "opts": ["فقدان بعض الفواتير فقط", "عدم احتفاظ المنشأة بنظام محاسبي كامل للقيد المزدوج", "إعداد القوائم متأخرًا", "عدم وجود جرد"], "a": 1, "e": "الفكرة الأساسية للوحدة: لا تحتفظ جميع المنشآت بنظام محاسبي كامل، فتُستنتج النتيجة من بيانات ناقصة. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 1}, {"type": "mcq", "q": "لحساب الربح بطريقة رأس المال: رأس المال آخر الفترة ⁦70,000⁩ وأولها ⁦50,000⁩ والمسحوبات ⁦10,000⁩. الربح يساوي ____.", "opts": ["⁦10,000⁩", "⁦20,000⁩", "⁦30,000⁩", "⁦40,000⁩"], "a": 2, "e": "الربح = (رأس المال آخر − أول) + المسحوبات ⁦= (70,000 − 50,000) + 10,000 = 30,000⁩، لأن المسحوبات تُخفّض رأس المال دون أن تكون خسارة. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 2}, {"type": "mcq", "q": "إذا أضاف المالك رأس مال إضافيًا خلال الفترة فإن الربح المحسوب بطريقة رأس المال ____.", "opts": ["يزيد بالمبلغ نفسه", "يصبح خسارة", "لا يتأثر", "يُطرح منه رأس المال الإضافي"], "a": 3, "e": "الربح = (آخر − أول) + المسحوبات − رأس المال الإضافي، لأن الإضافة ترفع رأس المال دون أن تكون ربحًا. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 3}, {"type": "mcq", "q": "حساب المراقبة ⁦(Control Account)⁩ يُستخدم لـ ____.", "opts": ["متابعة أرصدة العملاء أو الموردين إجمالًا ومطابقتها مع الدفاتر المساعدة", "تسجيل المصروفات النقدية", "حساب الإهلاك", "إعداد ميزان المراجعة"], "a": 0, "e": "حساب المراقبة يعطي الرصيد الإجمالي (مثل إجمالي المدينين) ويُطابق مع مجموع الأرصدة الفردية في الدفاتر المساعدة لكشف الأخطاء. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 4}, {"type": "mcq", "q": "تسوية البنك تهدف إلى ____.", "opts": ["زيادة رصيد البنك", "مطابقة رصيد الدفاتر مع كشف البنك وتفسير الفروق", "إلغاء الشيكات", "إعداد قائمة المركز المالي"], "a": 1, "e": "تسوية البنك تفسر الفروق بين رصيد الدفاتر وكشف البنك (شيكات لم تُصرف، إيداعات في الطريق، عمولات…) للوصول إلى الرصيد الصحيح. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 5}, {"type": "mcq", "q": "شيك صادر من المنشأة ولم يُصرف حتى تاريخ التسوية ____.", "opts": ["يُلغى", "يُضاف إلى رصيد الدفاتر", "يُخصم من رصيد كشف البنك عند التسوية", "لا يؤثر"], "a": 2, "e": "الشيك الصادر لم يُصرف بعد خُصم في الدفاتر ولم يُخصم بعد من البنك، فيُخصم من رصيد الكشف للوصول إلى الرصيد المتفق. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 6}, {"type": "mcq", "q": "الإهلاك يعني ____.", "opts": ["إصلاح الأصل", "إعادة تقييم الأصل سنويًا", "بيع الأصل", "توزيع تكلفة الأصل على سنوات الاستفادة"], "a": 3, "e": "الإهلاك توزيع منهجي لتكلفة الأصل على عمره الإنتاجي، وليس تقييمًا للسوق ولا ادخارًا لاستبداله. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 7}, {"type": "mcq", "q": "آلة تكلفتها ⁦50,000⁩ وقيمتها كخردة ⁦5,000⁩ وعمرها الإنتاجي 5 سنوات. قسط الإهلاك الثابت السنوي ____.", "opts": ["⁦9,000⁩", "⁦10,000⁩", "⁦11,000⁩", "⁦5,000⁩"], "a": 0, "e": "قسط القسط الثابت = (التكلفة − الخردة) ÷ العمر ⁦= (50,000 − 5,000) ÷ 5 = 9,000⁩ سنويًا. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 8}, {"type": "mcq", "q": "في طريقة القسط المتناقص، يُحسب الإهلاك على ____.", "opts": ["التكلفة الأصلية ثابتة كل سنة", "صافي القيمة الدفترية في بداية السنة", "قيمة الخردة", "الإيرادات"], "a": 1, "e": "القسط المتناقص يُطبق نسبة ثابتة على صافي القيمة الدفترية، فيكون الإهلاك أكبر في السنوات الأولى ويقل تدريجيًا. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 9}, {"type": "mcq", "q": "أصل تكلفته ⁦100,000⁩ ونسبة الإهلاك المتناقص ⁦20%⁩. إهلاك السنة الثانية ____.", "opts": ["⁦12,000⁩", "⁦18,000⁩", "⁦16,000⁩", "⁦20,000⁩"], "a": 2, "e": "السنة الأولى: ⁦100,000 × 20% = 20,000⁩ فيصبح الدفتري ⁦80,000⁩؛ والسنة الثانية: ⁦80,000 × 20% = 16,000⁩. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 10}, {"type": "mcq", "q": "المخصصات في المحاسبة تُكوَّن لـ ____.", "opts": ["زيادة الأرباح", "شراء أصول جديدة", "توزيع الأرباح على الشركاء", "مواجهة التزامات أو خسائر محتملة مستقبلية"], "a": 3, "e": "المخصص يُكوَّن لمواجهة التزام أو خسارة محتملة (كخسائر متوقعة من مدينين متعثرين)، ويُحمَّل على نتائج الأعمال. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 11}, {"type": "mcq", "q": "عند استبعاد أصل (بيعه) تُقارن حصيلة البيع بـ ____.", "opts": ["صافي القيمة الدفترية لتحديد ربح أو خسارة الاستبعاد", "التكلفة الأصلية فقط", "قيمة الخردة", "مجموع الإهلاك"], "a": 0, "e": "الاستبعاد يقارن ثمن البيع بصافي القيمة الدفترية (التكلفة − مجمع الإهلاك)، والفرق ربح أو خسارة استبعاد. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 12}, {"type": "mcq", "q": "مجمع الإهلاك هو ____.", "opts": ["حساب مصروفات", "حساب أصلي يُخصم من قيمة الأصل في المركز المالي", "حساب إيرادات", "حساب حقوق ملكية"], "a": 1, "e": "مجمع الإهلاك حساب مقابل للأصل يُظهر مجموع الإهلاك المتراكم ويُخصم من تكلفة الأصل لبيان القيمة الدفترية. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 13}, {"type": "mcq", "q": "أي الطريقتين تعطي إهلاكًا أعلى في السنة الأولى؟", "opts": ["القسط الثابت", "الاثنتان متساويتان دائمًا", "القسط المتناقص", "لا يمكن المقارنة"], "a": 2, "e": "القسط المتناقص يحمّل السنوات الأولى عبئًا أكبر لأنه يُطبق النسبة على القيمة الدفترية الأعلى في البداية. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 14}, {"type": "mcq", "q": "أصل تكلفته ⁦60,000⁩ ومجمع إهلاكه ⁦40,000⁩، بيع بـ ⁦25,000⁩. نتيجة البيع ____.", "opts": ["لا ربح ولا خسارة", "خسارة ⁦5,000⁩", "ربح ⁦25,000⁩", "ربح ⁦5,000⁩"], "a": 3, "e": "صافي القيمة الدفترية ⁦= 60,000 − 40,000 = 20,000⁩، والبيع بـ ⁦25,000⁩ يحقق ربح استبعاد ⁦= 5,000⁩. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 15}, {"type": "mcq", "q": "من مؤشرات وجود سجلات غير مكتملة في المنشأة ____.", "opts": ["الاعتماد على النقدية والأرصدة البنكية دون دفاتر منتظمة", "وجود ميزان مراجعة متوازن", "وجود جرد سنوي", "إعداد القوائم المالية"], "a": 0, "e": "المنشآت الصغيرة قد تعتمد على الحركة النقدية والبنكية دون نظام قيد مزدوج منتظم، فتُستخدم طرق بديلة لاستنتاج النتيجة. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 16}, {"type": "mcq", "q": "الإهلاك يُحمَّل على ____.", "opts": ["حساب رأس المال مباشرة", "حساب الأرباح والخسائر كمصروف", "حساب المبيعات", "حساب الدائنين"], "a": 1, "e": "مصروف الإهلاك يُقفل في حساب الأرباح والخسائر ضمن مصروفات الفترة، ويقلل صافي الربح. المصدر: المحاسبة ج2 — الوحدة السابعة (ص ⁦21)⁩.", "n": 17}, {"type": "mcq", "q": "إذا كان رصيد الدفاتر ⁦40,000⁩ وكشف البنك ⁦45,000⁩ والفرق عمولات بنكية ⁦500⁩ وإيداع في الطريق ⁦5,500⁩ فإن ____.", "opts": ["الفرق خطأ لا يُعالج", "الرصيدان متفقان بعد خصم ⁦5,500⁩", "رصيد الدفاتر يحتاج إلى خصم ⁦500⁩ وإضافة ⁦5,500⁩", "يُضاف ⁦500⁩ للدفاتر"], "a": 2, "e": "العمولات البنكية لم تُسجل في الدفاتر فتُخصم منها، والإيداع في الطريق لم يُسجل بالبنك فيُضاف إلى الكشف، وبذلك يتفق الرصيدان. المصدر: المحاسبة ج2 — الوحدة السادسة (ص ⁦1)⁩.", "n": 18}, {"type": "mcq", "q": "الأراضي لا تُهلك محاسبيًا لأن ____.", "opts": ["لا تُسجل في الأصول", "قيمتها ترتفع دائمًا", "لا تُشترى نقدًا", "قيمتها لا تقل بالاستخدام ولا يفنى عمرها الإنتاجي"], "a": 3, "e": "الإهلاك يوزع تكلفة أصل يفنى بالاستخدام أو الزمن، والأراضي لا تفنى بطبيعتها فلا تُهلك، وإنما قد تُعاد تقييمها.", "n": 19}, {"type": "mcq", "q": "مخصص الديون المشكوك في تحصيلها يُكوَّن بنسبة من ____.", "opts": ["أرصدة المدينين المتوقع تعثرهم", "النقدية بالصندوق", "رأس المال", "المبيعات النقدية"], "a": 0, "e": "المخصص يُحسب عادةً كنسبة من أرصدة المدينين لمواجهة الديون التي يُتوقع عدم تحصيلها، ويُحمَّل على الأرباح والخسائر.", "n": 20}];
+const letters=['a','b','c','d'];
+const exam=document.getElementById('exam');
+function render(){
+ let last='';
+ questions.forEach((q,i)=>{
+  const sec=q.type==='mcq'?'الأسئلة الاختيارية':'الأسئلة المقالية';
+  if(sec!==last){const h=document.createElement('h2');h.className='section-title';h.textContent=sec;exam.appendChild(h);last=sec;}
+  const card=document.createElement('article');card.className='question';card.id='q'+q.n;
+  let inner=`<div class="qhead"><span class="qnum">السؤال ${q.n}</span> — ${q.q}</div>`;
+  if(q.type==='mcq'){
+   inner+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${q.n}" value="${j}" onchange="gradeMCQ(${q.n},${j})"><span>${letters[j]}) ${o}</span></label>`).join('')}</div><div class="feedback" id="fb${q.n}"></div>`;
+  }else{
+   inner+=`<textarea id="ans${q.n}" placeholder="اكتب إجابتك هنا..."></textarea><div class="muted">الدرجة: ${q.marks}</div><div class="model" id="model${q.n}"><b>الإجابة النموذجية:</b><br>${q.model}</div>`;
+  }
+  card.innerHTML=inner;exam.appendChild(card);
+ });
+}
+const mcqScores={};
+function gradeMCQ(n,choice){
+ const q=questions.find(x=>x.n===n);const ok=choice===q.a;mcqScores[n]=ok?1:0;
+ const fb=document.getElementById('fb'+n);fb.style.display='block';
+ fb.innerHTML=(ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة')+` — الدرجة: ${ok?'1':'0'} / 1<br>الإجابة الصحيحة: <b>${letters[q.a]}) ${q.opts[q.a]}</b>`+(q.e?'<br>💡 '+q.e:'');
+}
+function normalize(s){return (s||'').toLowerCase().replace(/[.,!?;:'"()\-–—]/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return normalize(s).split(' ').filter(w=>w.length>2);}
+function similarity(answer,model){
+ const a=words(answer),m=words(model);if(!a.length)return 0;
+ const setA=new Set(a),setM=new Set(m);let common=0;setM.forEach(w=>{if(setA.has(w))common++});
+ return common/Math.max(setM.size,1);
+}
+function essayMark(q,answer){
+ const sim=similarity(answer,q.model);
+ if(sim>=.82)return q.marks;
+ if(sim>=.52)return Math.max(0.5,Math.round(q.marks*sim*10)/10);
+ if(sim>=.28)return Math.round(q.marks*sim*10)/10;
+ return 0;
+}
+let remaining=3600,finished=false;
+const timerEl=document.getElementById('timer');
+function tick(){
+ if(finished)return;
+ const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
+ if(remaining<=0){finishExam(true);return;}remaining--;
+}
+tick();const clock=setInterval(tick,1000);
+function finishExam(auto=false){
+ if(finished)return;finished=true;clearInterval(clock);
+ let total=0,details='';
+ questions.forEach(q=>{
+  if(q.type==='mcq'){
+   const mark=mcqScores[q.n]||0;total+=mark;
+   details+=`<div class="resultitem">السؤال ${q.n}: ${mark} / 1</div>`;
+  }else{
+   const answer=document.getElementById('ans'+q.n).value;
+   const mark=essayMark(q,answer);total+=mark;
+   const model=document.getElementById('model'+q.n);model.style.display='block';
+   details+=`<div class="resultitem"><b>السؤال ${q.n}:</b> ${mark} / ${q.marks}<br><span class="muted">درجة التشابه التقريبية: ${Math.round(similarity(answer,q.model)*100)}%</span><br><b>الإجابة النموذجية:</b> ${q.model}</div>`;
+  }
+ });
+ document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 20`;
+ document.getElementById('details').innerHTML=details;
+ document.getElementById('result').style.display='block';
+ document.getElementById('showResult').disabled=true;
+ document.getElementById('showResult').textContent=auto?'انتهى الوقت — عرض النتيجة':'تم عرض النتيجة';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('showResult').addEventListener('click',()=>finishExam(false));
+render();
+</script>
+<script src="ms-bridge.js"></script>
+</body></html>
