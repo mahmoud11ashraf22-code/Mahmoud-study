@@ -335,8 +335,8 @@
     ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }]
   ];
   var RULES_LIGHT = [
-    ['.bn-hero', { background: 'linear-gradient(155deg,rgba(21,29,34,.97),rgba(11,16,19,.99))', border: '1px solid rgba(20,150,130,.35)', 'box-shadow': '0 16px 34px rgba(20,40,36,.18)' }],
-    ['.msx-strip', { background: 'linear-gradient(160deg,rgba(21,29,34,.97),rgba(11,16,19,.99))', border: '1px solid rgba(20,150,130,.30)', 'box-shadow': '0 10px 24px rgba(20,40,36,.15)' }],
+    ['.bn-hero', { background: 'linear-gradient(155deg,#ffffff,#eef7f4)', border: '1px solid rgba(20,150,130,.28)', 'box-shadow': '0 14px 30px rgba(20,40,36,.10)' }],
+    ['.msx-strip', { background: 'linear-gradient(160deg,#ffffff,#eff8f5)', border: '1px solid rgba(20,150,130,.24)', 'box-shadow': '0 8px 20px rgba(20,40,36,.08)' }],
     ['.msx-strip > div:nth-child(1)', { background: 'transparent' }],
     ['.msx-strip > div:nth-child(2)', { background: 'transparent' }],
     ['.msx-strip > div:nth-child(3)', { background: 'linear-gradient(160deg,#f7d07a,#e3b44b)', color: '#231a00' }],
