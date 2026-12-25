@@ -215,6 +215,14 @@
 #forum #forumSendBtn{border:0!important;border-radius:14px!important;padding:12px 18px!important;font-size:14px!important;
   font-weight:900!important;color:#fff!important;background:linear-gradient(135deg,#6a5cff 0%,#4a42e0 60%,#2f3aa8 120%)!important}
 #forum #forumHint{color:var(--v-mut,#aeb4dc)!important;font-size:12px!important;padding:0 14px 12px!important;margin:0!important}
+#forum .chat-message.mine{flex-direction:row-reverse!important;margin-inline-start:auto!important}
+#forum .chat-message.mine .fx-bubble{background:#1f2a63!important;border-color:#38418f!important}
+#forum .fx-replybar{margin:0 14px 8px!important;padding:9px 12px!important;background:#141735!important;
+  border:1px solid var(--v-line,#2e3470)!important;border-inline-start:3px solid #6a5cff!important;
+  border-radius:12px!important;display:flex!important;align-items:center!important;gap:10px!important}
+#forum .fx-rb-t{flex:1!important;font-size:12.5px!important;color:var(--v-mut,#aeb4dc)!important;line-height:1.5!important}
+#forum .fx-replybar button{background:transparent!important;border:0!important;color:var(--v-mut,#aeb4dc)!important;
+  font-size:14px!important;padding:2px 6px!important;border-radius:8px!important}
 @media (max-width:560px){
   #forum .chat-messages{max-height:56vh!important;padding:12px!important}
   #forum .chat-message{max-width:96%!important}
