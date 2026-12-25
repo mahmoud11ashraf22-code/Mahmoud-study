@@ -281,3 +281,47 @@ var st=document.createElement('style');st.id='msds';st.textContent=css;document.
 }
 applyDs();
 }catch(e){}})();
+
+/* ===== CTA: exam page -> platform signup ===== */
+(function(){
+  if (window.__msCta) return; window.__msCta = 1;
+  var HREF = 'https://mahmoud-study.pages.dev/';
+  var TXT  = 'سجّل في MAHMOUD STUDY — درجاتك محفوظة وخطتك ومتابعة مستمرة';
+  function mk(){
+    var a = document.createElement('a');
+    a.setAttribute('data-mscta','1');
+    a.href = HREF;
+    a.innerHTML = '<span style="display:block;font-size:15px;font-weight:800;line-height:1.55;color:#04121a!important;direction:rtl">' + TXT + '</span>' +
+      '<span style="display:block;font-size:12.5px;font-weight:800;margin-top:5px;color:#06332a!important">اضغط للدخول ›</span>';
+    var s = a.style;
+    s.setProperty('display','block','important');
+    s.setProperty('position','static','important');
+    s.setProperty('margin','18px auto 26px','important');
+    s.setProperty('max-width','520px','important');
+    s.setProperty('width','calc(100% - 32px)','important');
+    s.setProperty('box-sizing','border-box','important');
+    s.setProperty('padding','14px 16px','important');
+    s.setProperty('border-radius','16px','important');
+    s.setProperty('background','linear-gradient(135deg,#2ee6a6,#8ef2cd)','important');
+    s.setProperty('border','1px solid #16a978','important');
+    s.setProperty('text-decoration','none','important');
+    s.setProperty('text-align','center','important');
+    s.setProperty('font-family','inherit','important');
+    s.setProperty('direction','rtl','important');
+    s.setProperty('box-shadow','0 10px 26px rgba(46,230,166,.22)','important');
+    return a;
+  }
+  function run(){
+    try{
+      if (!document.body) return;
+      if (document.querySelector('[data-mscta]')) return;
+      var a = mk(), f = document.querySelector('footer');
+      if (f && f.parentNode) f.parentNode.insertBefore(a, f.nextSibling);
+      else document.body.appendChild(a);
+    }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  var n = 0, t = setInterval(function(){ run(); if (++n > 12) clearInterval(t); }, 1500);
+  setTimeout(run, 400);
+})();
