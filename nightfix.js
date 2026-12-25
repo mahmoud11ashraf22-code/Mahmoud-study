@@ -103,3 +103,43 @@
   }
   setInterval(watch, 800);
 })();
+/* --- MSX EARLY SUBMIT GUARD (server grading for ONE exam; every other request untouched) --- */
+(function () {
+  'use strict';
+  var FN = 'https://zxlcseftismsoztaadiw.supabase.co/functions/v1/grade-exam';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
+  var TARGET = 'rb8D07XVEp1yWhRT1Tct';
+  var orig = window.fetch;
+  if (!orig || orig.__msxSG) return;
+  function token() { try { return JSON.parse(localStorage.getItem('ms_sess') || '{}').a || ''; } catch (e) { return ''; } }
+  function patched(input, init) {
+    try {
+      var url = String(typeof input === 'string' ? input : (input && input.url) || '');
+      var method = String((init && init.method) || 'GET').toUpperCase();
+      if (init && typeof init.body === 'string' && method === 'POST' && /\/rest\/v1\/docs(\?|$)/.test(url)) {
+        var p = JSON.parse(init.body);
+        var d = p && p.data && typeof p.data === 'object' ? p.data : null;
+        if (d && p.coll === 'examSubmissions' && d.examId === TARGET && Array.isArray(d.answers)) {
+          var t = token();
+          if (t) {
+            var body = {
+              examId: d.examId,
+              answers: d.answers.map(function (a) { return { questionIndex: Number(a.questionIndex), choice: String(a.studentChoice != null ? a.studentChoice : '') }; }),
+              doc: { coll: 'examSubmissions', path: p.path || '', id: p.id || '', data: d }
+            };
+            return orig.call(window, FN, { method: 'POST', headers: { 'content-type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + t }, body: JSON.stringify(body) })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (res) {
+                if (res && res.saved === true) return new Response(JSON.stringify([{ ok: true }]), { status: 201, headers: { 'content-type': 'application/json' } });
+                return orig.call(window, input, init);
+              })
+              .catch(function () { return orig.call(window, input, init); });
+          }
+        }
+      }
+    } catch (e) { }
+    return orig.apply(window, arguments);
+  }
+  patched.__msxSG = 1;
+  window.fetch = patched;
+})();
