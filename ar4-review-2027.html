@@ -119,14 +119,18 @@ function essayMark(q,answer){
  if(sim>=.28)return Math.round(q.marks*sim*10)/10;
  return 0;
 }
-let remaining=3600,finished=false;
+let remaining=3600,finished=false,noLimit=false;
+(function(){try{var _m=localStorage.getItem("ms_exam_minutes");if(_m!==null){var m=parseInt(_m,10);if(!isNaN(m)&&m>=0){if(m===0){noLimit=true;}else{remaining=m*60;}}}}catch(e){}})();
 const timerEl=document.getElementById('timer');
 function tick(){
  if(finished)return;
+ if(noLimit){timerEl.textContent='بلا وقت';return;}
  const m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');timerEl.textContent=m+':'+s;
  if(remaining<=0){finishExam(true);return;}remaining--;
 }
 tick();const clock=setInterval(tick,1000);
+window.__msSetDuration=function(min){try{localStorage.setItem('ms_exam_minutes',String(min));}catch(e){}if(finished)return;if(min===0){noLimit=true;timerEl.textContent='بلا وقت';return;}noLimit=false;remaining=min*60;var mm=Math.floor(remaining/60),ss=remaining%60;timerEl.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');};
+
 function finishExam(auto=false){
  if(finished)return;finished=true;clearInterval(clock);
  let total=0,details='';
@@ -153,4 +157,35 @@ document.getElementById('showResult').addEventListener('click',()=>finishExam(fa
 render();
 </script>
 <script src="ms-bridge.js"></script>
+<script>/* اختيار مدة الامتحان: عرض فقط — لا يؤثر على التصحيح أو النقاط أو XP */
+(function(){try{
+ var t=document.getElementById('timer');if(!t||window.__msDurUi)return;window.__msDurUi=1;
+ var st=document.createElement('style');
+ st.textContent='.msdur{flex:1;min-width:200px}.msdur label{font-weight:bold;display:block;margin-bottom:5px}'+
+ '.msdurrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.msdur select,.msdur input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:#17324d}'+
+ '.msdur input{width:92px}.msdur .hint{font-size:12px;color:#5e7890;margin-top:4px}';
+ document.head.appendChild(st);
+ var wrap=document.createElement('div');wrap.className='msdur';
+ wrap.innerHTML='<label for="msDur">مدة الامتحان</label>'+
+  '<div class="msdurrow"><select id="msDur">'+
+  '<option value="10">10 دقائق</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option>'+
+  '<option value="45">45 دقيقة</option><option value="60">60 دقيقة</option><option value="90">90 دقيقة</option>'+
+  '<option value="0">بلا وقت</option><option value="custom">مدة أخرى…</option></select>'+
+  '<input id="msDurNum" type="number" min="1" max="300" inputmode="numeric" placeholder="دقائق"></div>'+
+  '<div class="hint">المدة للعرض فقط — التصحيح والنقاط زي ما هي.</div>';
+ var panel=t.closest('.panel');if(panel){panel.appendChild(wrap);}else{t.parentNode.appendChild(wrap);}
+ var sel=document.getElementById('msDur'),num=document.getElementById('msDurNum');
+ function apply(min){try{localStorage.setItem('ms_exam_minutes',String(min));}catch(e){} if(window.__msSetDuration)window.__msSetDuration(min);}
+ function sync(min){if([10,20,30,45,60,90,0].indexOf(min)>-1){sel.value=String(min);num.value='';}else{sel.value='custom';num.value=String(min);}}
+ var saved=null;try{saved=localStorage.getItem('ms_exam_minutes');}catch(e){}
+ if(saved!==null){var sv=parseInt(saved,10);if(!isNaN(sv)&&sv>=0)sync(sv);}
+ sel.addEventListener('change',function(){
+  if(sel.value==='custom'){num.focus();if(num.value){var v=parseInt(num.value,10);if(v>0)apply(v);}return;}
+  apply(parseInt(sel.value,10));
+ });
+ num.addEventListener('change',function(){
+  var v=parseInt(num.value,10);if(!(v>0))return;if(v>300)v=300;apply(v);sel.value='custom';
+ });
+}catch(e){}})();
+</script>
 </body></html>
