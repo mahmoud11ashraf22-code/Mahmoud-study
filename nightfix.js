@@ -1205,10 +1205,14 @@
           var nearBottom = function(){ return (list.scrollHeight - list.scrollTop - list.clientHeight) < 90; };
           var stick = true;
           list.addEventListener('scroll', function(){ stick = nearBottom(); }, { passive: true });
+          var pin = function(){
+            var k = 0;
+            var t2 = setInterval(function(){ try { list.scrollTop = list.scrollHeight; } catch (e4) {} if (++k > 15) clearInterval(t2); }, 100);
+          };
           try {
-            new MutationObserver(function(){ if (stick) { list.scrollTop = list.scrollHeight; } }).observe(list, { childList: true });
+            new MutationObserver(function(){ if (stick) pin(); }).observe(list, { childList: true });
           } catch (e3) {}
-          list.scrollTop = list.scrollHeight;
+          pin();
         }
       }
       Array.prototype.forEach.call(p.querySelectorAll('.btn'), function(b){
