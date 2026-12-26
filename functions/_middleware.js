@@ -152,6 +152,10 @@ export function enhance(html, pathname) {
         ]
       });
     }
+    if (isExam) {
+      // CLS guard: a scrollbar that appears mid-load reflows the whole page
+      add.push('<style>html{overflow-y:scroll;scrollbar-gutter:stable}</style>');
+    }
     if (graph.length) {
       add.push('<script type="application/ld+json">' + JSON.stringify({ "@context": "https://schema.org", "@graph": graph }) + "</script>");
     }
