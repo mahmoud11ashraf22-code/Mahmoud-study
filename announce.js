@@ -1794,3 +1794,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillHiPsy9 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillHiPsy9)return;window.__msDrillHiPsy9=1;
+var D=[['hist5-suez-drill-2027.html','🏛️ امتحان التاريخ (29): قناة السويس والاقتصاد - تدريب موسّع','25 سؤال اختيار من متعدد • القناة والديون والتأميم • تصحيح فوري مع الشرح.','#0e7490'],['hist5-egypt-modern-drill-2027.html','🏛️ امتحان التاريخ (30): مصر الحديثة بعد 1952 - تدريب موسّع','25 سؤال اختيار من متعدد • الثورة والتنمية • تصحيح فوري مع الشرح.','#b91c1c'],['psy5-motivation-drill-2027.html','🧠 امتحان علم النفس (20): الدافعية والانفعالات - تدريب موسّع','25 سؤال اختيار من متعدد • ماسلو والتكيف • تصحيح فوري مع الشرح.','#7c3aed'],['psy5-social-psychology-drill-2027.html','🧠 امتحان علم النفس (21): علم النفس الاجتماعي - تدريب موسّع','25 سؤال اختيار من متعدد • التنشئة والانقياد • تصحيح فوري مع الشرح.','#0e7490']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
