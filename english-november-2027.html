@@ -107,7 +107,7 @@ let remaining=90*60,finished=false,noLimit=false;(function(){try{var _m=localSto
 const clock=document.getElementById("clock");
 function tick(){if(finished)return;if(noLimit){clock.textContent='بلا وقت';return;}let m=Math.floor(remaining/60),s=remaining%60;clock.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(remaining<=0){finish(true);return;}remaining--;}
 tick();const timer=setInterval(tick,1000);
-window.__msSetDuration=function(min){try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(finished)return;if(min===0){noLimit=true;clock.textContent='بلا وقت';return;}noLimit=false;remaining=min*60;var mm=Math.floor(remaining/60),ss=remaining%60;clock.textContent=String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");};
+window.__msSetDuration=function(min){if(!(min>=0))return;try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(finished)return;if(min===0){noLimit=true;clock.textContent='بلا وقت';return;}noLimit=false;remaining=min*60;var mm=Math.floor(remaining/60),ss=remaining%60;clock.textContent=String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");};
 function norm(s){return (s||"").toLowerCase().replace(/[ًٌٍَُِّْـ]/g,"").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();}
 function similarity(student,model){
  const a=norm(student).split(" ").filter(Boolean),b=norm(model).split(" ").filter(Boolean);

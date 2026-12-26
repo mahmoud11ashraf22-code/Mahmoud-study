@@ -113,7 +113,7 @@ function showResult(){
 }
 let seconds=3600,noLimit=false;(function(){try{var _m=localStorage.getItem("ms_exam_minutes");if(_m!==null){var m=parseInt(_m,10);if(!isNaN(m)&&m>=0){if(m===0){noLimit=true;}else{seconds=m*60;}}}}catch(e){}})();const timeEl=document.getElementById('time');
 let clock=setInterval(()=>{if(finished)return;if(noLimit){timeEl.textContent='بلا وقت';return;}seconds--;timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)showResult()},1000);
-window.__msSetDuration=function(min){try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(min===0){noLimit=true;timeEl.textContent="بلا وقت";return;}noLimit=false;seconds=min*60;timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");};
+window.__msSetDuration=function(min){if(!(min>=0))return;try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(min===0){noLimit=true;timeEl.textContent="بلا وقت";return;}noLimit=false;seconds=min*60;timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");};
 </script><script>
 /* answer lock: after the first answer to a question with instant feedback, disable its options */
 (function(){

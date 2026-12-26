@@ -118,7 +118,7 @@ function tick(){
  remaining--;
 }
 tick();const clock=setInterval(tick,1000);
-window.__msSetDuration=function(min){try{localStorage.setItem('ms_exam_minutes',String(min));}catch(e){}if(finished)return;if(min===0){noLimit=true;timerEl.textContent='بلا وقت';return;}noLimit=false;remaining=min*60;var mm=Math.floor(remaining/60),ss=remaining%60;timerEl.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');};
+window.__msSetDuration=function(min){if(!(min>=0))return;try{localStorage.setItem('ms_exam_minutes',String(min));}catch(e){}if(finished)return;if(min===0){noLimit=true;timerEl.textContent='بلا وقت';return;}noLimit=false;remaining=min*60;var mm=Math.floor(remaining/60),ss=remaining%60;timerEl.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');};
 
 function finishExam(auto=false){
  if(finished)return;

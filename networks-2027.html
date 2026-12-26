@@ -509,7 +509,7 @@ function startTimer() {
     }
   }, 1000);
 }
-window.__msSetDuration=function(min){try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(min===0){noLimit=true;document.getElementById("timer").textContent="بلا وقت";return;}noLimit=false;timeLeft=min*60;var mm=Math.floor(timeLeft/60),ss=timeLeft%60;document.getElementById("timer").textContent=String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");};
+window.__msSetDuration=function(min){if(!(min>=0))return;try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(min===0){noLimit=true;document.getElementById("timer").textContent="بلا وقت";return;}noLimit=false;timeLeft=min*60;var mm=Math.floor(timeLeft/60),ss=timeLeft%60;document.getElementById("timer").textContent=String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");};
 
 function renderQuestions() {
   const container = document.getElementById('questionsContainer');

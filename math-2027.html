@@ -81,7 +81,7 @@ function renderTimer(){if(noLimit){document.getElementById("timer").textContent=
  const s=String(remaining%60).padStart(2,'0');
  document.getElementById('timer').textContent=`${h}:${m}:${s}`;
 }
-window.__msSetDuration=function(min){try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(min===0){noLimit=true;document.getElementById("timer").textContent="بلا وقت";return;}noLimit=false;remaining=min*60;renderTimer();};
+window.__msSetDuration=function(min){if(!(min>=0))return;try{localStorage.setItem("ms_exam_minutes",String(min));}catch(e){}if(min===0){noLimit=true;document.getElementById("timer").textContent="بلا وقت";return;}noLimit=false;remaining=min*60;renderTimer();};
 function checkMCQ(n){
  if(ended)return;
  const q=questions.find(x=>x.n===n), selected=document.querySelector(`input[name="q${n}"]:checked`);
