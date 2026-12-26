@@ -1237,12 +1237,22 @@
 /* ===== اتساق بصري: توحيد الحواف والمقاسات بين الصفحات ===== */
 (function(){
   if (window.__msConsist) return; window.__msConsist = 1;
-  var st = document.createElement('style'); st.id = 'msConsistCss';
-  st.textContent =
-    '#forum h1,#tools h1{font-size:26px!important;font-weight:800!important;line-height:1.35!important}' +
-    '#forum h2,#tools h2{font-size:16.5px!important;font-weight:800!important}' +
-    '#forum .card,#tools .card{border-radius:22px!important;padding:16px!important}' +
-    '#forum .btn,#tools .btn{border-radius:999px!important;padding:11px 16px!important;font-size:13.5px!important;font-weight:800!important}' +
-    '#forum .btn.small,#tools .btn.small{padding:8px 14px!important;font-size:12.5px!important}';
-  document.head.appendChild(st);
+  function set(el, prop, val){ try { el.style.setProperty(prop, val, 'important'); } catch(e){} }
+  function norm(){
+    ['forum','tools'].forEach(function(id){
+      var p = document.getElementById(id);
+      if (!p) return;
+      Array.prototype.forEach.call(p.querySelectorAll('h1'), function(h){ set(h,'font-size','26px'); set(h,'font-weight','800'); set(h,'line-height','1.35'); });
+      Array.prototype.forEach.call(p.querySelectorAll('h2'), function(h){ set(h,'font-size','16.5px'); set(h,'font-weight','800'); });
+      Array.prototype.forEach.call(p.querySelectorAll('.card'), function(c){ set(c,'border-radius','22px'); set(c,'padding','16px'); });
+      Array.prototype.forEach.call(p.querySelectorAll('.btn'), function(b){
+        var small = b.classList.contains('small');
+        set(b,'border-radius','999px'); set(b,'padding', small ? '8px 14px' : '11px 16px');
+        set(b,'font-size', small ? '12.5px' : '13.5px'); set(b,'font-weight','800');
+      });
+    });
+  }
+  var n = 0;
+  var iv = setInterval(function(){ norm(); if (++n > 40) clearInterval(iv); }, 1500);
+  norm();
 })();
