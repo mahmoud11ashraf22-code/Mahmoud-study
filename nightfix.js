@@ -1196,7 +1196,7 @@
             e2 = e2.parentElement;
           }
         } catch (e) {}
-        if (card) { set(card,'display','flex'); set(card,'flex-direction','column'); set(card,'max-height','calc(100vh - 350px)'); set(card,'min-height','320px'); }
+        if (card) { set(card,'display','flex'); set(card,'flex-direction','column'); set(card,'max-height', (window.innerWidth >= 760 ? 'calc(100vh - 250px)' : 'calc(100vh - 350px)')); set(card,'min-height','320px'); }
         if (list) { set(list,'flex','1 1 auto'); set(list,'min-height','0'); set(list,'max-height','none'); set(list,'overflow-y','auto'); set(list,'overscroll-behavior','contain'); }
         if (emo) { set(emo,'background',bg); set(emo,'position','relative'); set(emo,'z-index','2'); set(emo,'flex','0 0 auto'); }
         if (comp) { set(comp,'background',bg); set(comp,'position','relative'); set(comp,'z-index','3'); set(comp,'flex','0 0 auto'); }
