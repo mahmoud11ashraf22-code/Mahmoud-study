@@ -1266,26 +1266,25 @@
   styleBtn(); wrap();
 })();
 
-/* ===== اختيار الفريق: يظهر مرة واحدة لكل حساب + سطر «فريقي» في الإعدادات ===== */
+/* ===== اختيار الفريق: مبيتكررش بعد أول قرار على نفس الجهاز ===== */
 (function(){
   if (window.__msTeamOnce) return; window.__msTeamOnce = 1;
   function uid(){
-    var c = [window.currentUser, window.user, window.msUser, window.__msUser, window.__user];
-    for (var i = 0; i < c.length; i++) { var u = c[i]; if (u && (u.uid || u.id)) return String(u.uid || u.id); }
-    try { var s = localStorage.getItem('msx_uid') || localStorage.getItem('uid') || localStorage.getItem('ms_uid'); if (s) return s; } catch (e) {}
+    try { var u = JSON.parse(localStorage.getItem('ms_user') || 'null'); if (u && (u.uid || u.id)) return String(u.uid || u.id); } catch (e) {}
     return 'anon';
   }
   function key(){ return 'msx_team_pick_v2:' + uid(); }
   function get(){ try { return localStorage.getItem(key()); } catch (e) { return null; } }
   function set(v){ try { localStorage.setItem(key(), v); } catch (e) {} }
   function findPicker(){
-    var all = document.querySelectorAll('div');
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (el.children.length > 6) continue;
-      if ((el.textContent || '').indexOf('اختر فريقك') < 0) continue;
-      if (!el.querySelector('button')) continue;
-      return el;
+    var btns = document.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      if (!/فريق البنات/.test(btns[i].textContent || '')) continue;
+      var el = btns[i], depth = 0;
+      while (el && depth < 6) {
+        if (/فريق الأولاد/.test(el.textContent || '')) return el;
+        el = el.parentElement; depth++;
+      }
     }
     return null;
   }
@@ -1295,9 +1294,8 @@
     if (get()) {
       if (p.__msDone) return;
       p.__msDone = 1;
-      var skip = btn(p, /تعديل/);
+      var skip = btn(p, /بعدين|تعديل|لاحق/);
       if (skip) { try { skip.click(); } catch (e) {} }
-      else { try { p.style.setProperty('display','none','important'); } catch (e) {} }
       return;
     }
     if (p.__msWired) return; p.__msWired = 1;
@@ -1306,36 +1304,14 @@
       (function(b){
         b.addEventListener('click', function(){
           var t = b.textContent || '';
-          if (/الأولاد/.test(t)) set('boys');
-          else if (/البنات/.test(t)) set('girls');
-          else if (/تعديل/.test(t)) set('skip');
+          if (/فريق الأولاد/.test(t)) set('boys');
+          else if (/فريق البنات/.test(t)) set('girls');
+          else if (/بعدين|تعديل|لاحق/.test(t)) set('skip');
         }, true);
       })(bs[i]);
     }
   }
-  function label(){ var v = get(); return v === 'boys' ? 'فريق الأولاد' : (v === 'girls' ? 'فريق البنات' : 'مش محدد'); }
-  function settingsRow(){
-    var s = document.getElementById('settings'); if (!s) return;
-    var ex = s.querySelector('[data-msteamrow]');
-    if (ex) { var v = ex.querySelector('[data-msteamval]'); if (v && v.textContent !== label()) v.textContent = label(); return; }
-    var logout = null, bs = s.querySelectorAll('button');
-    for (var i = 0; i < bs.length; i++) { if (/تسجيل الخروج/.test(bs[i].textContent || '')) { logout = bs[i]; break; } }
-    if (!logout || !logout.parentNode) return;
-    var row = document.createElement('div');
-    row.setAttribute('data-msteamrow','1');
-    row.className = 'msv';
-    row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;border:1px solid rgba(126,247,224,.28);background:transparent;color:inherit;font-weight:700';
-    row.innerHTML = '<span>فريقي: <b data-msteamval>' + label() + '</b></span><button type="button" data-msteamchg style="border:1px solid rgba(126,247,224,.45);background:rgba(46,230,200,.16);color:#12a894;border-radius:999px;padding:8px 14px;font-weight:800;font-family:inherit;cursor:pointer">تغيير</button>';
-    row.querySelector('[data-msteamchg]').addEventListener('click', function(){
-      var ok = true;
-      try { ok = window.confirm('تغيير الفريق؟ هتختار فريقك من جديد.'); } catch (e) { ok = true; }
-      if (!ok) return;
-      try { localStorage.removeItem(key()); } catch (e) {}
-      try { location.reload(); } catch (e) {}
-    });
-    logout.parentNode.insertBefore(row, logout);
-  }
   var n = 0;
-  var iv = setInterval(function(){ tick(); settingsRow(); if (++n > 240) clearInterval(iv); }, 1000);
-  tick(); settingsRow();
+  var iv = setInterval(function(){ tick(); if (++n > 300) clearInterval(iv); }, 1000);
+  tick();
 })();
