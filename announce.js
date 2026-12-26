@@ -2093,3 +2093,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChemPhyMathBioSciGeo18 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChemPhyMathBioSciGeo18)return;window.__msDrillChemPhyMathBioSciGeo18=1;
+var D=[['chem5-acids-bases-drill-2027.html','⚗️ امتحان الكيمياء (25): الأحماض والقواعد - تدريب موسّع','25 سؤال اختيار من متعدد • pH والتعادل والمعايرة • تصحيح فوري مع الشرح.','#0369a1'],['phy5-fluids-drill-2027.html','💧 امتحان الفيزياء (25): الموائع والضغط - تدريب موسّع','25 سؤال اختيار من متعدد • أرخميدس وباسكال والطفو • تصحيح فوري مع الشرح.','#0891b2'],['math5-matrices-drill-2027.html','📐 امتحان الرياضيات (27): المصفوفات والمحددات - تدريب موسّع','25 سؤال اختيار من متعدد • العمليات والمحددات • تصحيح فوري مع الشرح.','#1d4ed8'],['bio5-blood-circulation-drill-2027.html','🧬 امتحان الأحياء (15): الدم والدورة الدموية - تدريب موسّع','25 سؤال اختيار من متعدد • الدم والقلب وفصائل الدم • تصحيح فوري مع الشرح.','#b91c1c'],['sci5-home-electricity-drill-2027.html','🔌 امتحان العلوم المتكاملة (15): كهرباء المنزل والسلامة - تدريب موسّع','25 سؤال اختيار من متعدد • الدوائر المنزلية والترشيد • تصحيح فوري مع الشرح.','#ca8a04'],['geo5-tourism-drill-2027.html','🌍 امتحان الجغرافيا (14): السياحة والخدمات - تدريب موسّع','25 سؤال اختيار من متعدد • أنواع السياحة والاستدامة • تصحيح فوري مع الشرح.','#0e7490']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
