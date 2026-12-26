@@ -1453,7 +1453,7 @@
   var mo = new MutationObserver(function(){ clearTimeout(window.__msPageT); window.__msPageT = setTimeout(render, 150); });
   function attach(){
     var p = document.getElementById('exams');
-    if (p && !p.__msObs) { p.__msObs = 1; mo.observe(p, { childList: true }); }
+    if (p && !p.__msObs) { p.__msObs = 1; mo.observe(p, { childList: true, attributes: true, attributeFilter: ['style','class'], subtree: true }); }
     render();
   }
   var n = 0; var iv = setInterval(function(){ attach(); if (++n > 400) clearInterval(iv); }, 1500);
