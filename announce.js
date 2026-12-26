@@ -1127,3 +1127,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChem6 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChem6)return;window.__msDrillChem6=1;
+var D=[['chem5-u4-equilibrium-drill-2027.html','🧪 امتحان الكيمياء (14): الاتزان الكيميائي - تدريب موسّع','25 سؤال اختيار من متعدد • ثابت الاتزان ومبدأ لوشاتلييه والعوامل المؤثرة • تصحيح فوري مع الشرح.','#0f766e'],['chem5-u4-acids-bases-drill-2027.html','🧪 امتحان الكيمياء (15): الأحماض والقواعد وpH - تدريب موسّع','25 سؤال اختيار من متعدد • تعريفات الأحماض والقواعد وحسابات pH • تصحيح فوري مع الشرح.','#7c3aed'],['chem5-u5-organic-drill-2027.html','🧪 امتحان الكيمياء (16): الكيمياء العضوية والهيدروكربونات - تدريب موسّع','25 سؤال اختيار من متعدد • الألكانات والألكينات والكحولات والبوليمرات • تصحيح فوري مع الشرح.','#b45309']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
