@@ -178,7 +178,7 @@ render();
  function apply(min){try{localStorage.setItem('ms_exam_minutes',String(min));}catch(e){} if(window.__msSetDuration)window.__msSetDuration(min);}
  function sync(min){if([10,20,30,45,60,90,0].indexOf(min)>-1){sel.value=String(min);num.value='';}else{sel.value='custom';num.value=String(min);}}
  var saved=null;try{saved=localStorage.getItem('ms_exam_minutes');}catch(e){}
- if(saved!==null){var sv=parseInt(saved,10);if(!isNaN(sv)&&sv>=0)sync(sv);}
+ if(saved!==null){var sv=parseInt(saved,10);if(!isNaN(sv)&&sv>=0)sync(sv);}else{var _tt=(t.textContent||'').trim(),_p=_tt.split(':'),_mm=null;if(_p.length===2){_mm=parseInt(_p[0],10)+(parseInt(_p[1],10)>=30?1:0);}else if(_p.length===3){_mm=parseInt(_p[0],10)*60+parseInt(_p[1],10)+(parseInt(_p[2],10)>=30?1:0);}sync((_mm&&_mm>0)?_mm:60);}
  sel.addEventListener('change',function(){
   if(sel.value==='custom'){num.focus();if(num.value){var v=parseInt(num.value,10);if(v>0)apply(v);}return;}
   apply(parseInt(sel.value,10));
