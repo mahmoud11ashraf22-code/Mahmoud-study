@@ -1495,3 +1495,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillMath7 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillMath7)return;window.__msDrillMath7=1;
+var D=[['math5-u4-analytic-geometry-drill-2027.html','📐 امتحان الرياضيات (17): الهندسة التحليلية - تدريب موسّع','25 سؤال اختيار من متعدد • المستقيمات والدائرة والمسافات • تصحيح فوري مع الشرح.','#1d4ed8'],['math5-u4-vectors-drill-2027.html','📐 امتحان الرياضيات (18): المتجهات - تدريب موسّع','25 سؤال اختيار من متعدد • المتجهات والجمع والضرب القياسي • تصحيح فوري مع الشرح.','#7c3aed'],['math5-u5-statistics-drill-2027.html','📐 امتحان الرياضيات (19): الإحصاء والاحتمال - تدريب موسّع','25 سؤال اختيار من متعدد • المتوسط والوسيط والتشتت والاحتمال • تصحيح فوري مع الشرح.','#0f766e']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
