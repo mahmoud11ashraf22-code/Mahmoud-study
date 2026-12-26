@@ -2392,3 +2392,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChemPhyHist31 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChemPhyHist31)return;window.__msDrillChemPhyHist31=1;
+var D=[['chem5-periodic-trends-drill-2027.html','⚗️ امتحان الكيمياء (28): الجدول الدوري والروابط - تدريب موسّع','25 سؤال اختيار من متعدد • الاتجاهات والروابط • تصحيح فوري مع الشرح.','#0369a1'],['phy5-mechanics-review-drill-2027.html','⚙️ امتحان الفيزياء (28): الميكانيكا الشاملة - تدريب موسّع','25 سؤال اختيار من متعدد • الشغل والطاقة والزخم • تصحيح فوري مع الشرح.','#1d4ed8'],['phy5-circular-gravitation-drill-2027.html','🌌 امتحان الفيزياء (29): الدوران والجاذبية - تدريب موسّع','25 سؤال اختيار من متعدد • نيوتن والمدارات • تصحيح فوري مع الشرح.','#1e3a8a'],['hist5-egypt-19-20-drill-2027.html','🏛️ امتحان التاريخ (41): مصر الحديثة 1798-1982 - تدريب موسّع','25 سؤال اختيار من متعدد • إصلاحات وثورات • تصحيح فوري مع الشرح.','#9a3412']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
