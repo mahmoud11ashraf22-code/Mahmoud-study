@@ -782,3 +782,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillPhy5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillPhy5)return;window.__msDrillPhy5=1;
+var D=[['phy5-u2-momentum-drill-2027.html','⚛️ امتحان الفيزياء (11): كمية التحرك والدفع وحفظها - تدريب موسّع','25 سؤال اختيار من متعدد • كمية التحرك والدفع وقانون الحفظ وحسابات Δp • تصحيح فوري مع الشرح.','#7c3aed'],['phy5-u2-circular-drill-2027.html','⚛️ امتحان الفيزياء (12): التصادمات والحركة الدائرية المنتظمة - تدريب موسّع','25 سؤال اختيار من متعدد • التصادمات والقوة المركزية والتسارع المركزي والسرعة الزاوية • تصحيح فوري مع الشرح.','#1d4ed8'],['phy5-u2-gravity-drill-2027.html','⚛️ امتحان الفيزياء (13): الحركة الرأسية والجاذبية وقوانين كبلر - تدريب موسّع','25 سؤال اختيار من متعدد • الحركة الدائرية الرأسية والجذب العام وقوانين كبلر • تصحيح فوري مع الشرح.','#0f766e']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
