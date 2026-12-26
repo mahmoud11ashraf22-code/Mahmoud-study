@@ -1702,3 +1702,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillGeoPhiAr7 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillGeoPhiAr7)return;window.__msDrillGeoPhiAr7=1;
+var D=[['geo5-climate-drill-2027.html','🌍 امتحان الجغرافيا (7): المناخ والرياح والأمطار - تدريب موسّع','25 سؤال اختيار من متعدد • المناخ والرياح والأمطار • تصحيح فوري مع الشرح.','#0e7490'],['geo5-soil-agriculture-drill-2027.html','🌍 امتحان الجغرافيا (8): التربة والزراعة - تدريب موسّع','25 سؤال اختيار من متعدد • التربة والتآكل والري • تصحيح فوري مع الشرح.','#65a30d'],['geo5-industry-transport-drill-2027.html','🌍 امتحان الجغرافيا (9): الصناعة والنقل - تدريب موسّع','25 سؤال اختيار من متعدد • الصناعة والنقل والتجارة • تصحيح فوري مع الشرح.','#9a3412'],['phi5-logic-drill-2027.html','🤔 امتحان الفلسفة (7): المنطق والاستدلال - تدريب موسّع','25 سؤال اختيار من متعدد • الاستنباط والمغالطات • تصحيح فوري مع الشرح.','#4c1d95'],['phi5-ethics-drill-2027.html','🤔 امتحان الفلسفة (8): الأخلاق والقيم - تدريب موسّع','25 سؤال اختيار من متعدد • المنفعة والواجب والفضيلة • تصحيح فوري مع الشرح.','#7e22ce'],['ar5-balagha-drill-2027.html','📖 امتحان العربي (29): البلاغة والتشبيه والاستعارة - تدريب موسّع','25 سؤال اختيار من متعدد • البلاغة والمحسنات • تصحيح فوري مع الشرح.','#b91c1c']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
