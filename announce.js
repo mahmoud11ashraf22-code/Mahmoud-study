@@ -2208,3 +2208,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillArHistProgGeoPhiPsy23 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillArHistProgGeoPhiPsy23)return;window.__msDrillArHistProgGeoPhiPsy23=1;
+var D=[['ar5-asaleeb-drill-2027.html','📖 امتحان العربي (37): الأساليب النحوية - تدريب موسّع','25 سؤال اختيار من متعدد • الاستفهام والأمر والحصر • تصحيح فوري مع الشرح.','#b91c1c'],['hist5-seerah-drill-2027.html','🏛️ امتحان التاريخ (37): السيرة والفتوحات - تدريب موسّع','25 سؤال اختيار من متعدد • من الجاهلية للعثمانيين • تصحيح فوري مع الشرح.','#166534'],['prog5-networking-http-drill-2027.html','💻 امتحان البرمجة (27): الشبكات وHTTP - تدريب موسّع','25 سؤال اختيار من متعدد • HTTP وDNS وREST • تصحيح فوري مع الشرح.','#0f766e'],['geo5-urban-drill-2027.html','🌍 امتحان الجغرافيا (16): المدن والعمران - تدريب موسّع','25 سؤال اختيار من متعدد • التحضر والتخطيط • تصحيح فوري مع الشرح.','#9a3412'],['phi5-religion-drill-2027.html','🤔 امتحان الفلسفة (15): فلسفة الدين - تدريب موسّع','25 سؤال اختيار من متعدد • الأدلة والتعايش • تصحيح فوري مع الشرح.','#7e22ce'],['psy5-work-drill-2027.html','🧠 امتحان علم النفس (29): سيكولوجية العمل - تدريب موسّع','25 سؤال اختيار من متعدد • القيادة والتوازن • تصحيح فوري مع الشرح.','#6d28d9']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
