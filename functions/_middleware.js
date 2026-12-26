@@ -200,9 +200,23 @@ export async function onRequest(context) {
     return new Response(html, { status: res.status, headers: res.headers });
   }
   const h = new Headers(res.headers);
-  h.delete("etag");
   h.delete("last-modified");
   h.delete("content-length");
-  h.set("cache-control", "public, max-age=300");
+  // Bump SEO_TAG whenever this file changes, so browsers revalidate instead of
+  // serving HTML injected by an older version of the layer.
+  const SEO_TAG = "seo3";
+  const base = (res.headers.get("etag") || "").replace(/^W\//, "").replace(/"/g, "");
+  const etag = base ? 'W/"' + base + "-" + SEO_TAG + '"' : null;
+  h.set("cache-control", "public, max-age=600, stale-while-revalidate=86400");
+  if (etag) {
+    h.set("etag", etag);
+    const inm = context.request.headers.get("if-none-match");
+    if (inm && inm === etag) {
+      const h304 = new Headers();
+      h304.set("etag", etag);
+      h304.set("cache-control", "public, max-age=600, stale-while-revalidate=86400");
+      return new Response(null, { status: 304, headers: h304 });
+    }
+  }
   return new Response(html, { status: res.status, headers: h });
 }
