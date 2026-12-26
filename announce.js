@@ -759,3 +759,26 @@ function hook(){var c=cl();if(!c||!c.firestore||!c.firestore.DocumentReference)r
   return os.apply(this,arguments)};return true}
 if(!hook()){var n=0,t=setInterval(function(){if(hook()||++n>40)clearInterval(t)},500)}
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChem5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChem5)return;window.__msDrillChem5=1;
+var D=[['chem5-u1-gases-drill-2027.html','🧪 امتحان الكيمياء (11): الغازات وقوانينها - تدريب موسّع','25 سؤال اختيار من متعدد • الوحدة الأولى: بويل وشارل وجاي لوساك والقانون العام وحسابات الغازات • تصحيح فوري مع الشرح.','#15803d'],['chem5-u2-solutions-drill-2027.html','🧪 امتحان الكيمياء (12): المحاليل والتركيز والغرويات - تدريب موسّع','25 سؤال اختيار من متعدد • الوحدة الثانية: المولارية والتخفيف والذوبانية والغرويات وتأثير تندال • تصحيح فوري مع الشرح.','#0f766e'],['chem5-u3-electrochem-drill-2027.html','🧪 امتحان الكيمياء (13): الخلايا الجلفانية والتحليل الكهربي - تدريب موسّع','25 سؤال اختيار من متعدد • الوحدة الثالثة: الأكسدة والاختزال وجهد الخلية وقانون فاراداي • تصحيح فوري مع الشرح.','#0369a1']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
