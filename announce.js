@@ -989,3 +989,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillFr5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillFr5)return;window.__msDrillFr5=1;
+var D=[['fr5-u2-vetements-drill-2027.html','🇫🇷 امتحان الفرنسية (11): Les vêtements et les couleurs - تدريب موسّع','25 سؤال اختيار من متعدد • الملابس والألوان وصفات الإشارة • تصحيح فوري مع الشرح.','#1d4ed8'],['fr5-u2-saisons-drill-2027.html','🇫🇷 امتحان الفرنسية (12): Les saisons et le temps - تدريب موسّع','25 سؤال اختيار من متعدد • الفصول والطقس والتعبيرات الزمنية • تصحيح فوري مع الشرح.','#0f766e'],['fr5-u2-fete-drill-2027.html','🇫🇷 امتحان الفرنسية (13): La fête et les invitations - تدريب موسّع','25 سؤال اختيار من متعدد • الحفلات والدعوات والتهاني • تصحيح فوري مع الشرح.','#be185d']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
