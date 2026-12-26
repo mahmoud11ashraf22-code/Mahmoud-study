@@ -1058,3 +1058,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillGeo5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillGeo5)return;window.__msDrillGeo5=1;
+var D=[['geo5-u1-climate-drill-2027.html','🌍 امتحان الجغرافيا (1): المناخ والمناطق المناخية - تدريب موسّع','25 سؤال اختيار من متعدد • عناصر المناخ والمناطق المناخية • تصحيح فوري مع الشرح.','#0369a1'],['geo5-u2-population-drill-2027.html','🌍 امتحان الجغرافيا (2): السكان والهجرة - تدريب موسّع','25 سؤال اختيار من متعدد • الكثافة والنمو والهجرة والهرم السكاني • تصحيح فوري مع الشرح.','#0f766e'],['geo5-u3-resources-drill-2027.html','🌍 امتحان الجغرافيا (3): الموارد والتنمية المستدامة - تدريب موسّع','25 سؤال اختيار من متعدد • الموارد والتصحر والتنمية المستدامة • تصحيح فوري مع الشرح.','#15803d']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
