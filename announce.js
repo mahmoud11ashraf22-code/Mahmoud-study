@@ -2231,3 +2231,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillBizAccFrEnBioSci24 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillBizAccFrEnBioSci24)return;window.__msDrillBizAccFrEnBioSci24=1;
+var D=[['biz5-crm-drill-2027.html','📊 امتحان إدارة الأعمال (27): خدمة العملاء وCRM - تدريب موسّع','25 سؤال اختيار من متعدد • الرضا والولاء والتجربة • تصحيح فوري مع الشرح.','#9333ea'],['acc5-investments-drill-2027.html','🧾 امتحان المحاسبة (27): محاسبة الاستثمارات - تدريب موسّع','25 سؤال اختيار من متعدد • التقييم والتصنيف • تصحيح فوري مع الشرح.','#0f766e'],['fr5-registres-expressions-drill-2027.html','🇫🇷 امتحان الفرنسي (27): Registres et expressions - تدريب موسّع','25 سؤال اختيار من متعدد • مستويات اللغة والتعبيرات • تصحيح فوري مع الشرح.','#1d4ed8'],['en5-phrasal-verbs-prepositions-drill-2027.html','🇬🇧 امتحان الإنجليزي (35): Phrasal Verbs 2 & Prepositions - تدريب موسّع','25 سؤال اختيار من متعدد • أفعال مركبة وحروف جر • تصحيح فوري مع الشرح.','#0e7490'],['bio5-adaptation-drill-2027.html','🧬 امتحان الأحياء (18): التكيف والانتقاء - تدريب موسّع','25 سؤال اختيار من متعدد • التكيف والبقاء • تصحيح فوري مع الشرح.','#15803d'],['sci5-technology-daily-life-drill-2027.html','🔬 امتحان العلوم المتكاملة (18): التقنية والحياة - تدريب موسّع','25 سؤال اختيار من متعدد • IoT والسحابة والطاقة • تصحيح فوري مع الشرح.','#0369a1']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
