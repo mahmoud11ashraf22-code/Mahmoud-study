@@ -2415,3 +2415,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillArPhiEnPsy32 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillArPhiEnPsy32)return;window.__msDrillArPhiEnPsy32=1;
+var D=[['ar5-nahw-review-drill-2027.html','📖 امتحان العربي (41): مراجعة النحو - تدريب موسّع','25 سؤال اختيار من متعدد • الجملة والإعراب والمشتقات • تصحيح فوري مع الشرح.','#b91c1c'],['phi5-science-philosophy-drill-2027.html','🤔 امتحان الفلسفة (18): فلسفة العلم - تدريب موسّع','25 سؤال اختيار من متعدد • الاستقراء وبوبر وكون • تصحيح فوري مع الشرح.','#4c1d95'],['en5-formal-synonyms-drill-2027.html','🇬🇧 امتحان الإنجليزي (39): Formal Synonyms - تدريب موسّع','25 سؤال اختيار من متعدد • مرادفات رسمية وروابط • تصحيح فوري مع الشرح.','#1d4ed8'],['psy5-memory-study-skills-drill-2027.html','🧠 امتحان علم النفس (32): الذاكرة ومهارات الدراسة - تدريب موسّع','25 سؤال اختيار من متعدد • الذاكرة والمراجعة • تصحيح فوري مع الشرح.','#6d28d9']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
