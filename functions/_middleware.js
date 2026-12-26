@@ -79,6 +79,9 @@ export function enhance(html, pathname) {
     if (!has(head, 'name="robots"')) {
       add.push('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">');
     }
+    if (!has(head, 'name="description"') && !has(head, "name='description'")) {
+      add.push('<meta name="description" content="' + esc(desc) + '">');
+    }
     if (!has(head, 'property="og:title"') && !has(head, "property='og:title'")) {
       add.push('<meta property="og:title" content="' + esc(title) + '">');
     }
