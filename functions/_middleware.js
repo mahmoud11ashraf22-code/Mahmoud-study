@@ -8,7 +8,7 @@ const ORIGIN = "https://mahmoud-study.pages.dev";
 const SITE = "MAHMOUD STUDY";
 const LOGO = ORIGIN + "/icon-512.png";
 
-const NOINDEX = [/^\/preview\//, /^\/sbtest\//, /^\/bank\//, /^\/(?:[0-9]+-zz-test|11-tofas-arabic-js|5-zz-test|google[0-9a-f]+)/i];
+const NOINDEX = [/^\/preview\//, /^\/sbtest\//, /^\/(?:[0-9]+-zz-test|11-tofas-arabic-js|5-zz-test|google[0-9a-f]+)/i];
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
