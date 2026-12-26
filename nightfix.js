@@ -1424,22 +1424,21 @@
     var p = document.getElementById('exams'); if (!p) return [];
     return Array.prototype.filter.call(p.children, function(el){ return el.classList && el.classList.contains('card'); });
   }
-  function appHidden(c){
+  function appHides(c){
     if (c.style.display === 'none') return true;
     if (c.classList && c.classList.contains('msfx')) return true;
-    if (c.classList && c.classList.contains('ms-hide')) return false;
-    try { return getComputedStyle(c).display === 'none'; } catch (e) { return false; }
+    return false;
   }
   function render(){
     var p = document.getElementById('exams'); if (!p || !p.parentElement) return;
     var cs = cards(); if (!cs.length) return;
-    var appVis = cs.filter(function(c){ return !appHidden(c); });
+    var appVis = cs.filter(function(c){ return !appHides(c); });
     var s = appVis.length + '|' + (appVis[0] ? (appVis[0].textContent || '').slice(0, 24) : '');
     if (s !== sig) { sig = s; shown = STEP; }
     var seen = 0;
     for (var i = 0; i < cs.length; i++) {
       var c = cs[i];
-      if (appHidden(c) && !c.classList.contains('ms-hide')) { c.classList.remove('ms-hide'); continue; }
+      if (appHides(c)) { c.classList.remove('ms-hide'); continue; }
       if (seen < shown) c.classList.remove('ms-hide'); else c.classList.add('ms-hide');
       seen++;
     }
