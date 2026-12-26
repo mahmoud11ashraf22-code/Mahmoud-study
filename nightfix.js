@@ -1375,3 +1375,37 @@
   }, 1500);
   refresh(true);
 })();
+
+/* ===== بحث المنتدي: تصفية الرسائل الظاهرة (واجهة بس) ===== */
+(function(){
+  if (window.__msForumSearch) return; window.__msForumSearch = 1;
+  var q = '';
+  function list(){ return document.getElementById('forumPosts'); }
+  function apply(){
+    var l = list(); if (!l) return;
+    var msgs = l.querySelectorAll('.chat-message');
+    var shown = 0;
+    for (var i = 0; i < msgs.length; i++) {
+      var m = msgs[i];
+      var hit = !q || (m.textContent || '').indexOf(q) >= 0;
+      m.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    }
+    var note = l.querySelector('[data-msnores]');
+    if (q && !shown) {
+      if (!note) { note = document.createElement('div'); note.setAttribute('data-msnores','1'); note.style.cssText = 'padding:18px 12px;text-align:center;opacity:.75;font-weight:700'; l.appendChild(note); }
+      note.textContent = 'مفيش رسائل فيها «' + q + '»';
+    } else if (note) { note.remove(); }
+  }
+  function wire(){
+    var inp = document.querySelector('#forum input[placeholder*="ابحث"]');
+    if (inp && !inp.__msQ) {
+      inp.__msQ = 1;
+      inp.addEventListener('input', function(){ q = (inp.value || '').trim(); apply(); });
+    }
+    if (q) apply();
+  }
+  var n = 0;
+  var iv = setInterval(function(){ wire(); if (++n > 600) clearInterval(iv); }, 1500);
+  wire();
+})();
