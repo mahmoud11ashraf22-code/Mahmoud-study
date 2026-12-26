@@ -1518,3 +1518,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillAr7 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillAr7)return;window.__msDrillAr7=1;
+var D=[['ar5-irab-drill-2027.html','📖 امتحان العربي (26): تدريبات إعراب شاملة - تدريب موسّع','25 سؤال اختيار من متعدد • إعراب المبتدأ والخبر والمفاعيل والمنادى • تصحيح فوري مع الشرح.','#b45309'],['ar5-adab-drill-2027.html','📖 امتحان العربي (27): الأدب والنصوص - تدريب موسّع','25 سؤال اختيار من متعدد • المدارس الأدبية وأعلامها • تصحيح فوري مع الشرح.','#7e22ce'],['ar5-badia-drill-2027.html','📖 امتحان العربي (28): المحسنات البديعية - تدريب موسّع','25 سؤال اختيار من متعدد • الطباق والجناس والسجع والمقابلة • تصحيح فوري مع الشرح.','#0369a1']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
