@@ -1403,3 +1403,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillGeo6 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillGeo6)return;window.__msDrillGeo6=1;
+var D=[['geo5-u1-relief-drill-2027.html','🌍 امتحان الجغرافيا (4): التضاريس والظواهر الطبيعية - تدريب موسّع','25 سؤال اختيار من متعدد • التضاريس والتعرية والبراكين • تصحيح فوري مع الشرح.','#0369a1'],['geo5-u2-economy-drill-2027.html','🌍 امتحان الجغرافيا (5): النشاط الاقتصادي - تدريب موسّع','25 سؤال اختيار من متعدد • الزراعة والصناعة والخدمات والتنمية • تصحيح فوري مع الشرح.','#0f766e'],['geo5-u3-maps-drill-2027.html','🌍 امتحان الجغرافيا (6): الخرائط والموقع - تدريب موسّع','25 سؤال اختيار من متعدد • الخرائط وخطوط الطول والعرض • تصحيح فوري مع الشرح.','#15803d']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
