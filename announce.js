@@ -1955,3 +1955,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChemPhyMathHistPsyProg12 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChemPhyMathHistPsyProg12)return;window.__msDrillChemPhyMathHistPsyProg12=1;
+var D=[['chem5-organic-drill-2027.html','⚗️ امتحان الكيمياء (23): الكيمياء العضوية - تدريب موسّع','25 سؤال اختيار من متعدد • الهيدروكربونات والكحولات • تصحيح فوري مع الشرح.','#0369a1'],['phy5-heat-gases-drill-2027.html','🌡️ امتحان الفيزياء (23): الحرارة وقوانين الغازات - تدريب موسّع','25 سؤال اختيار من متعدد • بويل وشارل والحرارة • تصحيح فوري مع الشرح.','#b45309'],['math5-trigonometry-drill-2027.html','📐 امتحان الرياضيات (25): حساب المثلثات والمتجهات - تدريب موسّع','25 سؤال اختيار من متعدد • النسب والمتطابقات والمتجهات • تصحيح فوري مع الشرح.','#0891b2'],['hist5-industrial-colonialism-drill-2027.html','🏛️ امتحان التاريخ (32): الثورة الصناعية والاستعمار - تدريب موسّع','25 سؤال اختيار من متعدد • التصنيع والاستعمار والاستقلال • تصحيح فوري مع الشرح.','#9a3412'],['psy5-perception-memory-drill-2027.html','🧠 امتحان علم النفس (23): الإدراك والذاكرة - تدريب موسّع','25 سؤال اختيار من متعدد • الإدراك والانتباه والذاكرة • تصحيح فوري مع الشرح.','#7c3aed'],['prog5-testing-debugging-drill-2027.html','💻 امتحان البرمجة (23): الاختبار والتصحيح - تدريب موسّع','25 سؤال اختيار من متعدد • أنواع الاختبار والأخطاء • تصحيح فوري مع الشرح.','#0f766e']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
