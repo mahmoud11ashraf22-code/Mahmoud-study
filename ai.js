@@ -64,8 +64,8 @@
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
     return fetch(WORKER, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-      body: JSON.stringify({ question: q, stage: stageOf(), history: hist.slice(-6) }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: q, token: t, stage: stageOf() }),
       signal: ctl ? ctl.signal : undefined
     }).then(function (r) {
       clearTimeout(to);
@@ -73,8 +73,8 @@
       if (!r.ok) throw { code: 'W' + r.status };
       return r.json();
     }).then(function (j) {
-      if (!j || !j.answer) throw { code: 'EMPTY' };
-      var a = String(j.answer);
+      if (!j || !(j.reply || j.answer)) throw { code: 'EMPTY' };
+      var a = String(j.reply || j.answer);
       if (LEAK.test(a)) a = 'أنا المدرّس الذكي في MAHMOUD STUDY 🧑‍🏫 — بشرحلك أي حاجة في المنهج خطوة بخطوة. تحب نبدأ بإيه؟';
       return a;
     }).catch(function (e) { clearTimeout(to); throw (e && e.code ? e : { code: 'NET' }); });
