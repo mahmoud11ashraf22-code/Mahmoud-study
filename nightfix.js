@@ -1200,6 +1200,16 @@
         if (list) { set(list,'flex','1 1 auto'); set(list,'min-height','0'); set(list,'max-height','none'); set(list,'overflow-y','auto'); set(list,'overscroll-behavior','contain'); }
         if (emo) { set(emo,'background',bg); set(emo,'position','relative'); set(emo,'z-index','2'); set(emo,'flex','0 0 auto'); }
         if (comp) { set(comp,'background',bg); set(comp,'position','relative'); set(comp,'z-index','3'); set(comp,'flex','0 0 auto'); }
+        if (list && !list.__msStick) {
+          list.__msStick = 1;
+          var nearBottom = function(){ return (list.scrollHeight - list.scrollTop - list.clientHeight) < 90; };
+          var stick = true;
+          list.addEventListener('scroll', function(){ stick = nearBottom(); }, { passive: true });
+          try {
+            new MutationObserver(function(){ if (stick) { list.scrollTop = list.scrollHeight; } }).observe(list, { childList: true });
+          } catch (e3) {}
+          list.scrollTop = list.scrollHeight;
+        }
       }
       Array.prototype.forEach.call(p.querySelectorAll('.btn'), function(b){
         var small = b.classList.contains('small');
