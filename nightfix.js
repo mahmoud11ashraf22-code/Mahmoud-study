@@ -1410,3 +1410,46 @@
   var iv = setInterval(function(){ wire(); if (++n > 600) clearInterval(iv); }, 1500);
   wire();
 })();
+
+(function(){
+  if (window.__msExamPaging) { try{ window.__msExamPagingRender(); }catch(e){} return 'already'; }
+  window.__msExamPaging = 1;
+  var STEP = 40, shown = STEP, sig = '';
+  if (!document.getElementById('msPageCss')) {
+    var st = document.createElement('style'); st.id = 'msPageCss';
+    st.textContent = '.ms-hide{display:none !important}#msPageBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;border:1px solid rgba(126,247,224,.28);font-weight:700}#msPageBar button{border:1px solid rgba(126,247,224,.45);background:rgba(46,230,200,.16);color:#12a894;border-radius:999px;padding:10px 18px;font-weight:800;font-family:inherit;cursor:pointer}';
+    document.head.appendChild(st);
+  }
+  function cards(){
+    var p = document.getElementById('exams'); if (!p) return [];
+    return Array.prototype.filter.call(p.children, function(el){ return el.classList && el.classList.contains('card'); });
+  }
+  function render(){
+    var p = document.getElementById('exams'); if (!p) return;
+    var cs = cards(); if (!cs.length) return;
+    var s = cs.length + '|' + (cs[0].textContent || '').slice(0, 24);
+    if (s !== sig) { sig = s; shown = STEP; }
+    for (var i = 0; i < cs.length; i++) {
+      if (i < shown) cs[i].classList.remove('ms-hide'); else cs[i].classList.add('ms-hide');
+    }
+    var bar = document.getElementById('msPageBar');
+    if (cs.length <= STEP) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'msPageBar';
+      p.appendChild(bar);
+    }
+    var left = cs.length - Math.min(shown, cs.length);
+    bar.innerHTML = '<span>بتشوف ' + Math.min(shown, cs.length) + ' من ' + cs.length + '</span>';
+    if (left > 0) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'حمّل المزيد';
+      b.addEventListener('click', function(){ shown = Math.min(shown + STEP, cards().length); render(); });
+      bar.appendChild(b);
+    }
+  }
+  window.__msExamPagingRender = render;
+  var mo = new MutationObserver(function(){ clearTimeout(window.__msPageT); window.__msPageT = setTimeout(render, 120); });
+  function attach(){ var p = document.getElementById('exams'); if (p && !p.__msObs) { p.__msObs = 1; mo.observe(p, { childList: true }); } render(); }
+  var n = 0; var iv = setInterval(function(){ attach(); if (++n > 400) clearInterval(iv); }, 1500);
+  attach();
+  return 'ok';
+})()
