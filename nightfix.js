@@ -1170,70 +1170,6 @@
   if (!wrap()) { var t = setInterval(function(){ if (wrap() || ++n > 120) clearInterval(t); }, 500); }
 })();
 
-/* ===== مشغل الفيديو جوه المنصة ===== */
-(function(){
-  if (window.__msVidPlayer) return; window.__msVidPlayer = 1;
-  var css = '#msVidOv{position:fixed;inset:0;z-index:2147483000;background:rgba(4,6,16,.92);display:none;align-items:center;justify-content:center;padding:12px}' +
-    '#msVidOv.on{display:flex}' +
-    '#msVidBox{width:100%;max-width:860px;background:#12152f;border:1px solid #2e3470;border-radius:18px;overflow:hidden;direction:rtl;color:#f3f2ff;font-family:inherit}' +
-    '#msVidHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#15183a;border-bottom:1px solid #2e3470}' +
-    '#msVidHead b{font-size:13.5px;font-weight:800;line-height:1.5}' +
-    '#msVidX{background:transparent;border:none;color:#aeb4dc;font-size:22px;cursor:pointer;padding:0 6px}' +
-    '#msVidWrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}' +
-    '#msVidWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}' +
-    '#msVidFoot{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px}' +
-    '#msVidFoot a{color:#2ee6a6;text-decoration:none;font-weight:800}';
-  if (!document.getElementById('msVidCss')) { var st=document.createElement('style'); st.id='msVidCss'; st.textContent=css; document.head.appendChild(st); }
-
-  function yid(u){
-    var m = String(u||'').match(/(?:v=|youtu\.be\/|\/embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-    return m ? m[1] : '';
-  }
-  function openBox(id, title){
-    var ov = document.getElementById('msVidOv');
-    if (!ov) {
-      ov = document.createElement('div'); ov.id = 'msVidOv';
-      ov.innerHTML = '<div id="msVidBox"><div id="msVidHead"><b id="msVidTitle"></b><button id="msVidX" aria-label="إغلاق">✕</button></div>' +
-        '<div id="msVidWrap"></div><div id="msVidFoot"><span style="color:#aeb4dc">بيتشغل جوه المنصة</span>' +
-        '<a id="msVidExt" href="#" target="_blank" rel="noopener">افتح على يوتيوب ›</a></div></div>';
-      document.body.appendChild(ov);
-      ov.addEventListener('click', function(e){ if (e.target === ov) closeBox(); });
-      document.getElementById('msVidX').onclick = closeBox;
-    }
-    document.getElementById('msVidTitle').textContent = title || 'فيديو';
-    document.getElementById('msVidExt').href = 'https://www.youtube.com/watch?v=' + id;
-    document.getElementById('msVidWrap').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="' + (title||'video').replace(/"/g,'') + '"></iframe>';
-    ov.classList.add('on');
-  }
-  function closeBox(){
-    var ov = document.getElementById('msVidOv');
-    if (!ov) return;
-    ov.classList.remove('on');
-    var w = document.getElementById('msVidWrap'); if (w) w.innerHTML = '';
-  }
-  function wire(){
-    var lib = document.getElementById('videoLibrary');
-    if (!lib || lib.dataset.msvid) return !!lib;
-    lib.dataset.msvid = '1';
-    lib.addEventListener('click', function(e){
-      var a = e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
-      var id = yid(a.getAttribute('href'));
-      if (!id) return;
-      e.preventDefault(); e.stopPropagation();
-      var item = a.closest('.item') || a.parentElement;
-      var b = item ? item.querySelector('b') : null;
-      openBox(id, b ? b.textContent : '');
-    }, true);
-    return true;
-  }
-  var n = 0;
-  if (!wire()) { var t = setInterval(function(){ if (wire() || ++n > 120) clearInterval(t); }, 500); }
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBox(); });
-})();
-
-
 /* ===== اتساق بصري: توحيد الحواف والمقاسات بين الصفحات ===== */
 (function(){
   if (window.__msConsist) return; window.__msConsist = 1;
@@ -1245,6 +1181,26 @@
       Array.prototype.forEach.call(p.querySelectorAll('h1'), function(h){ set(h,'font-size','26px'); set(h,'font-weight','800'); set(h,'line-height','1.35'); });
       Array.prototype.forEach.call(p.querySelectorAll('h2'), function(h){ set(h,'font-size','16.5px'); set(h,'font-weight','800'); });
       Array.prototype.forEach.call(p.querySelectorAll('.card'), function(c){ set(c,'border-radius','22px'); set(c,'padding','16px'); });
+      if (id === 'forum') {
+        var card = p.querySelector('.chat-card');
+        var list = document.getElementById('forumPosts');
+        var emo = p.querySelector('.v3-emo');
+        var comp = p.querySelector('.chat-compose');
+        var bg = '#15183a';
+        try {
+          var e2 = card;
+          while (e2 && e2 !== document.documentElement) {
+            var c2 = getComputedStyle(e2).backgroundColor || '';
+            var m2 = c2.match(/rgba?\(([^)]+)\)/);
+            if (m2) { var q = m2[1].split(',').map(parseFloat); if (q.length === 3 || (q.length === 4 && q[3] > 0.85)) { bg = c2; break; } }
+            e2 = e2.parentElement;
+          }
+        } catch (e) {}
+        if (card) { set(card,'display','flex'); set(card,'flex-direction','column'); set(card,'max-height','calc(100vh - 350px)'); set(card,'min-height','320px'); }
+        if (list) { set(list,'flex','1 1 auto'); set(list,'min-height','0'); set(list,'max-height','none'); set(list,'overflow-y','auto'); set(list,'overscroll-behavior','contain'); }
+        if (emo) { set(emo,'background',bg); set(emo,'position','relative'); set(emo,'z-index','2'); set(emo,'flex','0 0 auto'); }
+        if (comp) { set(comp,'background',bg); set(comp,'position','relative'); set(comp,'z-index','3'); set(comp,'flex','0 0 auto'); }
+      }
       Array.prototype.forEach.call(p.querySelectorAll('.btn'), function(b){
         var small = b.classList.contains('small');
         set(b,'border-radius','999px'); set(b,'padding', small ? '8px 14px' : '11px 16px');
