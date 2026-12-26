@@ -1392,7 +1392,8 @@
       if (hit) shown++;
     }
     var note = l.querySelector('[data-msnores]');
-    if (q && !shown) {
+    var appSays = (l.innerText || '').indexOf('لا توجد نتائج') >= 0;
+    if (q && !shown && !appSays) {
       if (!note) { note = document.createElement('div'); note.setAttribute('data-msnores','1'); note.style.cssText = 'padding:18px 12px;text-align:center;opacity:.75;font-weight:700'; l.appendChild(note); }
       note.textContent = 'مفيش رسائل فيها «' + q + '»';
     } else if (note) { note.remove(); }
