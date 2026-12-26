@@ -1266,21 +1266,36 @@
   styleBtn(); wrap();
 })();
 
-/* ===== اختيار الفريق: مبيتكررش بعد أول قرار على نفس الجهاز ===== */
+/* ===== الفريق: قراءة من ملف الطالب + سطر «فريقي» في الإعدادات ===== */
 (function(){
   if (window.__msTeamOnce) return; window.__msTeamOnce = 1;
+  var SB = 'https://zxlcseftismsoztaadiw.supabase.co/rest/v1/docs';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
   function uid(){
     try { var u = JSON.parse(localStorage.getItem('ms_user') || 'null'); if (u && (u.uid || u.id)) return String(u.uid || u.id); } catch (e) {}
-    return 'anon';
+    return null;
   }
-  function key(){ return 'msx_team_pick_v2:' + uid(); }
-  function get(){ try { return localStorage.getItem(key()); } catch (e) { return null; } }
-  function set(v){ try { localStorage.setItem(key(), v); } catch (e) {} }
+  function tok(){ try { return (JSON.parse(localStorage.getItem('ms_sess') || 'null') || {}).a || null; } catch (e) { return null; } }
+  function skipKey(u){ return 'msx_team_pick_v2:' + (u || 'anon'); }
+  function skipped(u){ try { return localStorage.getItem(skipKey(u)); } catch (e) { return null; } }
+  function markSkip(u){ try { localStorage.setItem(skipKey(u), 'skip'); } catch (e) {} }
+  function label(t){ return t === 'boys' ? 'فريق الأولاد' : (t === 'girls' ? 'فريق البنات' : ''); }
+
+  function readTeam(cb){
+    var u = uid(), t = tok();
+    if (!u || !t) { cb(null, false); return; }
+    var url = SB + '?path=eq.' + encodeURIComponent('users/' + u + '/learning/gamify') + '&select=data&limit=1';
+    fetch(url, { headers: { apikey: KEY, Authorization: 'Bearer ' + t } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){ var d = rows && rows[0] && rows[0].data; cb((d && d.team) || null, true); })
+      .catch(function(){ cb(null, false); });
+  }
+
   function findPicker(){
-    var btns = document.querySelectorAll('button');
-    for (var i = 0; i < btns.length; i++) {
-      if (!/فريق البنات/.test(btns[i].textContent || '')) continue;
-      var el = btns[i], depth = 0;
+    var bs = document.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      if (!/فريق البنات/.test(bs[i].textContent || '')) continue;
+      var el = bs[i], depth = 0;
       while (el && depth < 6) {
         if (/فريق الأولاد/.test(el.textContent || '')) return el;
         el = el.parentElement; depth++;
@@ -1288,30 +1303,75 @@
     }
     return null;
   }
-  function btn(el, re){ var bs = el.querySelectorAll('button'); for (var i = 0; i < bs.length; i++) { if (re.test(bs[i].textContent || '')) return bs[i]; } return null; }
-  function tick(){
-    var p = findPicker(); if (!p) return;
-    if (get()) {
-      if (p.__msDone) return;
-      p.__msDone = 1;
-      var skip = btn(p, /بعدين|تعديل|لاحق/);
-      if (skip) { try { skip.click(); } catch (e) {} }
-      return;
-    }
-    if (p.__msWired) return; p.__msWired = 1;
+  function dismissBtn(p){
+    var bs = p.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) { if (/بعدين|تعديل|لاحق/.test(bs[i].textContent || '')) return bs[i]; }
+    return null;
+  }
+  function wire(p){
     var bs = p.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) {
-      (function(b){
-        b.addEventListener('click', function(){
-          var t = b.textContent || '';
-          if (/فريق الأولاد/.test(t)) set('boys');
-          else if (/فريق البنات/.test(t)) set('girls');
-          else if (/بعدين|تعديل|لاحق/.test(t)) set('skip');
+      var b = bs[i];
+      if (b.__msW) continue;
+      b.__msW = 1;
+      (function(btn){
+        btn.addEventListener('click', function(){
+          var t = btn.textContent || '';
+          if (/بعدين|تعديل|لاحق/.test(t)) { markSkip(uid()); }
+          setTimeout(function(){ window.__msTeamRefresh = 1; }, 1500);
         }, true);
-      })(bs[i]);
+      })(b);
     }
   }
+  function tick(){
+    var p = findPicker(); if (!p) return;
+    var team = window.__msTeamVal;
+    if (team || skipped(uid())) {
+      if (p.__msDismissed) return;
+      var d = dismissBtn(p);
+      if (d) { p.__msDismissed = 1; try { d.click(); } catch (e) {} }
+      return;
+    }
+    wire(p);
+  }
+
+  function row(){
+    var s = document.getElementById('settings'); if (!s) return;
+    var exist = s.querySelector('[data-msteamrow]');
+    var team = window.__msTeamVal;
+    if (!team) { if (exist) exist.remove(); return; }
+    if (exist) { var v = exist.querySelector('[data-msteamval]'); if (v && v.textContent !== label(team)) v.textContent = label(team); return; }
+    var logout = null, bs = s.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) { if (/تسجيل الخروج/.test(bs[i].textContent || '')) { logout = bs[i]; break; } }
+    if (!logout || !logout.parentNode) return;
+    var el = document.createElement('div');
+    el.setAttribute('data-msteamrow', '1');
+    el.className = 'msv';
+    el.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;border:1px solid rgba(126,247,224,.28);background:transparent;color:inherit;font-weight:700';
+    el.innerHTML = '<span>فريقي: <b data-msteamval>' + label(team) + '</b></span><button type="button" data-msteamchg style="border:1px solid rgba(126,247,224,.45);background:rgba(46,230,200,.16);color:#12a894;border-radius:999px;padding:8px 14px;font-weight:800;font-family:inherit;cursor:pointer">تغيير</button>';
+    el.querySelector('[data-msteamchg]').addEventListener('click', function(){
+      var ok = true;
+      try { ok = window.confirm('تغيير الفريق؟ هتختار فريقك من جديد.'); } catch (e) { ok = true; }
+      if (!ok) return;
+      try { localStorage.removeItem(skipKey(uid())); } catch (e) {}
+      if (typeof window.teamPicker === 'function') { try { window.teamPicker(); return; } catch (e) {} }
+      try { location.reload(); } catch (e) {}
+    });
+    logout.parentNode.insertBefore(el, logout);
+  }
+
+  var last = 0;
+  function refresh(force){
+    var now = Date.now();
+    if (!force && now - last < 15000) return;
+    last = now;
+    readTeam(function(t, ok){ window.__msTeamVal = t; window.__msTeamOk = ok; row(); tick(); });
+  }
   var n = 0;
-  var iv = setInterval(function(){ tick(); if (++n > 300) clearInterval(iv); }, 1000);
-  tick();
+  var iv = setInterval(function(){
+    if (window.__msTeamRefresh) { window.__msTeamRefresh = 0; refresh(true); }
+    refresh(false); tick(); row();
+    if (++n > 900) clearInterval(iv);
+  }, 1500);
+  refresh(true);
 })();
