@@ -2461,3 +2461,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillProgAccSciGeo34 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillProgAccSciGeo34)return;window.__msDrillProgAccSciGeo34=1;
+var D=[['prog5-python-basics-drill-2027.html','💻 امتحان البرمجة (30): أساسيات Python - تدريب موسّع','25 سؤال اختيار من متعدد • بنى Python والمكتبات • تصحيح فوري مع الشرح.','#0f766e'],['acc5-cash-flow-drill-2027.html','🧾 امتحان المحاسبة (30): التدفقات النقدية - تدريب موسّع','25 سؤال اختيار من متعدد • الأنشطة الثلاثة • تصحيح فوري مع الشرح.','#0f766e'],['sci5-renewable-energy-drill-2027.html','🔆 امتحان العلوم المتكاملة (21): الطاقة المتجددة - تدريب موسّع','25 سؤال اختيار من متعدد • الشمس والرياح والتخزين • تصحيح فوري مع الشرح.','#ca8a04'],['geo5-population-development-drill-2027.html','🌍 امتحان الجغرافيا (20): السكان والتنمية - تدريب موسّع','25 سؤال اختيار من متعدد • النمو والهجرة والموارد • تصحيح فوري مع الشرح.','#15803d']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
