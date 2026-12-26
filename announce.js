@@ -1886,3 +1886,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillMathAr10 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillMathAr10)return;window.__msDrillMathAr10=1;
+var D=[['math5-sequences-drill-2027.html','📐 امتحان الرياضيات (23): المتتابعات والمتسلسلات - تدريب موسّع','25 سؤال اختيار من متعدد • الحسابية والهندسية والمجاميع • تصحيح فوري مع الشرح.','#1d4ed8'],['math5-probability-drill-2027.html','📐 امتحان الرياضيات (24): الاحتمالات - تدريب موسّع','25 سؤال اختيار من متعدد • التباديل والتوافيق والأحداث • تصحيح فوري مع الشرح.','#0891b2'],['ar5-nawasikh-drill-2027.html','📖 امتحان العربي (33): كان وأخواتها وإنّ وأخواتها - تدريب موسّع','25 سؤال اختيار من متعدد • النواسخ وإعرابها • تصحيح فوري مع الشرح.','#7c2d12']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
