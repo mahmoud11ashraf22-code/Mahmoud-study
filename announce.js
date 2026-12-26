@@ -1679,3 +1679,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillBioSci7 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillBioSci7)return;window.__msDrillBioSci7=1;
+var D=[['bio5-nervous-drill-2027.html','🧬 امتحان الأحياء (7): الجهاز العصبي - تدريب موسّع','25 سؤال اختيار من متعدد • العصبون والمخ والانعكاسات • تصحيح فوري مع الشرح.','#065f46'],['bio5-hormones-drill-2027.html','🧬 امتحان الأحياء (8): الغدد والهرمونات - تدريب موسّع','25 سؤال اختيار من متعدد • الغدد الصماء والتنظيم الهرموني • تصحيح فوري مع الشرح.','#047857'],['bio5-reproduction-drill-2027.html','🧬 امتحان الأحياء (9): التكاثر والوراثة - تدريب موسّع','25 سؤال اختيار من متعدد • الحمل والميوزي والوراثة • تصحيح فوري مع الشرح.','#15803d'],['sci5-energy-drill-2027.html','🔬 امتحان العلوم المتكاملة (7): الطاقة وتحولاتها - تدريب موسّع','25 سؤال اختيار من متعدد • الطاقة والكفاءة والمتجددة • تصحيح فوري مع الشرح.','#ca8a04'],['sci5-motion-drill-2027.html','🔬 امتحان العلوم المتكاملة (8): الحركة والقوى - تدريب موسّع','25 سؤال اختيار من متعدد • السرعة والتسارع وقوانين نيوتن • تصحيح فوري مع الشرح.','#ea580c'],['sci5-electricity-drill-2027.html','🔬 امتحان العلوم المتكاملة (9): الكهرباء والدوائر - تدريب موسّع','25 سؤال اختيار من متعدد • أوم والتوالي والتوازي • تصحيح فوري مع الشرح.','#0e7490']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
