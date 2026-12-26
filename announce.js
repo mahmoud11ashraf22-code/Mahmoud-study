@@ -515,7 +515,7 @@ setTimeout(function(){hero();podium();wall();if(lsget('ms_ms')===null){var p=pts
 if(window.__msApp3)return;window.__msApp3=1;
 var st=document.createElement('style');st.textContent='#msChips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:4px 0 10px;position:sticky;top:0;z-index:30;scrollbar-width:none;-webkit-overflow-scrolling:touch}#msChips::-webkit-scrollbar{display:none}#msChips button{flex:none;border:1.5px solid rgba(128,128,160,.35);background:rgba(128,128,160,.12);color:inherit;border-radius:99px;padding:7px 15px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .18s}#msChips button small{opacity:.65;margin-right:4px;font-weight:700}#msChips button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.4)}#exams .card.msfx{display:none!important}.page>h1{font-weight:900;letter-spacing:-.2px}.card h2{line-height:1.65}';
 document.head.appendChild(st);
-var subs=[['كل الامتحانات',''],['⭐ مستوى رفيع','رفيع'],['فيزياء','فيزياء'],['كيمياء','كيمياء'],['رياضيات','رياض|تفاضل|تكامل|جبر|متتاب'],['برمجة','برمج|شبك'],['إدارة أعمال','إدارة|ادارة'],['محاسبة','محاسب|القيد|دفتر'],['علم نفس','نفس'],['فرنسي','فرنس|Unité'],['إنجليزي','إنجليز|انجليز|English|Gerund|Narrative|Vocab'],['عربي','عربي|نحو|بلاغة|النعت'],['تاريخ','تاريخ']];
+var subs=[['كل الامتحانات',''],['⭐ مستوى رفيع','رفيع'],['فيزياء','فيزياء'],['كيمياء','كيمياء'],['رياضيات','رياض|تفاضل|تكامل|جبر|متتاب'],['برمجة','برمج|شبك'],['إدارة أعمال','إدارة|ادارة'],['محاسبة','محاسب|القيد|دفتر'],['علم نفس','نفس'],['فرنسي','فرنس|Unité'],['إنجليزي','إنجليز|انجليز|English|Gerund|Narrative|Vocab'],['عربي','عربي|نحو|بلاغة|النعت'],['تاريخ','تاريخ'],['أحياء','أحياء|الخلية|الوراثة|الانقسام|الجهاز'],['علوم متكاملة','علوم متكاملة|العلوم المتكاملة'],['جغرافيا','جغراف|المناخ|السكان'],['فلسفة','فلسف|المنطق|الأخلاق']];
 var cur=0;
 function cards(){var ex=document.getElementById('exams');return ex?[].slice.call(ex.querySelectorAll(':scope > .card')):[]}
 function isExam(c){return !!c.querySelector('a[href$=".html"],a[href*=".html?"]')}
@@ -994,6 +994,29 @@ setTimeout(run,1200);setTimeout(run,3000);
 ;(function(){try{
 if(window.__msDrillFr5)return;window.__msDrillFr5=1;
 var D=[['fr5-u2-vetements-drill-2027.html','🇫🇷 امتحان الفرنسية (11): Les vêtements et les couleurs - تدريب موسّع','25 سؤال اختيار من متعدد • الملابس والألوان وصفات الإشارة • تصحيح فوري مع الشرح.','#1d4ed8'],['fr5-u2-saisons-drill-2027.html','🇫🇷 امتحان الفرنسية (12): Les saisons et le temps - تدريب موسّع','25 سؤال اختيار من متعدد • الفصول والطقس والتعبيرات الزمنية • تصحيح فوري مع الشرح.','#0f766e'],['fr5-u2-fete-drill-2027.html','🇫🇷 امتحان الفرنسية (13): La fête et les invitations - تدريب موسّع','25 سؤال اختيار من متعدد • الحفلات والدعوات والتهاني • تصحيح فوري مع الشرح.','#be185d']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillBio5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillBio5)return;window.__msDrillBio5=1;
+var D=[['bio5-u2-cell-drill-2027.html','🌿 امتحان الأحياء (1): الخلية وتركيبها ووظائف عضياتها - تدريب موسّع','25 سؤال اختيار من متعدد • الخلية والعضيات ومستويات التنظيم • تصحيح فوري مع الشرح.','#15803d'],['bio5-u2-division-drill-2027.html','🌿 امتحان الأحياء (2): الانقسام الميتوزي والميوزي - تدريب موسّع','25 سؤال اختيار من متعدد • الانقسام الخلوي ومراحله • تصحيح فوري مع الشرح.','#0f766e'],['bio5-u3-genetics-drill-2027.html','🌿 امتحان الأحياء (3): الوراثة وقوانين مندل - تدريب موسّع','25 سؤال اختيار من متعدد • الجينات وقوانين مندل والطفرات • تصحيح فوري مع الشرح.','#0369a1']];
 function run(){
  var ex=document.getElementById('exams');if(!ex)return false;
  var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
