@@ -1338,7 +1338,7 @@ setTimeout(run,1200);setTimeout(run,3000);
 /* ---- دفعة امتحانات __msDrillFr6 (تُدرج في أعلى مركز الامتحانات) ---- */
 ;(function(){try{
 if(window.__msDrillFr6)return;window.__msDrillFr6=1;
-var D=[['fr5-u2-nombres-heure-drill-2027.html','🇫🇷 امتحان الفرنسية (14): Les nombres et l'heure - تدريب موسّع','25 سؤال اختيار من متعدد • الأرقام والوقت • تصحيح فوري مع الشرح.','#1d4ed8'],['fr5-u2-famille-drill-2027.html','🇫🇷 امتحان الفرنسية (15): La famille et la description - تدريب موسّع','25 سؤال اختيار من متعدد • الأسرة والوصف • تصحيح فوري مع الشرح.','#0f766e'],['fr5-u2-present-drill-2027.html','🇫🇷 امتحان الفرنسية (16): Le présent des verbes - تدريب موسّع','25 سؤال اختيار من متعدد • تصريف الأفعال في المضارع • تصحيح فوري مع الشرح.','#be185d']];
+var D=[['fr5-u2-nombres-heure-drill-2027.html','🇫🇷 امتحان الفرنسية (14): Les nombres et l\'heure - تدريب موسّع','25 سؤال اختيار من متعدد • الأرقام والوقت • تصحيح فوري مع الشرح.','#1d4ed8'],['fr5-u2-famille-drill-2027.html','🇫🇷 امتحان الفرنسية (15): La famille et la description - تدريب موسّع','25 سؤال اختيار من متعدد • الأسرة والوصف • تصحيح فوري مع الشرح.','#0f766e'],['fr5-u2-present-drill-2027.html','🇫🇷 امتحان الفرنسية (16): Le présent des verbes - تدريب موسّع','25 سؤال اختيار من متعدد • تصريف الأفعال في المضارع • تصحيح فوري مع الشرح.','#be185d']];
 function run(){
  var ex=document.getElementById('exams');if(!ex)return false;
  var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
