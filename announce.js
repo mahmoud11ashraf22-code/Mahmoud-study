@@ -874,3 +874,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillHi5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillHi5)return;window.__msDrillHi5=1;
+var D=[['hi5-u2-french-campaign-drill-2027.html','🏛️ امتحان التاريخ (20): الحملة الفرنسية على مصر - تدريب موسّع','25 سؤال اختيار من متعدد • أسباب الحملة وأحداثها ونتائجها • تصحيح فوري مع الشرح.','#b45309'],['hi5-u2-british-occupation-drill-2027.html','🏛️ امتحان التاريخ (21): الاحتلال البريطاني والحركة الوطنية - تدريب موسّع','25 سؤال اختيار من متعدد • الاحتلال 1882 والحركة الوطنية وثورة 1919 • تصحيح فوري مع الشرح.','#0f766e'],['hi5-u2-july-revolution-drill-2027.html','🏛️ امتحان التاريخ (22): ثورة 23 يوليو والاستعمار الجديد - تدريب موسّع','25 سؤال اختيار من متعدد • ثورة يوليو ونتائجها وأدوات الاستعمار الجديد • تصحيح فوري مع الشرح.','#7c3aed']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
