@@ -1229,6 +1229,8 @@
         b.style.setProperty('border-radius','999px','important');
         b.style.setProperty('font-weight','800','important');
         b.style.setProperty('padding','13px 16px','important');
+        var kids = b.querySelectorAll('*');
+        for (var k = 0; k < kids.length; k++) { try { kids[k].style.setProperty('color','#ffffff','important'); } catch (e2) {} }
       } catch (e) {}
     }
   }
