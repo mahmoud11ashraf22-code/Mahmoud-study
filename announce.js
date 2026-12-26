@@ -2530,3 +2530,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChPhMaPs37 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChPhMaPs37)return;window.__msDrillChPhMaPs37=1;
+var D=[['ch5-bonding-mole-drill-2027.html','⚗️ امتحان الكيمياء (30): الروابط والمولات - تدريب موسّع','25 سؤال اختيار من متعدد • الهيدروجين والمولات • تصحيح فوري مع الشرح.','#0d9488'],['ph5-work-power-drill-2027.html','⚡ امتحان الفيزياء (30): الشغل والقدرة والزخم - تدريب موسّع','25 سؤال اختيار من متعدد • الطاقة والزخم • تصحيح فوري مع الشرح.','#2563eb'],['ma5-complex-2-drill-2027.html','➗ امتحان الرياضيات (32): الأعداد المركبة المتقدمة - تدريب موسّع','25 سؤال اختيار من متعدد • i والجذور • تصحيح فوري مع الشرح.','#9333ea'],['ps5-love-relationships-2-drill-2027.html','🧠 امتحان علم النفس (34): الحب والعلاقات - تدريب موسّع','25 سؤال اختيار من متعدد • التعلق والحدود • تصحيح فوري مع الشرح.','#db2777']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
