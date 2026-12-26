@@ -2139,3 +2139,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillProgEnArHistBioSci20 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillProgEnArHistBioSci20)return;window.__msDrillProgEnArHistBioSci20=1;
+var D=[['prog5-data-structures-drill-2027.html','💻 امتحان البرمجة (26): بنى البيانات - تدريب موسّع','25 سؤال اختيار من متعدد • المكدس والطابور والأشجار • تصحيح فوري مع الشرح.','#0f766e'],['en5-reading-inference-drill-2027.html','🇬🇧 امتحان الإنجليزي (33): Reading & Inference - تدريب موسّع','25 سؤال اختيار من متعدد • الاستنتاج والنبرة • تصحيح فوري مع الشرح.','#1d4ed8'],['ar5-adab-classical-drill-2027.html','📖 امتحان العربي (36): الأدب القديم - تدريب موسّع','25 سؤال اختيار من متعدد • الجاهلي والأموي والعباسي • تصحيح فوري مع الشرح.','#7c2d12'],['hist5-french-campaign-drill-2027.html','🏛️ امتحان التاريخ (36): الحملة الفرنسية ومحمد علي - تدريب موسّع','25 سؤال اختيار من متعدد • الإصلاحات والديون • تصحيح فوري مع الشرح.','#b45309'],['bio5-cells-tissues-drill-2027.html','🧬 امتحان الأحياء (16): الخلايا والأنسجة - تدريب موسّع','25 سؤال اختيار من متعدد • العضيات والانقسام • تصحيح فوري مع الشرح.','#065f46'],['sci5-nutrition-health-drill-2027.html','🔬 امتحان العلوم المتكاملة (16): التغذية والصحة - تدريب موسّع','25 سؤال اختيار من متعدد • الفيتامينات وسلامة الغذاء • تصحيح فوري مع الشرح.','#15803d']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
