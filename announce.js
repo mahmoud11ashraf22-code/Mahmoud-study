@@ -897,3 +897,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillPsy5 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillPsy5)return;window.__msDrillPsy5=1;
+var D=[['psy5-u2-sensation-drill-2027.html','🧠 امتحان علم النفس (11): الإحساس والانتباه والإدراك - تدريب موسّع','25 سؤال اختيار من متعدد • الإحساس والإدراك والانتباه والعتبات الحسية • تصحيح فوري مع الشرح.','#be185d'],['psy5-u2-memory-drill-2027.html','🧠 امتحان علم النفس (12): الذاكرة والتعلم والتفكير - تدريب موسّع','25 سؤال اختيار من متعدد • الذاكرة والنسيان ونظريات التعلم والتفكير • تصحيح فوري مع الشرح.','#7e22ce'],['psy5-u3-growth-drill-2027.html','🧠 امتحان علم النفس (13): النمو ومراحله وبياجيه - تدريب موسّع','25 سؤال اختيار من متعدد • قوانين النمو ومراحل الطفولة ومراحل بياجيه • تصحيح فوري مع الشرح.','#0f766e']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
