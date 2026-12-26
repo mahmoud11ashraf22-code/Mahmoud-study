@@ -1472,3 +1472,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChem7 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChem7)return;window.__msDrillChem7=1;
+var D=[['chem5-u4-enthalpy-drill-2027.html','🧪 امتحان الكيمياء (17): الإنثالبي والحسابات الحرارية - تدريب موسّع','25 سؤال اختيار من متعدد • الإنثالبي وقانون هس وحرارة التكوين • تصحيح فوري مع الشرح.','#0f766e'],['chem5-u4-rates-drill-2027.html','🧪 امتحان الكيمياء (18): سرعة التفاعلات - تدريب موسّع','25 سؤال اختيار من متعدد • نظرية التصادم والعوامل المؤثرة • تصحيح فوري مع الشرح.','#7c3aed'],['chem5-u5-applied-electrochem-drill-2027.html','🧪 امتحان الكيمياء (19): التطبيقات الكهروكيميائية - تدريب موسّع','25 سؤال اختيار من متعدد • البطاريات والطلي والتآكل • تصحيح فوري مع الشرح.','#b45309']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
