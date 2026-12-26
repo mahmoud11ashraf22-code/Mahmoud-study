@@ -787,7 +787,7 @@
     }
     return any;
   }
-  setInterval(add, 1500); add(); setTimeout(add, 900);
+  var _n=0, _iv=setInterval(function(){ add(); if(++_n>40) clearInterval(_iv); }, 1500); add(); setTimeout(add, 900);
 })();
 
 /* ===== chemistry 11-13 + psychology 11-13 cards ===== */
@@ -1093,7 +1093,7 @@
     if (++tries > 400) clearInterval(iv);
   }
   window.__msxOpenMsgs = list;
-  var iv = setInterval(tick, 1500);
+  var iv = setInterval(function(){ tick(); if (tries > 40) clearInterval(iv); }, 1500);
   tick();
 })();
 
@@ -1168,4 +1168,15 @@
   }
   var n = 0;
   if (!wrap()) { var t = setInterval(function(){ if (wrap() || ++n > 120) clearInterval(t); }, 500); }
+})();
+
+
+/* ===== أداء: متعمّلش رسم للكروت اللي بره الشاشة ===== */
+(function(){
+  if (window.__msPerfCss) return; window.__msPerfCss = 1;
+  var st = document.createElement('style'); st.id = 'msPerfCss';
+  st.textContent = '#exams .card{content-visibility:auto;contain-intrinsic-size:auto 200px}' +
+                   '#videos .card{content-visibility:auto;contain-intrinsic-size:auto 180px}' +
+                   '#exams .card:first-child,#videos .card:first-child{content-visibility:visible}';
+  document.head.appendChild(st);
 })();
