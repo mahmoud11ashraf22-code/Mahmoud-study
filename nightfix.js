@@ -835,7 +835,7 @@
       }
     }
   }
-  setInterval(add, 1500); add(); setTimeout(add, 900);
+  var _n=0, _iv=setInterval(function(){ add(); if(++_n>40) clearInterval(_iv); }, 1500); add(); setTimeout(add, 900);
 })();
 
 /* ===== المدرّس: رسالة نفاد الميزانية بشكل صريح ===== */
