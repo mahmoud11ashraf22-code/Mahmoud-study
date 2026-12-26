@@ -2484,3 +2484,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillMathChemBioPsy35 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillMathChemBioPsy35)return;window.__msDrillMathChemBioPsy35=1;
+var D=[['math5-complex-numbers-drill-2027.html','📐 امتحان الرياضيات (31): الأعداد المركبة - تدريب موسّع','25 سؤال اختيار من متعدد • الصورة القطبية وديموافر • تصحيح فوري مع الشرح.','#7c3aed'],['chem5-environmental-drill-2027.html','🌿 امتحان الكيمياء (29): الكيمياء البيئية - تدريب موسّع','25 سؤال اختيار من متعدد • تلوث ومعالجة • تصحيح فوري مع الشرح.','#15803d'],['bio5-respiration-drill-2027.html','🧬 امتحان الأحياء (21): التنفس الخلوي - تدريب موسّع','25 سؤال اختيار من متعدد • كربس وسلسلة الإلكترونات • تصحيح فوري مع الشرح.','#065f46'],['psy5-relationships-drill-2027.html','🧠 امتحان علم النفس (33): التواصل والعلاقات - تدريب موسّع','25 سؤال اختيار من متعدد • التواصل والحدود • تصحيح فوري مع الشرح.','#6d28d9']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
