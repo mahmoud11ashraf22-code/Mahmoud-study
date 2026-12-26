@@ -2576,3 +2576,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillChPhMaHistAr39 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillChPhMaHistAr39)return;window.__msDrillChPhMaHistAr39=1;
+var D=[['ch5-electrochem-organic-drill-2027.html','⚗️ امتحان الكيمياء (31): الكهروكيمياء والعضوية - تدريب موسّع','25 سؤال اختيار من متعدد • خلايا وعضوية • تصحيح فوري مع الشرح.','#0f766e'],['ph5-waves-optics-drill-2027.html','⚡ امتحان الفيزياء (31): الموجات والبصريات - تدريب موسّع','25 سؤال اختيار من متعدد • موجات وعدسات • تصحيح فوري مع الشرح.','#1d4ed8'],['ma5-matrices-sequences-drill-2027.html','➗ امتحان الرياضيات (33): المصفوفات والمتتابعات - تدريب موسّع','25 سؤال اختيار من متعدد • مصفوفات ومتتابعات • تصحيح فوري مع الشرح.','#7c3aed'],['hist5-world-wars-drill-2027.html','🏛️ امتحان التاريخ (43): الحروب العالمية - تدريب موسّع','25 سؤال اختيار من متعدد • 1914-1945 وما بعدها • تصحيح فوري مع الشرح.','#b91c1c'],['ar5-rhetoric-drill-2027.html','📖 امتحان العربي (43): البلاغة والأساليب - تدريب موسّع','25 سؤال اختيار من متعدد • استعارة وكناية • تصحيح فوري مع الشرح.','#a16207']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
