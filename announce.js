@@ -2277,3 +2277,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillProgGeoPhiPsyChemPhy26 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillProgGeoPhiPsyChemPhy26)return;window.__msDrillProgGeoPhiPsyChemPhy26=1;
+var D=[['prog5-typescript-drill-2027.html','💻 امتحان البرمجة (28): TypeScript - تدريب موسّع','25 سؤال اختيار من متعدد • الأنواع والجنريكس • تصحيح فوري مع الشرح.','#1d4ed8'],['geo5-maps-gis-drill-2027.html','🗺️ امتحان الجغرافيا (17): الخرائط وGIS - تدريب موسّع','25 سؤال اختيار من متعدد • المقياس والمساقط • تصحيح فوري مع الشرح.','#0e7490'],['phi5-logic-advanced-drill-2027.html','🤔 امتحان الفلسفة (16): المنطق والمغالطات - تدريب موسّع','25 سؤال اختيار من متعدد • جداول الصواب والمغالطات • تصحيح فوري مع الشرح.','#4c1d95'],['psy5-positive-drill-2027.html','🧠 امتحان علم النفس (30): علم النفس الإيجابي - تدريب موسّع','25 سؤال اختيار من متعدد • السعادة والصمود • تصحيح فوري مع الشرح.','#6d28d9'],['chem5-biochemistry-drill-2027.html','⚗️ امتحان الكيمياء (27): الكيمياء الحيوية - تدريب موسّع','25 سؤال اختيار من متعدد • الكربوهيدرات والبروتينات • تصحيح فوري مع الشرح.','#0369a1'],['phy5-quantum-drill-2027.html','⚛️ امتحان الفيزياء (27): الفيزياء الكمية - تدريب موسّع','25 سؤال اختيار من متعدد • الكم والذرّة الحديثة • تصحيح فوري مع الشرح.','#1e3a8a']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
