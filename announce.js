@@ -2369,3 +2369,26 @@ var n=0;
 if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+
+/* ---- دفعة امتحانات __msDrillBioSciGeoMath30 (تُدرج في أعلى مركز الامتحانات) ---- */
+;(function(){try{
+if(window.__msDrillBioSciGeoMath30)return;window.__msDrillBioSciGeoMath30=1;
+var D=[['bio5-microorganisms-drill-2027.html','🧬 امتحان الأحياء (20): الأحياء الدقيقة - تدريب موسّع','25 سؤال اختيار من متعدد • بكتيريا وفيروسات • تصحيح فوري مع الشرح.','#065f46'],['sci5-nuclear-drill-2027.html','☢️ امتحان العلوم المتكاملة (20): الطاقة النووية - تدريب موسّع','25 سؤال اختيار من متعدد • الانشطار والسلامة • تصحيح فوري مع الشرح.','#7c2d12'],['geo5-political-geography-drill-2027.html','🌍 امتحان الجغرافيا (19): الجغرافيا السياسية - تدريب موسّع','25 سؤال اختيار من متعدد • الحدود والمواقع • تصحيح فوري مع الشرح.','#1e3a8a'],['math5-conics-drill-2027.html','📐 امتحان الرياضيات (30): القطوع المخروطية - تدريب موسّع','25 سؤال اختيار من متعدد • المكافئ والناقص والزائد • تصحيح فوري مع الشرح.','#7c3aed']];
+function run(){
+ var ex=document.getElementById('exams');if(!ex)return false;
+ var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+ var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});
+ if(!need.length)return true;
+ var html=need.map(function(x){
+  return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div>'+
+  '<p class="smallnote">'+x[2]+'</p>'+
+  '<a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';
+ }).join('');
+ anchor.insertAdjacentHTML('afterend',html);
+ try{window.dispatchEvent(new Event('resize'));}catch(e){}
+ return true;
+}
+var n=0;
+if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
