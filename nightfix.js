@@ -1120,6 +1120,17 @@
       '<div id="msxNotifExams" style="color:#c9cdea;font-size:12.5px;margin-top:10px"></div>';
     body.appendChild(sec);
     var b = document.getElementById('msxNotifOpen');
+    if (b) {
+      var force = function(){
+        b.style.setProperty('background','#2ee6a6','important');
+        b.style.setProperty('color','#06251c','important');
+        b.style.setProperty('font-weight','800','important');
+        b.style.setProperty('border','1px solid #16a978','important');
+        b.style.setProperty('border-radius','14px','important');
+      };
+      force();
+      var fc = 0, ft = setInterval(function(){ force(); if (++fc > 20) clearInterval(ft); }, 150);
+    }
     if (b) b.onclick = function(){ try { document.getElementById('modal').classList.remove('show'); } catch(e){} if (window.__msxOpenMsgs) window.__msxOpenMsgs(); };
 
     Promise.all([
