@@ -1212,3 +1212,40 @@
   var iv = setInterval(function(){ norm(); if (++n > 40) clearInterval(iv); }, 1500);
   norm();
 })();
+
+
+/* ===== تسجيل الخروج: زر واضح + تأكيد قبل الخروج ===== */
+(function(){
+  if (window.__msLogoutFix) return; window.__msLogoutFix = 1;
+  function styleBtn(){
+    var btns = document.querySelectorAll('#settings button');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (!/تسجيل الخروج/.test(b.textContent || '')) continue;
+      try {
+        b.style.setProperty('background','#e5484d','important');
+        b.style.setProperty('color','#ffffff','important');
+        b.style.setProperty('border','1px solid #c93a3f','important');
+        b.style.setProperty('border-radius','999px','important');
+        b.style.setProperty('font-weight','800','important');
+        b.style.setProperty('padding','13px 16px','important');
+      } catch (e) {}
+    }
+  }
+  function wrap(){
+    if (typeof window.studentLogout !== 'function' || window.studentLogout.__msConfirm) return false;
+    var orig = window.studentLogout;
+    var w = function(){
+      var ok = true;
+      try { ok = window.confirm('تسجيل الخروج من الحساب؟ بياناتك ودرجاتك محفوظة وهتلاقيها لما تدخل تاني.'); } catch (e) { ok = true; }
+      if (!ok) return;
+      return orig.apply(this, arguments);
+    };
+    w.__msConfirm = 1;
+    window.studentLogout = w;
+    return true;
+  }
+  var n = 0;
+  var iv = setInterval(function(){ styleBtn(); wrap(); if (++n > 60) clearInterval(iv); }, 1000);
+  styleBtn(); wrap();
+})();
