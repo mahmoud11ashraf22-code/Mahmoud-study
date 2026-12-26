@@ -162,6 +162,20 @@ export function enhance(html, pathname) {
   return head + (add.length ? "\n" + add.join("\n") + "\n" : "") + rest;
 }
 
+const SHELL_MARK = 'content="#0a0b1e"'; // index.html only: the app shell
+
+const NOT_FOUND = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصفحة غير موجودة - MAHMOUD STUDY</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0a0b1e">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#080a09;color:#f4f7f4;font-family:system-ui,Tahoma,Arial,sans-serif;text-align:center;padding:24px}
+.box{max-width:420px}h1{font-size:26px;margin:0 0 10px;color:#f0c45c}p{color:#929d95;line-height:1.9;margin:0 0 22px}
+a{display:inline-block;background:#22c879;color:#06120c;text-decoration:none;font-weight:800;padding:12px 26px;border-radius:12px}</style>
+</head><body><div class="box"><h1>الصفحة غير موجودة</h1>
+<p>الرابط اللي فتحته مش موجود على المنصة. يمكن الرابط اتغيّر أو فيه غلطة في الكتابة.</p>
+<a href="/">رجوع للرئيسية</a></div></body></html>`;
+
 export async function onRequest(context) {
   const res = await context.next();
   const ct = res.headers.get("content-type") || "";
@@ -172,8 +186,16 @@ export async function onRequest(context) {
   } catch (e) {
     return res;
   }
+  const path = new URL(context.request.url).pathname;
+  // unknown paths were answered with the app shell (soft 404); make them real 404s
+  if (path !== "/" && path !== "/index" && path !== "/index.html" && html.indexOf(SHELL_MARK) !== -1) {
+    const h404 = new Headers();
+    h404.set("content-type", "text/html;charset=UTF-8");
+    h404.set("cache-control", "public, max-age=60");
+    return new Response(NOT_FOUND, { status: 404, headers: h404 });
+  }
   try {
-    html = enhance(html, new URL(context.request.url).pathname);
+    html = enhance(html, path);
   } catch (e) {
     return new Response(html, { status: res.status, headers: res.headers });
   }
