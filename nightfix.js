@@ -1092,6 +1092,69 @@
     if (ok1 && ok2 && ++tries > 3) { /* keep interval for admin panel lazily rendered */ }
     if (++tries > 400) clearInterval(iv);
   }
+  window.__msxOpenMsgs = list;
   var iv = setInterval(tick, 1500);
   tick();
+})();
+
+
+/* ===== الإشعارات: إضافة رسايل الإدارة + الامتحانات الجديدة جوه جرس الإشعارات ===== */
+(function(){
+  if (window.__msNotifPlus) return; window.__msNotifPlus = 1;
+  var SB = 'https://zxlcseftismsoztaadiw.supabase.co';
+  var KEY = 'sb_publishable_5PxoB5tmAt1VAqCr7Ulq0g_3Cu_oYmt';
+  var SEEN_KEY = 'msx_exams_seen_v1';
+  function tok(){ try { var o = JSON.parse(localStorage.getItem('ms_sess')||'{}'); return o.a || ''; } catch(e){ return ''; } }
+  function hdr(){ var t = tok(); return { apikey: KEY, Authorization: 'Bearer ' + (t || KEY) }; }
+  function get(path){ return fetch(SB + '/rest/v1/' + path, { headers: hdr() }).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }); }
+
+  function augment(){
+    var body = document.getElementById('modalBody');
+    if (!body || body.querySelector('[data-msnotifplus]')) return;
+    var sec = document.createElement('div');
+    sec.setAttribute('data-msnotifplus','1');
+    sec.style.cssText = 'margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;direction:rtl;text-align:right';
+    sec.innerHTML = '<div style="font-weight:800;font-size:14px;margin-bottom:6px">📨 رسايل الإدارة</div>' +
+      '<div id="msxNotifMsg" style="color:#c9cdea;font-size:12.5px">بيفحص…</div>' +
+      '<button class="btn full" id="msxNotifOpen" type="button" style="margin-top:8px;background:#2ee6a6;color:#06251c;font-weight:800">افتح صندوق الرسايل</button>' +
+      '<div id="msxNotifExams" style="color:#c9cdea;font-size:12.5px;margin-top:10px"></div>';
+    body.appendChild(sec);
+    var b = document.getElementById('msxNotifOpen');
+    if (b) b.onclick = function(){ try { document.getElementById('modal').classList.remove('show'); } catch(e){} if (window.__msxOpenMsgs) window.__msxOpenMsgs(); };
+
+    Promise.all([
+      get('msx_admin_msgs?select=id,target_uid&limit=100'),
+      get('msx_admin_msg_reads?select=msg_id&limit=500'),
+      get('docs?select=id&coll=eq.publicHtmlExams&limit=1000')
+    ]).then(function(res){
+      var msgs = res[0]||[], reads = res[1]||[], exams = res[2]||[];
+      var seen = {}; reads.forEach(function(r){ seen[r.msg_id]=1; });
+      var me = {}; try { me = JSON.parse(localStorage.getItem('ms_user')||'{}'); } catch(e){}
+      var unread = msgs.filter(function(m){ return !seen[m.id] && (!m.target_uid || m.target_uid === me.uid); }).length;
+      var el = document.getElementById('msxNotifMsg');
+      if (el) el.textContent = unread ? ('عندك ' + unread + ' رسالة جديدة من الإدارة') : 'مفيش رسايل جديدة';
+
+      var lastSeen = 0;
+      try { lastSeen = parseInt(localStorage.getItem(SEEN_KEY), 10) || 0; } catch(e){}
+      var now = exams.length;
+      var ex = document.getElementById('msxNotifExams');
+      if (ex) {
+        if (lastSeen && now > lastSeen) ex.textContent = '📚 اتضاف ' + (now - lastSeen) + ' امتحان جديد من آخر زيارة';
+        else if (!lastSeen) ex.textContent = '📚 عندك ' + now + ' امتحان في المكتبة';
+        else ex.textContent = '📚 مفيش امتحانات جديدة';
+      }
+      try { localStorage.setItem(SEEN_KEY, String(now)); } catch(e){}
+    });
+  }
+
+  function wrap(){
+    if (typeof window.openNotifications !== 'function' || window.openNotifications.__msPlus) return false;
+    var orig = window.openNotifications;
+    var w = function(){ var r = orig.apply(this, arguments); setTimeout(augment, 60); return r; };
+    w.__msPlus = 1;
+    window.openNotifications = w;
+    return true;
+  }
+  var n = 0;
+  if (!wrap()) { var t = setInterval(function(){ if (wrap() || ++n > 120) clearInterval(t); }, 500); }
 })();
