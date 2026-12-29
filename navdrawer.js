@@ -5,6 +5,18 @@
   if (window.__MSNAV) return;
   window.__MSNAV = 1;
 
+  /* تحميل ورقة تظبيط التصاميم */
+  (function () {
+    try {
+      if (document.getElementById('msDesignCss')) return;
+      var l = document.createElement('link');
+      l.id = 'msDesignCss';
+      l.rel = 'stylesheet';
+      l.href = '/design.css?v=1';
+      (document.head || document.documentElement).appendChild(l);
+    } catch (e) { }
+  })();
+
   var ITEMS = [
     { t: 'الرئيسية', i: '⌂', go: 'home' },
     { t: 'الامتحانات', i: '📝', go: 'exams' },
