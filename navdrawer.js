@@ -131,6 +131,13 @@
     '#msNavP .ft{padding:16px 16px 6px;color:#6f7889;font-size:11px;text-align:center;line-height:1.7;border-top:1px solid rgba(255,255,255,.06);margin-top:10px}',
     '#msNavP .ft b{color:#c9b8ff;font-weight:700}',
     /* مركز التحكم في الرئيسية */
+    'body.day-theme #msSections{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(246,244,255,.92));border-color:rgba(124,58,237,.16);box-shadow:0 10px 30px rgba(30,20,70,.08)}',
+    'body.day-theme #msSections h2{color:#1b1730 !important}',
+    'body.day-theme #msSections .sh span{color:#5b6675}',
+    'body.day-theme #msSections .st{background:rgba(255,255,255,.85);border-color:rgba(20,16,40,.07)}',
+    'body.day-theme #msSections .st b{color:#1b1730}',
+    'body.day-theme #msSections .st small{color:#5b6675}',
+    'body.day-theme #msSections .st i{color:#6d4bd8}',
     'body.day-theme #msCC{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(244,241,255,.88));border-color:rgba(124,58,237,.18)}',
     'body.day-theme #msCC h2,body.day-theme #msCC .cs b{color:#1b1730}',
     'body.day-theme #msCC li{color:#2a2438;border-color:rgba(20,16,40,.08)}',
