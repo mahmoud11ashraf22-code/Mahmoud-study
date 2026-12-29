@@ -217,10 +217,35 @@
     if (body) {
       var box = document.createElement('div');
       box.className = 'mspQ mspRes';
-      var pct = graded ? Math.round((correct / graded) * 100) : 0;
-      box.innerHTML = '<div class="lbl">نتيجتك</div><div class="big">' + correct + ' / ' + graded + '</div>'
-        + '<div class="lbl">' + pct + '% من الأسئلة المصححة' + (unkeyed ? ' • ' + unkeyed + ' سؤال من غير مفتاح إجابة في الداتا' : '') + '</div>';
+      var html = '';
+      if (graded === 0) {
+        html += '<div class="lbl">مراجعة إجاباتك</div>'
+          + '<div class="big" style="font-size:20px">' + state.qs.length + ' سؤال</div>'
+          + '<div class="mspNote" style="margin:10px auto 0;max-width:520px">الامتحان ده للتدريب — مفتاح الإجابة مش متسجل.</div>';
+      } else {
+        var pct = Math.round((correct / graded) * 100);
+        html += '<div class="lbl">نتيجتك</div><div class="big">' + correct + ' / ' + graded + '</div>'
+          + '<div class="lbl">' + pct + '% من الأسئلة المصححة</div>';
+        if (unkeyed) {
+          html += '<div class="mspNote" style="margin:10px auto 0;max-width:520px">' + unkeyed + ' سؤال في الامتحان ده للتدريب — مفتاح الإجابة مش متسجل.</div>';
+        }
+      }
+      box.innerHTML = html;
       body.insertBefore(box, body.firstChild);
+      var rev = document.createElement('div');
+      rev.className = 'mspQ';
+      var rh = '<div class="num">مراجعة</div>';
+      state.qs.forEach(function (q, i) {
+        var isEssay = String(q.type || '').toLowerCase() === 'essay' || !Array.isArray(q.choices) || !q.choices.length;
+        var pick = state.picks[i];
+        var mine = isEssay ? (pick ? String(pick) : '') : (pick !== undefined && q.choices && q.choices[pick] != null ? q.choices[pick] : '');
+        rh += '<div style="border-top:1px solid #eee6d6;padding:10px 0">'
+          + '<div style="font-weight:700;margin-bottom:4px">' + (i + 1) + '. ' + esc(q.text || q.q || '') + '</div>'
+          + '<div style="font-size:13px;color:#5b3fd0">إجابتك: ' + (mine ? esc(mine) : 'لم تجب') + '</div>'
+          + '</div>';
+      });
+      rev.innerHTML = rh;
+      body.appendChild(rev);
       body.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     try {
