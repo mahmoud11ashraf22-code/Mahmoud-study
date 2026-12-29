@@ -1,24 +1,21 @@
-/* MAHMOUD STUDY — فتح صفحات الامتحانات مهما كان معالج التطبيق */
+/* MAHMOUD STUDY — صفحات الامتحانات تفتح في نفس التاب بدل تاب جديد */
 (function () {
   if (window.__MSNG) return;
   window.__MSNG = 1;
-  function anchorOf(e) {
-    if (!e.target || !e.target.closest) return null;
-    var a = e.target.closest('a[href*=".html"]');
-    if (!a) return null;
-    if (a.target === '_blank') return null;
-    return a;
+  function fix() {
+    try {
+      var as = document.querySelectorAll('a[href*=".html"][target="_blank"]');
+      for (var i = 0; i < as.length; i++) {
+        as[i].setAttribute('target', '_self');
+        as[i].setAttribute('rel', 'noopener');
+      }
+    } catch (e) { }
   }
-  function go(to) {
-    setTimeout(function () {
-      try { location.assign(to); } catch (e1) { }
-      setTimeout(function () {
-        try { if (location.href.indexOf(to.split('/').pop().split('.')[0]) === -1) location.href = to; } catch (e2) { }
-      }, 450);
-    }, 260);
-  }
-  window.addEventListener('click', function (e) {
-    var a = anchorOf(e);
-    if (a) go(a.href);
-  }, true);
+  fix();
+  setTimeout(fix, 800);
+  setTimeout(fix, 2500);
+  setTimeout(fix, 5000);
+  try {
+    new MutationObserver(function () { fix(); }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) { }
 })();
