@@ -495,9 +495,36 @@
     }, true);
   }
 
+  /* ---------- بوب-أب اختيار الفريق: ميفضلش قافل الشاشة كل مرة ---------- */
+  function teamPopFix() {
+    var KEY = 'ms_tm_skip_v1';
+    if (!window.__MSTMP) {
+      window.__MSTMP = 1;
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('#tmPop button, #tmPop .btn, #tmPop [onclick]') : null;
+        if (!b) return;
+        if (!/بعدين/.test(b.innerText || '')) return;
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (err) { }
+      }, true);
+    }
+    function tick() {
+      try {
+        var p = document.getElementById('tmPop');
+        if (!p) return;
+        var v = 0;
+        try { v = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { }
+        if (v && Date.now() - v < 30 * 864e5) p.remove();
+      } catch (e) { }
+    }
+    tick();
+    setTimeout(tick, 800);
+    setTimeout(tick, 2000);
+  }
+
   function boot() {
     inject();
     try { navGuard(); } catch (e) { }
+    try { teamPopFix(); } catch (e) { }
     build();
     try { homeGrid(); } catch (e) { }
     try { controlCenter(); } catch (e) { }
