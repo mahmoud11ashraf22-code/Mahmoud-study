@@ -17,17 +17,43 @@
 /* ---------- الخلفية والخط ---------- */
 html{background:var(--ms-bg)}
 body{
+  font-size:15px;
+  line-height:1.72;
+  padding-bottom:26px !important;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.day-theme){
   background:
     radial-gradient(900px 520px at 85% -10%, rgba(124,58,237,.28), transparent 60%),
     radial-gradient(760px 460px at 8% 4%, rgba(37,99,235,.22), transparent 62%),
     linear-gradient(180deg,#0a0d14 0%,#070a10 45%,#06080d 100%) !important;
   background-attachment:fixed;
   color:var(--ms-ink);
-  font-size:15px;
-  line-height:1.72;
-  padding-bottom:26px !important;
-  -webkit-font-smoothing:antialiased;
 }
+body.day-theme{
+  background:
+    radial-gradient(900px 520px at 88% -12%, rgba(124,58,237,.16), transparent 60%),
+    radial-gradient(700px 420px at 6% 2%, rgba(37,99,235,.12), transparent 62%),
+    linear-gradient(180deg,#f7f8fc 0%,#eef0f7 100%) !important;
+  color:#151a22;
+}
+body.day-theme h1,body.day-theme h2,body.day-theme h3{color:#111721 !important}
+body.day-theme .sub,body.day-theme .smallnote,body.day-theme .muted{color:#5b6675 !important}
+body.day-theme .card{
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(246,247,252,.94)) !important;
+  border-color:rgba(20,30,50,.10) !important;
+  box-shadow:0 10px 26px rgba(20,30,60,.08), inset 0 1px 0 #fff !important;
+}
+body.day-theme .hero{
+  background:linear-gradient(155deg,rgba(240,236,255,.95),rgba(255,255,255,.95)) !important;
+  border-color:rgba(124,58,237,.18) !important;
+}
+body.day-theme .stat,body.day-theme .item{background:rgba(255,255,255,.75) !important;border-color:rgba(20,30,50,.08) !important}
+body.day-theme .stat b{color:#111721 !important}
+body.day-theme input,body.day-theme select,body.day-theme textarea{
+  background:#fff !important;border-color:rgba(20,30,50,.14) !important;color:#151a22 !important;
+}
+body.day-theme .btn.ghost{background:#fff !important;color:#1b2431 !important;border-color:rgba(20,30,50,.14) !important}
 .app{padding:0 16px 22px !important;max-width:720px !important}
 
 /* ---------- الهيدر ---------- */
