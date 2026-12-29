@@ -38,8 +38,8 @@
     '#msNavP.on{transform:translateX(0)}',
     '#msNavP .hd{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #29332c;position:sticky;top:0;background:#0b0f0c;z-index:2}',
     '#msNavP .hd b{font-size:15px;color:#f4f7f4}',
-    '#msNavP .hd button{border:0;background:#1b2320;color:#cfd8d1;border-radius:10px;padding:8px 12px;font-size:15px}',
-    '#msNavP .it{display:flex;align-items:center;gap:12px;padding:14px 16px;border:0 !important;background:transparent !important;',
+    '#msNavP .hd #msNavX{border:0;background:#1b2320;color:#cfd8d1;border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer}',
+    '#msNavP .it{display:flex;align-items:center;gap:12px;padding:15px 16px;border:0 !important;background:transparent !important;',
     'border-radius:0 !important;box-shadow:none !important;color:#e8efe9 !important;font-size:15px !important;',
     'text-align:right;width:100%;font-family:inherit;cursor:pointer;border-bottom:1px solid rgba(41,51,44,.55) !important;min-height:0}',
     '#msNavP .it .ic{font-size:19px;width:26px;text-align:center}',
@@ -102,10 +102,10 @@
 
     var panel = document.createElement('aside');
     panel.id = 'msNavP';
-    var html = '<div class="hd"><b>MAHMOUD STUDY</b><button type="button" id="msNavX" aria-label="إغلاق">✕</button></div>';
+    var html = '<div class="hd"><b>MAHMOUD STUDY</b><div id="msNavX" role="button" tabindex="0" aria-label="إغلاق">✕</div></div>';
     ITEMS.forEach(function (it, k) {
-      html += '<button type="button" class="it' + (it.sub ? ' sub' : '') + '" data-k="' + k + '">' +
-        '<span class="ic">' + it.i + '</span><span>' + it.t + '</span></button>';
+      html += '<div class="it' + (it.sub ? ' sub' : '') + '" role="button" tabindex="0" data-k="' + k + '">' +
+        '<span class="ic">' + it.i + '</span><span>' + it.t + '</span></div>';
     });
     html += '<div class="sp"></div><div class="ft">MAHMOUD STUDY · محمود أشرف</div>';
     panel.innerHTML = html;
