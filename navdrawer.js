@@ -98,15 +98,17 @@
     '@keyframes msfade{from{opacity:0}to{opacity:1}}',
     /* اللوحة الزجاجية */
     '#msNavP{position:fixed;top:0;right:0;height:100%;width:84%;max-width:320px;z-index:2147483600;',
-    'background:linear-gradient(160deg,rgba(24,20,44,.92),rgba(12,16,22,.94));',
+    'background:linear-gradient(160deg,rgba(20,17,36,.985),rgba(10,13,19,.99));',
     'backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);',
-    'border-left:1px solid rgba(168,132,255,.22);box-shadow:-18px 0 50px rgba(0,0,0,.55);',
+    'border-left:1px solid rgba(168,132,255,.16);box-shadow:-18px 0 50px rgba(0,0,0,.55);',
     'display:flex;flex-direction:column;transform:translateX(105%);transition:transform .26s cubic-bezier(.4,.1,.2,1);',
     'overflow-y:auto;direction:rtl;padding-bottom:14px}',
     '#msNavP.on{transform:translateX(0)}',
     '#msNavP .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 14px;',
-    'position:sticky;top:0;z-index:3;background:linear-gradient(160deg,rgba(26,22,46,.96),rgba(14,18,24,.96));',
+    'position:sticky;top:0;z-index:3;background:linear-gradient(160deg,rgba(24,20,42,.99),rgba(13,17,23,.99));',
     'border-bottom:1px solid rgba(168,132,255,.16)}',
+    '#msNavP{scrollbar-width:none}',
+    '#msNavP::-webkit-scrollbar{display:none !important;width:0 !important}',
     '#msNavP .hd .bd{display:flex;flex-direction:column;gap:2px}',
     '#msNavP .hd b{font-size:14.5px;color:#f6f2ff;letter-spacing:.3px}',
     '#msNavP .hd small{font-size:11px;color:#9d94b8}',
@@ -257,7 +259,7 @@
     panel.id = 'msNavP';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'أقسام المنصة');
-    var html = '<div class="hd"><div class="bd"><b>MAHMOUD STUDY</b><small>كل حاجة موجودة هنا</small></div>' +
+    var html = '<div class="hd"><div class="bd"><b>MAHMOUD STUDY</b><small>الأقسام والتنقل</small></div>' +
       '<div id="msNavX" role="button" tabindex="0" aria-label="إغلاق">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div>';
     var k = 0;
