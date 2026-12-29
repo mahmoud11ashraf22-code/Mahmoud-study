@@ -83,15 +83,15 @@
   var css = [
     'body.msnav-ready .tabs{display:none !important}',
     /* زر الفتح */
-    '#msNavBtn{position:fixed;top:50%;right:10px;transform:translateY(-50%);z-index:2147483400;',
-    'width:44px;height:44px;border-radius:50%;border:1px solid rgba(168,132,255,.45);',
+    '#msNavBtn{position:fixed;right:14px;bottom:18px;z-index:2147483400;',
+    'width:48px;height:48px;border-radius:50%;border:1px solid rgba(168,132,255,.45);',
     'background:linear-gradient(150deg,rgba(124,58,237,.92),rgba(37,99,235,.88));',
     'backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;justify-content:center;',
     'box-shadow:0 8px 22px rgba(76,29,149,.45),0 0 0 6px rgba(124,58,237,.10);cursor:pointer;padding:0;',
     'transition:transform .2s ease,box-shadow .2s ease}',
     '#msNavBtn svg{width:22px;height:22px;display:block}',
-    '#msNavBtn:active{transform:translateY(-50%) scale(.94)}',
-    '#msNavBtn.open{transform:translateY(-50%) rotate(90deg)}',
+    '#msNavBtn:active{transform:scale(.94)}',
+    '#msNavBtn.open{transform:rotate(90deg)}',
     /* الخلفية */
     '#msNavOv{position:fixed;inset:0;background:rgba(6,8,12,.62);backdrop-filter:blur(3px);z-index:2147483500;display:none}',
     '#msNavOv.on{display:block;animation:msfade .18s ease}',
@@ -129,6 +129,35 @@
     '#msNavP .ft{padding:16px 16px 6px;color:#6f7889;font-size:11px;text-align:center;line-height:1.7;border-top:1px solid rgba(255,255,255,.06);margin-top:10px}',
     '#msNavP .ft b{color:#c9b8ff;font-weight:700}',
     /* مركز التحكم في الرئيسية */
+    'body.day-theme #msCC{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(244,241,255,.88));border-color:rgba(124,58,237,.18)}',
+    'body.day-theme #msCC h2,body.day-theme #msCC .cs b{color:#1b1730}',
+    'body.day-theme #msCC li{color:#2a2438;border-color:rgba(20,16,40,.08)}',
+    'body.day-theme #msCC .cs div{background:rgba(255,255,255,.75);border-color:rgba(20,16,40,.08)}',
+    'body.day-theme #msCC .qc button{background:#fff;color:#2a2438;border-color:rgba(124,58,237,.25)}',
+    /* مركز التحكم */
+    '#msCC{margin:16px 0 8px;border-radius:18px;padding:16px 14px;background:linear-gradient(160deg,rgba(124,58,237,.14),rgba(37,99,235,.10));border:1px solid rgba(168,132,255,.22);backdrop-filter:blur(14px)}',
+    '#msCC .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}',
+    '#msCC h2{font-size:15px !important;margin:0 !important;color:#f6f2ff}',
+    '#msCC .sh span{font-size:11px;color:#8b93a6}',
+    '#msCC .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}',
+    '#msCC .cs div{border-radius:13px;padding:9px 6px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}',
+    '#msCC .cs b{display:block;font-size:17px;color:#f6f2ff;line-height:1.25}',
+    '#msCC .cs .gd b{color:#f5c451}',
+    '#msCC .cs small{display:block;font-size:10.5px;color:#8b93a6;margin-top:2px}',
+    '#msCC .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:2px 0 6px}',
+    '#msCC .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#2563eb)}',
+    '#msCC .gl{font-size:11.5px;color:#a7b0c0;margin-bottom:12px}',
+    '#msCC .nx{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 12px;background:linear-gradient(120deg,rgba(124,58,237,.30),rgba(37,99,235,.24));border:1px solid rgba(168,132,255,.4);cursor:pointer;margin-bottom:12px}',
+    '#msCC .nx b{font-size:13px;color:#fff;flex:1;font-weight:700}',
+    '#msCC .nx span{font-size:11px;color:#cfc2ff}',
+    '#msCC .qc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}',
+    '#msCC .qc button{flex:0 0 auto;font-family:inherit;font-size:12px;padding:9px 13px;border-radius:12px;border:1px solid rgba(168,132,255,.3);background:rgba(255,255,255,.06);color:#e6e1f5;cursor:pointer}',
+    '#msCC h3{font-size:12px;color:#9d94b8;margin:0 0 6px;font-weight:700}',
+    '#msCC ul{list-style:none;margin:0 0 10px;padding:0}',
+    '#msCC li{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#dfe5ea;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}',
+    '#msCC li:last-child{border-bottom:0}',
+    '#msCC li small{color:#7c8698;font-size:10.5px;white-space:nowrap}',
+    '#msCC .al li{color:#ffd9a8}',
     '#msSections{margin:16px 0 8px;border-radius:18px;padding:16px 14px;',
     'background:linear-gradient(150deg,rgba(30,24,54,.85),rgba(14,18,24,.9));',
     'border:1px solid rgba(168,132,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.3)}',
@@ -170,6 +199,7 @@
 
   function run(it) {
     close();
+    try { if (it && it.t) logAct('فتحت ' + it.t); } catch (e) { }
     if (it.href) { window.location.href = it.href; return; }
     if (it.quran) {
       try {
@@ -271,6 +301,7 @@
     });
     h += '</div>';
     box.innerHTML = h;
+    try { box.style.setProperty('display', 'block', 'important'); } catch (e) { }
     box.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('.st') : null;
       if (!t) return;
@@ -278,6 +309,126 @@
       if (x) run(x);
     });
     home.insertBefore(box, home.firstChild);
+    try { controlCenter(); } catch (e) { }
+  }
+
+
+  /* ---------- مركز التحكم ---------- */
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function relTime(ts) {
+    var m = Math.round((Date.now() - ts) / 60000);
+    if (m < 1) return 'دلوقتي';
+    if (m < 60) return 'من ' + m + ' دقيقة';
+    var h = Math.round(m / 60);
+    if (h < 24) return 'من ' + h + ' ساعة';
+    var d = Math.round(h / 24);
+    if (d === 1) return 'امبارح';
+    if (d < 7) return 'من ' + d + ' أيام';
+    var dt = new Date(ts);
+    return dt.getDate() + '/' + (dt.getMonth() + 1);
+  }
+  function store(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || ''); return v || d; } catch (e) { return d; } }
+  function logAct(t) {
+    try {
+      var k = 'ms_recent_act', a = store(k, []);
+      if (!(a instanceof Array)) a = [];
+      a = a.filter(function (x) { return x && x.t !== t; });
+      a.unshift({ t: t, ts: Date.now() });
+      localStorage.setItem(k, JSON.stringify(a.slice(0, 8)));
+    } catch (e) { }
+  }
+  function ccData() {
+    var s = store('ms_sess', {}), uid = (s && s.u && s.u.id) || '';
+    var pl = store('mahmoud_study_v2_' + uid, {});
+    var ar = store('arena_v1_' + uid, {});
+    if (!pl || typeof pl !== 'object') pl = {};
+    if (!ar || typeof ar !== 'object') ar = {};
+    var mins = 0, fl = pl.focusLog, tk = todayKey();
+    if (fl instanceof Array) {
+      fl.forEach(function (e) {
+        if (!e || typeof e !== 'object') return;
+        var day = String(e.d || e.day || e.date || '').slice(0, 10);
+        if (day !== tk) return;
+        mins += Number(e.min || e.mins || e.minutes || e.m || 0) || 0;
+      });
+    }
+    return {
+      pl: pl, ar: ar, mins: mins,
+      goal: (pl.dailyGoal && Number(pl.dailyGoal.target)) || 60,
+      exams: Number(ar.exams || 0) || 0,
+      points: Number(ar.points || 0) || 0,
+      streak: Number(ar.streak || 0) || 0
+    };
+  }
+  function ccNext(d) {
+    var pr = d.pl.profile || {};
+    if (!pr.examDate) return { t: 'حدّد تاريخ امتحانك', a: 'settings' };
+    if (!d.exams) return { t: 'ابدأ أول امتحان واعرف مستواك', a: 'exams' };
+    if (!d.mins) return { t: 'خد جلسة تركيز ٢٥ دقيقة', a: 'focus' };
+    return { t: 'راجع اللي غلطت فيه', a: 'review' };
+  }
+  function ccActivity(d) {
+    var out = [], recent = store('ms_recent_act', []);
+    if (recent instanceof Array) recent.forEach(function (x) { if (x && x.t && x.ts) out.push({ t: x.t, ts: x.ts }); });
+    var el = d.ar.examLog || {};
+    if (el && typeof el === 'object') Object.keys(el).forEach(function (k) {
+      var ts = Date.parse(String(el[k]).slice(0, 10) + 'T12:00:00');
+      if (ts) out.push({ t: 'حليت امتحان', ts: ts, g: 1 });
+    });
+    out.sort(function (a, b) { return b.ts - a.ts; });
+    return out.slice(0, 3);
+  }
+  function ccAlerts(d) {
+    var al = [], pr = d.pl.profile || {};
+    if (!pr.examDate) al.push('مفيش تاريخ امتحان محدد — حدده من الإعدادات');
+    var last = d.ar.lastDay || '';
+    if (!last) al.push('لسه مفيش يوم مذاكرة مسجل');
+    else if (last < todayKey()) al.push('سلسلتك هتتكسر — ذاكر النهاردة');
+    if (!d.exams) al.push('لسه محلتش أول امتحان');
+    return al.slice(0, 2);
+  }
+  function controlCenter() {
+    var home = document.getElementById('home');
+    if (!home || document.getElementById('msCC')) return;
+    var d = ccData(), nx = ccNext(d), acts = ccActivity(d), al = ccAlerts(d);
+    var pct = Math.min(100, Math.round(d.mins / (d.goal || 60) * 100));
+    var h = '<div class="sh"><h2>مركز التحكم</h2><span>نظرة سريعة</span></div>' +
+      '<div class="cs">' +
+      '<div><b>' + d.exams + '</b><small>امتحان محلول</small></div>' +
+      '<div class="gd"><b>' + d.points + '</b><small>نقطة</small></div>' +
+      '<div><b>' + d.streak + '</b><small>يوم متواصل</small></div>' +
+      '</div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="gl">هدف النهاردة: ' + d.mins + ' من ' + d.goal + ' دقيقة</div>' +
+      '<div class="nx" role="button" tabindex="0"><b>الخطوة الجاية: ' + nx.t + '</b><span>يلا ›</span></div>' +
+      '<div class="qc"><button data-go="focus">جلسة تركيز</button><button data-go="review">المراجعات</button><button data-go="backlog">التراكم</button></div>' +
+      '<h3>أحدث نشاط</h3><ul class="ac">';
+    if (!acts.length) h += '<li><span>لسه مفيش نشاط — ابدأ بأول امتحان</span><small>—</small></li>';
+    else acts.forEach(function (x) {
+      h += '<li><span>' + x.t + '</span><small>' + relTime(x.ts) + '</small></li>';
+    });
+    h += '</ul>';
+    if (al.length) {
+      h += '<h3>تنبيهات</h3><ul class="al">';
+      al.forEach(function (x) { h += '<li><span>' + x + '</span><small></small></li>'; });
+      h += '</ul>';
+    }
+    var box = document.createElement('div');
+    box.id = 'msCC';
+    box.innerHTML = h;
+    try { box.style.setProperty('display', 'block', 'important'); } catch (e) { }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-go]') : null;
+      if (b) { run({ go: b.getAttribute('data-go') }); return; }
+      var n = e.target.closest ? e.target.closest('.nx') : null;
+      if (n) run({ go: nx.a });
+    });
+    var grid = document.getElementById('msSections');
+    if (grid && grid.parentNode === home) home.insertBefore(box, grid);
+    else home.insertBefore(box, home.firstChild);
   }
 
   function watchHome() {
@@ -287,6 +438,7 @@
       home.__msWatch = 1;
       var mo = new MutationObserver(function () {
         if (!document.getElementById('msSections')) { try { homeGrid(); } catch (e) { } }
+        if (!document.getElementById('msCC')) { try { controlCenter(); } catch (e) { } }
       });
       mo.observe(home, { childList: true });
     } catch (e) { }
@@ -296,6 +448,7 @@
     inject();
     build();
     try { homeGrid(); } catch (e) { }
+    try { controlCenter(); } catch (e) { }
     try { watchHome(); } catch (e) { }
   }
 
