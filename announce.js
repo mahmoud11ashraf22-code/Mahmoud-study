@@ -2829,3 +2829,13 @@ anchor.insertAdjacentHTML('afterend',html);try{window.dispatchEvent(new Event('r
 var n=0;if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+/* drill batch 2026-12-29 b24 */
+(function(){try{
+var D=[["ar29-irab-mixed-drill-2027.html","امتحان العربي (67): إعراب مختلط - جمل متنوعة","25 سؤال اختيار من متعدد • نعت وحال وتمييز ومفعولات • تصحيح فوري مع الشرح.","#a16207"],["en29-too-enough-drill-2027.html","🇬🇧 English Exam (38): Too, Enough, So & Such","25 MCQ • degree and result structures • instant correction with explanation.","#1d4ed8"],["hist29-classify-drill-2027.html","امتحان التاريخ (43): تصنيف المفاهيم والأحداث","25 سؤال اختيار من متعدد • سياسة وحدث ومؤسسة ووثيقة • تصحيح فوري مع الشرح.","#7c3aed"]];
+function run(){var ex=document.getElementById('exams');if(!ex)return false;var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});if(!need.length)return true;
+var html=need.map(function(x){return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div><p class="smallnote">'+x[2]+'</p><a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';}).join('');
+anchor.insertAdjacentHTML('afterend',html);try{window.dispatchEvent(new Event('resize'));}catch(e){}return true;}
+var n=0;if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
