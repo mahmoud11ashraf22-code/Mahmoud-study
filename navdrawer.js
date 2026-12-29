@@ -25,6 +25,7 @@
       quran: '<path d="M12 5c-2-1.4-4-2-6.5-2H4v16h1.5C8 19 10 19.6 12 21c2-1.4 4-2 6.5-2H20V3h-1.5C16 3 14 3.6 12 5Z"/><path d="M12 5v16"/>',
       tutor: '<circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
       forum: '<path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/>',
+      sheet: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
       planner: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
       focus: '<circle cx="12" cy="13" r="7"/><path d="M12 10v3.5l2.5 1.5M9 2h6"/>',
       backlog: '<path d="M12 3c3 3.2 5.5 6 5.5 9.2A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.8C6.5 9 9 6.2 12 3Z"/><path d="M12 21v-3"/>',
@@ -43,6 +44,7 @@
     { h: 'التعلم والدراسة', s: 'الامتحانات والشرح والمراجعة', items: [
       { t: 'الرئيسية', i: 'home', go: 'home' },
       { t: 'الامتحانات', i: 'exam', go: 'exams' },
+      { t: 'تقييمات الترم الأول', i: 'sheet', href: '/taqyeemat.html' },
       { t: 'الفيديوهات', i: 'video', go: 'videos' },
       { t: 'الملخصات', i: 'summary', href: '/summaries.html' },
       { t: 'المصحف', i: 'quran', quran: true },
@@ -71,6 +73,7 @@
   /* ---------- مركز التحكم في الرئيسية ---------- */
   var SECTIONS = [
     { t: 'الامتحانات', d: 'تصحيح فوري وشرح', i: 'exam', go: 'exams' },
+    { t: 'تقييمات الترم الأول', d: 'حلول كاملة', i: 'sheet', href: '/taqyeemat.html' },
     { t: 'الفيديوهات', d: 'شرح لكل درس', i: 'video', go: 'videos' },
     { t: 'الملخصات', d: 'مراجعة سريعة', i: 'summary', href: '/summaries.html' },
     { t: 'المصحف', d: 'قراءة وورد يومي', i: 'quran', quran: true },
