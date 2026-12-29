@@ -47,11 +47,11 @@
     var s = document.createElement('style');
     s.id = 'msf-css';
     s.textContent = [
-      '#msf-fab{position:fixed;bottom:86px;left:12px;z-index:9000;width:52px;height:52px;border-radius:50%;',
+      '#msf-fab{position:fixed;bottom:86px;left:12px;z-index:99990;width:52px;height:52px;border-radius:50%;',
       'border:0;background:linear-gradient(135deg,#0f766e,#155e75);color:#fff;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}',
       '#msf-fab .b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#dc2626;color:#fff;',
       'font-size:12px;line-height:20px;padding:0 5px;font-family:system-ui,sans-serif}',
-      '#msf-ov{position:fixed;inset:0;background:rgba(2,6,23,.62);z-index:9100;display:none;align-items:flex-end;justify-content:center}',
+      '#msf-ov{position:fixed;inset:0;background:rgba(2,6,23,.62);z-index:99995;display:none;align-items:flex-end;justify-content:center}',
       '#msf-ov.on{display:flex}',
       '#msf-box{background:#0f172a;color:#e2e8f0;width:100%;max-width:560px;max-height:86vh;border-radius:18px 18px 0 0;',
       'padding:14px 14px 22px;overflow:auto;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;direction:rtl}',
@@ -69,7 +69,7 @@
       '.msf-b.alt{background:#1e293b;color:#cbd5e1}',
       '.msf-code{font-family:ui-monospace,monospace;font-size:15px;letter-spacing:2px;color:#fbbf24}',
       '.msf-empty{color:#94a3b8;font-size:13px;text-align:center;padding:18px 0}'
-    ].join('');
+    ].join('').replace(/;/g,'!important;');
     document.head.appendChild(s);
   }
 
