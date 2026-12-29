@@ -1,0 +1,257 @@
+/* MAHMOUD STUDY â ÙØ§Ø¹Ø¨ Ø§ÙØªØ­Ø§ÙØ§Øª Ø§ÙØ³Ø­Ø§Ø¨Ø© (publicExams) */
+(function () {
+  if (window.__MSPLAY) { return; }
+  window.__MSPLAY = 1;
+
+  var SB = 'https://zxlcseftismsoztaadiw.supabase.co';
+  var KEY = null;
+
+  function sess() { try { return JSON.parse(localStorage.getItem('ms_sess') || '{}'); } catch (e) { return {}; } }
+
+  async function pubKey() {
+    if (KEY) { return KEY; }
+    try {
+      var r = await fetch('lib.js?v=5');
+      var t = await r.text();
+      var m = t.match(/sb_publishable_[A-Za-z0-9_-]+/);
+      KEY = m ? m[0] : '';
+    } catch (e) { KEY = ''; }
+    return KEY;
+  }
+
+  async function headers() {
+    var k = await pubKey();
+    var tok = sess().a || '';
+    return { apikey: k, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+  }
+
+  async function loadExam(id) {
+    var h = await headers();
+    var u = SB + '/rest/v1/docs?select=id,data&coll=eq.publicExams&id=eq.' + encodeURIComponent(id) + '&limit=1';
+    var r = await fetch(u, { headers: h });
+    var j = await r.json();
+    if (!Array.isArray(j) || !j[0]) { return null; }
+    return { id: j[0].id, data: j[0].data || {} };
+  }
+
+  function answerOf(q) {
+    if (!q) { return null; }
+    if (typeof q.answer === 'number') { return q.answer; }
+    if (typeof q.correct === 'number') { return q.correct; }
+    if (typeof q.key === 'number') { return q.key; }
+    if (typeof q.answerIndex === 'number') { return q.answerIndex; }
+    if (typeof q.correctIndex === 'number') { return q.correctIndex; }
+    if (typeof q.answer === 'string' && q.answer) { return q.answer; }
+    if (typeof q.correct === 'string' && q.correct) { return q.correct; }
+    if (typeof q.key === 'string' && q.key) { return q.key; }
+    return null;
+  }
+
+  var CSS = ''
+    + '#mspWrap{position:fixed;inset:0;z-index:99990;background:#f7f4ec;color:#1c1b2a;overflow:auto;direction:rtl;font-family:Cairo,Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif}'
+    + '#mspWrap *{box-sizing:border-box}'
+    + '#mspBar{position:sticky;top:0;z-index:5;background:#fffdf7;border-bottom:1px solid #e8e2d2;padding:10px 14px;display:flex;align-items:center;gap:10px}'
+    + '#mspBar b{font-size:15px}'
+    + '#mspBar .sub{font-size:12px;opacity:.65}'
+    + '#mspTime{margin-inline-start:auto;font-weight:800;background:#efe8ff;color:#5b3fd0;border-radius:999px;padding:6px 12px;font-size:13px}'
+    + '#mspX{border:0;background:#f0ece0;border-radius:10px;padding:7px 11px;font-size:13px;cursor:pointer}'
+    + '#mspProg{height:6px;background:#e9e3d3}#mspProgIn{height:6px;width:0;background:#6c4bd8;transition:width .2s}'
+    + '#mspBody{max-width:760px;margin:0 auto;padding:14px 12px 120px}'
+    + '.mspQ{background:#fff;border:1px solid #ece6d6;border-radius:16px;padding:14px;margin:0 0 12px}'
+    + '.mspQ .num{font-size:11px;font-weight:800;color:#6c4bd8;background:#f2ecff;border-radius:8px;padding:3px 8px;display:inline-block;margin-bottom:8px}'
+    + '.mspQ .txt{font-size:15px;line-height:1.8;margin-bottom:10px}'
+    + '.mspOpt{display:block;width:100%;text-align:right;border:1px solid #e3ddcc;background:#fff;border-radius:12px;padding:11px 12px;margin:0 0 8px;font-size:14px;line-height:1.7;cursor:pointer;font-family:inherit}'
+    + '.mspOpt.on{border-color:#6c4bd8;background:#f4efff}'
+    + '.mspOpt.ok{border-color:#25a35a;background:#eafaf0}'
+    + '.mspOpt.bad{border-color:#e08b2f;background:#fff5e6}'
+    + '.mspQ textarea{width:100%;min-height:90px;border:1px solid #e3ddcc;border-radius:12px;padding:10px;font-family:inherit;font-size:14px}'
+    + '.mspNote{font-size:12px;color:#8a6d2f;background:#fff8e6;border:1px dashed #e5cf94;border-radius:10px;padding:8px 10px;margin:6px 0 0}'
+    + '#mspFoot{position:fixed;inset-inline:0;bottom:0;background:#fffdf7;border-top:1px solid #e8e2d2;padding:10px 12px;display:flex;gap:8px;justify-content:center}'
+    + '#mspGo{background:#6c4bd8;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}'
+    + '#mspGo[disabled]{opacity:.5}'
+    + '.mspRes{text-align:center;padding:18px 6px}'
+    + '.mspRes .big{font-size:34px;font-weight:900;color:#6c4bd8}'
+    + '.mspRes .lbl{font-size:13px;opacity:.7}';
+
+  function injectCss() {
+    if (document.getElementById('mspCss')) { return; }
+    var s = document.createElement('style');
+    s.id = 'mspCss';
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  var state = null;
+
+  function close() {
+    var w = document.getElementById('mspWrap');
+    if (w) { w.remove(); }
+    state = null;
+  }
+
+  function render(exam) {
+    injectCss();
+    var d = exam.data || {};
+    var qs = (d.questions || []).filter(function (q) { return q && (q.text || q.q); });
+    state = { id: exam.id, title: d.title || 'Ø§ÙØªØ­Ø§Ù', subject: d.subject || '', qs: qs, picks: {}, i: 0, done: false, started: Date.now(), dur: Number(d.duration || 0) };
+    var w = document.getElementById('mspWrap') || document.createElement('div');
+    w.id = 'mspWrap';
+    w.innerHTML = ''
+      + '<div id="mspBar"><div><b>' + esc(state.title) + '</b><div class="sub">' + esc(state.subject) + ' â¢ ' + qs.length + ' Ø³Ø¤Ø§Ù</div></div>'
+      + '<div id="mspTime">00:00</div><button id="mspX" type="button">Ø¥ØºÙØ§Ù</button></div>'
+      + '<div id="mspProg"><div id="mspProgIn"></div></div>'
+      + '<div id="mspBody"></div>'
+      + '<div id="mspFoot"><button id="mspGo" type="button">ØªØµØ­ÙØ­ Ø§ÙØ§ÙØªØ­Ø§Ù</button></div>';
+    if (!w.parentNode) { document.body.appendChild(w); }
+    document.getElementById('mspX').onclick = close;
+    document.getElementById('mspGo').onclick = submit;
+    draw();
+    tick();
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  var timer = null;
+  function tick() {
+    if (timer) { clearInterval(timer); }
+    timer = setInterval(function () {
+      if (!state) { clearInterval(timer); timer = null; return; }
+      var el = document.getElementById('mspTime');
+      if (!el) { return; }
+      var sec = state.dur ? Math.max(0, state.dur * 60 - Math.floor((Date.now() - state.started) / 1000)) : Math.floor((Date.now() - state.started) / 1000);
+      var m = Math.floor(sec / 60), s = sec % 60;
+      el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      if (state.dur && sec === 0) { submit(); }
+    }, 1000);
+  }
+
+  function draw() {
+    var body = document.getElementById('mspBody');
+    if (!body || !state) { return; }
+    var html = '';
+    state.qs.forEach(function (q, i) {
+      var t = q.text || q.q || '';
+      var isEssay = String(q.type || '').toLowerCase() === 'essay' || !Array.isArray(q.choices) || !q.choices.length;
+      html += '<div class="mspQ" id="mspQ' + i + '"><div class="num">Ø§ÙØ³Ø¤Ø§Ù ' + (i + 1) + (q.points ? ' â¢ ' + q.points + ' Ø¯Ø±Ø¬Ø©' : '') + '</div><div class="txt">' + esc(t) + '</div>';
+      if (isEssay) {
+        html += '<textarea data-i="' + i + '" placeholder="Ø§ÙØªØ¨ Ø¥Ø¬Ø§Ø¨ØªÙ ÙÙØ§...">' + esc(state.picks[i] || '') + '</textarea>';
+        html += '<div class="mspNote">Ø³Ø¤Ø§Ù ÙÙØ§ÙÙ â Ø¨ÙØªØ­ÙØ¸ ÙÙÙØ±Ø§Ø¬Ø¹Ø©.</div>';
+      } else {
+        (q.choices || []).forEach(function (c, ci) {
+          if (c === '' || c == null) { return; }
+          html += '<button type="button" class="mspOpt' + (state.picks[i] === ci ? ' on' : '') + '" data-i="' + i + '" data-c="' + ci + '">' + esc(c) + '</button>';
+        });
+      }
+      html += '</div>';
+    });
+    body.innerHTML = html;
+    body.querySelectorAll('.mspOpt').forEach(function (b) {
+      b.onclick = function () {
+        if (state.done) { return; }
+        var i = Number(b.getAttribute('data-i')), c = Number(b.getAttribute('data-c'));
+        state.picks[i] = c;
+        body.querySelectorAll('.mspOpt[data-i="' + i + '"]').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        progress();
+      };
+    });
+    body.querySelectorAll('textarea').forEach(function (ta) {
+      ta.oninput = function () { state.picks[Number(ta.getAttribute('data-i'))] = ta.value; progress(); };
+    });
+    progress();
+  }
+
+  function progress() {
+    var bar = document.getElementById('mspProgIn');
+    if (!bar || !state) { return; }
+    var answered = 0;
+    state.qs.forEach(function (q, i) { var v = state.picks[i]; if (v !== undefined && v !== '' && v !== null) { answered++; } });
+    bar.style.width = Math.round((answered / Math.max(1, state.qs.length)) * 100) + '%';
+  }
+
+  async function submit() {
+    if (!state || state.done) { return; }
+    state.done = true;
+    if (timer) { clearInterval(timer); timer = null; }
+    var graded = 0, correct = 0, unkeyed = 0;
+    state.qs.forEach(function (q, i) {
+      var isEssay = String(q.type || '').toLowerCase() === 'essay' || !Array.isArray(q.choices) || !q.choices.length;
+      if (isEssay) { return; }
+      var key = answerOf(q);
+      var pick = state.picks[i];
+      var box = document.getElementById('mspQ' + i);
+      if (!box) { return; }
+      var opts = box.querySelectorAll('.mspOpt');
+      if (key === null) {
+        unkeyed++;
+        opts.forEach(function (o) { if (Number(o.getAttribute('data-c')) === pick) { o.classList.add('on'); } });
+        return;
+      }
+      graded++;
+      var ok = (typeof key === 'number') ? pick === key : (q.choices[pick] === key);
+      if (ok) { correct++; }
+      opts.forEach(function (o) {
+        var ci = Number(o.getAttribute('data-c'));
+        if (typeof key === 'number' ? ci === key : q.choices[ci] === key) { o.classList.add('ok'); }
+        else if (ci === pick) { o.classList.add('bad'); }
+      });
+    });
+    var foot = document.getElementById('mspFoot');
+    if (foot) { foot.remove(); }
+    var body = document.getElementById('mspBody');
+    if (body) {
+      var box = document.createElement('div');
+      box.className = 'mspQ mspRes';
+      var pct = graded ? Math.round((correct / graded) * 100) : 0;
+      box.innerHTML = '<div class="lbl">ÙØªÙØ¬ØªÙ</div><div class="big">' + correct + ' / ' + graded + '</div>'
+        + '<div class="lbl">' + pct + '% ÙÙ Ø§ÙØ£Ø³Ø¦ÙØ© Ø§ÙÙØµØ­Ø­Ø©' + (unkeyed ? ' â¢ ' + unkeyed + ' Ø³Ø¤Ø§Ù ÙÙ ØºÙØ± ÙÙØªØ§Ø­ Ø¥Ø¬Ø§Ø¨Ø© ÙÙ Ø§ÙØ¯Ø§ØªØ§' : '') + '</div>';
+      body.insertBefore(box, body.firstChild);
+      body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    try {
+      var h = await headers();
+      await fetch(SB + '/rest/v1/docs', {
+        method: 'POST',
+        headers: Object.assign({ Prefer: 'return=minimal' }, h),
+        body: JSON.stringify([{ coll: 'examSubmissions', data: { examId: state.id, title: state.title, subject: state.subject, score: correct, graded: graded, total: state.qs.length, picks: state.picks, at: new Date().toISOString() } }])
+      });
+    } catch (e) {}
+  }
+
+  async function open(id) {
+    if (!id) { return; }
+    injectCss();
+    var w = document.getElementById('mspWrap') || document.createElement('div');
+    w.id = 'mspWrap';
+    w.innerHTML = '<div id="mspBar"><b>Ø¬Ø§Ø±Ù ØªØ­ÙÙÙ Ø§ÙØ§ÙØªØ­Ø§Ù...</b><button id="mspX" type="button">Ø¥ØºÙØ§Ù</button></div>';
+    if (!w.parentNode) { document.body.appendChild(w); }
+    document.getElementById('mspX').onclick = close;
+    var exam = null;
+    try { exam = await loadExam(id); } catch (e) {}
+    if (!exam || !(exam.data.questions || []).length) {
+      w.innerHTML = '<div id="mspBar"><b>Ø§ÙØ§ÙØªØ­Ø§Ù ÙØ´ ÙØªØ§Ø­ Ø¯ÙÙÙØªÙ</b><button id="mspX" type="button">Ø¥ØºÙØ§Ù</button></div><div id="mspBody"><div class="mspQ">ÙØ¹Ø±ÙÙØ§Ø´ ÙØ¬ÙØ¨ Ø£Ø³Ø¦ÙØ© Ø§ÙØ§ÙØªØ­Ø§Ù. Ø¬Ø±ÙØ¨ ØªØ§ÙÙ Ø£Ù ÙÙÙÙ Ø§ÙÙØ·ÙØ±.</div></div>';
+      document.getElementById('mspX').onclick = close;
+      return;
+    }
+    render(exam);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[onclick*="startPlatformExam("]') : null;
+    if (!b) { return; }
+    var m = /startPlatformExam\(\s*['"]([^'"]+)/.exec(b.getAttribute('onclick') || '');
+    if (!m) { return; }
+    e.preventDefault();
+    e.stopPropagation();
+    open(m[1]);
+  }, true);
+
+  function fromUrl() {
+    try {
+      var p = new URLSearchParams(location.search).get('exam');
+      if (p) { open(p); }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fromUrl); } else { fromUrl(); }
+  setTimeout(fromUrl, 1500);
+})();

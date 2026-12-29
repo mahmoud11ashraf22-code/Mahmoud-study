@@ -1,4 +1,4 @@
-/* MAHMOUD STUDY — صفحات الامتحانات تفتح في نفس التاب بدل تاب جديد */
+/* MAHMOUD STUDY â ØµÙØ­Ø§Øª Ø§ÙØ§ÙØªØ­Ø§ÙØ§Øª ØªÙØªØ­ ÙÙ ÙÙØ³ Ø§ÙØªØ§Ø¨ Ø¨Ø¯Ù ØªØ§Ø¨ Ø¬Ø¯ÙØ¯ */
 (function () {
   if (window.__MSNG) return;
   window.__MSNG = 1;
@@ -18,4 +18,14 @@
   try {
     new MutationObserver(function () { fix(); }).observe(document.body, { childList: true, subtree: true });
   } catch (e) { }
+})();
+
+/* ÙØ§Ø¹Ø¨ Ø§ÙØªØ­Ø§ÙØ§Øª Ø§ÙØ³Ø­Ø§Ø¨Ø© */
+(function () {
+  if (window.__MSPL || document.getElementById('msPlayerTag')) { return; }
+  window.__MSPL = 1;
+  var t = document.createElement('script');
+  t.id = 'msPlayerTag';
+  t.src = '/exam-player.js?v=1';
+  (document.body || document.head || document.documentElement).appendChild(t);
 })();
