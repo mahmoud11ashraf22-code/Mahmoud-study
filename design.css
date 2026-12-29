@@ -160,3 +160,4 @@ label{font-size:13px !important;color:#c6d0da !important;margin-top:12px !import
 /* ---------- تنفيس ---------- */
 section.page > * + .card{margin-top:14px}
 .card .row{gap:10px}
+#msSections{display:block !important}
