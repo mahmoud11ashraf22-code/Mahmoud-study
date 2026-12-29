@@ -457,20 +457,41 @@
   }
 
 
-  /* ---------- شبكة أمان: لو رابط صفحة (امتحان/ملخص) مفتحش، ننقّل صريح ---------- */
+  /* ---------- شبكة أمان: صفحات الامتحانات (روابط .html) تفتح مهما كان ---------- */
   function navGuard() {
     if (window.__MSNAVG) return;
     window.__MSNAVG = 1;
-    document.addEventListener('click', function (e) {
+    var down = null;
+    function target(e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
+      if (!a) return null;
       var href = a.getAttribute('href') || '';
-      if (!/\.html(\?|#|$)/i.test(href)) return;
-      if (a.target === '_blank') return;
-      var from = location.href, to = a.href;
-      setTimeout(function () {
-        try { if (location.href === from) location.assign(to); } catch (err) { }
-      }, 220);
+      if (!/\.html(\?|#|$)/i.test(href)) return null;
+      if (a.target === '_blank') return null;
+      return a;
+    }
+    window.addEventListener('pointerdown', function (e) {
+      var a = target(e);
+      if (a) down = { x: e.clientX, y: e.clientY, t: Date.now() };
+    }, true);
+    window.addEventListener('pointerup', function (e) {
+      var a = target(e);
+      if (!a) return;
+      if (down) {
+        var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+        if (moved > 14 || Date.now() - down.t > 1200) { down = null; return; }
+      }
+      down = null;
+      try { e.preventDefault(); e.stopImmediatePropagation(); } catch (err) { }
+      var to = a.href;
+      try { location.assign(to); } catch (err2) { location.href = to; }
+    }, true);
+    window.addEventListener('click', function (e) {
+      var a = target(e);
+      if (!a) return;
+      try { e.preventDefault(); e.stopImmediatePropagation(); } catch (err) { }
+      var to = a.href;
+      try { location.assign(to); } catch (err2) { location.href = to; }
     }, true);
   }
 
