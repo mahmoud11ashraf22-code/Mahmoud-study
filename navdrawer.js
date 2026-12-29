@@ -261,7 +261,7 @@
     var home = document.getElementById('home');
     if (!home || document.getElementById('msSections')) return;
     var hero = home.querySelector('.hero');
-    if (!hero) return;
+    if (!hero) { return; }
     var box = document.createElement('div');
     box.id = 'msSections';
     var h = '<div class="sh"><h2>كل حاجة موجودة هنا</h2><span>ابدأ من اللي محتاجه</span></div><div class="sg">';
@@ -277,13 +277,26 @@
       var x = SECTIONS[parseInt(t.getAttribute('data-s'), 10)];
       if (x) run(x);
     });
-    hero.parentNode.insertBefore(box, hero.nextSibling);
+    home.insertBefore(box, home.firstChild);
+  }
+
+  function watchHome() {
+    try {
+      var home = document.getElementById('home');
+      if (!home || home.__msWatch) return;
+      home.__msWatch = 1;
+      var mo = new MutationObserver(function () {
+        if (!document.getElementById('msSections')) { try { homeGrid(); } catch (e) { } }
+      });
+      mo.observe(home, { childList: true });
+    } catch (e) { }
   }
 
   function boot() {
     inject();
     build();
     try { homeGrid(); } catch (e) { }
+    try { watchHome(); } catch (e) { }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
