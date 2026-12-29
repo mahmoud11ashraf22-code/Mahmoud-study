@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملخص الرياضيات — ملخص شامل | MAHMOUD STUDY</title>
+<meta name="description" content="ملخص شامل لمادة الرياضيات لتانية بكالوريا 2027: الجبر والمتتابعات والأعداد المركبة، النهايات والاشتقاق والتكامل، الهندسة التحليلية والمتجهات والإحصاء.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a09;--panel:#121715;--panel2:#191f1b;--accent:#f59e0b;--green:#22c879;--muted:#9aa79f;--line:#2b342e;--white:#f4f7f4;--gold:#f0c45c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#2a1c22 0,#0a0d0b 45%,#070908 100%);color:var(--white);font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;padding-bottom:40px}
+.wrap{max-width:760px;margin:auto;padding:0 14px 30px}
+header{padding:22px 0 10px;text-align:center}
+.logo{width:54px;height:54px;border-radius:14px}
+h1{font-size:1.45rem;margin:10px 0 6px}
+.sub{color:var(--muted);margin:0;font-size:.92rem}
+.badge{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,transparent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);font-size:.8rem;color:#fff}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(8,10,9,.94);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);margin:14px -14px 18px;padding:10px 14px;display:flex;gap:8px;overflow-x:auto}
+nav.toc a{white-space:nowrap;font-size:.82rem;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+nav.toc a:active{background:var(--panel2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;margin:0 0 16px}
+.card h2{font-size:1.06rem;margin:0 0 10px;padding-inline-start:10px;border-inline-start:4px solid var(--accent)}
+.card ul{margin:0;padding-inline-start:20px}
+.card li{margin:0 0 9px;font-size:.95rem}
+.card li b{color:var(--gold);font-weight:700}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+th{background:var(--panel2);color:#fff;font-weight:700}
+.note{background:rgba(34,200,121,.10);border:1px solid rgba(34,200,121,.35);border-radius:12px;padding:10px 12px;margin:8px 0 14px;font-size:.9rem}
+.warn{background:rgba(255,57,50,.09);border:1px solid rgba(255,57,50,.35);border-radius:12px;padding:10px 12px;margin:8px 0 14px;font-size:.9rem}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+a.cta{display:block;text-align:center;text-decoration:none;color:#08120c;background:linear-gradient(135deg,var(--accent),#ffffff);font-weight:800;padding:13px;border-radius:14px;margin:18px 0 10px}
+a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);border:1px solid var(--line);background:var(--panel);padding:12px;border-radius:14px;margin:0 0 10px}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img class="logo" src="icon-192.png" alt="MAHMOUD STUDY">
+<h1>ملخص الرياضيات</h1>
+<p class="sub">تانية بكالوريا 2027 · الجبر والهندسة والتفاضل والتكامل</p>
+<span class="badge">الرياضيات</span>
+</header>
+<nav class="toc"><a href="#s1">الأعداد المركبة</a><a href="#s2">المتتابعات والمتسلسلات</a><a href="#s3">المصفوفات والمحددات</a><a href="#s4">النهايات والاتصال</a><a href="#s5">الاشتقاق وتطبيقاته</a><a href="#s6">التكامل</a><a href="#s7">الهندسة التحليلية والمتجهات</a><a href="#s8">الإحصاء والاحتمال</a><a href="#s9">أخطاء شائعة</a><a href="#plan">خطة المراجعة</a></nav>
+<section class="card" id="s1">
+<h2>الأعداد المركبة</h2>
+<ul><li>الصورة الجبرية z = a + bi، والمرافق z̄ = a − bi.</li><li>المقياس |z| = √(a² + b²)، والصورة القطبية z = r(cosθ + i sinθ).</li><li>نظرية ديموافر: (cosθ + i sinθ)ⁿ = cos nθ + i sin nθ.</li><li>العمليات: جمع وضرب وقسمة، وحل المعادلات التربيعية ذات المميز السالب.</li></ul>
+</section>
+<section class="card" id="s2">
+<h2>المتتابعات والمتسلسلات</h2>
+<ul><li>حسابية: حₙ = أ + (ن−1)د، والمجموع = ن/2 (أ + حₙ).</li><li>هندسية: حₙ = أ·ر^(ن−1)، والمجموع = أ(رⁿ−1)/(ر−1).</li><li>مجموع متسلسلة هندسية لا نهائية (|ر| < 1): أ/(1−ر).</li><li>الوسط الحسابي والهندسي بين عددين.</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>المصفوفات والمحددات</h2>
+<ul><li>جمع وضرب المصفوفات، والمصفوفة الوحدة والمعكوسة.</li><li>المحدد لمصفوفة 2×2 = ad − bc، ولـ3×3 بقاعدة ساروس.</li><li>حل نظم المعادلات بالمحددات (قاعدة كرامر) أو بالحذف.</li><li>شرط وجود معكوس المصفوفة: المحدد ≠ صفر.</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>النهايات والاتصال</h2>
+<ul><li>النهاية: سلوك الدالة عند اقتراب المتغير من قيمة.</li><li>حالات عدم التعيين: 0/0 و∞/∞ — تُحل بالتحليل أو الضرب بالمرافق أو قاعدة لوبيتال.</li><li>الاتصال عند نقطة: النهاية من اليمين = من اليسار = قيمة الدالة.</li><li>النهايات عند اللانهاية تُحدد بمقارنة درجات البسط والمقام.</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>الاشتقاق وتطبيقاته</h2>
+<ul><li>قواعد: (xⁿ)' = nx^(n−1)، الضرب والقسمة وسلسلة القاعدة.</li><li>مشتقة الدوال المثلثية والأسية واللوغاريتمية.</li><li>المماس: ميل المماس = قيمة المشتقة عند النقطة.</li><li>القيم العظمى والصغرى: عند المشتقة = 0، واختبار المشتقة الثانية.</li><li>معدلات التغير المرتبطة، وتقريب نيوتن للجذور.</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>التكامل</h2>
+<ul><li>التكامل كعملية عكسية للاشتقاق، وثابت التكامل في التكامل غير المحدد.</li><li>التكامل المحدد = المساحة تحت المنحنى بين حدّين.</li><li>طرق: التعويض، التجزيء، الكسور الجزئية.</li><li>تطبيقات: المساحات والحجوم الدورانية.</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>الهندسة التحليلية والمتجهات</h2>
+<ul><li>المسافة بين نقطتين، ومعادلة المستقيم، وميله.</li><li>الدائرة: (x−a)² + (y−b)² = r².</li><li>القطع المكافئ والقطع الناقص والزائد — معادلاتها وخصائصها.</li><li>المتجهات: الجمع والضرب القياسي والاتجاهي، والزاوية بين متجهين.</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>الإحصاء والاحتمال</h2>
+<ul><li>مقاييس النزعة المركزية: المتوسط، الوسيط، المنوال.</li><li>مقاييس التشتت: المدى، الانحراف المعياري، التباين.</li><li>الاحتمال = عدد النواتج المناسبة / عدد النواتج الكلية.</li><li>الاحتمال الشرطي والأحداث المستقلة.</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>أخطاء شائعة</h2>
+<ul><li>نسيان ثابت التكامل في التكامل غير المحدد.</li><li>خطأ إشارة عند فتح الأقواس أو نقل الحدود.</li><li>الخلط بين المتتابعة الحسابية والهندسية في القوانين.</li><li>إغفال شرط الاتصال أو مجال الدالة في النهايات.</li><li>استخدام قانون كرامر مع محدد = صفر.</li></ul>
+<div class="warn">أخطاء الإشارات والجبر هي الأكثر شيوعًا.</div>
+</section>
+<section class="card" id="plan">
+<h2>خطة مراجعة سريعة (٧ أيام)</h2>
+<ul>
+<li><b>اليوم ١:</b> الأعداد المركبة.</li>
+<li><b>اليوم ٢:</b> المتتابعات.</li>
+<li><b>اليوم ٣:</b> المصفوفات والمحددات.</li>
+<li><b>اليوم ٤:</b> النهايات والاتصال.</li>
+<li><b>اليوم ٥:</b> الاشتقاق وتطبيقاته.</li>
+<li><b>اليوم ٦:</b> التكامل.</li>
+<li><b>اليوم ٧:</b> هندسة + إحصاء + امتحان.</li>
+</ul>
+<a class="cta" href="/exams.html">جرّب امتحانات الرياضيات ▶</a>
+</section>
+<a class="cta" href="/summaries.html">◀ رجوع لكل الملخصات</a>
+<a class="ghost" href="/">الصفحة الرئيسية — MAHMOUD STUDY</a>
+<footer>MAHMOUD STUDY · ملخصات تانية بكالوريا 2027 · مراجعة سريعة قبل الامتحان</footer>
+</div>
+</body>
+</html>
