@@ -1,4 +1,4 @@
-/* MAHMOUD STUDY â ÙØ§Ø¹Ø¨ Ø§ÙØªØ­Ø§ÙØ§Øª Ø§ÙØ³Ø­Ø§Ø¨Ø© (publicExams) */
+/* MAHMOUD STUDY — لاعب امتحانات السحابة (publicExams) */
 (function () {
   if (window.__MSPLAY) { return; }
   window.__MSPLAY = 1;
@@ -108,15 +108,15 @@
     injectCss();
     var d = exam.data || {};
     var qs = (d.questions || []).filter(function (q) { return q && (q.text || q.q); });
-    state = { id: exam.id, title: d.title || 'Ø§ÙØªØ­Ø§Ù', subject: d.subject || '', qs: qs, picks: {}, i: 0, done: false, started: Date.now(), dur: Number(d.duration || 0) };
+    state = { id: exam.id, title: d.title || 'امتحان', subject: d.subject || '', qs: qs, picks: {}, i: 0, done: false, started: Date.now(), dur: Number(d.duration || 0) };
     var w = document.getElementById('mspWrap') || document.createElement('div');
     w.id = 'mspWrap';
     w.innerHTML = ''
-      + '<div id="mspBar"><div><b>' + esc(state.title) + '</b><div class="sub">' + esc(state.subject) + ' â¢ ' + qs.length + ' Ø³Ø¤Ø§Ù</div></div>'
-      + '<div id="mspTime">00:00</div><button id="mspX" type="button">Ø¥ØºÙØ§Ù</button></div>'
+      + '<div id="mspBar"><div><b>' + esc(state.title) + '</b><div class="sub">' + esc(state.subject) + ' • ' + qs.length + ' سؤال</div></div>'
+      + '<div id="mspTime">00:00</div><button id="mspX" type="button">إغلاق</button></div>'
       + '<div id="mspProg"><div id="mspProgIn"></div></div>'
       + '<div id="mspBody"></div>'
-      + '<div id="mspFoot"><button id="mspGo" type="button">ØªØµØ­ÙØ­ Ø§ÙØ§ÙØªØ­Ø§Ù</button></div>';
+      + '<div id="mspFoot"><button id="mspGo" type="button">تصحيح الامتحان</button></div>';
     if (!w.parentNode) { document.body.appendChild(w); }
     document.getElementById('mspX').onclick = close;
     document.getElementById('mspGo').onclick = submit;
@@ -147,10 +147,10 @@
     state.qs.forEach(function (q, i) {
       var t = q.text || q.q || '';
       var isEssay = String(q.type || '').toLowerCase() === 'essay' || !Array.isArray(q.choices) || !q.choices.length;
-      html += '<div class="mspQ" id="mspQ' + i + '"><div class="num">Ø§ÙØ³Ø¤Ø§Ù ' + (i + 1) + (q.points ? ' â¢ ' + q.points + ' Ø¯Ø±Ø¬Ø©' : '') + '</div><div class="txt">' + esc(t) + '</div>';
+      html += '<div class="mspQ" id="mspQ' + i + '"><div class="num">السؤال ' + (i + 1) + (q.points ? ' • ' + q.points + ' درجة' : '') + '</div><div class="txt">' + esc(t) + '</div>';
       if (isEssay) {
-        html += '<textarea data-i="' + i + '" placeholder="Ø§ÙØªØ¨ Ø¥Ø¬Ø§Ø¨ØªÙ ÙÙØ§...">' + esc(state.picks[i] || '') + '</textarea>';
-        html += '<div class="mspNote">Ø³Ø¤Ø§Ù ÙÙØ§ÙÙ â Ø¨ÙØªØ­ÙØ¸ ÙÙÙØ±Ø§Ø¬Ø¹Ø©.</div>';
+        html += '<textarea data-i="' + i + '" placeholder="اكتب إجابتك هنا...">' + esc(state.picks[i] || '') + '</textarea>';
+        html += '<div class="mspNote">سؤال مقالي — بيتحفظ للمراجعة.</div>';
       } else {
         (q.choices || []).forEach(function (c, ci) {
           if (c === '' || c == null) { return; }
@@ -218,8 +218,8 @@
       var box = document.createElement('div');
       box.className = 'mspQ mspRes';
       var pct = graded ? Math.round((correct / graded) * 100) : 0;
-      box.innerHTML = '<div class="lbl">ÙØªÙØ¬ØªÙ</div><div class="big">' + correct + ' / ' + graded + '</div>'
-        + '<div class="lbl">' + pct + '% ÙÙ Ø§ÙØ£Ø³Ø¦ÙØ© Ø§ÙÙØµØ­Ø­Ø©' + (unkeyed ? ' â¢ ' + unkeyed + ' Ø³Ø¤Ø§Ù ÙÙ ØºÙØ± ÙÙØªØ§Ø­ Ø¥Ø¬Ø§Ø¨Ø© ÙÙ Ø§ÙØ¯Ø§ØªØ§' : '') + '</div>';
+      box.innerHTML = '<div class="lbl">نتيجتك</div><div class="big">' + correct + ' / ' + graded + '</div>'
+        + '<div class="lbl">' + pct + '% من الأسئلة المصححة' + (unkeyed ? ' • ' + unkeyed + ' سؤال من غير مفتاح إجابة في الداتا' : '') + '</div>';
       body.insertBefore(box, body.firstChild);
       body.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -238,13 +238,13 @@
     injectCss();
     var w = document.getElementById('mspWrap') || document.createElement('div');
     w.id = 'mspWrap';
-    w.innerHTML = '<div id="mspBar"><b>Ø¬Ø§Ø±Ù ØªØ­ÙÙÙ Ø§ÙØ§ÙØªØ­Ø§Ù...</b><button id="mspX" type="button">Ø¥ØºÙØ§Ù</button></div>';
+    w.innerHTML = '<div id="mspBar"><b>جاري تحميل الامتحان...</b><button id="mspX" type="button">إغلاق</button></div>';
     if (!w.parentNode) { document.body.appendChild(w); }
     document.getElementById('mspX').onclick = close;
     var exam = null;
     try { exam = await loadExam(id); } catch (e) {}
     if (!exam || !(exam.data.questions || []).length) {
-      w.innerHTML = '<div id="mspBar"><b>Ø§ÙØ§ÙØªØ­Ø§Ù ÙØ´ ÙØªØ§Ø­ Ø¯ÙÙÙØªÙ</b><button id="mspX" type="button">Ø¥ØºÙØ§Ù</button></div><div id="mspBody"><div class="mspQ">ÙØ¹Ø±ÙÙØ§Ø´ ÙØ¬ÙØ¨ Ø£Ø³Ø¦ÙØ© Ø§ÙØ§ÙØªØ­Ø§Ù. Ø¬Ø±ÙØ¨ ØªØ§ÙÙ Ø£Ù ÙÙÙÙ Ø§ÙÙØ·ÙØ±.</div></div>';
+      w.innerHTML = '<div id="mspBar"><b>الامتحان مش متاح دلوقتي</b><button id="mspX" type="button">إغلاق</button></div><div id="mspBody"><div class="mspQ">معرفناش نجيب أسئلة الامتحان. جرّب تاني أو كلّم المطور.</div></div>';
       document.getElementById('mspX').onclick = close;
       return;
     }
