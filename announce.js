@@ -2639,3 +2639,23 @@ anchor.insertAdjacentHTML('afterend',html);try{window.dispatchEvent(new Event('r
 var n=0;if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
 setTimeout(run,1200);setTimeout(run,3000);
 }catch(e){}})();
+/* drill batch 2026-12-29 b5 */
+(function(){try{
+var D=[["ar10-nahw-signs-drill-2027.html","امتحان العربي (48): علامات الإعراب والنواسخ - تدريب موسّع","25 سؤال اختيار من متعدد • علامات أصلية وفرعية • تصحيح فوري مع الشرح.","#a16207"],["en10-writing-skills-drill-2027.html","🇬🇧 English Exam (19): Writing & Paragraph Skills - Extended Drill","25 MCQ • topic sentences, connectors, formal writing • instant correction.","#1d4ed8"],["hist10-industrial-wars-drill-2027.html","امتحان التاريخ (24): الثورة الصناعية والحربان العالميتان - تدريب موسّع","25 سؤال اختيار من متعدد • ثورة صناعية واستعمار وحربان • تصحيح فوري مع الشرح.","#7c3aed"]];
+function run(){var ex=document.getElementById('exams');if(!ex)return false;var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});if(!need.length)return true;
+var html=need.map(function(x){return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div><p class="smallnote">'+x[2]+'</p><a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';}).join('');
+anchor.insertAdjacentHTML('afterend',html);try{window.dispatchEvent(new Event('resize'));}catch(e){}return true;}
+var n=0;if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
+/* drill batch 2026-12-29 b6 */
+(function(){try{
+var D=[["ar11-nahw-applied-drill-2027.html","امتحان العربي (49): النحو التطبيقي - تدريب موسّع","25 سؤال اختيار من متعدد • منصوبات وتوابع • تصحيح فوري مع الشرح.","#a16207"],["en11-collocations-drill-2027.html","🇬🇧 English Exam (20): Collocations & Usage - Extended Drill","25 MCQ • word partners and prepositions • instant correction with explanation.","#1d4ed8"],["hist11-egypt-contemporary-drill-2027.html","امتحان التاريخ (25): مصر المعاصرة - تدريب موسّع","25 سؤال اختيار من متعدد • من 1882 للتسعينيات • تصحيح فوري مع الشرح.","#7c3aed"]];
+function run(){var ex=document.getElementById('exams');if(!ex)return false;var anchor=ex.querySelector('p.sub')||ex.querySelector('h1');if(!anchor)return false;
+var need=D.filter(function(x){return !ex.querySelector('a[href="'+x[0]+'"]')});if(!need.length)return true;
+var html=need.map(function(x){return '<div class="card msdrill" style="border-color:'+x[3]+'"><div class="row"><h2>'+x[1]+'</h2><span class="tag">جديد</span></div><p class="smallnote">'+x[2]+'</p><a class="btn greenbtn full" href="'+x[0]+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">ابدأ الامتحان ›</a></div>';}).join('');
+anchor.insertAdjacentHTML('afterend',html);try{window.dispatchEvent(new Event('resize'));}catch(e){}return true;}
+var n=0;if(!run()){var t=setInterval(function(){if(run()||++n>40)clearInterval(t)},500);}
+setTimeout(run,1200);setTimeout(run,3000);
+}catch(e){}})();
