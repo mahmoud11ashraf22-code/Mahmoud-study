@@ -483,15 +483,20 @@
       }
       down = null;
       try { e.preventDefault(); e.stopImmediatePropagation(); } catch (err) { }
-      var to = a.href;
-      try { location.assign(to); } catch (err2) { location.href = to; }
+      go(a.href);
     }, true);
+    function go(to) {
+      /* بنأجّل التنقّل شوية عشان معالج التطبيق بيلغي أي تنقّل بيبدأ جوه الحدث */
+      setTimeout(function () {
+        try { location.assign(to); } catch (e1) { }
+        setTimeout(function () { try { if (location.href.indexOf(to.split('/').pop()) === -1) location.href = to; } catch (e2) { } }, 400);
+      }, 250);
+    }
     window.addEventListener('click', function (e) {
       var a = target(e);
       if (!a) return;
       try { e.preventDefault(); e.stopImmediatePropagation(); } catch (err) { }
-      var to = a.href;
-      try { location.assign(to); } catch (err2) { location.href = to; }
+      go(a.href);
     }, true);
   }
 
