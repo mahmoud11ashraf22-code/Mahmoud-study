@@ -456,8 +456,27 @@
     } catch (e) { }
   }
 
+
+  /* ---------- شبكة أمان: لو رابط صفحة (امتحان/ملخص) مفتحش، ننقّل صريح ---------- */
+  function navGuard() {
+    if (window.__MSNAVG) return;
+    window.__MSNAVG = 1;
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/\.html(\?|#|$)/i.test(href)) return;
+      if (a.target === '_blank') return;
+      var from = location.href, to = a.href;
+      setTimeout(function () {
+        try { if (location.href === from) location.assign(to); } catch (err) { }
+      }, 220);
+    }, true);
+  }
+
   function boot() {
     inject();
+    try { navGuard(); } catch (e) { }
     build();
     try { homeGrid(); } catch (e) { }
     try { controlCenter(); } catch (e) { }
