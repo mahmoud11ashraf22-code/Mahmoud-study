@@ -54,6 +54,15 @@
         return countOf('publicScores');
       }).catch(function () { return countOf('publicScores'); });
   }
+  function videoCount() {
+    return fetch(URL_ + '/rest/v1/video_count?select=total', { headers: { apikey: KEY } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        var n = rows && rows[0] ? parseInt(rows[0].total, 10) : null;
+        if (n != null && !isNaN(n)) return n;
+        return countOf('publicVideos');
+      }).catch(function () { return countOf('publicVideos'); });
+  }
   function examCount() {
     try {
       var chip = document.querySelector('#msChips button');
@@ -100,7 +109,7 @@
     var cta = hero.querySelector('.bn-cta');
     if (cta && cta.parentNode === hero) hero.insertBefore(box, cta); else hero.appendChild(box);
     }
-    Promise.all([studentCount(), countOf('publicVideos')])
+    Promise.all([studentCount(), videoCount()])
       .then(function (r) {
         var students = r[0];
         var exams = examCount();

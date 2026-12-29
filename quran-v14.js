@@ -930,7 +930,7 @@
   })();
 
   var css = [
-    '#msq2{position:fixed;left:12px;bottom:120px;z-index:2147483100 !important;display:flex;flex-direction:column;gap:8px;direction:rtl}',
+    '#msq2{position:fixed;left:12px;bottom:120px;z-index:2147483100 !important;display:none;flex-direction:column;gap:8px;direction:rtl}',
     '#msq2 button{border:0;border-radius:12px;padding:10px 12px;background:#0f766e;color:#fff;font-size:13px;',
     'font-family:system-ui,Tahoma,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer}',
     '#msq2 button.alt{background:#155e75}',
@@ -1102,6 +1102,15 @@
     ss(MASK, true);
   }
 
+  function syncFab() {
+    var ov = document.getElementById('msqOv');
+    var bar = document.getElementById('msq2');
+    if (!bar) return;
+    var on = false;
+    try { on = !!ov && getComputedStyle(ov).display !== 'none'; } catch (e) { on = false; }
+    if (on && ov && bar.parentNode !== ov) { try { ov.appendChild(bar); } catch (e) { } }
+    bar.style.display = on ? 'flex' : 'none';
+  }
   function fab() {
     if (document.getElementById('msq2')) return;
     var bar = document.createElement('div');
@@ -1128,7 +1137,9 @@
   function init() {
     injectCss();
     fab();
+    try { syncFab(); } catch (e) { }
     setInterval(fab, 2000);
+    setInterval(function () { try { syncFab(); } catch (e) { } }, 400);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
