@@ -1,4 +1,4 @@
-const CACHE='ms-v17';
+const CACHE='ms-v18';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','v3.css','v3.js','tutor.js','extras.js','plus.js'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener('fetch',e=>{
       if(e.request.mode==='navigate'&&ct.indexOf('text/html')>-1){
         return r.clone().text().then(html=>{
           if(html.indexOf('/navguard.js')>-1) return r;
-          const inj=html.replace(/<\/body>/i,'<script src="/navguard.js?v=3"></script><script src="/exam-player.js?v=5"></script></body>');
+          const inj=html.replace(/<\/body>/i,'<script src="/navguard.js?v=3"></script><script src="/exam-player.js?v=5"></script><script src="/homeclean.js?v=1"></script></body>');
           return new Response(inj,{status:r.status,statusText:r.statusText,headers:r.headers});
         }).catch(()=>r);
       }
