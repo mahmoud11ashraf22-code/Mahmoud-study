@@ -250,11 +250,21 @@
     }
     try {
       var h = await headers();
-      await fetch(SB + '/rest/v1/docs', {
-        method: 'POST',
-        headers: Object.assign({ Prefer: 'return=minimal' }, h),
-        body: JSON.stringify([{ coll: 'examSubmissions', data: { examId: state.id, title: state.title, subject: state.subject, score: correct, graded: graded, total: state.qs.length, picks: state.picks, at: new Date().toISOString() } }])
-      });
+      var uid = (sess().u || {}).id;
+      if (uid) {
+        var coll = 'users/' + uid + '/learning';
+        var docId = 'examres-' + String(state.id).replace(/[^A-Za-z0-9_-]/g, '') + '-' + Date.now();
+        await fetch(SB + '/rest/v1/docs', {
+          method: 'POST',
+          headers: Object.assign({ Prefer: 'return=minimal' }, h),
+          body: JSON.stringify([{
+            id: docId,
+            path: coll + '/' + docId,
+            coll: coll,
+            data: { examId: state.id, title: state.title, subject: state.subject, score: correct, graded: graded, total: state.qs.length, unkeyed: unkeyed, picks: state.picks, at: new Date().toISOString() }
+          }])
+        });
+      }
     } catch (e) {}
   }
 

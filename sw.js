@@ -17,7 +17,7 @@ self.addEventListener('fetch',e=>{
       if(e.request.mode==='navigate'&&ct.indexOf('text/html')>-1){
         return r.clone().text().then(html=>{
           if(html.indexOf('/navguard.js')>-1) return r;
-          const inj=html.replace(/<\/body>/i,'<script src="/navguard.js?v=2"></script><script src="/exam-player.js?v=4"></script></body>');
+          const inj=html.replace(/<\/body>/i,'<script src="/navguard.js?v=2"></script><script src="/exam-player.js?v=5"></script></body>');
           return new Response(inj,{status:r.status,statusText:r.statusText,headers:r.headers});
         }).catch(()=>r);
       }
