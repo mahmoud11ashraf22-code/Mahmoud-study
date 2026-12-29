@@ -26,6 +26,6 @@
   window.__MSPL = 1;
   var t = document.createElement('script');
   t.id = 'msPlayerTag';
-  t.src = '/exam-player.js?v=1';
+  t.src = '/exam-player.js?v=2';
   (document.body || document.head || document.documentElement).appendChild(t);
 })();
