@@ -1,64 +1,148 @@
-/* MAHMOUD STUDY — التنقل في زر ٣ شرط على الجنب (بدل الشريط السفلي)
-   كل تاب موجود في الشريط السفلي وكل حاجة جوه «المزيد» بقت هنا. مفيش ميزة اتشالت. */
+/* MAHMOUD STUDY — قائمة جانبية زجاجية + مركز تحكم في الرئيسية
+   كل الأقسام موجودة زي ما هي. مفيش وظيفة اتشالت: كل عنصر بينفّذ نفس اللي كان بينفّذه التاب القديم. */
 (function () {
   'use strict';
   if (window.__MSNAV) return;
   window.__MSNAV = 1;
 
-  /* تحميل ورقة تظبيط التصاميم */
+  /* ---------- ورقة التصميم ---------- */
   (function () {
     try {
       if (document.getElementById('msDesignCss')) return;
       var l = document.createElement('link');
-      l.id = 'msDesignCss';
-      l.rel = 'stylesheet';
-      l.href = '/design.css?v=1';
+      l.id = 'msDesignCss'; l.rel = 'stylesheet'; l.href = '/design.css?v=2';
       (document.head || document.documentElement).appendChild(l);
     } catch (e) { }
   })();
 
-  var ITEMS = [
-    { t: 'الرئيسية', i: '⌂', go: 'home' },
-    { t: 'الامتحانات', i: '📝', go: 'exams' },
-    { t: 'الفيديوهات', i: '🎬', go: 'videos' },
-    { t: 'المنتدى', i: '💬', go: 'forum' },
-    { t: 'تنظيم المذاكرة', i: '📚', go: 'planner' },
-    { t: 'المدرّس', i: '🧑‍🏫', go: 'tutor' },
-    { t: 'الملخصات', i: '📄', href: '/summaries.html' },
-    { t: 'المصحف', i: '📖', quran: true },
-    { t: 'المزيد', i: '🧩', go: 'more' },
-    { t: 'دليل الاستخدام', i: '📖', go: 'guide', sub: true },
-    { t: 'التراكم', i: '🔥', go: 'backlog', sub: true },
-    { t: 'التركيز', i: '⏱', go: 'focus', sub: true },
-    { t: 'المراجعات', i: '🔁', go: 'review', sub: true },
-    { t: 'الإعدادات', i: '⚙️', go: 'settings', sub: true },
-    { t: 'لوحة الإدارة', i: '🛡️', go: 'admin', sub: true }
+  /* ---------- أيقونات موحدة (SVG خطوط) ---------- */
+  function ic(name) {
+    var p = {
+      home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+      exam: '<path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+      video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
+      summary: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5Z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+      quran: '<path d="M12 5c-2-1.4-4-2-6.5-2H4v16h1.5C8 19 10 19.6 12 21c2-1.4 4-2 6.5-2H20V3h-1.5C16 3 14 3.6 12 5Z"/><path d="M12 5v16"/>',
+      tutor: '<circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+      forum: '<path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/>',
+      planner: '<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+      focus: '<circle cx="12" cy="13" r="7"/><path d="M12 10v3.5l2.5 1.5M9 2h6"/>',
+      backlog: '<path d="M12 3c3 3.2 5.5 6 5.5 9.2A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.8C6.5 9 9 6.2 12 3Z"/><path d="M12 21v-3"/>',
+      review: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+      guide: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/>',
+      more: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.5 12H2.1M21.9 12h-2.4M6.7 6.7 5 5M19 19l-1.7-1.7M6.7 17.3 5 19M19 5l-1.7 1.7"/>',
+      admin: '<path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6Z"/><path d="m9.2 12 2 2 3.6-3.6"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (p[name] || p.more) + '</svg>';
+  }
+
+  /* ---------- المجموعات (بالترتيب حسب أهمية الطالب) ---------- */
+  var GROUPS = [
+    { h: 'التعلم والدراسة', s: 'الامتحانات والشرح والمراجعة', items: [
+      { t: 'الرئيسية', i: 'home', go: 'home' },
+      { t: 'الامتحانات', i: 'exam', go: 'exams' },
+      { t: 'الفيديوهات', i: 'video', go: 'videos' },
+      { t: 'الملخصات', i: 'summary', href: '/summaries.html' },
+      { t: 'المصحف', i: 'quran', quran: true },
+      { t: 'المدرّس', i: 'tutor', go: 'tutor' }
+    ] },
+    { h: 'التنظيم والإنتاجية', s: 'خططك ومهامك وتركيزك', items: [
+      { t: 'تنظيم المذاكرة', i: 'planner', go: 'planner' },
+      { t: 'التركيز', i: 'focus', go: 'focus' },
+      { t: 'التراكم', i: 'backlog', go: 'backlog' },
+      { t: 'المراجعات', i: 'review', go: 'review' }
+    ] },
+    { h: 'التواصل والمساعدة', s: 'اسأل وشارك واتعلم', items: [
+      { t: 'المنتدى', i: 'forum', go: 'forum' },
+      { t: 'دليل الاستخدام', i: 'guide', go: 'guide' },
+      { t: 'المزيد', i: 'more', go: 'more' }
+    ] },
+    { h: 'الحساب والإدارة', s: 'بياناتك وإعداداتك', items: [
+      { t: 'الإعدادات', i: 'settings', go: 'settings' },
+      { t: 'لوحة الإدارة', i: 'admin', go: 'admin', adminOnly: true }
+    ] }
+  ];
+
+  var ITEMS = [];
+  GROUPS.forEach(function (g) { g.items.forEach(function (it) { ITEMS.push(it); }); });
+
+  /* ---------- مركز التحكم في الرئيسية ---------- */
+  var SECTIONS = [
+    { t: 'الامتحانات', d: 'تصحيح فوري وشرح', i: 'exam', go: 'exams' },
+    { t: 'الفيديوهات', d: 'شرح لكل درس', i: 'video', go: 'videos' },
+    { t: 'الملخصات', d: 'مراجعة سريعة', i: 'summary', href: '/summaries.html' },
+    { t: 'المصحف', d: 'قراءة وورد يومي', i: 'quran', quran: true },
+    { t: 'المدرّس', d: 'اسأل وذاكر', i: 'tutor', go: 'tutor' },
+    { t: 'المنتدى', d: 'ناقش زمايلك', i: 'forum', go: 'forum' },
+    { t: 'تنظيم المذاكرة', d: 'خطة ومهام', i: 'planner', go: 'planner' },
+    { t: 'الأدوات', d: 'تركيز · تراكم · مراجعات', i: 'more', go: 'more' }
   ];
 
   var css = [
     'body.msnav-ready .tabs{display:none !important}',
-    '#msNavBtn{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:2147483400;',
-    'width:46px;height:56px;border-radius:14px 0 0 14px;border:0;background:linear-gradient(135deg,#7c3aed,#a855f7);',
-    'color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;',
-    'box-shadow:0 6px 18px rgba(124,58,237,.45);cursor:pointer;padding:0}',
-    '#msNavBtn:active{transform:translateY(-50%) scale(.96)}',
-    '#msNavOv{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:2147483500;display:none}',
-    '#msNavOv.on{display:block}',
-    '#msNavP{position:fixed;top:0;right:0;height:100%;width:82%;max-width:330px;z-index:2147483600;',
-    'background:#0b0f0c;border-left:1px solid #29332c;display:flex;flex-direction:column;',
-    'transform:translateX(105%);transition:transform .22s ease;overflow-y:auto;direction:rtl}',
+    /* زر الفتح */
+    '#msNavBtn{position:fixed;top:50%;right:10px;transform:translateY(-50%);z-index:2147483400;',
+    'width:44px;height:44px;border-radius:50%;border:1px solid rgba(168,132,255,.45);',
+    'background:linear-gradient(150deg,rgba(124,58,237,.92),rgba(37,99,235,.88));',
+    'backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;justify-content:center;',
+    'box-shadow:0 8px 22px rgba(76,29,149,.45),0 0 0 6px rgba(124,58,237,.10);cursor:pointer;padding:0;',
+    'transition:transform .2s ease,box-shadow .2s ease}',
+    '#msNavBtn svg{width:22px;height:22px;display:block}',
+    '#msNavBtn:active{transform:translateY(-50%) scale(.94)}',
+    '#msNavBtn.open{transform:translateY(-50%) rotate(90deg)}',
+    /* الخلفية */
+    '#msNavOv{position:fixed;inset:0;background:rgba(6,8,12,.62);backdrop-filter:blur(3px);z-index:2147483500;display:none}',
+    '#msNavOv.on{display:block;animation:msfade .18s ease}',
+    '@keyframes msfade{from{opacity:0}to{opacity:1}}',
+    /* اللوحة الزجاجية */
+    '#msNavP{position:fixed;top:0;right:0;height:100%;width:84%;max-width:320px;z-index:2147483600;',
+    'background:linear-gradient(160deg,rgba(24,20,44,.92),rgba(12,16,22,.94));',
+    'backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);',
+    'border-left:1px solid rgba(168,132,255,.22);box-shadow:-18px 0 50px rgba(0,0,0,.55);',
+    'display:flex;flex-direction:column;transform:translateX(105%);transition:transform .26s cubic-bezier(.4,.1,.2,1);',
+    'overflow-y:auto;direction:rtl;padding-bottom:14px}',
     '#msNavP.on{transform:translateX(0)}',
-    '#msNavP .hd{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #29332c;position:sticky;top:0;background:#0b0f0c;z-index:2}',
-    '#msNavP .hd b{font-size:15px;color:#f4f7f4}',
-    '#msNavP .hd #msNavX{border:0;background:#1b2320;color:#cfd8d1;border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer}',
-    '#msNavP .it{display:flex;align-items:center;gap:12px;padding:15px 16px;border:0 !important;background:transparent !important;',
-    'border-radius:0 !important;box-shadow:none !important;color:#e8efe9 !important;font-size:15px !important;',
-    'text-align:right;width:100%;font-family:inherit;cursor:pointer;border-bottom:1px solid rgba(41,51,44,.55) !important;min-height:0}',
-    '#msNavP .it .ic{font-size:19px;width:26px;text-align:center}',
-    '#msNavP .it.sub{padding-right:30px;font-size:14px !important;color:#c3cdc6 !important}',
-    '#msNavP .it:active{background:#151d18 !important}',
+    '#msNavP .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 14px;',
+    'position:sticky;top:0;z-index:3;background:linear-gradient(160deg,rgba(26,22,46,.96),rgba(14,18,24,.96));',
+    'border-bottom:1px solid rgba(168,132,255,.16)}',
+    '#msNavP .hd .bd{display:flex;flex-direction:column;gap:2px}',
+    '#msNavP .hd b{font-size:14.5px;color:#f6f2ff;letter-spacing:.3px}',
+    '#msNavP .hd small{font-size:11px;color:#9d94b8}',
+    '#msNavP .hd #msNavX{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.07);',
+    'border:1px solid rgba(255,255,255,.10);color:#e9e2ff;display:flex;align-items:center;justify-content:center;cursor:pointer}',
+    '#msNavP .hd #msNavX svg{width:17px;height:17px}',
+    /* مجموعات */
+    '#msNavP .gh{padding:16px 16px 6px;font-size:11px;letter-spacing:.7px;color:#a48ff0;font-weight:800}',
+    '#msNavP .gs{padding:0 16px 4px;font-size:10.5px;color:#7c8698;line-height:1.5}',
+    '#msNavP .it{display:flex;align-items:center;gap:11px;padding:11px 14px;margin:2px 8px;border-radius:12px;',
+    'border:1px solid transparent;background:transparent !important;color:#dfe5ea !important;font-size:14px !important;',
+    'font-family:inherit;cursor:pointer;text-align:right;transition:background .16s ease,color .16s ease,border-color .16s ease}',
+    '#msNavP .it .ic{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#a8b3c4}',
+    '#msNavP .it .ic svg{width:19px;height:19px}',
+    '#msNavP .it:active{background:rgba(124,58,237,.16) !important}',
+    '#msNavP .it.on{background:linear-gradient(120deg,rgba(124,58,237,.28),rgba(37,99,235,.22)) !important;',
+    'border-color:rgba(168,132,255,.42) !important;color:#fff !important;box-shadow:0 4px 16px rgba(76,29,149,.25)}',
+    '#msNavP .it.on .ic{color:#d9c9ff}',
     '#msNavP .sp{flex:1}',
-    '#msNavP .ft{padding:14px 16px;color:#6f7c74;font-size:12px;text-align:center}',
+    '#msNavP .ft{padding:16px 16px 6px;color:#6f7889;font-size:11px;text-align:center;line-height:1.7;border-top:1px solid rgba(255,255,255,.06);margin-top:10px}',
+    '#msNavP .ft b{color:#c9b8ff;font-weight:700}',
+    /* مركز التحكم في الرئيسية */
+    '#msSections{margin:16px 0 8px;border-radius:18px;padding:16px 14px;',
+    'background:linear-gradient(150deg,rgba(30,24,54,.85),rgba(14,18,24,.9));',
+    'border:1px solid rgba(168,132,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.3)}',
+    '#msSections .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}',
+    '#msSections h2{font-size:15px !important;margin:0 !important;color:#f6f2ff}',
+    '#msSections .sh span{font-size:11px;color:#8b93a6}',
+    '#msSections .sg{display:grid;grid-template-columns:1fr 1fr;gap:9px}',
+    '#msSections .st{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 12px;cursor:pointer;',
+    'background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);transition:background .16s ease,transform .16s ease}',
+    '#msSections .st:active{background:rgba(124,58,237,.22);transform:scale(.985)}',
+    '#msSections .st i{font-style:normal;width:20px;height:20px;color:#b9a6ff;display:flex;align-items:center;justify-content:center}',
+    '#msSections .st i svg{width:19px;height:19px}',
+    '#msSections .st b{display:block;font-size:13px;color:#eef2f6;font-weight:700;line-height:1.3}',
+    '#msSections .st small{display:block;font-size:10.5px;color:#8b93a6;line-height:1.4;margin-top:1px}',
     'body.msnav-open{overflow:hidden}'
   ].join('');
 
@@ -70,11 +154,17 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
+  function isAdmin() {
+    try { return typeof adminUnlocked !== 'undefined' && adminUnlocked; } catch (e) { return false; }
+  }
+
   function close() {
     var p = document.getElementById('msNavP');
     var o = document.getElementById('msNavOv');
+    var b = document.getElementById('msNavBtn');
     if (p) p.classList.remove('on');
     if (o) o.classList.remove('on');
+    if (b) b.classList.remove('open');
     document.body.classList.remove('msnav-open');
   }
 
@@ -87,25 +177,46 @@
         if (typeof window.msqOpenQuran === 'function') return window.msqOpenQuran();
       } catch (e) { }
       var f = document.getElementById('msqFab');
-      if (f) { f.click(); return; }
+      if (f) f.click();
       return;
     }
     try { if (typeof window.go === 'function') window.go(it.go); } catch (e) { }
+    setTimeout(markActive, 60);
+  }
+
+  function currentPage() {
+    try {
+      var a = document.querySelector('section.page.active') || document.querySelector('section.page[style*="block"]');
+      if (a && a.id) return a.id;
+    } catch (e) { }
+    return 'home';
+  }
+
+  function markActive() {
+    var cur = currentPage();
+    var nodes = document.querySelectorAll('#msNavP .it');
+    for (var i = 0; i < nodes.length; i++) {
+      var it = ITEMS[parseInt(nodes[i].getAttribute('data-k'), 10)];
+      if (it && it.go && it.go === cur) nodes[i].classList.add('on');
+      else nodes[i].classList.remove('on');
+    }
   }
 
   function build() {
-    if (document.getElementById('msNavBtn')) return;
+    if (document.getElementById('msNavBtn')) { return; }
     var btn = document.createElement('button');
     btn.id = 'msNavBtn';
     btn.type = 'button';
     btn.setAttribute('aria-label', 'القائمة');
-    btn.innerHTML = '☰';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.onclick = function () {
       var p = document.getElementById('msNavP');
       var o = document.getElementById('msNavOv');
-      p.classList.add('on');
-      o.classList.add('on');
+      var open = p.classList.contains('on');
+      if (open) { close(); return; }
+      p.classList.add('on'); o.classList.add('on'); btn.classList.add('open');
       document.body.classList.add('msnav-open');
+      markActive();
     };
 
     var ov = document.createElement('div');
@@ -114,12 +225,21 @@
 
     var panel = document.createElement('aside');
     panel.id = 'msNavP';
-    var html = '<div class="hd"><b>MAHMOUD STUDY</b><div id="msNavX" role="button" tabindex="0" aria-label="إغلاق">✕</div></div>';
-    ITEMS.forEach(function (it, k) {
-      html += '<div class="it' + (it.sub ? ' sub' : '') + '" role="button" tabindex="0" data-k="' + k + '">' +
-        '<span class="ic">' + it.i + '</span><span>' + it.t + '</span></div>';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'أقسام المنصة');
+    var html = '<div class="hd"><div class="bd"><b>MAHMOUD STUDY</b><small>كل حاجة موجودة هنا</small></div>' +
+      '<div id="msNavX" role="button" tabindex="0" aria-label="إغلاق">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div>';
+    var k = 0;
+    GROUPS.forEach(function (g) {
+      html += '<div class="gh">' + g.h + '</div><div class="gs">' + g.s + '</div>';
+      g.items.forEach(function (it) {
+        if (it.adminOnly && !isAdmin()) return;
+        html += '<div class="it" role="button" tabindex="0" data-k="' + (k++) + '">' +
+          '<span class="ic">' + ic(it.i) + '</span><span>' + it.t + '</span></div>';
+      });
     });
-    html += '<div class="sp"></div><div class="ft">MAHMOUD STUDY · محمود أشرف</div>';
+    html += '<div class="sp"></div><div class="ft"><b>MAHMOUD STUDY</b><br>محمود أشرف · المطور</div>';
     panel.innerHTML = html;
 
     document.body.appendChild(ov);
@@ -137,13 +257,38 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
+  function homeGrid() {
+    var home = document.getElementById('home');
+    if (!home || document.getElementById('msSections')) return;
+    var hero = home.querySelector('.hero');
+    if (!hero) return;
+    var box = document.createElement('div');
+    box.id = 'msSections';
+    var h = '<div class="sh"><h2>كل حاجة موجودة هنا</h2><span>ابدأ من اللي محتاجه</span></div><div class="sg">';
+    SECTIONS.forEach(function (x, k) {
+      h += '<div class="st" role="button" tabindex="0" data-s="' + k + '"><i>' + ic(x.i) + '</i>' +
+        '<span><b>' + x.t + '</b><small>' + x.d + '</small></span></div>';
+    });
+    h += '</div>';
+    box.innerHTML = h;
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('.st') : null;
+      if (!t) return;
+      var x = SECTIONS[parseInt(t.getAttribute('data-s'), 10)];
+      if (x) run(x);
+    });
+    hero.parentNode.insertBefore(box, hero.nextSibling);
+  }
+
   function boot() {
     inject();
     build();
+    try { homeGrid(); } catch (e) { }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   setTimeout(boot, 1200);
   setTimeout(boot, 3500);
+  var _n = 0, _t = setInterval(function () { try { homeGrid(); } catch (e) { } if (++_n > 12) clearInterval(_t); }, 1500);
 })();
