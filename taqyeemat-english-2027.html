@@ -68,6 +68,8 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);
 <link rel="alternate" hreflang="ar" href="https://mahmoud-study.pages.dev/taqyeemat-english-2027">
 
 <link rel="alternate" hreflang="ar" href="https://mahmoud-study.pages.dev/taqyeemat-english-2027">
+
+<link rel="alternate" hreflang="ar" href="https://mahmoud-study.pages.dev/taqyeemat-english-2027">
 </head>
 <body>
 <div class="wrap">
@@ -290,5 +292,21 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);
 <a class="ghost" href="/">الصفحة الرئيسية — MAHMOUD STUDY</a>
 <footer>MAHMOUD STUDY · تقييمات الترم الأول 2027 · الحل من إعداد المنصة</footer>
 </div>
+<script>
+(function(){
+  fetch('taq-eng-manifest.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(list){
+    var g=document.querySelector('a.ghost[href$="taqyeemat.html"]');
+    if(!g) return;
+    var i=0;
+    function next(){
+      if(i>=list.length) return;
+      fetch(list[i++],{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+        g.insertAdjacentHTML('beforebegin',t); next();
+      });
+    }
+    next();
+  });
+})();
+</script>
 </body>
 </html>
