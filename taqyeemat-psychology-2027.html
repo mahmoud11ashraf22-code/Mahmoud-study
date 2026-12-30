@@ -42,6 +42,8 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);
 <meta property="og:locale" content="ar_AR">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+
+<link rel="alternate" hreflang="ar" href="https://mahmoud-study.pages.dev/taqyeemat-psychology-2027">
 </head>
 <body>
 <div class="wrap">
@@ -1829,5 +1831,13 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);
 <a href="https://mahmoud-study.pages.dev/">MAHMOUD STUDY</a>
 </footer>
 </div>
+<script>
+(function(){
+  fetch('taq-psy-u3.html').then(function(r){return r.text();}).then(function(t){
+    var g=document.querySelector('a.ghost[href="taqyeemat.html"]');
+    if(g){g.insertAdjacentHTML('beforebegin',t);}
+  });
+})();
+</script>
 </body>
 </html>
