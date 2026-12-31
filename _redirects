@@ -3,3 +3,7 @@
 /quran-v11.js /quran-v14.js 200
 /summaries.html /summaries2 200
 /sitemap.xml /sitemap10.xml 200
+/exams.html /exams-index 301
+/exams /exams-index 301
+/tofas-exam-data.js /14-tofas-exam-data.js 200
+/tofas-exam-app.js /13-tofas-exam-app.js 200
