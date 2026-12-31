@@ -29,6 +29,7 @@
     var h = await headers();
     var u = SB + '/rest/v1/docs?select=id,data&coll=eq.publicExams&id=eq.' + encodeURIComponent(id) + '&limit=1';
     var r = await fetch(u, { headers: h });
+    if (r.status === 401 || r.status === 403) { var eu = new Error('unauthorized'); eu.unauthorized = true; throw eu; }
     var j = await r.json();
     if (!Array.isArray(j) || !j[0]) { return null; }
     return { id: j[0].id, data: j[0].data || {} };
