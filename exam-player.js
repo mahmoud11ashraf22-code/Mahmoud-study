@@ -90,7 +90,8 @@
     + '#mspBar{border-bottom:1px solid #e8e2d2!important}#mspFoot{border-top:1px solid #e8e2d2!important}'
     + '.mspRes .big{color:#6c4bd8!important}'
     + '#mspWrap .mspNote{background-color:#fff8e6!important;color:#8a6d2f!important}'
-    + '.mspRes .lbl{font-size:13px;opacity:.7}';
+    + '.mspRes .lbl{font-size:13px;opacity:.7}'
+    + '#mspRelogin{background:#6c4bd8!important;color:#fff!important;border:0!important;display:block!important;width:100%!important;border-radius:12px!important;padding:12px 16px!important;font-size:15px!important;font-weight:700!important;font-family:inherit!important;cursor:pointer!important;margin-top:4px}';
 
   function injectCss() {
     if (document.getElementById('mspCss')) { return; }
