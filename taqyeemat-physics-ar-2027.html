@@ -94,14 +94,13 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);
   fetch('taq-phy-ar-manifest.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(list){
     var g=document.querySelector('a.ghost[href$="taqyeemat.html"]');
     if(!g) return;
-    var i=0;
-    function next(){
-      if(i>=list.length) return;
-      fetch(list[i++],{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-        g.insertAdjacentHTML('beforebegin',t); next();
-      });
+    var parts=new Array(list.length),ready=0;
+    function flush(){
+      while(ready<parts.length&&parts[ready]!=null){g.insertAdjacentHTML('beforebegin',parts[ready]);ready++;}
     }
-    next();
+    list.forEach(function(name,i){
+      fetch(String(name).replace(/\.html$/,'')).then(function(r){return r.text();}).then(function(t){parts[i]=t;flush();}).catch(function(){parts[i]='';flush();});
+    });
   });
 })();
 </script>
