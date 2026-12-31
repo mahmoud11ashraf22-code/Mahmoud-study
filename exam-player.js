@@ -302,6 +302,12 @@
     if (!w.parentNode) { document.body.appendChild(w); }
     document.getElementById('mspX').onclick = close;
     var exam = null, unauth = false;
+    var wid = 'm' + Date.now();
+    try { w.setAttribute('data-msp', wid); } catch (e4) {}
+    setTimeout(function () {
+      var cur = document.getElementById('mspWrap');
+      if (cur && cur.getAttribute('data-msp') === wid) { showFail(); }
+    }, 9000);
     await ensureFresh();
     try { exam = await loadExam(id); }
     catch (e) { if (e && e.unauthorized) { unauth = true; } }
