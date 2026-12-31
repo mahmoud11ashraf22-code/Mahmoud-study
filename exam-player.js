@@ -28,7 +28,10 @@
   async function loadExam(id) {
     var h = await headers();
     var u = SB + '/rest/v1/docs?select=id,data&coll=eq.publicExams&id=eq.' + encodeURIComponent(id) + '&limit=1';
-    var r = await fetch(u, { headers: h });
+    var ac = new AbortController();
+    var tm = setTimeout(function () { try { ac.abort(); } catch (e0) { } }, 12000);
+    var r = await fetch(u, { headers: h, signal: ac.signal });
+    clearTimeout(tm);
     if (r.status === 401 || r.status === 403) { var eu = new Error('unauthorized'); eu.unauthorized = true; throw eu; }
     var j = await r.json();
     if (!Array.isArray(j) || !j[0]) { return null; }
