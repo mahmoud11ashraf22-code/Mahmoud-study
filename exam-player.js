@@ -277,11 +277,34 @@
     w.innerHTML = '<div id="mspBar"><b>جاري تحميل الامتحان...</b><button id="mspX" type="button">إغلاق</button></div>';
     if (!w.parentNode) { document.body.appendChild(w); }
     document.getElementById('mspX').onclick = close;
-    var exam = null;
-    try { exam = await loadExam(id); } catch (e) {}
+    var exam = null, unauth = false;
+    await ensureFresh();
+    try { exam = await loadExam(id); }
+    catch (e) { if (e && e.unauthorized) { unauth = true; } }
     if (!exam || !(exam.data.questions || []).length) {
-      w.innerHTML = '<div id="mspBar"><b>الامتحان مش متاح دلوقتي</b><button id="mspX" type="button">إغلاق</button></div><div id="mspBody"><div class="mspQ">معرفناش نجيب أسئلة الامتحان. جرّب تاني أو كلّم المطور.</div></div>';
+      var refreshed = await refreshTok();
+      if (refreshed) {
+        unauth = false;
+        try { exam = await loadExam(id); }
+        catch (e2) { if (e2 && e2.unauthorized) { unauth = true; } }
+      }
+    }
+    if (!exam || !(exam.data.questions || []).length) {
+      w.innerHTML = '<div id="mspBar"><b>مش قادرين نفتح الامتحان</b><button id="mspX" type="button">إغلاق</button></div>'
+        + '<div id="mspBody"><div class="mspQ">'
+        + '<div class="txt">مش قادرين نحمّل أسئلة الامتحان دلوقتي. أغلب السبب إن جلستك على الموقع بايظة أو انتهت صلاحيتها، ومحتاجة تسجيل دخول تاني.</div>'
+        + '<button id="mspRelogin" type="button" style="display:block;width:100%;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:#6c4bd8;color:#fff">سجّل الدخول من جديد</button>'
+        + '<div class="mspNote">بعد تسجيل الدخول هترجع لنفس الامتحان تلقائيًا. لو الرسالة رجعت تاني، كلّم المطور من صفحة الرئيسية.</div>'
+        + '</div></div>';
       document.getElementById('mspX').onclick = close;
+      var rl = document.getElementById('mspRelogin');
+      if (rl) {
+        rl.onclick = function () {
+          var back = location.pathname + location.search;
+          try { localStorage.setItem('ms_next_v1', back); localStorage.removeItem('ms_sess'); } catch (e3) {}
+          location.href = '/?next=' + encodeURIComponent(back);
+        };
+      }
       return;
     }
     render(exam);
