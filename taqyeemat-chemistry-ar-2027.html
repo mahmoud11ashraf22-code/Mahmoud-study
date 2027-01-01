@@ -105,6 +105,24 @@ a.ghost{display:block;text-align:center;text-decoration:none;color:var(--white);
     var parts=new Array(list.length),ready=0;
     function flush(){
       while(ready<parts.length&&parts[ready]!=null){g.insertAdjacentHTML('beforebegin',parts[ready]);ready++;}
+      if(ready>=parts.length) buildToc();
+    }
+    function buildToc(){
+      var secs=[].slice.call(document.querySelectorAll('.assess'));
+      if(secs.length<8) return;
+      var old=document.getElementById('ms-toc'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+      var nav=document.createElement('nav');
+      nav.id='ms-toc';
+      nav.style.cssText='background:#121715;border:1px solid #2b342e;border-radius:14px;padding:10px 12px;margin:14px 0;font-size:.88rem;max-height:280px;overflow:auto';
+      var h='<div style="color:#f0c45c;font-weight:700;margin-bottom:6px">محتويات الصفحة — '+secs.length+' جزء</div><ol style="margin:0;padding-inline-start:18px;line-height:1.7">';
+      secs.forEach(function(sec,i){
+        if(!sec.id) sec.id='sec-'+(i+1);
+        var t=sec.querySelector('h2');
+        h+='<li><a href="#'+sec.id+'" style="color:#d9f5e5;text-decoration:none">'+(t?t.textContent.trim():('جزء '+(i+1)))+'</a></li>';
+      });
+      nav.innerHTML=h+'</ol>';
+      var first=secs[0];
+      first.parentNode.insertBefore(nav,first);
     }
     list.forEach(function(name,i){
       fetch(String(name).replace(/\.html$/,'')).then(function(r){return r.text();}).then(function(t){parts[i]=t;flush();}).catch(function(){parts[i]='';flush();});
