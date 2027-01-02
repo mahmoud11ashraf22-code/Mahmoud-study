@@ -145,7 +145,7 @@ function finishExam(auto=false){
   }
  });
  document.getElementById('studentResult').textContent='اسم الطالب: '+(document.getElementById('student').value.trim()||'غير مسجل');
- document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / 25`;
+ document.getElementById('totalScore').textContent=`الدرجة الكلية: ${Number(total.toFixed(1))} / ${questions.length}`;
  document.getElementById('details').innerHTML=details;
  document.getElementById('result').style.display='block';
  document.getElementById('showResult').disabled=true;
